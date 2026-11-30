@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entaxis — Making systems executable</title>
+  <meta name="description" content="Open specifications, execution runtimes and services for specification-native systems engineering.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/entaxis-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="claim.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#" aria-label="Entaxis home">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/entaxis-logo-dark.svg">
+        <img src="assets/entaxis-logo.svg" alt="Entaxis" height="32">
+      </picture>
+    </a>
+    <nav>
+      <a href="#idea">Idea</a>
+      <a href="#build">What we build</a>
+      <a href="#principles">Principles</a>
+      <a href="https://github.com/entaxis">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="sr-only">Entaxis — Making systems executable.</h1>
+      <div class="claim" aria-hidden="true">
+        <span class="br l"></span>
+        <span class="stage"><span class="text">Making systems executable.</span></span>
+        <span class="core"><span class="pulse"></span></span>
+        <span class="br r"></span>
+      </div>
+      <p class="lede">Open specifications, execution runtimes and services for specification-native systems engineering.</p>
+    </section>
+
+    <section id="idea" class="band">
+      <h2>The idea</h2>
+      <p class="wide">
+        The structure, behavior, responsibilities, contracts and invariants of a complex system should
+        be explicit, machine-readable and executable. The specification is the authoritative definition
+        of the system, not a description written next to it.
+      </p>
+      <ol class="loop" aria-label="The specification-native loop">
+        <li>Specify</li><li>Compose</li><li>Simulate</li><li>Validate</li><li>Execute</li><li>Observe</li><li>Evolve</li>
+      </ol>
+    </section>
+
+    <section id="build" class="band">
+      <h2>What we build</h2>
+      <div class="cards">
+        <article>
+          <h3><span class="tag">[ ]</span> Specifications define systems</h3>
+          <p>A shared semantic foundation describes systems as typed data with a deterministic
+            representation. Domain specifications build on it.</p>
+          <p class="names">Organizations · Infrastructure · Agentic systems · Software architecture</p>
+        </article>
+        <article>
+          <h3><span class="tag">[•]</span> Runtimes realize them</h3>
+          <p>Runtimes run what a specification declares: infrastructure, a specification directly,
+            confined workloads, deterministic state, governed agents.</p>
+          <p class="names">Infrastructure · Specifications · Workloads · State · Agents</p>
+        </article>
+        <article>
+          <h3><span class="tag">[•]</span> Services sustain them</h3>
+          <p>Shared services that running systems depend on: knowledge, and governed access to
+            external APIs.</p>
+          <p class="names">Knowledge · External APIs</p>
+        </article>
+        <article>
+          <h3><span class="tag">[•]</span> Tools make them useful</h3>
+          <p>Engineering tools that apply the same rules to how software gets built.</p>
+          <p class="names">Plans · Builds · Quality</p>
+        </article>
+      </div>
+      <p class="note">All of these are in incubation. A system graduates to Entaxis once its identity,
+        boundaries, contracts and evidence are established. None has graduated yet.</p>
+    </section>
+
+    <section id="principles" class="band">
+      <h2>Principles</h2>
+      <ul class="over">
+        <li><b>Explicit semantics</b> over implicit assumptions</li>
+        <li><b>Composition</b> over unnecessary coupling</li>
+        <li><b>Evidence</b> over assertion</li>
+        <li><b>Governed autonomy</b> over uncontrolled execution</li>
+      </ul>
+      <p class="wide">Architecture is checked continuously and changed deliberately. Our own ecosystem
+        follows the same rules: every system, its boundary and its dependencies are kept as data and
+        compared with what the repositories contain.</p>
+      <ol class="commitments">
+        <li>Specify the system.</li>
+        <li>Respect its boundaries.</li>
+        <li>Validate its behavior.</li>
+        <li>Execute its semantics.</li>
+        <li>Evolve it deliberately.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/entaxis-mark-dark.svg">
+      <img src="assets/entaxis-mark.svg" alt="" width="28" height="28">
+    </picture>
+    <span>Entaxis</span>
+    <a href="https://github.com/entaxis">github.com/entaxis</a>
+  </footer>
+</body>
+</html>
