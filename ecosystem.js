@@ -1,6 +1,7 @@
 // Plays the loop over the ecosystem graph: one phase at a time, while the graph is in view.
-// Reduced motion or `?static` shows the Observe state without motion; `?phase=<name>` freezes
-// on that phase. The pause button stops every animation on the page.
+// Reduced motion or `?static` shows the Observe state without motion and every caption as a
+// list; `?phase=<name>` freezes on that phase. Each phase name is a button that holds its phase
+// (and pauses the tour). The pause button stops every animation on the page.
 (() => {
   const HOLD = 3600;
   const eco = document.querySelector(".eco");
@@ -14,7 +15,10 @@
   function show(n) {
     eco.dataset.phase = phases[n];
     phases.forEach((p, k) => eco.classList.toggle(`p-${p}`, k <= n));
-    steps.forEach((li, k) => li.classList.toggle("on", k === n));
+    steps.forEach((li, k) => {
+      li.classList.toggle("on", k === n);
+      li.querySelector("button")?.setAttribute("aria-pressed", String(k === n));
+    });
   }
 
   const params = new URLSearchParams(location.search);
@@ -24,8 +28,10 @@
   if (frozen >= 0) {
     eco.classList.add("still");
     list.classList.add("still");
+    if (!params.has("phase")) list.classList.add("all");
     show(frozen);
     if (button) button.hidden = true;
+    steps.forEach((li, k) => li.querySelector("button")?.addEventListener("click", () => show(k)));
     return;
   }
 
@@ -50,13 +56,19 @@
     update();
   }, { threshold: 0.25 }).observe(eco);
 
-  if (button) {
-    button.addEventListener("click", () => {
-      const on = !paused();
-      html.classList.toggle("paused", on);
+  function pause(on) {
+    html.classList.toggle("paused", on);
+    if (button) {
       button.setAttribute("aria-pressed", String(on));
       button.textContent = on ? "Play animation" : "Pause animation";
-      update();
-    });
+    }
+    update();
   }
+  if (button) button.addEventListener("click", () => pause(!paused()));
+  // picking a phase holds it: the tour pauses there and resumes from it with Play
+  steps.forEach((li, k) => li.querySelector("button")?.addEventListener("click", () => {
+    if (!paused()) pause(true);
+    at = k;
+    show(k);
+  }));
 })();

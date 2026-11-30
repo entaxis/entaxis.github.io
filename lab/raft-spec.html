@@ -32,9 +32,32 @@
       <h1>Raft, from its specification</h1>
       <p class="lede-s">Five servers agree on one log with the Raft consensus algorithm. There is no Raft library on this page:
         the servers are an executable specification of Raft, run by a specification interpreter compiled to WebAssembly.
-        Every step below is a rule of that specification, and the panel shows which one fired.</p>
+        Every step below is a rule of that specification, and the panel shows which one fired. Compare with the <a href="raft.html">reference run</a> of a library implementation.</p>
       <p class="specerr" id="specerr" role="alert" hidden></p>
     </section>
+
+    <section class="board">
+      <figure class="ring">
+        <svg id="ring" viewBox="-200 -200 400 400" role="group" aria-label="Cluster: servers in a ring, messages in flight between them"></svg>
+        <figcaption>
+          <ul class="legend" aria-label="Message colors">
+            <li><i class="k-vote"></i>RequestVote</li>
+            <li><i class="k-append"></i>AppendEntry</li>
+            <li><i class="k-heartbeat"></i>Heartbeat</li>
+            <li><i class="k-resp"></i>reply (hollow)</li>
+            <li><i class="k-lost"></i>lost</li>
+          </ul>
+          <span class="hint">Select a server to crash or restart it. The first election runs at 0.25×.</span>
+          <span class="hint" id="inflight"></span>
+        </figcaption>
+      </figure>
+
+      <section class="safety" aria-labelledby="safety-h">
+        <h2 id="safety-h">Safety checks</h2>
+        <p class="small">Checked from outside the specification after every simulated event of this run.</p>
+        <ul id="safety"></ul>
+        <p class="stats" id="stats"></p>
+      </section>
 
     <section class="controls" aria-label="Simulation controls">
       <div class="row">
@@ -53,7 +76,7 @@
       </div>
       <div class="row">
         <label>Network
-          <select id="partition"></select>
+          <select id="partition"><option value="heal">Connected</option><option value="leader">Isolate the current leader</option><option value="leader+1">Leader and one follower apart</option></select>
         </label>
         <label>Message loss
           <select id="drop">
@@ -72,35 +95,13 @@
         <label class="sr-only" for="wval">Value</label>
         <input id="wval" value="1" maxlength="24" size="5" aria-describedby="writelbl" autocomplete="off">
         <button type="submit">Write to leader</button>
+        <p class="small writestatus" id="writestatus" role="status" hidden></p>
       </form>
       <form class="row" id="resetform">
         <label>Seed <input id="seed" type="number" min="1" max="999999999" value="1" inputmode="numeric"></label>
         <button type="submit">Reset</button>
       </form>
     </section>
-
-    <section class="board">
-      <figure class="ring">
-        <svg id="ring" viewBox="-200 -200 400 400" role="group" aria-label="Cluster: servers in a ring, messages in flight between them"></svg>
-        <figcaption>
-          <ul class="legend" aria-label="Message colors">
-            <li><i class="k-vote"></i>RequestVote</li>
-            <li><i class="k-append"></i>AppendEntry</li>
-            <li><i class="k-heartbeat"></i>Heartbeat</li>
-            <li><i class="k-resp"></i>reply (hollow)</li>
-            <li><i class="k-lost"></i>lost</li>
-          </ul>
-          <span class="hint">Select a server to crash or restart it.</span>
-          <span class="hint" id="inflight"></span>
-        </figcaption>
-      </figure>
-
-      <section class="safety" aria-labelledby="safety-h">
-        <h2 id="safety-h">Safety checks</h2>
-        <p class="small">Checked from outside the specification after every simulated event of this run.</p>
-        <ul id="safety"></ul>
-        <p class="stats" id="stats"></p>
-      </section>
     </section>
 
     <section class="rulepanel" aria-labelledby="rules-h">
@@ -108,7 +109,7 @@
       <p class="small">Each step is one command of the specification at one server, and the outcome the specification chose for it.
         Select a step to pin it. <button type="button" id="follow" class="linkish" hidden>Follow the newest step</button></p>
       <div class="rulegrid">
-        <ol id="rules" reversed tabindex="0" aria-label="Rule steps, newest first"></ol>
+        <ol id="rules" tabindex="0" aria-label="Rule steps, oldest first; the list follows the newest at its end"></ol>
         <div class="rulesrc" aria-live="off">
           <p class="rulehead"><b id="rule-head">–</b></p>
           <ol class="rulechain" id="rule-chain" aria-label="What this step ran and published"></ol>
@@ -126,7 +127,7 @@
 
     <section class="timeline" aria-labelledby="tl-h">
       <h2 id="tl-h">Timeline</h2>
-      <ol id="events" reversed tabindex="0" aria-label="Events, newest first"></ol>
+      <ol id="events" tabindex="0" aria-label="Events, oldest first; the list follows the newest at its end"></ol>
     </section>
 
     <section class="how" aria-labelledby="how-h">
@@ -137,10 +138,11 @@
         lists its outcomes with the conditions that select them, what they change and the events they publish. Events
         invoke further commands through bindings, so a vote request is checked against the term, the vote already given
         and the candidate's log in three steps.</p>
-      <p>The page runs that specification with the interpreter of the specification language, compiled from Rust to
-        WebAssembly. Around it sits a small deterministic environment with the same clock, latency, loss and partitions
-        as the <a href="raft.html">raft-rs page</a>: it delivers the messages the servers publish and crashes and restarts
-        servers, and it decides nothing about Raft. Every random choice comes from the seed, so a seed replays the same run.</p>
+      <p>The page runs that specification with the interpreter of the specification language. The interpreter is
+        compiled to WebAssembly, loaded by this page as one file and run in your browser; nothing runs on a server.
+        Around it sits a small deterministic environment: it delivers the messages the servers publish, crashes and
+        restarts servers, and decides nothing about Raft. Its clock, latency, loss and partitions are those of the
+        <a href="raft.html">reference page</a>, which runs a library implementation of Raft. Every random choice comes from the seed, so a seed replays the same run.</p>
       <p>The four safety properties are checked from outside after every tick and every message arrival: at most one leader
         per term; two logs that agree on an entry agree on everything before it; every leader holds every entry committed
         before its term; no two servers apply different commands at the same position.</p>

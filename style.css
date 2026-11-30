@@ -5,6 +5,7 @@
   --card: #FFFFFF;
   --muted: #51626C;
   --line: #DCE3E7;
+  --teal-text: #0A7563;
   --br-w: 0.11em;
   --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -17,12 +18,13 @@
     --card: #151B23;
     --muted: #9AA7B2;
     --line: #2A323C;
+    --teal-text: #2DD4BF;
   }
 }
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 
 body {
   margin: 0;
@@ -42,7 +44,10 @@ a { color: inherit; }
 
 .top {
   display: flex; align-items: center; justify-content: space-between;
-  max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.5rem 0;
+  position: sticky; top: 0; z-index: 20;
+  padding: 0.9rem max(1.5rem, calc((100% - 1080px) / 2 + 1.5rem));
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 .brand img { display: block; }
 nav { display: flex; gap: 1.5rem; font-size: 0.95rem; }
@@ -134,7 +139,7 @@ nav a:hover { color: var(--ink); }
   padding: 4.5rem 1.5rem;
   border-top: 1px solid var(--line);
 }
-h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--teal); margin: 0 0 1.2rem; }
+h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--teal-text); margin: 0 0 1.2rem; }
 h3 { font-size: 1.15rem; margin: 0 0 0.6rem; }
 .wide { font-size: 1.3rem; max-width: 46rem; margin: 0 0 2rem; }
 
@@ -150,7 +155,7 @@ h3 { font-size: 1.15rem; margin: 0 0 0.6rem; }
 }
 .cards p { margin: 0 0 0.8rem; color: var(--muted); }
 .cards .names { color: var(--ink); font-weight: 600; font-size: 0.95rem; margin: 0; }
-.tag { color: var(--teal); font-weight: 700; margin-right: 0.3rem; }
+.tag { color: var(--teal-text); font-weight: 700; margin-right: 0.3rem; }
 .note { color: var(--muted); margin: 1.8rem 0 0; }
 
 .over { list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; gap: 0.6rem; font-size: 1.35rem; }

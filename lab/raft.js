@@ -1,4 +1,4 @@
-// Raft lab: a raft-rs cluster compiled to WebAssembly, driven by a deterministic simulator.
+// Raft lab: a Raft implementation compiled to WebAssembly, driven by a deterministic simulator.
 // The page only renders what the engine reports; every state change comes from Raft itself.
 (() => {
   'use strict';
@@ -418,7 +418,7 @@
     $('speed').addEventListener('change', (e) => { speed = parseFloat(e.target.value); });
     $('partition').addEventListener('change', applyPartition);
     $('drop').addEventListener('change', (e) => { call({ op: 'drop_rate', p: parseFloat(e.target.value) }); refresh(); });
-    $('wipe').addEventListener('change', (e) => { call({ op: 'wipe_disk', on: e.target.checked }); refresh(); });
+    $('wipe').addEventListener('change', (e) => { call({ op: 'wipe_disk', on: e.target.checked }); $('breakhint').hidden = !e.target.checked; refresh(); });
     $('writeform').addEventListener('submit', (e) => {
       e.preventDefault();
       const key = $('wkey').value.trim() || 'x';

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Raft, running — Entaxis</title>
+  <title>Raft, reference run — Entaxis</title>
   <meta name="description" content="A real Raft implementation compiled to WebAssembly runs five servers in your browser. Crash them, split the network, drop messages, and watch the safety properties hold.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="../assets/entaxis-mark.svg" type="image/svg+xml">
@@ -28,64 +28,11 @@
 
   <main class="raft">
     <section class="intro">
-      <h1>Raft, running</h1>
+      <h1>Raft, reference run</h1>
       <p class="lede-s">Five servers agree on one log with the Raft consensus algorithm. Nothing here is scripted:
         a real Raft implementation, compiled to WebAssembly, runs in this page against a simulated network.
-        Crash servers, split the network, lose messages, send writes — and watch whether the guarantees hold.</p>
-    </section>
-
-    <section class="controls" aria-label="Simulation controls">
-      <div class="row">
-        <button type="button" id="play" aria-pressed="false">Play</button>
-        <button type="button" id="step" title="Process the next tick or message arrival">Step</button>
-        <button type="button" id="plus">+100 ms</button>
-        <label>Speed
-          <select id="speed">
-            <option value="0.02">0.02×</option>
-            <option value="0.05">0.05×</option>
-            <option value="0.1" selected>0.1×</option>
-            <option value="0.25">0.25×</option>
-            <option value="1">1×</option>
-          </select>
-        </label>
-        <span class="clock" id="clock" aria-live="off">t = 0 ms</span>
-      </div>
-      <div class="row">
-        <label>Network
-          <select id="partition"></select>
-        </label>
-        <label>Message loss
-          <select id="drop">
-            <option value="0" selected>0%</option>
-            <option value="0.05">5%</option>
-            <option value="0.2">20%</option>
-            <option value="0.5">50%</option>
-          </select>
-        </label>
-      </div>
-      <form class="row" id="writeform">
-        <span class="lbl" id="writelbl">Client write</span>
-        <label class="sr-only" for="wkey">Key</label>
-        <input id="wkey" value="x" maxlength="16" size="4" aria-describedby="writelbl" autocomplete="off">
-        <span aria-hidden="true">=</span>
-        <label class="sr-only" for="wval">Value</label>
-        <input id="wval" value="1" maxlength="24" size="5" aria-describedby="writelbl" autocomplete="off">
-        <button type="submit">Write to leader</button>
-      </form>
-      <div class="row">
-        <label class="break"><input type="checkbox" id="wipe"> Break it: restart crashed servers with an empty disk</label>
-      </div>
-      <form class="row" id="resetform">
-        <label>Seed <input id="seed" type="number" min="1" max="999999999" value="1" inputmode="numeric"></label>
-        <label>Servers
-          <select id="count">
-            <option value="3">3</option>
-            <option value="5" selected>5</option>
-            <option value="7">7</option>
-          </select>
-        </label>
-        <button type="submit">Reset</button>
-      </form>
+        Crash servers, split the network, lose messages, send writes — and watch whether the guarantees hold.
+        Compare with the same cluster <a href="raft-spec.html">run from its specification</a>.</p>
     </section>
 
     <section class="board">
@@ -110,6 +57,61 @@
         <ul id="safety"></ul>
         <p class="stats" id="stats"></p>
       </section>
+
+    <section class="controls" aria-label="Simulation controls">
+      <div class="row">
+        <button type="button" id="play" aria-pressed="false">Play</button>
+        <button type="button" id="step" title="Process the next tick or message arrival">Step</button>
+        <button type="button" id="plus">+100 ms</button>
+        <label>Speed
+          <select id="speed">
+            <option value="0.02">0.02×</option>
+            <option value="0.05">0.05×</option>
+            <option value="0.1" selected>0.1×</option>
+            <option value="0.25">0.25×</option>
+            <option value="1">1×</option>
+          </select>
+        </label>
+        <span class="clock" id="clock" aria-live="off">t = 0 ms</span>
+      </div>
+      <div class="row">
+        <label>Network
+          <select id="partition"><option value="heal">Connected</option><option value="leader">Isolate the current leader</option><option value="leader+1">Leader and one follower apart</option></select>
+        </label>
+        <label>Message loss
+          <select id="drop">
+            <option value="0" selected>0%</option>
+            <option value="0.05">5%</option>
+            <option value="0.2">20%</option>
+            <option value="0.5">50%</option>
+          </select>
+        </label>
+      </div>
+      <form class="row" id="writeform">
+        <span class="lbl" id="writelbl">Client write</span>
+        <label class="sr-only" for="wkey">Key</label>
+        <input id="wkey" value="x" maxlength="16" size="4" aria-describedby="writelbl" autocomplete="off">
+        <span aria-hidden="true">=</span>
+        <label class="sr-only" for="wval">Value</label>
+        <input id="wval" value="1" maxlength="24" size="5" aria-describedby="writelbl" autocomplete="off">
+        <button type="submit">Write to leader</button>
+      </form>
+      <div class="row">
+        <label class="break"><input type="checkbox" id="wipe"> Break it: restart crashed servers with an empty disk</label>
+        <p class="small breakhint" id="breakhint" role="status" hidden>Armed: a crashed server comes back with an empty disk. Next: crash the leader and a follower that holds the newest entries, then restart both, and watch the safety checks.</p>
+      </div>
+      <form class="row" id="resetform">
+        <label>Seed <input id="seed" type="number" min="1" max="999999999" value="1" inputmode="numeric"></label>
+        <label>Servers
+          <select id="count">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="7">7</option>
+          </select>
+        </label>
+        <button type="submit">Reset</button>
+      </form>
+    </section>
     </section>
 
     <section class="nodes" aria-labelledby="nodes-h">
@@ -125,8 +127,8 @@
 
     <section class="how" aria-labelledby="how-h">
       <h2 id="how-h">How this runs</h2>
-      <p>The servers run <a href="https://github.com/tikv/raft-rs">raft-rs</a> 0.7, the Raft library used in production by TiKV,
-        compiled from Rust to WebAssembly. Around it sits a small deterministic simulator: a simulated clock (one Raft tick
+      <p>The servers run an open-source Raft implementation that is used in production. It is compiled to
+        WebAssembly, loaded by this page as one file and run in your browser; nothing runs on a server. Around it sits a small deterministic simulator: a simulated clock (one Raft tick
         is 20 ms, election timeouts are random between 200 and 380 ms, heartbeats every 60 ms), a network with 10–35 ms
         latency per message, loss and partitions, and crashes that keep each server's term, vote and log on its simulated
         disk while everything else is lost. Every random choice comes from the seed, so a seed replays the same run.</p>
@@ -135,7 +137,7 @@
         holds every entry committed before its term; no two servers apply different commands at the same position.</p>
       <p>Raft assumes that what a server wrote to disk survives a crash. “Break it” takes that away: a restarted server
         comes back empty. Crash the leader and a follower that holds the newest entries, restart both, and the checks
-        turn red within a few rounds; sometimes raft-rs itself notices first and stops the server.</p>
+        turn red within a few rounds; sometimes the implementation itself notices first and stops the server.</p>
     </section>
     <p class="sr-only" id="announce" aria-live="polite"></p>
   </main>

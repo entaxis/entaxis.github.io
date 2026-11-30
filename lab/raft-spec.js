@@ -16,6 +16,8 @@
   let speed = 0.1;
   let acc = 0; // simulated ms owed to the engine, fractional
   let lastFrame = 0;
+  let firstLeader = false; // until the first leader, time runs at the fastest offered speed
+  const FIRST = 0.25;
   let nodeEls = [];
   let rowEls = [];
   const msgEls = new Map();
@@ -141,6 +143,17 @@
     showSource(e.command + '/' + e.outcome);
   }
 
+  // Lists grow at their end inside a box of fixed height, so nothing on screen moves; the box
+  // scrolls to the newest row while the reader is at its end. Old rows go in batches.
+  function appendFollow(ol, frag, keep) {
+    const atEnd = ol.scrollHeight - ol.scrollTop - ol.clientHeight < 8;
+    ol.appendChild(frag);
+    if (ol.children.length > keep + 100) {
+      while (ol.children.length > keep) ol.firstElementChild.remove();
+    }
+    if (atEnd) ol.scrollTop = ol.scrollHeight;
+  }
+
   function addRules(rs) {
     if (!rs.length) return;
     const ol = $('rules');
@@ -159,10 +172,9 @@
         showRule(e);
       });
       li.appendChild(b);
-      frag.prepend(li);
+      frag.appendChild(li);
     }
-    ol.prepend(frag);
-    while (ol.children.length > 400) ol.lastChild.remove();
+    appendFollow(ol, frag, 400);
     lastRule = rs[rs.length - 1];
     if (!pinned) showRule(lastRule);
   }
@@ -352,7 +364,26 @@
     return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   }
 
+  // the answer to the last client write, next to the button
+  let lastWrite = null;
+  function writeStatus() {
+    const el = $('writestatus');
+    if (!lastWrite || !snap) { el.hidden = true; return; }
+    const { key, value, leader, rejected } = lastWrite;
+    const kv = `${key}=${value}`;
+    let t;
+    if (rejected) t = `${kv} rejected: ${rejected}. The value is kept; write again once a leader is elected.`;
+    else {
+      const n = snap.nodes.filter((x) => x.up && x.kv && x.kv[key] === value).length;
+      t = n ? `${kv} committed by a majority; applied by ${n} of ${snap.nodes.length} servers.`
+        : `${kv} sent to leader n${leader}; waiting for a majority to store it.`;
+    }
+    el.hidden = false;
+    if (el.textContent !== t) el.textContent = t;
+  }
+
   function renderPanels() {
+    writeStatus();
     const max = narrow.matches ? 12 : 40;
     snap.nodes.forEach((nd, i) => {
       const r = rowEls[i];
@@ -428,11 +459,10 @@
     for (const e of evs) {
       const li = document.createElement('li');
       li.innerHTML = `<time>${fmt(e.t)}</time><span class="${e.kind}">${esc(e.text)}</span>`;
-      frag.prepend(li);
+      frag.appendChild(li);
       if (e.kind === 'leader' || e.kind === 'violation') $('announce').textContent = e.text;
     }
-    ol.prepend(frag);
-    while (ol.children.length > 300) ol.lastChild.remove();
+    appendFollow(ol, frag, 300);
   }
 
   // ---- controls ----
@@ -495,7 +525,8 @@
   function frame(ts) {
     if (!playing) return;
     if (lastFrame) {
-      acc += Math.min(100, ts - lastFrame) * speed;
+      if (!firstLeader && snap && snap.leader != null) firstLeader = true;
+      acc += Math.min(100, ts - lastFrame) * (firstLeader ? speed : Math.max(speed, FIRST));
       const whole = Math.floor(acc);
       if (whole >= 1) {
         acc -= whole;
@@ -515,6 +546,7 @@
   }
 
   function reset() {
+    firstLeader = false;
     const seed = Math.max(1, Math.min(999999999, parseInt($('seed').value, 10) || 1));
     $('seed').value = seed;
     const nodes = 5; // the specification's commit rule counts a majority of five
@@ -547,9 +579,14 @@
       e.preventDefault();
       const key = $('wkey').value.trim() || 'x';
       const value = $('wval').value.trim() || '1';
-      call({ op: 'write', key, value });
-      const num = parseInt(value, 10);
-      if (String(num) === value) $('wval').value = String(num + 1);
+      const leader = snap && snap.leader;
+      const s = call({ op: 'write', key, value });
+      const rej = (s.events || []).find((x) => /rejected/.test(x.text || ''));
+      lastWrite = { key, value, leader, rejected: rej ? rej.text.replace(/^.*rejected:?\s*/, '') || 'no leader' : null };
+      if (!rej) {
+        const num = parseInt(value, 10);
+        if (String(num) === value) $('wval').value = String(num + 1);
+      }
       refresh();
     });
     $('resetform').addEventListener('submit', (e) => { e.preventDefault(); setPlaying(false); reset(); if (!reduced) setPlaying(true); });

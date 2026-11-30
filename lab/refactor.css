@@ -1,6 +1,7 @@
 .rf {
   --rf-bad: #C9372C;
   --rf-warn: #B7791F;
+  --rf-warn-text: #8A5300;
   --rf-bad-bg: rgba(201, 55, 44, 0.08);
   --rf-warn-bg: rgba(183, 121, 31, 0.10);
   --rf-teal-bg: rgba(15, 157, 134, 0.10);
@@ -9,6 +10,7 @@
   .rf {
     --rf-bad: #F87171;
     --rf-warn: #FBBF24;
+    --rf-warn-text: #FBBF24;
     --rf-bad-bg: rgba(248, 113, 113, 0.12);
     --rf-warn-bg: rgba(251, 191, 36, 0.10);
     --rf-teal-bg: rgba(45, 212, 191, 0.10);
@@ -40,7 +42,7 @@
 .rf-play .i-play { fill: currentColor; }
 .rf-play .i-pause, .rf-play[aria-pressed="true"] .i-play { display: none; }
 .rf-play[aria-pressed="true"] .i-pause { display: block; }
-.rf-play[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--card); }
+.rf-play[aria-pressed="true"] { background: var(--teal-text); border-color: var(--teal-text); color: var(--card); }
 .rf-count { color: var(--muted); font-size: 0.95rem; margin-left: 0.3rem; white-space: nowrap; }
 
 .rf button:focus-visible, .rf [tabindex]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
@@ -53,10 +55,14 @@
 }
 .rf-steps button b { color: var(--ink); font-weight: 650; margin-right: 0.3rem; }
 .rf-steps button:hover { border-color: var(--teal); }
-.rf-steps button[aria-current="step"] { background: var(--teal); border-color: var(--teal); color: var(--card); }
+.rf-steps button[aria-current="step"] { background: var(--teal-text); border-color: var(--teal-text); color: var(--card); }
 .rf-steps button[aria-current="step"] b { color: var(--card); }
 .rf-steps button.is-rejected { border-color: var(--rf-bad); }
 .rf-steps button.is-rejected[aria-current="step"] { background: var(--rf-bad); }
+.rf-stage[aria-busy="true"] { min-height: 100vh; }
+.rf-stage[aria-busy="true"] > :not(.rf-bar) { display: none; }
+.rf-steps .rf-rej { color: var(--rf-bad); font-weight: 650; }
+.rf-steps button[aria-current="step"] .rf-rej { color: var(--card); }
 
 /* the step card */
 
@@ -65,12 +71,12 @@
   border-radius: 10px; padding: 0.9rem 1.2rem; margin-bottom: 1rem;
 }
 .rf-card.is-rejected { border-left-color: var(--rf-bad); }
-.rf-op { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; color: var(--teal); overflow-wrap: anywhere; }
+.rf-op { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; color: var(--teal-text); overflow-wrap: anywhere; }
 .rf-card.is-rejected .rf-op { color: var(--rf-bad); }
 .rf-title { font-size: 1.25rem; text-transform: none; letter-spacing: -0.01em; color: var(--ink); margin: 0.2rem 0 0.3rem; }
 .rf-story { margin: 0 0 0.4rem; color: var(--muted); max-width: 60rem; }
 .rf-verdict { margin: 0; font-weight: 650; }
-.rf-verdict.ok { color: var(--teal); }
+.rf-verdict.ok { color: var(--teal-text); }
 .rf-verdict.bad { color: var(--rf-bad); }
 
 /* layout */
@@ -146,7 +152,7 @@ svg.is-focus .rf-edge:not(.is-hot) { opacity: 0.1; }
 .rf-below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: 1rem; align-items: start; }
 .rf-hint { color: var(--muted); }
 .rf-panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem; }
-.rf-panel h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--teal); margin: 0 0 0.6rem; }
+.rf-panel h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--teal-text); margin: 0 0 0.6rem; }
 
 .rf-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .rf-checks > li { border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.7rem 0.2rem 0.35rem; font-size: 0.82rem; line-height: 1.3; }
@@ -165,12 +171,13 @@ svg.is-focus .rf-edge:not(.is-hot) { opacity: 0.1; }
 .rf-check-row .st { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .rf-checks li.s-pass .ic, .rf-checks li.s-fixed .ic { border-color: var(--teal); background: var(--teal); color: var(--card); }
 .rf-checks li.s-fixed { background: var(--rf-teal-bg); }
-.rf-checks li.s-fixed .st { color: var(--teal); font-weight: 700; }
+.rf-checks li.s-fixed .st { color: var(--teal-text); font-weight: 700; }
+.rf-checks li.worded .st { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-weight: 700; }
 .rf-checks li.s-baseline .ic { border-color: var(--rf-warn); background: var(--rf-warn); color: var(--card); }
-.rf-checks li.s-baseline .st { color: var(--rf-warn); font-weight: 700; }
+.rf-checks li.s-baseline .st { color: var(--rf-warn-text); font-weight: 700; }
 .rf-checks li.s-new { background: var(--rf-bad-bg); }
 .rf-checks li.s-new .ic { border-color: var(--rf-bad); background: var(--rf-bad); color: var(--card); }
-.rf-checks li.s-new .st, .rf-checks li.s-new .t { color: var(--rf-bad); font-weight: 700; }
+.rf-checks li.s-new .st, .rf-checks li.s-new .t { color: var(--rf-bad); }
 .rf-checks li.s-pending .ic { border-style: dashed; }
 .rf-checks li.s-pending .st { opacity: 0.6; }
 .rf-checks li.tick .ic { animation: rf-tick 0.35s ease-out; }
@@ -179,10 +186,10 @@ svg.is-focus .rf-edge:not(.is-hot) { opacity: 0.1; }
 .rf-findings li { overflow-wrap: anywhere; padding-left: 0.6rem; border-left: 3px solid var(--line); }
 .rf-findings li.new { color: var(--rf-bad); border-color: var(--rf-bad); font-weight: 600; }
 .rf-findings li.known { border-color: var(--rf-warn); }
-.rf-findings li.res { color: var(--teal); border-color: var(--teal); }
+.rf-findings li.res { color: var(--teal-text); border-color: var(--teal); }
 .rf-findings li.res::before { content: "resolved: "; font-weight: 700; }
 .rf-findings li.new::before { content: "new: "; font-weight: 800; }
-.rf-findings li.known::before { content: "known: "; font-weight: 700; color: var(--rf-warn); }
+.rf-findings li.known::before { content: "known: "; font-weight: 700; color: var(--rf-warn-text); }
 
 .rf-diff { max-height: 260px; overflow-y: auto; font-size: 0.82rem; }
 .rf-diff p { margin: 0; color: var(--muted); }
@@ -191,7 +198,7 @@ svg.is-focus .rf-edge:not(.is-hot) { opacity: 0.1; }
 .rf-diff li .m { flex: none; width: 0.9rem; font-weight: 800; text-align: center; }
 .rf-diff li.add .m { color: var(--teal); }
 .rf-diff li.del .m { color: var(--rf-bad); }
-.rf-diff li.chg .m { color: var(--rf-warn); }
+.rf-diff li.chg .m { color: var(--rf-warn-text); }
 .rf-diff .note { margin-bottom: 0.4rem; color: var(--rf-bad); font-weight: 650; }
 
 .rf-detail dl { margin: 0; font-size: 0.85rem; display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.7rem; }
@@ -204,11 +211,13 @@ svg.is-focus .rf-edge:not(.is-hot) { opacity: 0.1; }
 .rf-how { border-top: 1px solid var(--line); }
 
 @media (max-width: 1000px) {
+  .rf-steps { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.35rem; }
   .rf-top { grid-template-columns: minmax(0, 1fr); }
   .rf-below { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {
+  .rf-intro { padding-top: 2rem; }
   .rf-stage { padding: 0.5rem 1rem 2.5rem; }
   #rf-svg { width: 900px; max-width: none; }
   .rf-steps button { font-size: 0.8rem; }

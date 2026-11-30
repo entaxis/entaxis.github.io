@@ -29,7 +29,7 @@
 
 .controls {
   background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  padding: 0.8rem 1rem; display: grid; gap: 0.6rem; margin-bottom: 1.2rem;
+  padding: 0.8rem 1rem; display: grid; gap: 0.6rem; margin: 1.2rem 0 0;
 }
 .controls .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 0; }
 .controls label, .controls .lbl { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: var(--muted); }
@@ -39,7 +39,7 @@
 @media (max-width: 760px) { .board { grid-template-columns: minmax(0, 1fr); } }
 
 .ring { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem; }
-.ring svg { display: block; width: 100%; height: auto; max-height: 520px; }
+.ring svg { display: block; width: 100%; height: auto; max-height: min(520px, 60vh); }
 .ring figcaption { font-size: 0.8rem; color: var(--muted); padding: 0.3rem 0.5rem; }
 .hint { display: block; margin-top: 0.2rem; }
 .legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; }
@@ -133,5 +133,10 @@
   .clock { margin-left: 0; width: 100%; }
   #events li { grid-template-columns: 4.4rem 1fr; }
 }
+@media (max-width: 640px) {
+  .node .name { font-size: 19px; }
+  .node .role-l, .node .sub { font-size: 17px; }
+}
 .break { color: var(--ink) !important; }
+.breakhint { flex-basis: 100%; margin: 0; color: var(--ink); }
 .break input { width: 1.1rem; height: 1.1rem; min-height: 0; padding: 0; accent-color: var(--lost); }

@@ -1,4 +1,4 @@
-// Plays a topology refactoring plan. The engine (refactor.wasm, Rust) applies each typed
+// Plays a topology refactoring plan. The engine (refactor.wasm) applies each typed
 // operation, checks the invariants and lays the graph out; this file only draws and animates.
 // ?step=<n> opens on step n without autoplay.
 (() => {
@@ -340,8 +340,12 @@
     }
   }
 
+  // fixed, baseline and new say their state in words; the words take their room at once, so the
+  // chips do not reflow while they tick
+  const worded = (c) => c.status === 'fixed' || c.status === 'baseline' || c.status === 'new';
+
   function setCheck(li, c, animate) {
-    li.className = 's-' + c.status + (animate ? ' tick' : '');
+    li.className = 's-' + c.status + (worded(c) ? ' worded' : '') + (animate ? ' tick' : '');
     li.querySelector('.ic').textContent = statusIcon[c.status];
     li.querySelector('.st').textContent = ': ' + statusWord[c.status];
     for (const v of c.violations) ui.findings.appendChild(h('li', v.new ? 'new' : 'known', v.message));
@@ -356,9 +360,10 @@
     const byId = new Map(frame.checks.map((c) => [c.id, c]));
     if (reduced.matches) { lis.forEach((li) => setCheck(li, byId.get(li.dataset.id), false)); return; }
     lis.forEach((li) => {
-      li.className = 's-pending';
+      const c = byId.get(li.dataset.id);
+      li.className = 's-pending' + (worded(c) ? ' worded' : '');
       li.querySelector('.ic').textContent = '';
-      li.querySelector('.st').textContent = ': ' + statusWord.pending;
+      li.querySelector('.st').textContent = ': ' + (worded(c) ? statusWord[c.status] : statusWord.pending);
     });
     lis.forEach((li, i) => {
       tickTimers.push(setTimeout(() => setCheck(li, byId.get(li.dataset.id), true), 350 + i * 85));
@@ -412,7 +417,7 @@
       const b = h('button');
       b.type = 'button';
       b.append(h('b', '', String(i)), document.createTextNode(i === 0 ? 'Baseline' : f.title));
-      if (!f.accepted) { b.classList.add('is-rejected'); b.setAttribute('aria-label', `${i} ${f.title} (rejected)`); }
+      if (!f.accepted) { b.classList.add('is-rejected'); b.append(h('span', 'rf-rej', ' rejected')); }
       b.addEventListener('click', () => { pause(); go(i); });
       li.appendChild(b);
       ui.steps.appendChild(li);
@@ -507,6 +512,7 @@
       ui.count.textContent = '';
       ui.story.textContent = 'The engine did not load: ' + err.message;
       ui.story.className = 'rf-error';
+      document.querySelector('.rf-stage').removeAttribute('aria-busy');
       return;
     }
     frames = [{ title: 'Baseline', story: out.summary, accepted: true, graph: out.initial.graph, checks: out.initial.checks, verdict: out.initial.verdict, diff: null }]
@@ -524,6 +530,7 @@
     const q = new URLSearchParams(location.search);
     const at = q.has('step') ? parseInt(q.get('step'), 10) || 0 : 0;
     go(at);
+    document.querySelector('.rf-stage').removeAttribute('aria-busy');
     if (!q.has('step') && !reduced.matches) setTimeout(() => { if (cur === 0 && !playing) play(); }, 1500);
   }
 

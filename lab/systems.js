@@ -55,7 +55,12 @@
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("role", "tab");
-    b.textContent = d.tab;
+    const topics = [...new Set(store[d.id].doc.scenarios.map((s) => s.title.split(/[,:]/)[0].trim()))].join(" · ");
+    const name = document.createElement("span");
+    name.textContent = d.tab;
+    const sub = document.createElement("small");
+    sub.textContent = topics;
+    b.append(name, sub);
     b.dataset.doc = d.id;
     b.addEventListener("click", () => openDoc(d.id));
     tabs.append(b);
@@ -287,6 +292,10 @@
       gl.append(li);
     }
     const custom = Object.keys(state.overrides).length > 0;
+    const met = r.gates.filter((g) => g.pass).length;
+    const vl = $(".verdict-line");
+    vl.textContent = r.gates.length ? `${met === r.gates.length ? "Met" : "Missed"}: ${met} of ${r.gates.length} expected results${custom ? " with your settings" : ""}. Details below the plots.` : "";
+    vl.className = `verdict-line ${met === r.gates.length ? "pass" : "fail"}`;
     const ref = state.reference[state.scenario.id] || {};
     const same = r.kpis.filter((k) => ref[k.id] !== undefined && (ref[k.id] === k.value || (Number.isNaN(ref[k.id]) && Number.isNaN(k.value)) || (ref[k.id] === null && Number.isNaN(k.value)))).length;
     $(".parity").textContent = custom
@@ -388,6 +397,11 @@
 
   const startDoc = DOCS.some((d) => d.id === params.get("doc")) ? params.get("doc") : DOCS[0].id;
   openDoc(startDoc, params.get("scenario") || undefined);
+  $(".doc").hidden = false;
   if (params.has("t")) setTime(Number(params.get("t")));
   else if (!reduced) play(true);
-})();
+})().catch((e) => {
+  const doc = document.querySelector(".doc");
+  doc.hidden = false;
+  doc.querySelector(".doc-summary").textContent = `The engine did not load: ${e.message}`;
+});

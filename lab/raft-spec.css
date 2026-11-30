@@ -4,7 +4,7 @@
 .rulegrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.2rem; align-items: start; }
 @media (max-width: 760px) { .rulegrid { grid-template-columns: minmax(0, 1fr); } }
 
-#rules { list-style: none; margin: 0; padding: 0; max-height: 26rem; overflow-y: auto; border-top: 1px solid var(--line); font-size: 0.86rem; }
+#rules { list-style: none; margin: 0; padding: 0; height: 26rem; overflow-y: auto; border-top: 1px solid var(--line); font-size: 0.86rem; }
 #rules li { border-bottom: 1px solid var(--line); }
 #rules button {
   all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
@@ -17,7 +17,12 @@
 #rules .n { color: var(--muted); }
 #rules .oc { color: var(--teal-text); }
 
-.rulesrc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.9rem; min-width: 0; }
+.rulesrc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.9rem; min-width: 0; height: 26rem; overflow: auto; box-sizing: border-box; }
+@media (max-width: 760px) { #rules { height: 14rem; } .rulesrc { height: 22rem; } }
+#events { height: 22rem; max-height: none; }
+.writestatus { flex-basis: 100%; margin: 0; color: var(--ink); }
+.rulehead, .ruleloc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rulechain { height: 6.6em; overflow-y: auto; }
 .rulehead { margin: 0 0 0.3rem; font-size: 0.92rem; }
 .rulechain { margin: 0 0 0.5rem; padding-left: 1.3rem; color: var(--muted); font-size: 0.82rem; }
 .rulechain li { padding: 0.05rem 0; }

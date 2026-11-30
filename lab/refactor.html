@@ -36,7 +36,7 @@
         the topology stays as it was.</p>
     </section>
 
-    <section class="rf-stage" aria-label="Refactoring player">
+    <section class="rf-stage" aria-label="Refactoring player" aria-busy="true">
       <div class="rf-bar">
         <div class="rf-controls">
           <button type="button" class="rf-btn" id="rf-prev" aria-label="Previous step">
@@ -59,8 +59,8 @@
         <div class="rf-card" id="rf-card">
           <p class="rf-op" id="rf-op"></p>
           <h2 class="rf-title" id="rf-title"></h2>
-          <p class="rf-story" id="rf-story"></p>
           <p class="rf-verdict" id="rf-verdict"></p>
+          <p class="rf-story" id="rf-story"></p>
         </div>
         <section class="rf-panel rf-inv" aria-labelledby="rf-checks-h">
           <h3 id="rf-checks-h">Invariants</h3>
@@ -120,7 +120,7 @@
         <article>
           <h3>A ratchet, not a gate</h3>
           <p>Violations that were there at the start are known and may stay. A step may resolve them
-            but never add one. The engine is Rust, compiled to WebAssembly; it runs in this page.</p>
+            but never add one. The engine is compiled to WebAssembly and runs in this page; nothing runs on a server.</p>
         </article>
       </div>
     </section>
