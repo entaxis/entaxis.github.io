@@ -19,6 +19,7 @@
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const params = new URLSearchParams(location.search);
+  if (params.has("static")) document.documentElement.classList.add("static");
   if (reduced || params.has("static") || params.has("claim")) {
     const n = Number(params.get("claim"));
     if (Number.isInteger(n) && CLAIMS[n]) text.textContent = CLAIMS[n];
@@ -47,6 +48,7 @@
   async function loop() {
     await wait(700);
     for (let i = 0; ; i = (i + 1) % CLAIMS.length) {
+      while (document.documentElement.classList.contains("paused")) await wait(250);
       await show(CLAIMS[i]);
     }
   }

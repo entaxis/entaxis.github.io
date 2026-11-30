@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Living systems, specified and simulated — Entaxis</title>
+  <meta name="description" content="A mitochondrion and the body's energy supply as typed topologies with KPIs and scenarios, simulated in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/entaxis-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="systems.css">
+  <script src="systems.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../" aria-label="Entaxis home">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="../assets/entaxis-logo-dark.svg">
+        <img src="../assets/entaxis-logo.svg" alt="Entaxis" height="32">
+      </picture>
+    </a>
+    <nav>
+      <a href="../#ecosystem">Ecosystem</a>
+      <a href="../#lab">Lab</a>
+      <a href="https://github.com/entaxis">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="lab">
+    <section class="band intro">
+      <h1>Living systems, specified and simulated</h1>
+      <p class="wide">Each system below is written down the way we write down software: its parts,
+        the contracts between them, what is measured (KPIs), and scenarios with the results they
+        must reach. The same engine checks them on the command line and runs them here, in your
+        browser.</p>
+      <div class="tabs" role="tablist" aria-label="Showcases"></div>
+    </section>
+
+    <section class="band doc" aria-live="off">
+      <div class="doc-head">
+        <h2 class="doc-title"></h2>
+        <p class="doc-summary"></p>
+      </div>
+      <div class="scenarios" role="group" aria-label="Scenarios"></div>
+      <p class="scenario-summary"></p>
+      <div class="lab-stage">
+        <figure class="diagram">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Topology of the systems and the contracts between them"></svg>
+          <figcaption>
+            <div class="clock">
+              <button class="play" type="button" aria-pressed="false">Play</button>
+              <label>Time <input class="scrub" type="range" min="0" max="100" step="0.1" value="0"></label>
+              <output class="now"></output>
+            </div>
+            <p class="hint">Circle fill: how active each system is. Moving lines: what each contract carries right now.</p>
+          </figcaption>
+        </figure>
+        <div class="readout">
+          <div class="plots"></div>
+        </div>
+      </div>
+      <div class="results">
+        <div>
+          <h3>KPIs</h3>
+          <table class="kpis"><thead><tr><th scope="col">KPI</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div>
+          <h3>Expected results</h3>
+          <ul class="gates"></ul>
+          <p class="parity"></p>
+        </div>
+        <div>
+          <h3>Try it</h3>
+          <div class="controls"></div>
+          <button class="reset" type="button">Reset to the scenario</button>
+        </div>
+      </div>
+      <details class="sources">
+        <summary>Sources and limits</summary>
+        <ul></ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>Entaxis</span>
+    <a href="../">entaxis.github.io</a>
+  </footer>
+</body>
+</html>

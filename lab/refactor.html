@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topology refactoring, checked step by step — Entaxis</title>
+  <meta name="description" content="A fictive ship's 23 onboard systems refactored in nine typed steps, each checked against eleven invariants in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/entaxis-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="refactor.css">
+  <script src="refactor.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../" aria-label="Entaxis home">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="../assets/entaxis-logo-dark.svg">
+        <img src="../assets/entaxis-logo.svg" alt="Entaxis" height="32">
+      </picture>
+    </a>
+    <nav>
+      <a href="../#ecosystem">Ecosystem</a>
+      <a href="../#lab">Lab</a>
+      <a href="https://github.com/entaxis">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="rf">
+    <section class="band rf-intro">
+      <h1>Topology refactoring, checked step by step</h1>
+      <p class="wide">Kestrel is a fictive survey ship with 23 onboard systems, each declared with its
+        layer, the responsibilities it owns, the contracts it offers and typed edges to the others.
+        Nine refactoring steps run against it. Each step is a typed operation, not a text edit, and
+        after each one eleven invariants are checked. A step that adds a violation is rejected and
+        the topology stays as it was.</p>
+    </section>
+
+    <section class="rf-stage" aria-label="Refactoring player">
+      <div class="rf-bar">
+        <div class="rf-controls">
+          <button type="button" class="rf-btn" id="rf-prev" aria-label="Previous step">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+          </button>
+          <button type="button" class="rf-btn rf-play" id="rf-play" aria-pressed="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true" class="i-play"><path d="M5 3v10l8-5z"/></svg>
+            <svg viewBox="0 0 16 16" aria-hidden="true" class="i-pause"><path d="M5 3v10M11 3v10"/></svg>
+            <span class="rf-play-label">Play</span>
+          </button>
+          <button type="button" class="rf-btn" id="rf-next" aria-label="Next step">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+          </button>
+          <span class="rf-count" id="rf-count">Loading…</span>
+        </div>
+        <ol class="rf-steps" id="rf-steps" aria-label="Steps"></ol>
+      </div>
+
+      <div class="rf-top">
+        <div class="rf-card" id="rf-card">
+          <p class="rf-op" id="rf-op"></p>
+          <h2 class="rf-title" id="rf-title"></h2>
+          <p class="rf-story" id="rf-story"></p>
+          <p class="rf-verdict" id="rf-verdict"></p>
+        </div>
+        <section class="rf-panel rf-inv" aria-labelledby="rf-checks-h">
+          <h3 id="rf-checks-h">Invariants</h3>
+          <ol class="rf-checks" id="rf-checks"></ol>
+          <ul class="rf-findings" id="rf-findings"></ul>
+        </section>
+      </div>
+
+      <figure class="rf-graph">
+        <div class="rf-scroll" id="rf-scroll" tabindex="0" aria-label="Topology graph; scroll sideways on narrow screens">
+          <svg id="rf-svg" role="img" aria-labelledby="rf-svg-title">
+            <title id="rf-svg-title">Topology graph of Kestrel's onboard systems</title>
+          </svg>
+        </div>
+        <figcaption class="rf-legend">
+          <span><svg viewBox="0 0 28 8" aria-hidden="true"><path class="rf-edge p-build" d="M1 4h26"/></svg>build</span>
+          <span><svg viewBox="0 0 28 8" aria-hidden="true"><path class="rf-edge p-runtime" d="M1 4h26"/></svg>runtime</span>
+          <span><svg viewBox="0 0 28 8" aria-hidden="true"><path class="rf-edge p-contract" d="M1 4h26"/></svg>contract</span>
+          <span><svg viewBox="0 0 28 8" aria-hidden="true"><path class="rf-edge p-semantic" d="M1 4h26"/></svg>realizes</span>
+          <span><i class="sw sw-changed"></i>changed</span>
+          <span><i class="sw sw-warn"></i>known violation</span>
+          <span><i class="sw sw-bad"></i>new violation</span>
+          <span><i class="sw sw-dash"></i>experimental or incubating</span>
+          <span><i class="sw sw-retired"></i>retired</span>
+        </figcaption>
+      </figure>
+
+      <div class="rf-below">
+        <section class="rf-panel" aria-labelledby="rf-diff-h">
+          <h3 id="rf-diff-h">Diff</h3>
+          <div class="rf-diff" id="rf-diff" tabindex="0" aria-label="Diff of this step"></div>
+        </section>
+        <section class="rf-panel rf-detail" id="rf-detail" aria-labelledby="rf-detail-h">
+          <h3 id="rf-detail-h">System</h3>
+          <div id="rf-detail-body" aria-live="polite"><p class="rf-hint">Select a system in the graph (click it, or Tab to it) to see its boundaries and contracts.</p></div>
+        </section>
+      </div>
+      <p class="sr-only" id="rf-live" aria-live="polite"></p>
+      <noscript><p class="rf-error">This page plays the refactoring with JavaScript and WebAssembly.</p></noscript>
+    </section>
+
+    <section class="band rf-how">
+      <h2>How it works</h2>
+      <div class="cards">
+        <article>
+          <h3>Typed operations</h3>
+          <p>Split, consolidate, invert, decouple, retire, relocate, graduate, rename. Each one knows
+            what it moves: a split hands every responsibility and contract to exactly one successor,
+            and consumers follow the contract they use.</p>
+        </article>
+        <article>
+          <h3>Invariants after every step</h3>
+          <p>No build cycles, builds point down the layers, foundations do not depend on their
+            consumers, every used contract has a provider, one owner per responsibility, retired
+            systems have no dependents, and five more.</p>
+        </article>
+        <article>
+          <h3>A ratchet, not a gate</h3>
+          <p>Violations that were there at the start are known and may stay. A step may resolve them
+            but never add one. The engine is Rust, compiled to WebAssembly; it runs in this page.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Kestrel and its systems are fictive.</span>
+    <a href="../">Home</a>
+  </footer>
+</body>
+</html>

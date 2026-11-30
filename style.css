@@ -138,33 +138,6 @@ h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; colo
 h3 { font-size: 1.15rem; margin: 0 0 0.6rem; }
 .wide { font-size: 1.3rem; max-width: 46rem; margin: 0 0 2rem; }
 
-.loop {
-  list-style: none; padding: 0; margin: 2.5rem 0 0;
-  display: flex; flex-wrap: wrap; gap: 0.5rem 0;
-  counter-reset: step;
-}
-.loop li {
-  display: flex; align-items: center;
-  font-weight: 600;
-  color: var(--muted);
-  animation: step 7s infinite;
-}
-.loop li:not(:last-child)::after {
-  content: ""; width: 2.2rem; height: 2px; margin: 0 0.7rem;
-  background: var(--line);
-}
-.loop li:nth-child(1) { animation-delay: 0s; }
-.loop li:nth-child(2) { animation-delay: 1s; }
-.loop li:nth-child(3) { animation-delay: 2s; }
-.loop li:nth-child(4) { animation-delay: 3s; }
-.loop li:nth-child(5) { animation-delay: 4s; }
-.loop li:nth-child(6) { animation-delay: 5s; }
-.loop li:nth-child(7) { animation-delay: 6s; }
-@keyframes step {
-  0%, 14% { color: var(--teal); }
-  20%, 100% { color: var(--muted); }
-}
-
 .cards {
   display: grid; gap: 1.2rem;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -204,13 +177,12 @@ footer a { margin-left: auto; }
 footer picture img { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
-  .loop li { animation: none; }
   html { scroll-behavior: auto; }
 }
 
 @media (max-width: 640px) {
   nav { gap: 1rem; font-size: 0.85rem; }
-  nav a[href="#principles"] { display: none; }
+  nav a[href="#principles"], nav a[href="#build"], nav a[href="#idea"] { display: none; }
   .wide { font-size: 1.1rem; }
   .over { font-size: 1.1rem; }
 }

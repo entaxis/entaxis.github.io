@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raft, running — Entaxis</title>
+  <meta name="description" content="A real Raft implementation compiled to WebAssembly runs five servers in your browser. Crash them, split the network, drop messages, and watch the safety properties hold.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/entaxis-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="raft.css">
+  <script src="raft.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../" aria-label="Entaxis home">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="../assets/entaxis-logo-dark.svg">
+        <img src="../assets/entaxis-logo.svg" alt="Entaxis" height="32">
+      </picture>
+    </a>
+    <nav>
+      <a href="../#ecosystem">Ecosystem</a>
+      <a href="../#lab">Lab</a>
+      <a href="https://github.com/entaxis">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="raft">
+    <section class="intro">
+      <h1>Raft, running</h1>
+      <p class="lede-s">Five servers agree on one log with the Raft consensus algorithm. Nothing here is scripted:
+        a real Raft implementation, compiled to WebAssembly, runs in this page against a simulated network.
+        Crash servers, split the network, lose messages, send writes — and watch whether the guarantees hold.</p>
+    </section>
+
+    <section class="controls" aria-label="Simulation controls">
+      <div class="row">
+        <button type="button" id="play" aria-pressed="false">Play</button>
+        <button type="button" id="step" title="Process the next tick or message arrival">Step</button>
+        <button type="button" id="plus">+100 ms</button>
+        <label>Speed
+          <select id="speed">
+            <option value="0.02">0.02×</option>
+            <option value="0.05">0.05×</option>
+            <option value="0.1" selected>0.1×</option>
+            <option value="0.25">0.25×</option>
+            <option value="1">1×</option>
+          </select>
+        </label>
+        <span class="clock" id="clock" aria-live="off">t = 0 ms</span>
+      </div>
+      <div class="row">
+        <label>Network
+          <select id="partition"></select>
+        </label>
+        <label>Message loss
+          <select id="drop">
+            <option value="0" selected>0%</option>
+            <option value="0.05">5%</option>
+            <option value="0.2">20%</option>
+            <option value="0.5">50%</option>
+          </select>
+        </label>
+      </div>
+      <form class="row" id="writeform">
+        <span class="lbl" id="writelbl">Client write</span>
+        <label class="sr-only" for="wkey">Key</label>
+        <input id="wkey" value="x" maxlength="16" size="4" aria-describedby="writelbl" autocomplete="off">
+        <span aria-hidden="true">=</span>
+        <label class="sr-only" for="wval">Value</label>
+        <input id="wval" value="1" maxlength="24" size="5" aria-describedby="writelbl" autocomplete="off">
+        <button type="submit">Write to leader</button>
+      </form>
+      <div class="row">
+        <label class="break"><input type="checkbox" id="wipe"> Break it: restart crashed servers with an empty disk</label>
+      </div>
+      <form class="row" id="resetform">
+        <label>Seed <input id="seed" type="number" min="1" max="999999999" value="1" inputmode="numeric"></label>
+        <label>Servers
+          <select id="count">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="7">7</option>
+          </select>
+        </label>
+        <button type="submit">Reset</button>
+      </form>
+    </section>
+
+    <section class="board">
+      <figure class="ring">
+        <svg id="ring" viewBox="-200 -200 400 400" role="group" aria-label="Cluster: servers in a ring, messages in flight between them"></svg>
+        <figcaption>
+          <ul class="legend" aria-label="Message colors">
+            <li><i class="k-vote"></i>RequestVote</li>
+            <li><i class="k-append"></i>AppendEntries</li>
+            <li><i class="k-heartbeat"></i>Heartbeat</li>
+            <li><i class="k-resp"></i>reply (hollow)</li>
+            <li><i class="k-lost"></i>lost</li>
+          </ul>
+          <span class="hint">Select a server to crash or restart it.</span>
+          <span class="hint" id="inflight"></span>
+        </figcaption>
+      </figure>
+
+      <section class="safety" aria-labelledby="safety-h">
+        <h2 id="safety-h">Safety checks</h2>
+        <p class="small">Evaluated by the engine after every simulated event of this run.</p>
+        <ul id="safety"></ul>
+        <p class="stats" id="stats"></p>
+      </section>
+    </section>
+
+    <section class="nodes" aria-labelledby="nodes-h">
+      <h2 id="nodes-h">Servers</h2>
+      <p class="small">Each log entry shows its term and its command (· is the empty entry a new leader appends). Entries are <span class="cm">filled</span> once the server knows they are committed.</p>
+      <div id="nodes"></div>
+    </section>
+
+    <section class="timeline" aria-labelledby="tl-h">
+      <h2 id="tl-h">Timeline</h2>
+      <ol id="events" reversed tabindex="0" aria-label="Events, newest first"></ol>
+    </section>
+
+    <section class="how" aria-labelledby="how-h">
+      <h2 id="how-h">How this runs</h2>
+      <p>The servers run <a href="https://github.com/tikv/raft-rs">raft-rs</a> 0.7, the Raft library used in production by TiKV,
+        compiled from Rust to WebAssembly. Around it sits a small deterministic simulator: a simulated clock (one Raft tick
+        is 20 ms, election timeouts are random between 200 and 380 ms, heartbeats every 60 ms), a network with 10–35 ms
+        latency per message, loss and partitions, and crashes that keep each server's term, vote and log on its simulated
+        disk while everything else is lost. Every random choice comes from the seed, so a seed replays the same run.</p>
+      <p>After every tick and every message arrival the engine checks the four safety properties of Raft:
+        at most one leader per term; two logs that agree on an entry agree on everything before it; every leader
+        holds every entry committed before its term; no two servers apply different commands at the same position.</p>
+      <p>Raft assumes that what a server wrote to disk survives a crash. “Break it” takes that away: a restarted server
+        comes back empty. Crash the leader and a follower that holds the newest entries, restart both, and the checks
+        turn red within a few rounds; sometimes raft-rs itself notices first and stops the server.</p>
+    </section>
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+  </main>
+</body>
+</html>

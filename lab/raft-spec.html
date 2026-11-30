@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raft, from its specification — Entaxis</title>
+  <meta name="description" content="Five Raft servers run in your browser straight from an executable specification: no Raft library, every step is a rule of the spec. Crash them, split the network, drop messages, and watch the safety properties hold.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/entaxis-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="raft.css">
+  <link rel="stylesheet" href="raft-spec.css">
+  <script src="raft-spec.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../" aria-label="Entaxis home">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="../assets/entaxis-logo-dark.svg">
+        <img src="../assets/entaxis-logo.svg" alt="Entaxis" height="32">
+      </picture>
+    </a>
+    <nav>
+      <a href="../#ecosystem">Ecosystem</a>
+      <a href="../#lab">Lab</a>
+      <a href="https://github.com/entaxis">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="raft">
+    <section class="intro">
+      <h1>Raft, from its specification</h1>
+      <p class="lede-s">Five servers agree on one log with the Raft consensus algorithm. There is no Raft library on this page:
+        the servers are an executable specification of Raft, run by a specification interpreter compiled to WebAssembly.
+        Every step below is a rule of that specification, and the panel shows which one fired.</p>
+      <p class="specerr" id="specerr" role="alert" hidden></p>
+    </section>
+
+    <section class="controls" aria-label="Simulation controls">
+      <div class="row">
+        <button type="button" id="play" aria-pressed="false">Play</button>
+        <button type="button" id="step" title="Process the next tick or message arrival">Step</button>
+        <button type="button" id="plus">+100 ms</button>
+        <label>Speed
+          <select id="speed">
+            <option value="0.02">0.02×</option>
+            <option value="0.05" selected>0.05×</option>
+            <option value="0.1">0.1×</option>
+            <option value="0.25">0.25×</option>
+          </select>
+        </label>
+        <span class="clock" id="clock" aria-live="off">t = 0 ms</span>
+      </div>
+      <div class="row">
+        <label>Network
+          <select id="partition"></select>
+        </label>
+        <label>Message loss
+          <select id="drop">
+            <option value="0" selected>0%</option>
+            <option value="0.05">5%</option>
+            <option value="0.2">20%</option>
+            <option value="0.5">50%</option>
+          </select>
+        </label>
+      </div>
+      <form class="row" id="writeform">
+        <span class="lbl" id="writelbl">Client write</span>
+        <label class="sr-only" for="wkey">Key</label>
+        <input id="wkey" value="x" maxlength="16" size="4" aria-describedby="writelbl" autocomplete="off">
+        <span aria-hidden="true">=</span>
+        <label class="sr-only" for="wval">Value</label>
+        <input id="wval" value="1" maxlength="24" size="5" aria-describedby="writelbl" autocomplete="off">
+        <button type="submit">Write to leader</button>
+      </form>
+      <form class="row" id="resetform">
+        <label>Seed <input id="seed" type="number" min="1" max="999999999" value="1" inputmode="numeric"></label>
+        <button type="submit">Reset</button>
+      </form>
+    </section>
+
+    <section class="board">
+      <figure class="ring">
+        <svg id="ring" viewBox="-200 -200 400 400" role="group" aria-label="Cluster: servers in a ring, messages in flight between them"></svg>
+        <figcaption>
+          <ul class="legend" aria-label="Message colors">
+            <li><i class="k-vote"></i>RequestVote</li>
+            <li><i class="k-append"></i>AppendEntry</li>
+            <li><i class="k-heartbeat"></i>Heartbeat</li>
+            <li><i class="k-resp"></i>reply (hollow)</li>
+            <li><i class="k-lost"></i>lost</li>
+          </ul>
+          <span class="hint">Select a server to crash or restart it.</span>
+          <span class="hint" id="inflight"></span>
+        </figcaption>
+      </figure>
+
+      <section class="safety" aria-labelledby="safety-h">
+        <h2 id="safety-h">Safety checks</h2>
+        <p class="small">Checked from outside the specification after every simulated event of this run.</p>
+        <ul id="safety"></ul>
+        <p class="stats" id="stats"></p>
+      </section>
+    </section>
+
+    <section class="rulepanel" aria-labelledby="rules-h">
+      <h2 id="rules-h">Rule that fired</h2>
+      <p class="small">Each step is one command of the specification at one server, and the outcome the specification chose for it.
+        Select a step to pin it. <button type="button" id="follow" class="linkish" hidden>Follow the newest step</button></p>
+      <div class="rulegrid">
+        <ol id="rules" reversed tabindex="0" aria-label="Rule steps, newest first"></ol>
+        <div class="rulesrc" aria-live="off">
+          <p class="rulehead"><b id="rule-head">–</b></p>
+          <ol class="rulechain" id="rule-chain" aria-label="What this step ran and published"></ol>
+          <p class="ruleloc" id="rule-loc"></p>
+          <pre id="rule-src" tabindex="0" aria-label="Specification text of the rule"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="nodes" aria-labelledby="nodes-h">
+      <h2 id="nodes-h">Servers</h2>
+      <p class="small">Each log entry shows its term and its command. Entries are <span class="cm">filled</span> once the server knows they are committed.</p>
+      <div id="nodes"></div>
+    </section>
+
+    <section class="timeline" aria-labelledby="tl-h">
+      <h2 id="tl-h">Timeline</h2>
+      <ol id="events" reversed tabindex="0" aria-label="Events, newest first"></ol>
+    </section>
+
+    <section class="how" aria-labelledby="how-h">
+      <h2 id="how-h">How this runs</h2>
+      <p>One Raft server is written as a specification: an entity with the states Follower, Candidate and Leader, its term,
+        vote and commit index, log entries and per-peer progress as rows, and one command for each thing that can happen to
+        a server: a clock tick, a client write, and each RequestVote and AppendEntries message and reply. Each command
+        lists its outcomes with the conditions that select them, what they change and the events they publish. Events
+        invoke further commands through bindings, so a vote request is checked against the term, the vote already given
+        and the candidate's log in three steps.</p>
+      <p>The page runs that specification with the interpreter of the specification language, compiled from Rust to
+        WebAssembly. Around it sits a small deterministic environment with the same clock, latency, loss and partitions
+        as the <a href="raft.html">raft-rs page</a>: it delivers the messages the servers publish and crashes and restarts
+        servers, and it decides nothing about Raft. Every random choice comes from the seed, so a seed replays the same run.</p>
+      <p>The four safety properties are checked from outside after every tick and every message arrival: at most one leader
+        per term; two logs that agree on an entry agree on everything before it; every leader holds every entry committed
+        before its term; no two servers apply different commands at the same position.</p>
+    </section>
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+  </main>
+</body>
+</html>

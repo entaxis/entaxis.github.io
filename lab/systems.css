@@ -1,0 +1,84 @@
+.lab h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin: 0 0 1rem; }
+.lab .intro { border-top: 0; padding-bottom: 1.5rem; }
+
+.tabs, .scenarios { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tabs button, .scenarios button, .play, .reset {
+  font: inherit; font-weight: 600; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.4rem 1rem; cursor: pointer;
+}
+.tabs button[aria-selected="true"], .scenarios button[aria-pressed="true"] {
+  border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal);
+}
+.tabs button:focus-visible, .scenarios button:focus-visible, .play:focus-visible, .reset:focus-visible,
+.lab input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+.doc { padding-top: 2rem; }
+.doc-title { font-size: 1.5rem; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0 0 0.4rem; }
+.doc-summary, .scenario-summary { color: var(--muted); max-width: 52rem; margin: 0 0 1rem; }
+.scenario-summary { margin-top: 0.8rem; }
+
+.lab-stage { display: grid; gap: 1.5rem; margin-top: 1rem; }
+@media (min-width: 980px) { .lab-stage { grid-template-columns: 1.15fr 1fr; align-items: start; } }
+
+.diagram { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram figcaption { margin-top: 0.5rem; }
+.clock { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+.clock label { display: flex; align-items: center; gap: 0.5rem; flex: 1 1 12rem; font-size: 0.9rem; color: var(--muted); }
+.clock input { flex: 1; accent-color: var(--teal); }
+.now { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 6.5rem; }
+.hint { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0 0; }
+
+.sys circle.body { fill: var(--teal); stroke: var(--teal); stroke-width: 0.35; }
+.sys circle.halo { fill: none; stroke: var(--line); stroke-width: 0.3; }
+.sys text { font-size: 2.3px; fill: var(--ink); text-anchor: middle; font-weight: 600; }
+.sys.passive circle.body { fill: var(--muted); stroke: var(--muted); fill-opacity: 0.35; }
+.edge { fill: none; stroke: var(--teal); stroke-width: 0.45; stroke-dasharray: 1 1.6; stroke-linecap: round; }
+.edge.idle { stroke: var(--line); stroke-dasharray: none; }
+.edge.run { animation: flow var(--dur, 2s) linear infinite; }
+.edge.link { stroke: #C27C0E; stroke-width: 0.7; }
+.edge-label { font-size: 1.7px; fill: var(--muted); text-anchor: middle; }
+.panel-label { font-size: 2.6px; fill: var(--muted); font-weight: 700; letter-spacing: 0.1px; text-transform: uppercase; }
+.divider { stroke: var(--line); stroke-width: 0.3; stroke-dasharray: 1 1; }
+@keyframes flow { to { stroke-dashoffset: -2.6; } }
+
+.plots { display: grid; gap: 0.8rem; }
+.plot { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.8rem 0.4rem; }
+.plot h4 { margin: 0; font-size: 0.9rem; display: flex; justify-content: space-between; gap: 1rem; }
+.plot h4 span { color: var(--muted); font-weight: 500; }
+.plot svg { display: block; width: 100%; height: auto; }
+.plot .line { fill: none; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.plot .line.s0 { stroke: var(--teal); }
+.plot .line.s1 { stroke: #C27C0E; }
+.plot .axis { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.plot .ev { stroke: var(--muted); stroke-dasharray: 3 3; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.plot .cursor { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.plot text { font-size: 10px; fill: var(--muted); }
+.plot .legend { font-size: 0.8rem; color: var(--muted); margin: 0.1rem 0 0; }
+.plot .legend i { display: inline-block; width: 0.8rem; height: 2px; vertical-align: 0.25rem; margin: 0 0.3rem 0 0.6rem; }
+
+.results { display: grid; gap: 1.5rem; margin-top: 2rem; }
+@media (min-width: 980px) { .results { grid-template-columns: 1.1fr 1.2fr 1fr; } }
+.results h3 { font-size: 1rem; margin: 0 0 0.6rem; }
+.kpis { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.kpis th, .kpis td { text-align: left; padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.kpis td:nth-child(2) { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.kpis td:nth-child(3) { color: var(--muted); }
+.kpis small { display: block; color: var(--muted); }
+.gates { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; font-size: 0.92rem; }
+.gates li { border-left: 3px solid var(--teal); padding: 0.1rem 0 0.1rem 0.7rem; }
+.gates li.fail { border-left-color: #D1453B; }
+.gates b { font-variant-numeric: tabular-nums; }
+.gates small { display: block; color: var(--muted); }
+.parity { font-size: 0.85rem; color: var(--muted); }
+.controls { display: grid; gap: 0.7rem; margin-bottom: 0.8rem; }
+.controls label { display: grid; gap: 0.15rem; font-size: 0.9rem; }
+.controls label span { display: flex; justify-content: space-between; gap: 0.5rem; }
+.controls output { font-variant-numeric: tabular-nums; font-weight: 600; }
+.controls input { width: 100%; accent-color: var(--teal); }
+.sources { margin-top: 2rem; color: var(--muted); font-size: 0.9rem; }
+.sources summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .edge.run { animation: none; } }
+@media (max-width: 640px) { .now { min-width: 0; } }

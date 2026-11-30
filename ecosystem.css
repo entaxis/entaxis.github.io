@@ -1,0 +1,139 @@
+/* The loop played over the ecosystem graph. ecosystem.js sets data-phase on the svg and one
+   p-<phase> class per phase reached in the current round. */
+
+:root {
+  --edge: #8FA1AB;
+  --drift: #C27C0E;
+  --finding: #D1453B;
+  --k-library: #2F6FB3;
+  --k-service: #7A55B0;
+  --k-tool: #66757F;
+  --k-research: #B0527F;
+  --k-documentation: #6A7F2E;
+  --k-runtime: #1D7F99;
+  --k-application: #9A5B2B;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --edge: #4A5866;
+    --drift: #F5B544;
+    --finding: #F87171;
+    --k-library: #6EA8E6;
+    --k-service: #B79CE8;
+    --k-tool: #A5B1BA;
+    --k-research: #E89AC0;
+    --k-documentation: #A7C26A;
+    --k-runtime: #5CC8E0;
+    --k-application: #E0A070;
+  }
+}
+.k-specification { --k: var(--teal); }
+.k-library { --k: var(--k-library); }
+.k-service { --k: var(--k-service); }
+.k-tool { --k: var(--k-tool); }
+.k-research { --k: var(--k-research); }
+.k-documentation { --k: var(--k-documentation); }
+.k-runtime { --k: var(--k-runtime); }
+.k-application { --k: var(--k-application); }
+
+.eco-wrap { max-width: 760px; margin: 2rem auto 0; }
+
+/* phase names in one row, the current caption below them */
+.eco-steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between;
+  gap: 0.3rem 0.6rem;
+}
+.eco-steps li { display: contents; }
+.eco-steps b {
+  position: relative; justify-self: center; font-weight: 600; color: var(--muted);
+  padding: 0 0.45em; transition: color 0.3s;
+}
+.eco-steps b::before, .eco-steps b::after {
+  position: absolute; top: 0; color: var(--teal); opacity: 0; transition: opacity 0.3s;
+}
+.eco-steps b::before { content: "["; left: 0; }
+.eco-steps b::after { content: "]"; right: 0; }
+.eco-steps li.on b { color: var(--ink); }
+.eco-steps li.on b::before, .eco-steps li.on b::after { opacity: 1; }
+.eco-steps span {
+  grid-row: 2; grid-column: 1 / -1;
+  text-align: center; color: var(--muted); min-height: 3em; padding-top: 0.5rem;
+  opacity: 0; transition: opacity 0.4s;
+}
+.eco-steps li.on span { opacity: 1; color: var(--ink); }
+
+.eco { display: block; width: 100%; max-width: 620px; height: auto; margin: 0.5rem auto 0; overflow: visible; }
+
+.eco .e {
+  fill: none; stroke: var(--edge); stroke-width: 1;
+  stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.55;
+  transition: stroke-dashoffset 1.3s ease calc(var(--d, 0) * 0.12s), stroke 0.4s, opacity 0.4s, stroke-width 0.4s;
+}
+.eco .e.drift { stroke: var(--drift); stroke-dasharray: 0.01 0.008; stroke-dashoffset: 0; opacity: 0; stroke-width: 1.3; }
+.eco .n {
+  fill: var(--k); stroke: var(--bg); stroke-width: 1.5;
+  opacity: 0; transform: scale(0.2); transform-box: fill-box; transform-origin: center;
+  transition: opacity 0.5s calc(var(--o) * 12ms), transform 0.5s calc(var(--o) * 12ms), stroke 0.3s, stroke-width 0.3s;
+}
+
+/* Specify: the systems appear */
+.eco.p-specify .n { opacity: 1; transform: none; }
+/* Compose: the declared relationships are drawn */
+.eco.p-compose .e.d { stroke-dashoffset: 0; }
+/* Simulate: a change runs through the dependency levels */
+.eco[data-phase="simulate"] .e.d {
+  animation: hop 0.7s ease calc(var(--d, 0) * 2.4s / var(--levels, 6)) both;
+}
+@keyframes hop {
+  0% { stroke: var(--edge); opacity: 0.3; stroke-width: 1; }
+  45% { stroke: var(--teal); opacity: 1; stroke-width: 2.4; }
+  100% { stroke: var(--teal); opacity: 0.5; stroke-width: 1; }
+}
+/* Validate: the findings stay marked until Evolve */
+.eco[data-phase="validate"] .e.d:not(.finding) { opacity: 0.15; }
+.eco.p-validate:not(.p-evolve) .e.finding { stroke: var(--finding); stroke-width: 3; opacity: 1; }
+.eco.p-validate:not(.p-evolve) .n.retired { stroke: var(--finding); stroke-width: 3; }
+/* Execute: the services run */
+.eco[data-phase="execute"] .n:not(.k-service) { opacity: 0.3; }
+.eco[data-phase="execute"] .n.k-service { animation: beat 1.1s ease-in-out infinite; }
+.eco[data-phase="execute"] .e.d { opacity: 0.12; }
+.eco[data-phase="execute"] .e.t-runtime-calls { stroke: var(--teal); opacity: 0.9; stroke-width: 1.6; }
+@keyframes beat { 50% { transform: scale(1.4); } }
+/* Observe: what the code shows and nobody declared */
+.eco.p-observe .e.drift { opacity: 0.95; }
+.eco[data-phase="observe"] .e.d { opacity: 0.2; }
+/* Evolve: declared */
+.eco.p-evolve .e.drift { stroke: var(--edge); stroke-dasharray: none; opacity: 0.55; stroke-width: 1; }
+
+.eco-legend {
+  list-style: none; margin: 1rem 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.1rem;
+  color: var(--muted); font-size: 0.9rem;
+}
+.eco-legend i {
+  display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.4rem;
+  border-radius: 50%; background: var(--k); vertical-align: -0.05rem;
+}
+.eco-legend i.l-drift { border-radius: 0; height: 0; border-top: 2px dashed var(--drift); background: none; vertical-align: 0.2rem; }
+.eco-legend i.l-finding { border-radius: 0; height: 0; border-top: 3px solid var(--finding); background: none; vertical-align: 0.2rem; }
+
+.eco-pause {
+  display: block; margin: 1.4rem auto 0;
+  font: inherit; font-size: 0.9rem; color: var(--ink);
+  background: none; border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.35rem 1rem; cursor: pointer;
+}
+.eco-pause:hover { border-color: var(--teal); }
+.eco-pause:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* frozen: reduced motion, ?static or ?phase=<name> */
+.eco.still *, .eco-steps.still * { transition: none !important; animation: none !important; }
+.paused .eco *, .paused .cycle-wrap *, .paused .cycle-wrap *::before, .paused .cycle-wrap *::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 640px) {
+  .eco-steps { grid-template-columns: repeat(4, auto); font-size: 0.9rem; }
+  .eco-steps span { grid-row: 3; }
+}

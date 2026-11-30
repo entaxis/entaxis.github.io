@@ -1,0 +1,132 @@
+/* Generated from the specification of the loop. Change the specification, not this file. */
+
+.idea { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) {
+  .idea { grid-template-columns: 1fr auto; gap: 3rem; }
+  .idea .wide { margin: 0; }
+}
+
+.cycle-wrap {
+  --n: 7;
+  --T: 9.1s;
+  --s: min(400px, 88vw);
+  display: grid; justify-items: center; gap: 0.6rem;
+}
+.cycle {
+  --ring: calc(var(--s) * 0.5);
+  --r: calc(var(--s) * 0.285);
+  position: relative;
+  width: var(--s); height: var(--s);
+}
+.cycle .ring, .cycle .arm, .cycle .trail {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--ring); height: var(--ring);
+  margin: calc(var(--ring) / -2) 0 0 calc(var(--ring) / -2);
+  border-radius: 50%;
+}
+.cycle .ring { border: 2px solid var(--line); }
+.cycle .arm { animation: orbit var(--T) cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.cycle .trail {
+  left: 0; top: 0; margin: 0;
+  background: conic-gradient(from 0deg, transparent 0deg 290deg, var(--teal) 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+}
+.cycle .dot {
+  position: absolute; left: 50%; top: 0;
+  width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border-radius: 50%; background: var(--teal);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+@keyframes orbit {
+  0.000%, 7.143% { transform: rotate(0.000deg); }
+  14.286%, 21.429% { transform: rotate(51.429deg); }
+  28.571%, 35.714% { transform: rotate(102.857deg); }
+  42.857%, 50.000% { transform: rotate(154.286deg); }
+  57.143%, 64.286% { transform: rotate(205.714deg); }
+  71.429%, 78.571% { transform: rotate(257.143deg); }
+  85.714%, 92.857% { transform: rotate(308.571deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.cycle .hub {
+  position: absolute; left: 50%; top: 50%;
+  width: 2.6rem; height: 2.2rem; margin: -1.1rem 0 0 -1.3rem;
+  border-left: 3px solid var(--ink); border-right: 3px solid var(--ink);
+}
+.cycle .hub::before, .cycle .hub::after {
+  content: ""; position: absolute; left: -3px; right: -3px; height: 0;
+  border-top: 3px solid var(--ink);
+  -webkit-mask: linear-gradient(90deg, #000 0 0.55rem, transparent 0.55rem calc(100% - 0.55rem), #000 0);
+  mask: linear-gradient(90deg, #000 0 0.55rem, transparent 0.55rem calc(100% - 0.55rem), #000 0);
+}
+.cycle .hub::before { top: 0; }
+.cycle .hub::after { bottom: 0; }
+.cycle .hub span {
+  position: absolute; left: 50%; top: 50%;
+  width: 0.7rem; height: 0.7rem; margin: -0.35rem 0 0 -0.35rem;
+  border-radius: 50%; background: var(--teal);
+  animation: hub calc(var(--T) / var(--n)) infinite;
+}
+@keyframes hub {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--teal) 55%, transparent); }
+  60%, 100% { box-shadow: 0 0 0 0.9rem transparent; }
+}
+
+.loop { list-style: none; padding: 0; margin: 0; }
+.loop li, .captions li { --d: calc(var(--i) * var(--T) / var(--n)); }
+.loop li {
+  --a: calc(-90deg + (var(--i) * 360deg / var(--n)));
+  position: absolute;
+  left: calc(50% + cos(var(--a)) * var(--r));
+  top: calc(50% + sin(var(--a)) * var(--r));
+  transform: translate(calc(-50% + cos(var(--a)) * 62%), calc(-50% + sin(var(--a)) * 90%));
+  white-space: nowrap;
+  color: var(--muted);
+  animation: lit var(--T) var(--d) infinite;
+}
+.loop b { font-weight: 600; }
+.loop li::before, .loop li::after {
+  position: absolute; top: 0; color: var(--teal); font-weight: 700;
+  opacity: 0;
+  animation: shown var(--T) var(--d) infinite;
+}
+.loop li::before { content: "["; right: calc(100% + 0.3em); }
+.loop li::after { content: "]"; left: calc(100% + 0.3em); }
+.loop li:nth-child(1), .captions li:nth-child(1) { --i: 0; }
+.loop li:nth-child(2), .captions li:nth-child(2) { --i: 1; }
+.loop li:nth-child(3), .captions li:nth-child(3) { --i: 2; }
+.loop li:nth-child(4), .captions li:nth-child(4) { --i: 3; }
+.loop li:nth-child(5), .captions li:nth-child(5) { --i: 4; }
+.loop li:nth-child(6), .captions li:nth-child(6) { --i: 5; }
+.loop li:nth-child(7), .captions li:nth-child(7) { --i: 6; }
+
+.captions {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; width: var(--s); min-height: 3.3em; margin-top: -1.6rem;
+  text-align: center; color: var(--muted); font-size: 0.95rem; line-height: 1.5;
+}
+.captions li { grid-area: 1 / 1; opacity: 0; animation: shown var(--T) var(--d) infinite; }
+
+@keyframes lit {
+  0%, 9.286% { color: var(--ink); }
+  14.286%, 100% { color: var(--muted); }
+}
+@keyframes shown {
+  0%, 9.286% { opacity: 1; }
+  14.286%, 100% { opacity: 0; }
+}
+
+.static .cycle-wrap *, .static .cycle-wrap *::before, .static .cycle-wrap *::after { animation: none !important; }
+.static .loop li { color: var(--ink); }
+.static .cycle .trail, .static .captions { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cycle-wrap *, .cycle-wrap *::before, .cycle-wrap *::after { animation: none !important; }
+  .loop li { color: var(--ink); }
+  .cycle .trail, .captions { display: none; }
+}
+
+@media (max-width: 640px) {
+  .loop li { font-size: 0.9rem; }
+}
