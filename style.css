@@ -186,3 +186,9 @@ footer picture img { display: block; }
   .wide { font-size: 1.1rem; }
   .over { font-size: 1.1rem; }
 }
+
+.key {
+  color: var(--ink); font-weight: 700; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: var(--teal);
+  text-decoration-thickness: 0.18em; text-underline-offset: 0.22em;
+}
