@@ -1,0 +1,180 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {},
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:entaxis:tickets-api/Tickets:0.1.0",
+  "title": "tickets-api/Tickets",
+  "description": "Create, read, update and delete tickets.",
+  "$defs": {
+    "tickets-api.TicketObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tickets-api.TicketStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requester_id": {
+          "type": "integer"
+        },
+        "assignee_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tags": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "custom_fields": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "requester_id"
+      ],
+      "description": "Schema TicketObject of tickets-oas."
+    },
+    "tickets-api.TicketStatus": {
+      "type": "string",
+      "enum": [
+        "new",
+        "open",
+        "pending",
+        "hold",
+        "solved",
+        "closed"
+      ],
+      "description": "Schema TicketStatus of tickets-oas."
+    },
+    "Params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base_url": {
+          "type": "string",
+          "default": "https://{subdomain}.tickets.example.org"
+        }
+      }
+    },
+    "State": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "Input.ListTickets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "Input.CreateTicket": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ticket": {
+          "$ref": "#/$defs/tickets-api.TicketObject"
+        }
+      },
+      "required": [
+        "ticket"
+      ]
+    },
+    "Input.ShowTicket": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ticket_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ticket_id"
+      ]
+    },
+    "Input.UpdateTicket": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ticket_id": {
+          "type": "integer"
+        },
+        "ticket": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tickets-api.TicketObject"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ticket_id"
+      ]
+    },
+    "Input.DeleteTicket": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ticket_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ticket_id"
+      ]
+    }
+  }
+}

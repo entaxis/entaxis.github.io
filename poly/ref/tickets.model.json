@@ -1,0 +1,212 @@
+{
+  "format": "entaxis:systems-model/1",
+  "name": "tickets-api/Tickets",
+  "version": "0.1.0",
+  "system": {
+    "name": "Tickets",
+    "domain": "tickets-api/api",
+    "summary": "Create, read, update and delete tickets.",
+    "params": {
+      "base_url": {
+        "type": "string",
+        "default": "https://{subdomain}.tickets.example.org"
+      }
+    },
+    "ports": [
+      {
+        "name": "auth",
+        "requires": "tickets-api/basicAuth"
+      }
+    ],
+    "operations": [
+      {
+        "name": "ListTickets",
+        "kind": "query",
+        "summary": "List Tickets",
+        "input": {
+          "page": "int?"
+        },
+        "http": {
+          "method": "GET",
+          "path": "/api/v2/tickets",
+          "query": [
+            "page"
+          ],
+          "header": {},
+          "status": {
+            "ok": 200
+          }
+        },
+        "provenance": {
+          "how": "imported",
+          "from": [
+            "tickets-oas#/paths/~1api~1v2~1tickets/get"
+          ]
+        }
+      },
+      {
+        "name": "CreateTicket",
+        "kind": "command",
+        "summary": "Create Ticket",
+        "input": {
+          "ticket": "tickets-api/TicketObject"
+        },
+        "http": {
+          "method": "POST",
+          "path": "/api/v2/tickets",
+          "query": [],
+          "header": {},
+          "status": {
+            "ok": 201
+          }
+        },
+        "provenance": {
+          "how": "imported",
+          "from": [
+            "tickets-oas#/paths/~1api~1v2~1tickets/post"
+          ]
+        }
+      },
+      {
+        "name": "ShowTicket",
+        "kind": "query",
+        "summary": "Show Ticket",
+        "input": {
+          "ticket_id": "int"
+        },
+        "http": {
+          "method": "GET",
+          "path": "/api/v2/tickets/{ticket_id}",
+          "query": [],
+          "header": {},
+          "status": {
+            "ok": 200
+          }
+        },
+        "provenance": {
+          "how": "imported",
+          "from": [
+            "tickets-oas#/paths/~1api~1v2~1tickets~1{ticket_id}/get"
+          ]
+        }
+      },
+      {
+        "name": "UpdateTicket",
+        "kind": "command",
+        "summary": "Update Ticket",
+        "input": {
+          "ticket_id": "int",
+          "ticket": "tickets-api/TicketObject?"
+        },
+        "http": {
+          "method": "PUT",
+          "path": "/api/v2/tickets/{ticket_id}",
+          "query": [],
+          "header": {},
+          "status": {
+            "ok": 200
+          }
+        },
+        "provenance": {
+          "how": "imported",
+          "from": [
+            "tickets-oas#/paths/~1api~1v2~1tickets~1{ticket_id}/put"
+          ]
+        }
+      },
+      {
+        "name": "DeleteTicket",
+        "kind": "command",
+        "summary": "Delete Ticket",
+        "input": {
+          "ticket_id": "int"
+        },
+        "http": {
+          "method": "DELETE",
+          "path": "/api/v2/tickets/{ticket_id}",
+          "query": [],
+          "header": {},
+          "status": {
+            "ok": 204
+          }
+        },
+        "provenance": {
+          "how": "imported",
+          "from": [
+            "tickets-oas#/paths/~1api~1v2~1tickets~1{ticket_id}/delete"
+          ]
+        }
+      }
+    ],
+    "provenance": {
+      "how": "imported",
+      "from": [
+        "tickets-oas#/tags/0"
+      ]
+    },
+    "package": "tickets-api",
+    "is": []
+  },
+  "types": {
+    "tickets-api/TicketObject": {
+      "name": "TicketObject",
+      "summary": "Schema TicketObject of tickets-oas.",
+      "record": {
+        "id": "int?",
+        "subject": "string?",
+        "description": "string?",
+        "status": "tickets-api/TicketStatus?",
+        "requester_id": "int",
+        "assignee_id": "int?",
+        "tags": "list<string>?",
+        "custom_fields": "map<string>?",
+        "created_at": "time?"
+      },
+      "provenance": {
+        "how": "imported",
+        "from": [
+          "tickets-oas#/components/schemas/TicketObject"
+        ]
+      },
+      "package": "tickets-api"
+    },
+    "tickets-api/TicketStatus": {
+      "name": "TicketStatus",
+      "summary": "Schema TicketStatus of tickets-oas.",
+      "enum": [
+        "new",
+        "open",
+        "pending",
+        "hold",
+        "solved",
+        "closed"
+      ],
+      "provenance": {
+        "how": "imported",
+        "from": [
+          "tickets-oas#/components/schemas/TicketStatus"
+        ]
+      },
+      "package": "tickets-api"
+    }
+  },
+  "contracts": {
+    "tickets-api/basicAuth": {
+      "name": "basicAuth",
+      "domain": "api/interfaces",
+      "summary": "http basic security scheme basicAuth of tickets-oas.",
+      "package": "tickets-api",
+      "extends": "api/basic-auth",
+      "provenance": {
+        "how": "imported",
+        "from": [
+          "tickets-oas#/components/securitySchemes/basicAuth"
+        ]
+      },
+      "is": [
+        "api/basic-auth",
+        "api/authenticated"
+      ]
+    }
+  }
+}

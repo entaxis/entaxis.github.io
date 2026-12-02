@@ -1,0 +1,321 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "tickets-api/Tickets",
+    "version": "0.1.0",
+    "description": "Create, read, update and delete tickets.",
+    "x-entaxis-invariants": [],
+    "x-entaxis-guarantees": {}
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080"
+    }
+  ],
+  "security": [
+    {
+      "auth": []
+    }
+  ],
+  "paths": {
+    "/api/v2/tickets": {
+      "get": {
+        "operationId": "ListTickets",
+        "summary": "List Tickets",
+        "x-entaxis-when": [],
+        "x-entaxis-emits": [],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Accepted."
+          }
+        }
+      },
+      "post": {
+        "operationId": "CreateTicket",
+        "summary": "Create Ticket",
+        "x-entaxis-when": [],
+        "x-entaxis-emits": [],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Accepted."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ticket": {
+                    "$ref": "#/components/schemas/tickets-api.TicketObject"
+                  }
+                },
+                "required": [
+                  "ticket"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/tickets/{ticket_id}": {
+      "get": {
+        "operationId": "ShowTicket",
+        "summary": "Show Ticket",
+        "x-entaxis-when": [],
+        "x-entaxis-emits": [],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Accepted."
+          }
+        }
+      },
+      "put": {
+        "operationId": "UpdateTicket",
+        "summary": "Update Ticket",
+        "x-entaxis-when": [],
+        "x-entaxis-emits": [],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Accepted."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ticket": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/tickets-api.TicketObject"
+                      }
+                    ],
+                    "nullable": true
+                  }
+                },
+                "required": []
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "DeleteTicket",
+        "summary": "Delete Ticket",
+        "x-entaxis-when": [],
+        "x-entaxis-emits": [],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Accepted."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "tickets-api.TicketObject": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "subject": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tickets-api.TicketStatus"
+              }
+            ],
+            "nullable": true
+          },
+          "requester_id": {
+            "type": "integer"
+          },
+          "assignee_id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "custom_fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "requester_id"
+        ],
+        "description": "Schema TicketObject of tickets-oas."
+      },
+      "tickets-api.TicketStatus": {
+        "type": "string",
+        "enum": [
+          "new",
+          "open",
+          "pending",
+          "hold",
+          "solved",
+          "closed"
+        ],
+        "description": "Schema TicketStatus of tickets-oas."
+      },
+      "Params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "base_url": {
+            "type": "string",
+            "default": "https://{subdomain}.tickets.example.org"
+          }
+        }
+      },
+      "State": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "Input.ListTickets": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "type": "integer",
+            "nullable": true
+          }
+        }
+      },
+      "Input.CreateTicket": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticket": {
+            "$ref": "#/components/schemas/tickets-api.TicketObject"
+          }
+        },
+        "required": [
+          "ticket"
+        ]
+      },
+      "Input.ShowTicket": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticket_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      },
+      "Input.UpdateTicket": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticket_id": {
+            "type": "integer"
+          },
+          "ticket": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/tickets-api.TicketObject"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      },
+      "Input.DeleteTicket": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticket_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "auth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  }
+}

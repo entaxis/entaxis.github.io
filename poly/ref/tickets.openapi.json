@@ -1,0 +1,84 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Tickets API", "version": "1.0.0", "description": "A ticketing API subset: the intake fixture of openapi-intake."},
+  "servers": [{"url": "https://{subdomain}.tickets.example.org", "variables": {"subdomain": {"default": "example"}}}],
+  "security": [{"basicAuth": []}, {"bearerAuth": []}],
+  "tags": [
+    {"name": "Tickets", "description": "Create, read, update and delete tickets."},
+    {"name": "Users", "description": "The users tickets are requested by and assigned to."}
+  ],
+  "paths": {
+    "/api/v2/tickets": {
+      "get": {
+        "operationId": "ListTickets", "tags": ["Tickets"], "summary": "List Tickets",
+        "parameters": [{"name": "page", "in": "query", "schema": {"type": "integer"}}],
+        "responses": {"200": {"description": "A page of tickets.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/TicketsResponse"}}}}}
+      },
+      "post": {
+        "operationId": "CreateTicket", "tags": ["Tickets"], "summary": "Create Ticket",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/TicketCreateRequest"}}}},
+        "responses": {"201": {"$ref": "#/components/responses/TicketResponse"}}
+      }
+    },
+    "/api/v2/tickets/{ticket_id}": {
+      "parameters": [{"$ref": "#/components/parameters/TicketId"}],
+      "get": {
+        "operationId": "ShowTicket", "tags": ["Tickets"], "summary": "Show Ticket",
+        "responses": {"200": {"$ref": "#/components/responses/TicketResponse"}}
+      },
+      "put": {
+        "operationId": "UpdateTicket", "tags": ["Tickets"], "summary": "Update Ticket",
+        "requestBody": {"$ref": "#/components/requestBodies/TicketUpdate"},
+        "responses": {"200": {"$ref": "#/components/responses/TicketResponse"}}
+      },
+      "delete": {
+        "operationId": "DeleteTicket", "tags": ["Tickets"], "summary": "Delete Ticket",
+        "responses": {"204": {"description": "Deleted."}}
+      }
+    },
+    "/api/v2/users/me": {
+      "get": {
+        "operationId": "ShowCurrentUser", "tags": ["Users"], "summary": "Show the Current User",
+        "parameters": [{"name": "X-On-Behalf-Of", "in": "header", "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "The user.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/User"}}}}}
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "TicketId": {"name": "ticket_id", "in": "path", "required": true, "schema": {"type": "integer"}}
+    },
+    "requestBodies": {
+      "TicketUpdate": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/TicketUpdateRequest"}}}}
+    },
+    "responses": {
+      "TicketResponse": {"description": "One ticket.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/TicketResponse"}}}}
+    },
+    "schemas": {
+      "TicketStatus": {"type": "string", "enum": ["new", "open", "pending", "hold", "solved", "closed"]},
+      "TicketObject": {
+        "type": "object", "required": ["requester_id"],
+        "properties": {
+          "id": {"type": "integer"},
+          "subject": {"type": "string"},
+          "description": {"type": "string"},
+          "status": {"$ref": "#/components/schemas/TicketStatus"},
+          "requester_id": {"type": "integer"},
+          "assignee_id": {"type": "integer", "nullable": true},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "custom_fields": {"type": "object", "additionalProperties": {"type": "string"}},
+          "created_at": {"type": "string", "format": "date-time"}
+        }
+      },
+      "TicketCreateRequest": {"type": "object", "required": ["ticket"], "properties": {"ticket": {"$ref": "#/components/schemas/TicketObject"}}},
+      "TicketUpdateRequest": {"type": "object", "properties": {"ticket": {"$ref": "#/components/schemas/TicketObject"}}},
+      "TicketResponse": {"type": "object", "properties": {"ticket": {"$ref": "#/components/schemas/TicketObject"}}},
+      "TicketsResponse": {"type": "object", "properties": {"tickets": {"type": "array", "items": {"$ref": "#/components/schemas/TicketObject"}}, "next_page": {"type": "string", "nullable": true}}},
+      "User": {"type": "object", "description": "A user of the ticketing service.", "properties": {"id": {"type": "integer"}, "name": {"type": "string"}, "email": {"type": "string"}}}
+    },
+    "securitySchemes": {
+      "basicAuth": {"type": "http", "scheme": "basic"},
+      "bearerAuth": {"type": "http", "scheme": "bearer", "description": "An API token as a bearer token."}
+    }
+  }
+}

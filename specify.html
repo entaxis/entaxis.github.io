@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specify · Entaxis</title>
+<meta name="description" content="One specification of a system, checked, simulated and model-checked, then realized into programs, charts, images and pages that pass its own scenarios.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+<script src="anim.js" defer></script>
+<script src="live.js" defer></script>
+<script src="fly.js" defer></script>
+</head>
+<body>
+<a class="sr-only" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html" aria-label="Entaxis home"><svg class="logo" viewBox="0 0 222 64" width="111" height="32" role="img" aria-label="Entaxis"><path d="M23 12 H14 V52 H23" class="s-ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 12 H50 V52 H41" class="s-ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="7.5" class="f-accent"/><path class="txt" d="M86.34375 46.44921875Q83.04296875 46.44921875 80.669921875 45.0625Q78.296875 43.67578125 77.017578125 41.15625Q75.73828125 38.63671875 75.73828125 35.21875Q75.73828125 31.859375 76.998046875 29.310546875Q78.2578125 26.76171875 80.572265625 25.326171875Q82.88671875 23.890625 86.01171875 23.890625Q88.66796875 23.890625 90.943359375 25.052734375Q93.21875 26.21484375 94.60546875 28.646484375Q95.9921875 31.078125 95.9921875 34.90625V36.5078125H80.796875Q80.89453125 39.41796875 82.427734375 40.94140625Q83.9609375 42.46484375 86.40234375 42.46484375Q88.08203125 42.46484375 89.283203125 41.7421875Q90.484375 41.01953125 90.9921875 39.6328125L95.66015625 40.58984375Q94.87890625 43.2265625 92.427734375 44.837890625Q89.9765625 46.44921875 86.34375 46.44921875ZM80.81640625 33.05078125H91.05078125Q90.81640625 30.70703125 89.556640625 29.291015625Q88.296875 27.875 86.03125 27.875Q83.70703125 27.875 82.349609375 29.369140625Q80.9921875 30.86328125 80.81640625 33.05078125Z M105.02578125 33.20703125V46.0H99.94765625V24.1640625H104.75234375L104.8109375 28.51953125Q106.7640625 23.890625 111.56875 23.890625Q114.94765625 23.890625 116.988671875 26.0390625Q119.0296875 28.1875 119.0296875 32.11328125V46.0H113.9515625V32.89453125Q113.9515625 30.70703125 112.81875 29.45703125Q111.6859375 28.20703125 109.69375 28.20703125Q107.6625 28.20703125 106.344140625 29.515625Q105.02578125 30.82421875 105.02578125 33.20703125Z M134.11796875 24.1640625V28.1484375H129.89921875V39.84765625Q129.89921875 41.0390625 130.397265625 41.595703125Q130.8953125 42.15234375 132.0671875 42.15234375Q132.41875 42.15234375 132.98515625 42.064453125Q133.5515625 41.9765625 133.92265625 41.8984375L134.7234375 45.82421875Q133.88359375 46.078125 133.0046875 46.185546875Q132.12578125 46.29296875 131.325 46.29296875Q128.18046875 46.29296875 126.50078124999999 44.73046875Q124.82109374999999 43.16796875 124.82109374999999 40.27734375V28.1484375H121.71562499999999V24.1640625H124.82109374999999V18.96875H129.89921875V24.1640625Z M143.83515624999998 46.44921875Q141.76484374999998 46.44921875 140.10468749999998 45.697265625Q138.44453124999998 44.9453125 137.48749999999998 43.48046875Q136.53046874999998 42.015625 136.53046874999998 39.8671875Q136.53046874999998 37.40625 137.73164062499998 36.048828125Q138.93281249999998 34.69140625 140.83710937499998 34.076171875Q142.74140624999998 33.4609375 144.85078124999998 33.24609375Q147.70234374999998 32.93359375 148.97187499999998 32.669921875Q150.24140624999998 32.40625 150.24140624999998 31.2734375V31.17578125Q150.24140624999998 29.57421875 149.26484374999998 28.685546875Q148.28828124999998 27.796875 146.43281249999998 27.796875Q144.51874999999998 27.796875 143.38593749999998 28.63671875Q142.25312499999998 29.4765625 141.86249999999998 30.55078125L137.15546874999998 29.59375Q138.11249999999998 26.703125 140.62226562499998 25.296875Q143.13203124999998 23.890625 146.41328124999998 23.890625Q147.95624999999998 23.890625 149.52851562499998 24.251953125Q151.10078124999998 24.61328125 152.40937499999998 25.462890625Q153.71796874999998 26.3125 154.51874999999998 27.767578125Q155.31953124999998 29.22265625 155.31953124999998 31.41015625V46.0H150.45624999999998V42.9921875H150.26093749999998Q149.53828124999998 44.3984375 147.95624999999998 45.423828125Q146.37421874999998 46.44921875 143.83515624999998 46.44921875ZM145.14374999999998 42.6796875Q147.48749999999998 42.6796875 148.88398437499998 41.33203125Q150.28046874999998 39.984375 150.28046874999998 38.16796875V35.58984375Q149.92890624999998 35.86328125 149.03046874999998 36.068359375Q148.13203124999998 36.2734375 147.12617187499998 36.419921875Q146.12031249999998 36.56640625 145.45624999999998 36.6640625Q143.73749999999998 36.8984375 142.59492187499998 37.6015625Q141.45234374999998 38.3046875 141.45234374999998 39.80859375Q141.45234374999998 41.21484375 142.48749999999998 41.947265625Q143.52265624999998 42.6796875 145.14374999999998 42.6796875Z M158.59140624999998 46.0 165.81796874999998 34.7890625 159.02109374999998 24.1640625H164.60703124999998L166.83359374999998 27.875Q167.47812499999998 28.98828125 168.01523437499998 30.052734375Q168.55234374999998 31.1171875 169.06015624999998 32.1328125Q169.56796874999998 31.1171875 170.09531249999998 30.04296875Q170.62265624999998 28.96875 171.28671874999998 27.875L173.59140624999998 24.1640625H179.06015624999998L172.14609374999998 34.90625L179.39218749999998 46.0H173.84531249999998L171.14999999999998 41.625Q170.50546874999998 40.55078125 169.96835937499998 39.505859375Q169.43124999999998 38.4609375 168.92343749999998 37.46484375Q168.43515624999998 38.4609375 167.92734374999998 39.505859375Q167.41953124999998 40.55078125 166.77499999999998 41.625L164.07968749999998 46.0Z M182.66406249999997 46.0V24.1640625H187.74218749999997V46.0ZM185.20312499999997 21.078125Q183.99218749999997 21.078125 183.12304687499997 20.267578125Q182.25390624999997 19.45703125 182.25390624999997 18.28515625Q182.25390624999997 17.1328125 183.12304687499997 16.322265625Q183.99218749999997 15.51171875 185.20312499999997 15.51171875Q186.43359374999997 15.51171875 187.30273437499997 16.322265625Q188.17187499999997 17.1328125 188.17187499999997 18.28515625Q188.17187499999997 19.45703125 187.30273437499997 20.267578125Q186.43359374999997 21.078125 185.20312499999997 21.078125Z M200.99453124999997 46.44921875Q197.22499999999997 46.44921875 194.77382812499997 44.837890625Q192.32265624999997 43.2265625 191.75624999999997 40.2578125L196.50234374999997 39.359375Q197.36171874999997 42.5625 201.09218749999997 42.5625Q202.96718749999997 42.5625 204.07070312499997 41.810546875Q205.17421874999997 41.05859375 205.17421874999997 39.9453125Q205.17421874999997 38.08984375 202.22499999999997 37.4453125L198.49453124999997 36.64453125Q192.36171874999997 35.31640625 192.36171874999997 30.53125Q192.36171874999997 28.5 193.47499999999997 27.015625Q194.58828124999997 25.53125 196.57070312499997 24.7109375Q198.55312499999997 23.890625 201.17031249999997 23.890625Q204.88124999999997 23.890625 207.03945312499997 25.43359375Q209.19765624999997 26.9765625 209.86171874999997 29.515625L205.33046874999997 30.4140625Q204.93984374999997 29.28125 203.96328124999997 28.48046875Q202.98671874999997 27.6796875 201.22890624999997 27.6796875Q199.62734374999997 27.6796875 198.53359374999997 28.392578125Q197.43984374999997 29.10546875 197.43984374999997 30.21875Q197.43984374999997 31.17578125 198.15273437499997 31.791015625Q198.86562499999997 32.40625 200.54531249999997 32.77734375L204.25624999999997 33.55859375Q210.36953124999997 34.8671875 210.36953124999997 39.45703125Q210.36953124999997 41.52734375 209.17812499999997 43.099609375Q207.98671874999997 44.671875 205.86757812499997 45.560546875Q203.74843749999997 46.44921875 200.99453124999997 46.44921875Z"/></svg></a>
+<nav class="main" aria-label="Site"><a class="opt" href="index.html#idea">Idea</a><a href="features.html">Features</a><a href="matrix.html">Matrix</a><a href="live.html">Live</a><a class="opt" href="index.html#ai">AI</a><a class="opt" href="index.html#gaps">Gaps</a></nav>
+</header>
+<main id="content">
+<header class="phead"><p class="crumb"><a href="index.html">Overview</a> / <a href="features.html">Features</a> / Specify</p>
+<ol class="steps" aria-label="The phases of the loop"><li><a href="specify.html" aria-current="page">Specify</a></li><li><a href="compose.html">Compose</a></li><li><a href="simulate.html">Simulate</a></li><li><a href="validate.html">Validate</a></li><li><a href="execute.html">Execute</a></li><li><a href="observe.html">Observe</a></li><li><a href="evolve.html">Evolve</a></li></ol>
+<h1 class="ptitle"><span class="br l"></span><span class="t">Specify</span><span class="br r"></span></h1>
+<p class="out">The system written as data: its parts, boundaries, contracts and invariants.</p><p class="imp">Every later phase checks against this one definition.</p>
+<ul class="chips"><li><a class="chip" href="#grounding">Grounded from math up</a></li><li><a class="chip on" href="#polyglot">Any language, through one model</a></li><li><a class="chip" href="#fly_through">A world of systems, to fly through</a></li><li><a class="chip" href="#one_format">One format for every system</a></li><li><a class="chip" href="#layers">Layered packages</a></li><li><a class="chip" href="#pillars">Grounded in the sciences</a></li><li><a class="chip" href="#archetypes">Archetypes</a></li><li><a class="chip on" href="#contracts">Contracts on ports</a></li><li><a class="chip" href="#declared_functions">Declared functions</a></li><li><a class="chip" href="#provenance">Provenance on every value</a></li><li><a class="chip on" href="#looks_as_data">Looks as data</a></li><li><a class="chip" href="#drawn_by_kind">Drawn by kind</a></li></ul></header>
+<section class="feature" id="grounding"><div class="fh"><h2>Grounded from math up</h2><span class="b how">Run while this page was generated</span></div>
+<p class="does">Every type, domain, contract and system has a rung, from what holds by proof up to how a provider is reached; a concept may rest only on its own rung or a lower one, through extends, offers, uses and its domain.</p><p class="lead">Read from the world while this page was generated: every concept on the ladder of abstraction, from math to connector, and the lines that ground a higher concept in a lower one.</p>
+<div class="show" id="the_ladder_of_abstraction"><div class="ground" data-ground style="--rh:78px"><div class="gl" aria-hidden="true"><svg viewBox="0 0 160 780" preserveAspectRatio="none" width="160" height="780"><path class="gp" pathLength="1" style="--d:1.2s;stroke-width:1.1" d="M156 429 C94 429 94 585 156 585"><title>cloud rests on engineering: 1 dependencies</title></path><path class="gp" pathLength="1" style="--d:1.2s;stroke-width:1.5" d="M156 429 C110 429 110 507 156 507"><title>cloud rests on host: 5 dependencies</title></path><path class="gp" pathLength="1" style="--d:1.2s;stroke-width:3.2" d="M156 429 C78 429 78 663 156 663"><title>cloud rests on science: 53 dependencies</title></path><path class="gp" pathLength="1" style="--d:2.7s;stroke-width:2.5" d="M156 39 C14 39 14 585 156 585"><title>connector rests on engineering: 26 dependencies</title></path><path class="gp" pathLength="1" style="--d:2.7s;stroke-width:1.1" d="M156 39 C30 39 30 507 156 507"><title>connector rests on host: 1 dependencies</title></path><path class="gp" pathLength="1" style="--d:0.6s;stroke-width:4.3" d="M156 585 C94 585 94 741 156 741"><title>engineering rests on math: 109 dependencies</title></path><path class="gp" pathLength="1" style="--d:0.6s;stroke-width:9" d="M156 585 C110 585 110 663 156 663"><title>engineering rests on science: 1087 dependencies</title></path><path class="gp" pathLength="1" style="--d:1.5s;stroke-width:2.3" d="M156 351 C78 351 78 585 156 585"><title>enterprise rests on engineering: 21 dependencies</title></path><path class="gp" pathLength="1" style="--d:1.5s;stroke-width:2.3" d="M156 351 C46 351 46 741 156 741"><title>enterprise rests on math: 20 dependencies</title></path><path class="gp" pathLength="1" style="--d:1.5s;stroke-width:4.1" d="M156 351 C62 351 62 663 156 663"><title>enterprise rests on science: 98 dependencies</title></path><path class="gp" pathLength="1" style="--d:0.9s;stroke-width:1.9" d="M156 507 C110 507 110 585 156 585"><title>host rests on engineering: 10 dependencies</title></path><path class="gp" pathLength="1" style="--d:0.9s;stroke-width:3.3" d="M156 507 C94 507 94 663 156 663"><title>host rests on science: 58 dependencies</title></path><path class="gp" pathLength="1" style="--d:2.1s;stroke-width:1.7" d="M156 195 C46 195 46 585 156 585"><title>pattern rests on engineering: 7 dependencies</title></path><path class="gp" pathLength="1" style="--d:2.1s;stroke-width:1.4" d="M156 195 C30 195 30 663 156 663"><title>pattern rests on science: 3 dependencies</title></path><path class="gp" pathLength="1" style="--d:0.3s;stroke-width:3.1" d="M156 663 C110 663 110 741 156 741"><title>science rests on math: 46 dependencies</title></path><path class="gp" pathLength="1" style="--d:1.8s;stroke-width:1.4" d="M156 273 C94 273 94 429 156 429"><title>service rests on cloud: 3 dependencies</title></path><path class="gp" pathLength="1" style="--d:1.8s;stroke-width:3.1" d="M156 273 C62 273 62 585 156 585"><title>service rests on engineering: 46 dependencies</title></path><path class="gp" pathLength="1" style="--d:1.8s;stroke-width:2.8" d="M156 273 C110 273 110 351 156 351"><title>service rests on enterprise: 37 dependencies</title></path><path class="gp" pathLength="1" style="--d:1.8s;stroke-width:1.7" d="M156 273 C78 273 78 507 156 507"><title>service rests on host: 8 dependencies</title></path><path class="gp" pathLength="1" style="--d:1.8s;stroke-width:2.2" d="M156 273 C30 273 30 741 156 741"><title>service rests on math: 17 dependencies</title></path><path class="gp" pathLength="1" style="--d:1.8s;stroke-width:5.7" d="M156 273 C46 273 46 663 156 663"><title>service rests on science: 219 dependencies</title></path><path class="gp" pathLength="1" style="--d:2.4s;stroke-width:1.3" d="M156 117 C62 117 62 429 156 429"><title>vendor rests on cloud: 2 dependencies</title></path><path class="gp" pathLength="1" style="--d:2.4s;stroke-width:2.1" d="M156 117 C30 117 30 585 156 585"><title>vendor rests on engineering: 15 dependencies</title></path><path class="gp" pathLength="1" style="--d:2.4s;stroke-width:2.4" d="M156 117 C14 117 14 663 156 663"><title>vendor rests on science: 22 dependencies</title></path><path class="gp" pathLength="1" style="--d:2.4s;stroke-width:5.1" d="M156 117 C94 117 94 273 156 273"><title>vendor rests on service: 164 dependencies</title></path><circle class="gd" style="--d:0s" cx="156" cy="741" r="3.5"/><circle class="gd" style="--d:0.3s" cx="156" cy="663" r="3.5"/><circle class="gd" style="--d:0.6s" cx="156" cy="585" r="3.5"/><circle class="gd" style="--d:0.9s" cx="156" cy="507" r="3.5"/><circle class="gd" style="--d:1.2s" cx="156" cy="429" r="3.5"/><circle class="gd" style="--d:1.5s" cx="156" cy="351" r="3.5"/><circle class="gd" style="--d:1.8s" cx="156" cy="273" r="3.5"/><circle class="gd" style="--d:2.1s" cx="156" cy="195" r="3.5"/><circle class="gd" style="--d:2.4s" cx="156" cy="117" r="3.5"/><circle class="gd" style="--d:2.7s" cx="156" cy="39" r="3.5"/></svg></div><ol class="rungs" reversed><li class="rung" style="--d:2.7s"><div class="rn"><b>connector</b><span class="c">29</span><i class="bar"><i style="width:1.4%"></i></i></div><div class="ex"><span class="sum">How a provider is reached: its operations as one binds them (an adapter per provider API).</span> <em>Counted here; their names stay in the world.</em></div></li><li class="rung" style="--d:2.4s"><div class="rn"><b>vendor</b><span class="c">402</span><i class="bar"><i style="width:19.8%"></i></i></div><div class="ex"><span class="sum">A concrete format, product or provider someone else publishes (layer vendor).</span> <em>Counted here; their names stay in the world.</em></div></li><li class="rung" style="--d:2.1s"><div class="rn"><b>pattern</b><span class="c">4</span><i class="bar"><i style="width:1%"></i></i></div><div class="ex"><span class="sum">A reusable shape over services: saga, cache-aside, CQRS, claim check. The design patterns of code (layers, circuit breaker, lease) are engineering: protocols and networks below service build on them.</span> <span class="chips"><span class="gx" title="patterns/CacheAside extends computer-science/Store"><b>CacheAside</b><span class="k">rests on</span><b>Store</b><span class="lv">science</span></span><span class="gx" title="patterns/CqrsAccount extends computer-science/Process"><b>CqrsAccount</b><span class="k">rests on</span><b>Process</b><span class="lv">science</span></span><details class="gm"><summary>4 more</summary><span class="gmb"><span class="gx" title="patterns/Saga extends computer-science/StateMachine"><b>Saga</b><span class="k">rests on</span><b>StateMachine</b><span class="lv">science</span></span><span class="gx" title="patterns/CacheAside within patterns/architectural"><b>CacheAside</b><span class="k">rests on</span><b>architectural</b><span class="lv">engineering</span></span><span class="gx" title="patterns/CqrsAccount within patterns/architectural"><b>CqrsAccount</b><span class="k">rests on</span><b>architectural</b><span class="lv">engineering</span></span><span class="gx" title="patterns/Saga within patterns/architectural"><b>Saga</b><span class="k">rests on</span><b>architectural</b><span class="lv">engineering</span></span></span></details></span></div></li><li class="rung" style="--d:1.8s"><div class="rn"><b>service</b><span class="c">2 033</span><i class="bar"><i style="width:100%"></i></i></div><div class="ex"><span class="sum">A service someone runs and uses: a PBX, the console, a knowledge base, a crawler.</span> <span class="chips"><span class="gx" title="call-control/CommandExchange extends computer-science/Protocol"><b>CommandExchange</b><span class="k">rests on</span><b>Protocol</b><span class="lv">science</span></span><span class="gx" title="console/ConsoleServer extends computer-science/Service"><b>ConsoleServer</b><span class="k">rests on</span><b>Service</b><span class="lv">science</span></span><details class="gm"><summary>4 more</summary><span class="gmb"><span class="gx" title="design/Decompose extends computer-science/Function"><b>Decompose</b><span class="k">rests on</span><b>Function</b><span class="lv">science</span></span><span class="gx" title="knowledge/ClaimStore extends computer-science/Store"><b>ClaimStore</b><span class="k">rests on</span><b>Store</b><span class="lv">science</span></span><span class="gx" title="management-interface/ActionExchange extends computer-science/Protocol"><b>ActionExchange</b><span class="k">rests on</span><b>Protocol</b><span class="lv">science</span></span><span class="gx" title="media-export/EchoCall extends computer-science/Process"><b>EchoCall</b><span class="k">rests on</span><b>Process</b><span class="lv">science</span></span></span></details></span></div></li><li class="rung" style="--d:1.5s"><div class="rn"><b>enterprise</b><span class="c">232</span><i class="bar"><i style="width:11.4%"></i></i></div><div class="ex"><span class="sum">What a multi-tenant business needs: tenants, access, billing, audit, retention, compliance.</span> <span class="chips"><span class="gx" title="access/Front extends computer-science/StateMachine"><b>Front</b><span class="k">rests on</span><b>StateMachine</b><span class="lv">science</span></span><span class="gx" title="api-keys/KeyRing extends computer-science/StateMachine"><b>KeyRing</b><span class="k">rests on</span><b>StateMachine</b><span class="lv">science</span></span><details class="gm"><summary>4 more</summary><span class="gmb"><span class="gx" title="audit/AuditLog extends computer-science/StateMachine"><b>AuditLog</b><span class="k">rests on</span><b>StateMachine</b><span class="lv">science</span></span><span class="gx" title="billing/BillingStack extends computer-science/StateMachine"><b>BillingStack</b><span class="k">rests on</span><b>StateMachine</b><span class="lv">science</span></span><span class="gx" title="compliance/ControlRegister extends computer-science/StateMachine"><b>ControlRegister</b><span class="k">rests on</span><b>StateMachine</b><span class="lv">science</span></span><span class="gx" title="consent/ConsentLedger extends computer-science/StateMachine"><b>ConsentLedger</b><span class="k">rests on</span><b>StateMachine</b><span class="lv">science</span></span></span></details></span></div></li><li class="rung" style="--d:1.2s"><div class="rn"><b>cloud</b><span class="c">97</span><i class="bar"><i style="width:4.8%"></i></i></div><div class="ex"><span class="sum">Resources of a platform: clusters, workloads, images, charts, placements over units.</span> <span class="chips"><span class="gx" title="alerting/AlertBook extends computer-science/StateMachine"><b>AlertBook</b><span class="k">rests on</span><b>StateMachine</b><span class="lv">science</span></span><span class="gx" title="cloud/Deployment extends computer-science/Service"><b>Deployment</b><span class="k">rests on</span><b>Service</b><span class="lv">science</span></span><details class="gm"><summary>4 more</summary><span class="gmb"><span class="gx" title="observability-stack/AlertRouter extends computer-science/Process"><b>AlertRouter</b><span class="k">rests on</span><b>Process</b><span class="lv">science</span></span><span class="gx" title="observability/Collector extends computer-science/Process"><b>Collector</b><span class="k">rests on</span><b>Process</b><span class="lv">science</span></span><span class="gx" title="probing/HttpProbe extends computer-science/StateMachine"><b>HttpProbe</b><span class="k">rests on</span><b>StateMachine</b><span class="lv">science</span></span><span class="gx" title="registry/Registry extends computer-science/Store"><b>Registry</b><span class="k">rests on</span><b>Store</b><span class="lv">science</span></span></span></details></span></div></li><li class="rung" style="--d:0.9s"><div class="rn"><b>host</b><span class="c">154</span><i class="bar"><i style="width:7.6%"></i></i></div><div class="ex"><span class="sum">One machine: files, processes, programs, the system boundary, a language toolchain.</span> <span class="chips"><span class="gx" title="artifact/Executable extends computer-science/Program"><b>Executable</b><span class="k">rests on</span><b>Program</b><span class="lv">science</span></span><span class="gx" title="boundary-layers/SystemLayer extends computer-science/StateMachine"><b>SystemLayer</b><span class="k">rests on</span><b>StateMachine</b><span class="lv">science</span></span><details class="gm"><summary>4 more</summary><span class="gmb"><span class="gx" title="boundary/Program extends computer-science/StateMachine"><b>Program</b><span class="k">rests on</span><b>StateMachine</b><span class="lv">science</span></span><span class="gx" title="code/Assembly extends computer-science/Source"><b>Assembly</b><span class="k">rests on</span><b>Source</b><span class="lv">science</span></span><span class="gx" title="os/Directory extends computer-science/Store"><b>Directory</b><span class="k">rests on</span><b>Store</b><span class="lv">science</span></span><span class="gx" title="process-cir/Writer extends computer-science/Source"><b>Writer</b><span class="k">rests on</span><b>Source</b><span class="lv">science</span></span></span></details></span></div></li><li class="rung" style="--d:0.6s"><div class="rn"><b>engineering</b><span class="c">1 985</span><i class="bar"><i style="width:97.6%"></i></i></div><div class="ex"><span class="sum">Concepts an engineer builds with, on no particular machine: a key-value store contract, a protocol, a circuit, a database engine.</span> <span class="chips"><span class="gx" title="agentic/Benchmark extends systems-theory/FeedbackLoop"><b>Benchmark</b><span class="k">rests on</span><b>FeedbackLoop</b><span class="lv">science</span></span><span class="gx" title="algorithms/Algorithm extends computer-science/StateMachine"><b>Algorithm</b><span class="k">rests on</span><b>StateMachine</b><span class="lv">science</span></span><details class="gm"><summary>4 more</summary><span class="gmb"><span class="gx" title="api/describes-requests extends computer-science/request-response"><b>describes-requests</b><span class="k">rests on</span><b>request-response</b><span class="lv">science</span></span><span class="gx" title="architecture/Cache extends systems-theory/Buffer"><b>Cache</b><span class="k">rests on</span><b>Buffer</b><span class="lv">science</span></span><span class="gx" title="audio/Envelope extends systems-theory/Actuator"><b>Envelope</b><span class="k">rests on</span><b>Actuator</b><span class="lv">science</span></span><span class="gx" title="automation/AgvFleet extends systems-theory/Queue"><b>AgvFleet</b><span class="k">rests on</span><b>Queue</b><span class="lv">science</span></span></span></details></span></div></li><li class="rung" style="--d:0.3s"><div class="rn"><b>science</b><span class="c">746</span><i class="bar"><i style="width:36.7%"></i></i></div><div class="ex"><span class="sum">Discovered or modelled first principles: the other pillars (physics, computer science, systems theory, economics, ...).</span> <span class="chips"><span class="gx" title="chemistry/Reactor extends math/DynamicalSystem"><b>Reactor</b><span class="k">rests on</span><b>DynamicalSystem</b><span class="lv">math</span></span><span class="gx" title="computer-science/GraphRepresentation extends math/Graph"><b>GraphRepresentation</b><span class="k">rests on</span><b>Graph</b><span class="lv">math</span></span><details class="gm"><summary>4 more</summary><span class="gmb"><span class="gx" title="ecology/Meadow extends math/DynamicalSystem"><b>Meadow</b><span class="k">rests on</span><b>DynamicalSystem</b><span class="lv">math</span></span><span class="gx" title="geometry/GreatCircle extends math/MetricSpace"><b>GreatCircle</b><span class="k">rests on</span><b>MetricSpace</b><span class="lv">math</span></span><span class="gx" title="information/collision-resistant extends logic/kept-against-adversary"><b>collision-resistant</b><span class="k">rests on</span><b>kept-against-adversary</b><span class="lv">math</span></span><span class="gx" title="learning/transducing extends math/monotone-alignment"><b>transducing</b><span class="k">rests on</span><b>monotone-alignment</b><span class="lv">math</span></span></span></details></span></div></li><li class="rung" style="--d:0s"><div class="rn"><b>math</b><span class="c">84</span><i class="bar"><i style="width:4.1%"></i></i></div><div class="ex"><span class="sum">Holds by construction and proof: sets, maps, graphs, logic (the formal pillars but geometry, whose systems extend physics).</span> <span class="chips"><span class="gx"><b>math</b></span><span class="gx"><b>logic</b></span><span class="gx"><b>concepts</b></span></span></div></li></ol></div><ul class="tiles"><li class="tile"><span class="v" data-to="5862">5 862</span><span class="l">concepts on the ladder</span><span class="d"><b>98.4 %</b> placed on a rung</span></li><li class="tile"><span class="v" data-to="2078">2 078</span><span class="l">grounding lines between rungs</span><span class="d">dependencies that rest on a lower rung</span></li><li class="tile"><span class="v" data-to="421">421</span><span class="l">concepts citing an RFC</span><span class="d"><b>433</b> cite an RFC or an open standard</span></li><li class="tile"><span class="v" data-to="96">96</span><span class="l">concepts not yet placed</span><span class="d">held by a ratchet: the count may not rise</span></li></ul><p class="note">21 pillars hold the ground floor of this world: abstraction, astronomy, biology, computer-science, concepts, concepts-generated, design-science, economics, fidelity, foundation, geometry, information, learning, linguistics, logic, math, music-theory, philosophy, physics, social-science, systems-theory.</p></div></section>
+<section class="feature" id="polyglot"><div class="fh"><h2>Any language, through one model</h2><span class="b how">Run while this page was generated</span><span class="b live">● Runs in your browser</span></div>
+<p class="does">A language is a system with a reader, a writer or both; a document read into the world model is written in any language that has a writer, so a pair is proven by running its chain of commands.</p><p class="lead">Run on one language build while this page was generated: every reader and writer the section names, each step a command with its exit code; and here, in your browser, one reader and four writers on the interpreter compiled to WebAssembly.</p>
+<div class="show" id="languages_in_and_out"><ul class="tiles"><li class="tile"><span class="v" data-to="9">9</span><span class="l">languages read into the world model</span><span class="d">each by a step that ran on this build</span></li><li class="tile"><span class="v" data-to="14">14</span><span class="l">languages written from it</span><span class="d">each by a step that ran on this build</span></li><li class="tile"><span class="v" data-to="16">16</span><span class="l">chains from one language to another</span><span class="d"><b>2</b> refused, with the reason</span></li><li class="tile"><span class="v" data-to="31">31</span><span class="l">steps run on build 1acfc0d</span><span class="d"><b>2</b> refused or failed</span></li></ul><div class="poly" data-poly><svg class="hub" viewBox="0 0 780 560" role="img" aria-label="Languages read into the world model and written from it"><path class="pe proven" pathLength="1" style="--d:0s" d="M214 22 C300 22 300 280 330 280"/><path class="pe proven" pathLength="1" style="--d:0.08s" d="M214 52 C300 52 300 280 330 280"/><path class="pe proven" pathLength="1" style="--d:0.16s" d="M214 82 C300 82 300 280 330 280"/><path class="pe proven" pathLength="1" style="--d:0.24s" d="M214 112 C300 112 300 280 330 280"/><path class="pe proven" pathLength="1" style="--d:0.32s" d="M214 142 C300 142 300 280 330 280"/><path class="pe proven" pathLength="1" style="--d:0.4s" d="M214 172 C300 172 300 280 330 280"/><path class="pe proven" pathLength="1" style="--d:0.48s" d="M214 202 C300 202 300 280 330 280"/><path class="pe proven" pathLength="1" style="--d:0.56s" d="M214 232 C300 232 300 280 330 280"/><path class="pe declared" pathLength="1" style="--d:0.64s" d="M214 262 C300 262 300 280 330 280"/><path class="pe declared" pathLength="1" style="--d:0.72s" d="M214 292 C300 292 300 280 330 280"/><path class="pe declared" pathLength="1" style="--d:0.8s" d="M214 322 C300 322 300 280 330 280"/><path class="pe declared" pathLength="1" style="--d:0.88s" d="M214 352 C300 352 300 280 330 280"/><path class="pe proven" pathLength="1" style="--d:0.8s" d="M450 280 C480 280 480 22 566 22"/><path class="pe proven" pathLength="1" style="--d:0.88s" d="M450 280 C480 280 480 52 566 52"/><path class="pe proven" pathLength="1" style="--d:0.96s" d="M450 280 C480 280 480 82 566 82"/><path class="pe proven" pathLength="1" style="--d:1.04s" d="M450 280 C480 280 480 112 566 112"/><path class="pe proven" pathLength="1" style="--d:1.12s" d="M450 280 C480 280 480 142 566 142"/><path class="pe proven" pathLength="1" style="--d:1.2s" d="M450 280 C480 280 480 172 566 172"/><path class="pe proven" pathLength="1" style="--d:1.28s" d="M450 280 C480 280 480 202 566 202"/><path class="pe declared" pathLength="1" style="--d:1.36s" d="M450 280 C480 280 480 232 566 232"/><path class="pe declared" pathLength="1" style="--d:1.44s" d="M450 280 C480 280 480 262 566 262"/><path class="pe declared" pathLength="1" style="--d:1.52s" d="M450 280 C480 280 480 292 566 292"/><path class="pe proven" pathLength="1" style="--d:1.6s" d="M450 280 C480 280 480 322 566 322"/><path class="pe proven" pathLength="1" style="--d:1.68s" d="M450 280 C480 280 480 352 566 352"/><path class="pe proven" pathLength="1" style="--d:1.76s" d="M450 280 C480 280 480 382 566 382"/><path class="pe proven" pathLength="1" style="--d:1.84s" d="M450 280 C480 280 480 412 566 412"/><path class="pe refused" pathLength="1" style="--d:1.92s" d="M450 280 C480 280 480 442 566 442"/><path class="pe proven" pathLength="1" style="--d:2s" d="M450 280 C480 280 480 472 566 472"/><path class="pe proven" pathLength="1" style="--d:2.08s" d="M450 280 C480 280 480 502 566 502"/><path class="pe declared" pathLength="1" style="--d:2.16s" d="M450 280 C480 280 480 532 566 532"/><g class="core"><circle cx="390" cy="280" r="62"/><text x="390" y="274" text-anchor="middle" class="ct">world model</text><text x="390" y="292" text-anchor="middle" class="cs">read once</text><text x="390" y="306" text-anchor="middle" class="cs">written many times</text></g><g class="pl proven" style="--d:0s"><title>OpenAPI 3.0 and 3.1 read by vendors/openapi/openapi.yaml: entaxis-systems run --system openapi-intake/Intake --scenario recorded --execute</title><rect x="6" y="10" width="208" height="24" rx="12"/><text x="18" y="26">OpenAPI 3.0 and 3.1</text><text class="mk" x="202" y="26" text-anchor="end">✓</text></g><g class="pl proven" style="--d:0.08s"><title>Swagger 1.x read by vendors/openapi/swagger1.yaml: entaxis-systems test --system ari-intake/Intake</title><rect x="6" y="40" width="208" height="24" rx="12"/><text x="18" y="56">Swagger 1.x</text><text class="mk" x="202" y="56" text-anchor="end">✓</text></g><g class="pl proven" style="--d:0.16s"><title>AsyncAPI 2.6 and 3.0 read by vendors/asyncapi/asyncapi.yaml: entaxis-systems test --system asyncapi/AsyncApi</title><rect x="6" y="70" width="208" height="24" rx="12"/><text x="18" y="86">AsyncAPI 2.6 and 3.0</text><text class="mk" x="202" y="86" text-anchor="end">✓</text></g><g class="pl proven" style="--d:0.24s"><title>JSON Schema read by vendors/json-schema/json-schema.yaml: entaxis-systems test --system json-schema/JsonSchema</title><rect x="6" y="100" width="208" height="24" rx="12"/><text x="18" y="116">JSON Schema</text><text class="mk" x="202" y="116" text-anchor="end">✓</text></g><g class="pl proven" style="--d:0.32s"><title>CloudEvents 1.0 read by vendors/cloudevents/cloudevents.yaml: entaxis-systems test --system cloudevents/CloudEvent</title><rect x="6" y="130" width="208" height="24" rx="12"/><text x="18" y="146">CloudEvents 1.0</text><text class="mk" x="202" y="146" text-anchor="end">✓</text></g><g class="pl proven" style="--d:0.4s"><title>ESS read by tools/import/ess.sh: entaxis-systems test --system spec-ess/RoundTrip</title><rect x="6" y="160" width="208" height="24" rx="12"/><text x="18" y="176">ESS</text><text class="mk" x="202" y="176" text-anchor="end">✓</text></g><g class="pl proven" style="--d:0.48s"><title>cir/1 read by tools/import/cir-to-system.sh: tools/import/cir-to-system.sh todo.cir.json</title><rect x="6" y="190" width="208" height="24" rx="12"/><text x="18" y="206">cir/1</text><text class="mk" x="202" y="206" text-anchor="end">✓</text></g><g class="pl proven" style="--d:0.56s"><title>Go read by codespec-read-go: codespec read --lang go todo/</title><rect x="6" y="220" width="208" height="24" rx="12"/><text x="18" y="236">Go</text><text class="mk" x="202" y="236" text-anchor="end">✓</text></g><g class="pl declared" style="--d:0.64s"><title>Rust read by codespec-read-rust (not run here)</title><rect x="6" y="250" width="208" height="24" rx="12"/><text x="18" y="266">Rust</text><text class="mk" x="202" y="266" text-anchor="end">○</text></g><g class="pl declared" style="--d:0.72s"><title>Elixir read by codespec-read-elixir (not run here)</title><rect x="6" y="280" width="208" height="24" rx="12"/><text x="18" y="296">Elixir</text><text class="mk" x="202" y="296" text-anchor="end">○</text></g><g class="pl declared" style="--d:0.8s"><title>Gleam read by codespec-read-gleam (not run here)</title><rect x="6" y="310" width="208" height="24" rx="12"/><text x="18" y="326">Gleam</text><text class="mk" x="202" y="326" text-anchor="end">○</text></g><g class="pl declared" style="--d:0.88s"><title>Odin read by codespec-read-odin (not run here)</title><rect x="6" y="340" width="208" height="24" rx="12"/><text x="18" y="356">Odin</text><text class="mk" x="202" y="356" text-anchor="end">○</text></g><g class="pl proven" style="--d:0.8s"><title>OpenAPI 3.0 and 3.1 written by std/api.yaml: entaxis-realize simulate --system api/OpenApiDocument -p model=@tickets.model.json --field doc</title><rect x="566" y="10" width="208" height="24" rx="12"/><text x="578" y="26">OpenAPI 3.0 and 3.1</text><text class="mk" x="762" y="26" text-anchor="end">✓</text></g><g class="pl proven" style="--d:0.88s"><title>AsyncAPI 2.6 and 3.0 written by std/api.yaml: entaxis-realize simulate --system api/AsyncApiDocument -p model=@streetlights.model.json --field doc</title><rect x="566" y="40" width="208" height="24" rx="12"/><text x="578" y="56">AsyncAPI 2.6 and 3.0</text><text class="mk" x="762" y="56" text-anchor="end">✓</text></g><g class="pl proven" style="--d:0.96s"><title>JSON Schema written by std/api.yaml: entaxis-realize simulate --system api/JsonSchemaDocument -p model=@tickets.model.json --field doc</title><rect x="566" y="70" width="208" height="24" rx="12"/><text x="578" y="86">JSON Schema</text><text class="mk" x="762" y="86" text-anchor="end">✓</text></g><g class="pl proven" style="--d:1.04s"><title>cir/1 written by src/lower.rs: entaxis-systems lower synthesis-proof/Store</title><rect x="566" y="100" width="208" height="24" rx="12"/><text x="578" y="116">cir/1</text><text class="mk" x="762" y="116" text-anchor="end">✓</text></g><g class="pl proven" style="--d:1.12s"><title>Go written by std/code.yaml: entaxis-realize boundary link --lang go; codespec write --lang go</title><rect x="566" y="130" width="208" height="24" rx="12"/><text x="578" y="146">Go</text><text class="mk" x="762" y="146" text-anchor="end">✓</text></g><g class="pl proven" style="--d:1.2s"><title>Rust written by std/rust.yaml: entaxis-realize boundary link --lang rust; codespec write --lang rust</title><rect x="566" y="160" width="208" height="24" rx="12"/><text x="578" y="176">Rust</text><text class="mk" x="762" y="176" text-anchor="end">✓</text></g><g class="pl proven" style="--d:1.28s"><title>C written by std/code.yaml: entaxis-realize boundary link --lang c; codespec write --lang c</title><rect x="566" y="190" width="208" height="24" rx="12"/><text x="578" y="206">C</text><text class="mk" x="762" y="206" text-anchor="end">✓</text></g><g class="pl declared" style="--d:1.36s"><title>Elixir written by codespec-write-elixir (not run here)</title><rect x="566" y="220" width="208" height="24" rx="12"/><text x="578" y="236">Elixir</text><text class="mk" x="762" y="236" text-anchor="end">○</text></g><g class="pl declared" style="--d:1.44s"><title>Gleam written by codespec-write-gleam (not run here)</title><rect x="566" y="250" width="208" height="24" rx="12"/><text x="578" y="266">Gleam</text><text class="mk" x="762" y="266" text-anchor="end">○</text></g><g class="pl declared" style="--d:1.52s"><title>Odin written by codespec-write-odin (not run here)</title><rect x="566" y="280" width="208" height="24" rx="12"/><text x="578" y="296">Odin</text><text class="mk" x="762" y="296" text-anchor="end">○</text></g><g class="pl proven" style="--d:1.6s"><title>x86-64 machine code written by tools/synthesize.sh: tools/synthesize.sh synthesis-proof/StoreOneProcess binary</title><rect x="566" y="310" width="208" height="24" rx="12"/><text x="578" y="326">x86-64 machine code</text><text class="mk" x="762" y="326" text-anchor="end">✓</text></g><g class="pl proven" style="--d:1.68s"><title>WebAssembly written by src/wasm.rs: entaxis-systems synthesize synthesis-proof/StoreInBrowser --target browser</title><rect x="566" y="340" width="208" height="24" rx="12"/><text x="578" y="356">WebAssembly</text><text class="mk" x="762" y="356" text-anchor="end">✓</text></g><g class="pl proven" style="--d:1.76s"><title>Helm chart written by domains/synthesis.yaml: entaxis-realize simulate --system synthesis/HelmTree --scenario write -p model=@placement.json --field files --as tree</title><rect x="566" y="370" width="208" height="24" rx="12"/><text x="578" y="386">Helm chart</text><text class="mk" x="762" y="386" text-anchor="end">✓</text></g><g class="pl proven" style="--d:1.84s"><title>Kubernetes manifests written by crates/realize/src/tmpl.rs: entaxis-realize template --values values.yaml --templates templates/ --meta Chart.yaml</title><rect x="566" y="400" width="208" height="24" rx="12"/><text x="578" y="416">Kubernetes manifests</text><text class="mk" x="762" y="416" text-anchor="end">✓</text></g><g class="pl refused" style="--d:1.92s"><title>Compose file written by domains/synthesis.yaml: entaxis-realize simulate --system synthesis/ComposeFile --scenario render -p model=@placement.json</title><rect x="566" y="430" width="208" height="24" rx="12"/><text x="578" y="446">Compose file</text><text class="mk" x="762" y="446" text-anchor="end">✕</text></g><g class="pl proven" style="--d:2s"><title>Markdown written by src/main.rs: entaxis-systems render tickets-api</title><rect x="566" y="460" width="208" height="24" rx="12"/><text x="578" y="476">Markdown</text><text class="mk" x="762" y="476" text-anchor="end">✓</text></g><g class="pl proven" style="--d:2.08s"><title>Mermaid written by src/main.rs: entaxis-systems graph --system synthesis-proof/StorePerPart</title><rect x="566" y="490" width="208" height="24" rx="12"/><text x="578" y="506">Mermaid</text><text class="mk" x="762" y="506" text-anchor="end">✓</text></g><g class="pl declared" style="--d:2.16s"><title>HTML written by std/web.yaml (not run here)</title><rect x="566" y="520" width="208" height="24" rx="12"/><text x="578" y="536">HTML</text><text class="mk" x="762" y="536" text-anchor="end">○</text></g></svg><div class="pmob"><div><h4>Read into the world model</h4><ul><li class="proven"><i>✓</i>OpenAPI 3.0 and 3.1</li><li class="proven"><i>✓</i>Swagger 1.x</li><li class="proven"><i>✓</i>AsyncAPI 2.6 and 3.0</li><li class="proven"><i>✓</i>JSON Schema</li><li class="proven"><i>✓</i>CloudEvents 1.0</li><li class="proven"><i>✓</i>ESS</li><li class="proven"><i>✓</i>cir/1</li><li class="proven"><i>✓</i>Go</li><li class="declared"><i>○</i>Rust</li><li class="declared"><i>○</i>Elixir</li><li class="declared"><i>○</i>Gleam</li><li class="declared"><i>○</i>Odin</li></ul></div><div><h4>Written from it</h4><ul><li class="proven"><i>✓</i>OpenAPI 3.0 and 3.1</li><li class="proven"><i>✓</i>AsyncAPI 2.6 and 3.0</li><li class="proven"><i>✓</i>JSON Schema</li><li class="proven"><i>✓</i>cir/1</li><li class="proven"><i>✓</i>Go</li><li class="proven"><i>✓</i>Rust</li><li class="proven"><i>✓</i>C</li><li class="declared"><i>○</i>Elixir</li><li class="declared"><i>○</i>Gleam</li><li class="declared"><i>○</i>Odin</li><li class="proven"><i>✓</i>x86-64 machine code</li><li class="proven"><i>✓</i>WebAssembly</li><li class="proven"><i>✓</i>Helm chart</li><li class="proven"><i>✓</i>Kubernetes manifests</li><li class="refused"><i>✕</i>Compose file</li><li class="proven"><i>✓</i>Markdown</li><li class="proven"><i>✓</i>Mermaid</li><li class="declared"><i>○</i>HTML</li></ul></div></div><p class="legend"><span class="lg proven">✓ ran here</span><span class="lg refused">✕ refused here</span><span class="lg declared">○ in the language, not run here</span><span class="lg open">– open: CI pipelines has no reader and no writer yet</span></p></div><h3 class="sub">One document, read once and written again</h3><div class="pside"><figure class="ptext"><figcaption><b>In</b> <span class="lang">OpenAPI 3.0 and 3.1</span><span class="sz">84 lines</span></figcaption><pre>{
+  &quot;openapi&quot;: &quot;3.0.3&quot;,
+  &quot;info&quot;: {&quot;title&quot;: &quot;Tickets API&quot;, &quot;version&quot;: &quot;1.0.0&quot;, &quot;description&quot;: &quot;A ticketing API subset: the intake fixture of openapi-intake.&quot;},
+  &quot;servers&quot;: [{&quot;url&quot;: &quot;https://{subdomain}.tickets.example.org&quot;, &quot;variables&quot;: {&quot;subdomain&quot;: {&quot;default&quot;: &quot;example&quot;}}}],
+  &quot;security&quot;: [{&quot;basicAuth&quot;: []}, {&quot;bearerAuth&quot;: []}],
+  &quot;tags&quot;: [
+    {&quot;name&quot;: &quot;Tickets&quot;, &quot;description&quot;: &quot;Create, read, update and delete tickets.&quot;},
+    {&quot;name&quot;: &quot;Users&quot;, &quot;description&quot;: &quot;The users tickets are requested by and assigned to.&quot;}
+  ],
+  &quot;paths&quot;: {
+    &quot;/api/v2/tickets&quot;: {
+      &quot;get&quot;: {
+        &quot;operationId&quot;: &quot;ListTickets&quot;, &quot;tags&quot;: [&quot;Tickets&quot;], &quot;summary&quot;: &quot;List Tickets&quot;,
+        &quot;parameters&quot;: [{&quot;name&quot;: &quot;page&quot;, &quot;in&quot;: &quot;query&quot;, &quot;schema&quot;: {&quot;type&quot;: &quot;integer&quot;}}],
+        &quot;responses&quot;: {&quot;200&quot;: {&quot;description&quot;: &quot;A page of tickets.&quot;, &quot;content&quot;: {&quot;application/json&quot;: {&quot;schema&quot;: {&quot;$ref&quot;: &quot;#/components/schemas/TicketsResponse&quot;}}}}}
+      },
+      &quot;post&quot;: {
+        &quot;operationId&quot;: &quot;CreateTicket&quot;, &quot;tags&quot;: [&quot;Tickets&quot;], &quot;summary&quot;: &quot;Create Ticket&quot;,
+        &quot;requestBody&quot;: {&quot;required&quot;: true, &quot;content&quot;: {&quot;application/json&quot;: {&quot;schema&quot;: {&quot;$ref&quot;: &quot;#/components/schemas/TicketCreateRequest&quot;}}}},
+        &quot;responses&quot;: {&quot;201&quot;: {&quot;$ref&quot;: &quot;#/components/responses/TicketResponse&quot;}}
+      }
+    },
+    &quot;/api/v2/tickets/{ticket_id}&quot;: {
+      &quot;parameters&quot;: [{&quot;$ref&quot;: &quot;#/components/parameters/TicketId&quot;}],
+      &quot;get&quot;: {
+        &quot;operationId&quot;: &quot;ShowTicket&quot;, &quot;tags&quot;: [&quot;Tickets&quot;], &quot;summary&quot;: &quot;Show Ticket&quot;,
+        &quot;responses&quot;: {&quot;200&quot;: {&quot;$ref&quot;: &quot;#/components/responses/TicketResponse&quot;}}
+      },
+      &quot;put&quot;: {
+        &quot;operationId&quot;: &quot;UpdateTicket&quot;, &quot;tags&quot;: [&quot;Tickets&quot;], &quot;summary&quot;: &quot;Update Ticket&quot;,
+        &quot;requestBody&quot;: {&quot;$ref&quot;: &quot;#/components/requestBodies/TicketUpdate&quot;},
+        &quot;responses&quot;: {&quot;200&quot;: {&quot;$ref&quot;: &quot;#/components/responses/TicketResponse&quot;}}
+      },
+      &quot;delete&quot;: {
+        &quot;operationId&quot;: &quot;DeleteTicket&quot;, &quot;tags&quot;: [&quot;Tickets&quot;], &quot;summary&quot;: &quot;Delete Ticket&quot;,
+        &quot;responses&quot;: {&quot;204&quot;: {&quot;description&quot;: &quot;Deleted.&quot;}}
+      }
+    },
+    &quot;/api/v2/users/me&quot;: {
+      &quot;get&quot;: {
+        &quot;operationId&quot;: &quot;ShowCurrentUser&quot;, &quot;tags&quot;: [&quot;Users&quot;], &quot;summary&quot;: &quot;Show the Current User&quot;,
+        &quot;parameters&quot;: [{&quot;name&quot;: &quot;X-On-Behalf-Of&quot;, &quot;in&quot;: &quot;header&quot;, &quot;schema&quot;: {&quot;type&quot;: &quot;string&quot;}}],
+        &quot;responses&quot;: {&quot;200&quot;: {&quot;description&quot;: &quot;The user.&quot;, &quot;content&quot;: {&quot;application/json&quot;: {&quot;schema&quot;: {&quot;$ref&quot;: &quot;#/components/schemas/User&quot;}}}}}
+      }
+    }
+  },
+  &quot;components&quot;: {
+    &quot;parameters&quot;: {
+      &quot;TicketId&quot;: {&quot;name&quot;: &quot;ticket_id&quot;, &quot;in&quot;: &quot;path&quot;, &quot;required&quot;: true, &quot;schema&quot;: {&quot;type&quot;: &quot;integer&quot;}}
+    },
+    &quot;requestBodies&quot;: {
+      &quot;TicketUpdate&quot;: {&quot;required&quot;: true, &quot;content&quot;: {&quot;application/json&quot;: {&quot;schema&quot;: {&quot;$ref&quot;: &quot;#/components/schemas/TicketUpdateRequest&quot;}}}}
+    },
+    &quot;responses&quot;: {
+      &quot;TicketResponse&quot;: {&quot;description&quot;: &quot;One ticket.&quot;, &quot;content&quot;: {&quot;application/json&quot;: {&quot;schema&quot;: {&quot;$ref&quot;: &quot;#/components/schemas/TicketResponse&quot;}}}}
+    },
+    &quot;schemas&quot;: {
+      &quot;TicketStatus&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;new&quot;, &quot;open&quot;, &quot;pending&quot;, &quot;hold&quot;, &quot;solved&quot;, &quot;closed&quot;]},
+      &quot;TicketObject&quot;: {
+        &quot;type&quot;: &quot;object&quot;, &quot;required&quot;: [&quot;requester_id&quot;],
+</pre><code class="cmd">entaxis-systems run --system openapi-intake/Intake --scenario recorded --execute · 1622 ms</code></figure><figure class="ptext"><figcaption><b>The world model</b> <span class="lang">entaxis:systems/1</span><span class="sz">242 lines</span></figcaption><pre># Written by openapi-intake/Intake (mapping openapi/openapi_to_provider); do not edit.
+format: entaxis:systems/1
+package: tickets-api
+layer: vendor
+summary: &#39;Tickets API 1.0.0, openapi 3.0.3: generated from tickets-oas by the mapping openapi/openapi_to_provider; curate in a package of its own.&#39;
+uses:
+- api
+sources:
+  tickets-oas:
+    how: imported
+    from:
+    - https://tickets.example.org/openapi.json
+    - file:vendors/openapi/fixtures/tickets.openapi.json
+    digest: sha256:6a6dbbe5038a743eaacdef23d78104822b02e3a80d9c1e97ac4772340118cccc
+    official: false
+provenance:
+  how: imported
+  by: tool:openapi/openapi_to_provider
+  from:
+  - tickets-oas
+domains:
+- name: api
+  within: api/interfaces
+  summary: The HTTP interface Tickets API 1.0.0, read from tickets-oas.
+types:
+- name: TicketStatus
+  summary: Schema TicketStatus of tickets-oas.
+  enum:
+  - new
+  - open
+  - pending
+  - hold
+  - solved
+  - closed
+  provenance:
+    how: imported
+    from:
+    - tickets-oas#/components/schemas/TicketStatus
+- name: TicketObject
+  summary: Schema TicketObject of tickets-oas.
+  record:
+    id: int?
+    subject: string?
+    description: string?
+    status: TicketStatus?
+    requester_id: int
+    assignee_id: int?
+    tags: list&lt;string&gt;?
+    custom_fields: map&lt;string&gt;?
+    created_at: time?
+  provenance:
+    how: imported
+    from:
+    - tickets-oas#/components/schemas/TicketObject
+- name: TicketCreateRequest
+  summary: Schema TicketCreateRequest of tickets-oas.
+  record:
+    ticket: TicketObject
+  provenance:
+    how: imported
+</pre><code class="cmd">entaxis-systems run --system openapi-intake/Intake --scenario recorded --execute · 1622 ms</code></figure><figure class="ptext"><figcaption><b>Out</b> <span class="lang">OpenAPI 3.0 and 3.1</span><span class="sz">345 lines</span></figcaption><pre>{
+  &quot;openapi&quot;: &quot;3.1.0&quot;,
+  &quot;info&quot;: {
+    &quot;title&quot;: &quot;tickets-api/Tickets&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;description&quot;: &quot;Create, read, update and delete tickets.&quot;,
+    &quot;x-entaxis-invariants&quot;: [],
+    &quot;x-entaxis-guarantees&quot;: {}
+  },
+  &quot;servers&quot;: [
+    {
+      &quot;url&quot;: &quot;http://localhost:8080&quot;
+    }
+  ],
+  &quot;security&quot;: [
+    {
+      &quot;auth&quot;: []
+    }
+  ],
+  &quot;paths&quot;: {
+    &quot;/api/v2/tickets&quot;: {
+      &quot;get&quot;: {
+        &quot;operationId&quot;: &quot;ListTickets&quot;,
+        &quot;summary&quot;: &quot;List Tickets&quot;,
+        &quot;x-entaxis-when&quot;: [],
+        &quot;x-entaxis-emits&quot;: [],
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;page&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;type&quot;: [
+                &quot;integer&quot;,
+                &quot;null&quot;
+              ]
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Accepted.&quot;
+          }
+        }
+      },
+      &quot;post&quot;: {
+        &quot;operationId&quot;: &quot;CreateTicket&quot;,
+        &quot;summary&quot;: &quot;Create Ticket&quot;,
+        &quot;x-entaxis-when&quot;: [],
+        &quot;x-entaxis-emits&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;201&quot;: {
+            &quot;description&quot;: &quot;Accepted.&quot;
+          }
+        },
+        &quot;requestBody&quot;: {
+          &quot;required&quot;: true,
+          &quot;content&quot;: {
+            &quot;application/json&quot;: {
+</pre><code class="cmd">entaxis-realize simulate --system api/OpenApiDocument -p model=@tickets.model.json --field doc · 317 ms</code></figure><figure class="ptext"><figcaption><b>Out</b> <span class="lang">JSON Schema</span><span class="sz">180 lines</span></figcaption><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {},
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;urn:entaxis:tickets-api/Tickets:0.1.0&quot;,
+  &quot;title&quot;: &quot;tickets-api/Tickets&quot;,
+  &quot;description&quot;: &quot;Create, read, update and delete tickets.&quot;,
+  &quot;$defs&quot;: {
+    &quot;tickets-api.TicketObject&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;id&quot;: {
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;subject&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;description&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;status&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/tickets-api.TicketStatus&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ]
+        },
+        &quot;requester_id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;assignee_id&quot;: {
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;tags&quot;: {
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ],
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;custom_fields&quot;: {
+</pre><code class="cmd">entaxis-realize simulate --system api/JsonSchemaDocument -p model=@tickets.model.json --field doc · 325 ms</code></figure></div><h3 class="sub">A program, read and written</h3><div class="pside"><figure class="ptext"><figcaption><b>In</b> <span class="lang">Go</span><span class="sz">28 lines</span></figcaption><pre>// Package todo is the source the website&#39;s polyglot section reads: a small Go package that
+// codespec reads into cir/1 and tools/import/cir-to-system.sh into an entaxis:systems/1 system.
+package todo
+
+// List holds the items of one list and how many are done.
+type List struct {
+  Items []string
+  Done  int
+}
+
+// Add appends an item and returns how many the list holds.
+func (l *List) Add(item string) int {
+  l.Items = append(l.Items, item)
+  return len(l.Items)
+}
+
+// Finish marks one more item done, never more than the list holds.
+func (l *List) Finish() int {
+  if l.Done &lt; len(l.Items) {
+    l.Done = l.Done + 1
+  }
+  return l.Done
+}
+
+// Open counts the items not yet done.
+func (l *List) Open() int {
+  return len(l.Items) - l.Done
+}
+</pre><code class="cmd">codespec read --lang go todo/ · 9 ms</code></figure><figure class="ptext"><figcaption><b>The world model</b> <span class="lang">entaxis:systems/1</span><span class="sz">43 lines</span></figcaption><pre>format: entaxis:systems/1
+package: imported-todo
+generated:
+  by: tools/import/cir-to-system.sh
+  from: cir/1 module todo, read from go
+layer: world
+summary: &#39;Imported from the cir/1 module todo (read from go) by tools/import/cir-to-system.sh: signatures only, no behaviour.&#39;
+uses:
+- code
+- computer-science
+systems:
+- name: List
+  extends: computer-science/StateMachine
+  domain: code/cir
+  summary: The struct List of todo (todo.go:6).
+  state:
+    Items:
+      type: list&lt;string&gt;
+    Done:
+      type: int
+  operations:
+  - name: Add
+    kind: command
+    summary: Add, todo.go:12.
+    input:
+      item: string
+    receiver: l
+    results:
+    - int
+  - name: Finish
+    kind: command
+    summary: Finish, todo.go:18.
+    input: {}
+    receiver: l
+    results:
+    - int
+  - name: Open
+    kind: command
+    summary: Open, todo.go:26.
+    input: {}
+    receiver: l
+    results:
+    - int
+</pre><code class="cmd">tools/import/cir-to-system.sh todo.cir.json · 20 ms</code></figure><figure class="ptext"><figcaption><b>Out</b> <span class="lang">JSON Schema</span><span class="sz">61 lines</span></figcaption><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;Items&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      }
+    },
+    &quot;Done&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;Items&quot;,
+    &quot;Done&quot;
+  ],
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;urn:entaxis:imported-todo/List:0.1.0&quot;,
+  &quot;title&quot;: &quot;imported-todo/List&quot;,
+  &quot;description&quot;: &quot;The struct List of todo (todo.go:6).&quot;,
+  &quot;$defs&quot;: {
+    &quot;Params&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {}
+    },
+    &quot;State&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;Items&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;Done&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;Items&quot;,
+        &quot;Done&quot;
+      ]
+    },
+    &quot;Input.Add&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;item&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;item&quot;
+      ]
+    }
+  }
+</pre><code class="cmd">entaxis-realize simulate --system api/JsonSchemaDocument -p model=@todo.model.json --field doc · 348 ms</code></figure><figure class="ptext"><figcaption><b>A store, lowered</b> <span class="lang">cir/1</span><span class="sz">13 229 lines</span></figcaption><pre>{
+  &quot;format&quot;: &quot;cir/1&quot;,
+  &quot;name&quot;: &quot;store&quot;,
+  &quot;reader&quot;: {
+    &quot;language&quot;: &quot;go&quot;,
+    &quot;name&quot;: &quot;entaxis-systems&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;
+  },
+  &quot;types&quot;: [
+    {
+      &quot;k&quot;: &quot;struct&quot;,
+      &quot;name&quot;: &quot;CartState&quot;,
+      &quot;exported&quot;: true,
+      &quot;fields&quot;: [
+        {
+          &quot;name&quot;: &quot;status&quot;,
+          &quot;t&quot;: {
+            &quot;k&quot;: &quot;string&quot;
+          }
+        },
+        {
+          &quot;name&quot;: &quot;lines&quot;,
+          &quot;t&quot;: {
+            &quot;k&quot;: &quot;int&quot;,
+            &quot;width&quot;: &quot;platform&quot;,
+            &quot;signed&quot;: true
+          }
+        },
+        {
+          &quot;name&quot;: &quot;amount&quot;,
+          &quot;t&quot;: {
+            &quot;k&quot;: &quot;int&quot;,
+            &quot;width&quot;: &quot;platform&quot;,
+            &quot;signed&quot;: true
+          }
+        }
+      ],
+      &quot;pos&quot;: &quot;lowering:1&quot;
+    },
+    {
+      &quot;k&quot;: &quot;struct&quot;,
+      &quot;name&quot;: &quot;CartParams&quot;,
+      &quot;exported&quot;: true,
+      &quot;fields&quot;: [],
+      &quot;pos&quot;: &quot;lowering:2&quot;
+    },
+    {
+      &quot;k&quot;: &quot;struct&quot;,
+      &quot;name&quot;: &quot;Cart&quot;,
+      &quot;exported&quot;: true,
+      &quot;fields&quot;: [
+        {
+          &quot;name&quot;: &quot;params&quot;,
+          &quot;t&quot;: {
+            &quot;k&quot;: &quot;named&quot;,
+            &quot;name&quot;: &quot;CartParams&quot;
+          }
+        },
+        {
+          &quot;name&quot;: &quot;state&quot;,
+</pre><code class="cmd">codespec pass store.lowered.cir.json · 14 ms</code></figure><figure class="ptext"><figcaption><b>Out</b> <span class="lang">Go</span><span class="sz">560 lines</span></figcaption><pre>// Code generated by codespec-write-go from cir/1. DO NOT EDIT.
+
+package store
+
+import &quot;fmt&quot;
+
+type CartState struct {
+  status string
+  lines  int
+  amount int
+}
+
+type CartParams struct {
+}
+
+type Cart struct {
+  params CartParams
+  state  CartState
+}
+
+type CartEventData struct {
+  amount int
+  lines  int
+}
+
+type CartEvent struct {
+  event string
+  data  CartEventData
+}
+
+type CartOutcome struct {
+  accepted bool
+  reason   string
+  value    string
+  events   []CartEvent
+  undone   bool
+}
+
+type BooksState struct {
+  balance int
+  orders  int
+}
+
+type BooksParams struct {
+}
+
+type Books struct {
+  params BooksParams
+  state  BooksState
+}
+
+type BooksEventData struct {
+  amount int
+}
+
+type BooksEvent struct {
+  event string
+  data  BooksEventData
+}
+
+</pre><code class="cmd">entaxis-realize boundary link --lang go; codespec write --lang go · 326 ms</code></figure><figure class="ptext"><figcaption><b>Out</b> <span class="lang">Rust</span><span class="sz">199 lines</span></figcaption><pre>// Code generated by codespec-write-rust from cir/1. DO NOT EDIT.
+#![allow(dead_code, unused_assignments, unused_mut)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct CartState {
+    status: String,
+    lines: i64,
+    amount: i64,
+}
+#[derive(Debug, Clone, PartialEq)]
+pub struct CartParams {}
+#[derive(Debug, Clone, PartialEq)]
+pub struct Cart {
+    params: CartParams,
+    state: CartState,
+}
+#[derive(Debug, Clone, PartialEq)]
+pub struct CartEventData {
+    amount: i64,
+    lines: i64,
+}
+#[derive(Debug, Clone, PartialEq)]
+pub struct CartEvent {
+    event: String,
+    data: CartEventData,
+}
+#[derive(Debug, Clone, PartialEq)]
+pub struct CartOutcome {
+    accepted: bool,
+    reason: String,
+    value: String,
+    events: Vec&lt;CartEvent&gt;,
+    undone: bool,
+}
+#[derive(Debug, Clone, PartialEq)]
+pub struct BooksState {
+    balance: i64,
+    orders: i64,
+}
+#[derive(Debug, Clone, PartialEq)]
+pub struct BooksParams {}
+#[derive(Debug, Clone, PartialEq)]
+pub struct Books {
+    params: BooksParams,
+    state: BooksState,
+}
+#[derive(Debug, Clone, PartialEq)]
+pub struct BooksEventData {
+    amount: i64,
+}
+#[derive(Debug, Clone, PartialEq)]
+pub struct BooksEvent {
+    event: String,
+    data: BooksEventData,
+}
+#[derive(Debug, Clone, PartialEq)]
+pub struct BooksOutcome {
+    accepted: bool,
+    reason: String,
+    value: String,
+    events: Vec&lt;BooksEvent&gt;,
+</pre><code class="cmd">entaxis-realize boundary link --lang rust; codespec write --lang rust · 329 ms</code></figure><figure class="ptext"><figcaption><b>Out</b> <span class="lang">C</span><span class="sz">529 lines</span></figcaption><pre>/* Code generated by codespec-write-c from the cir/1 module store. DO NOT EDIT. */
+#include &quot;store.h&quot;
+
+store_StoreOutcome store_Store_deliver(store_Store *s, cs_slice q0);
+
+cs_string store_showStoreState(store_StoreState v);
+
+static store_CartParams store_cs_zero_NCartParams(void) {
+    store_CartParams z = {0};
+    return z;
+}
+
+static cs_slice store_cs_append_NCartEvent(cs_slice s, store_CartEvent v) {
+    return cs_append(s, &amp;v, sizeof v);
+}
+
+static store_BooksParams store_cs_zero_NBooksParams(void) {
+    store_BooksParams z = {0};
+    return z;
+}
+
+static cs_slice store_cs_append_NBooksEvent(cs_slice s, store_BooksEvent v) {
+    return cs_append(s, &amp;v, sizeof v);
+}
+
+static store_StoreParams store_cs_zero_NStoreParams(void) {
+    store_StoreParams z = {0};
+    return z;
+}
+
+static store_StoreState store_cs_zero_NStoreState(void) {
+    store_StoreState z = {0};
+    return z;
+}
+
+static cs_slice store_cs_append_NStoreEvent(cs_slice s, store_StoreEvent v) {
+    return cs_append(s, &amp;v, sizeof v);
+}
+
+store_Cart store_NewCart(void) {
+    return ((store_Cart){.params = store_cs_zero_NCartParams(), .state = ((store_CartState){.status = ((cs_string){&quot;open&quot;, 4}), .lines = 0, .amount = 0})});
+}
+
+store_CartOutcome store_Cart_Add(store_Cart *s, int64_t i_price) {
+    if (!cs_string_eq(s-&gt;state.status, ((cs_string){&quot;open&quot;, 4}))) {
+        return ((store_CartOutcome){.accepted = false, .reason = ((cs_string){&quot;guard&quot;, 5}), .value = ((cs_string){&quot;&quot;, 0}), .events = cs_slice_make(), .undone = false});
+    }
+    if (!(i_price &gt; 0)) {
+        return ((store_CartOutcome){.accepted = false, .reason = ((cs_string){&quot;guard&quot;, 5}), .value = ((cs_string){&quot;&quot;, 0}), .events = cs_slice_make(), .undone = false});
+    }
+    int64_t e_1 = (int64_t)((uint64_t)s-&gt;state.lines + (uint64_t)1);
+    int64_t e_2 = (int64_t)((uint64_t)s-&gt;state.amount + (uint64_t)i_price);
+    cs_slice ev3 = ((cs_slice){0});
+    s-&gt;state.lines = e_1;
+    s-&gt;state.amount = e_2;
+    return ((store_CartOutcome){.accepted = true, .reason = ((cs_string){&quot;&quot;, 0}), .value = ((cs_string){&quot;&quot;, 0}), .events = ev3, .undone = false});
+}
+
+store_CartOutcome store_Cart_Place(store_Cart *s) {
+    if (!cs_string_eq(s-&gt;state.status, ((cs_string){&quot;open&quot;, 4}))) {
+</pre><code class="cmd">entaxis-realize boundary link --lang c; codespec write --lang c · 335 ms</code></figure><figure class="ptext"><figcaption><b>Out</b> <span class="lang">Kubernetes manifests</span><span class="sz">176 lines</span></figcaption><pre>
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: synthesis-proof-store-per-part-audit-config
+  labels:
+    app.kubernetes.io/name: synthesis-proof-store-per-part-audit
+    app.kubernetes.io/part-of: synthesis-proof-store-per-part
+    app.kubernetes.io/managed-by: entaxis
+data:
+  AUDIT_THRESHOLD: &quot;40&quot;
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: synthesis-proof-store-per-part-books-config
+  labels:
+    app.kubernetes.io/name: synthesis-proof-store-per-part-books
+    app.kubernetes.io/part-of: synthesis-proof-store-per-part
+    app.kubernetes.io/managed-by: entaxis
+data: {}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: synthesis-proof-store-per-part-cart-config
+  labels:
+    app.kubernetes.io/name: synthesis-proof-store-per-part-cart
+    app.kubernetes.io/part-of: synthesis-proof-store-per-part
+    app.kubernetes.io/managed-by: entaxis
+data: {}
+---
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: synthesis-proof-store-per-part-audit
+  labels:
+    app.kubernetes.io/name: synthesis-proof-store-per-part-audit
+    app.kubernetes.io/part-of: synthesis-proof-store-per-part
+    app.kubernetes.io/managed-by: entaxis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: synthesis-proof-store-per-part-audit
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: synthesis-proof-store-per-part-audit
+        app.kubernetes.io/part-of: synthesis-proof-store-per-part
+    spec:
+      containers:
+        - name: synthesis-proof-store-per-part-audit
+          image: &quot;registry.invalid/entaxis/synthesis-proof-store-per-part-audit:0.1.0&quot;
+          ports:
+            - name: http
+              containerPort: 8080
+</pre><code class="cmd">entaxis-realize template --values values.yaml --templates templates/ --meta Chart.yaml · 2 ms</code></figure></div><p class="note">Machine code: the store built as ELF 64-bit LSB executable, x86-64 and its scenarios run against the interpreter trace (tools/synthesize.sh synthesis-proof/StoreOneProcess binary). Every step ran on the language build 1acfc0d.</p><h3 class="sub">Pairs</h3><div class="pairs-wrap"><table class="pairs"><thead><tr><th scope="col">read ↓ · written →</th><th scope="col"><span>OpenAPI 3.0 and 3.1</span></th><th scope="col"><span>AsyncAPI 2.6 and 3.0</span></th><th scope="col"><span>JSON Schema</span></th><th scope="col"><span>cir/1</span></th><th scope="col"><span>Go</span></th><th scope="col"><span>Rust</span></th><th scope="col"><span>C</span></th><th scope="col"><span>Elixir</span></th><th scope="col"><span>Gleam</span></th><th scope="col"><span>Odin</span></th><th scope="col"><span>x86-64 machine code</span></th><th scope="col"><span>WebAssembly</span></th><th scope="col"><span>Helm chart</span></th><th scope="col"><span>Kubernetes manifests</span></th><th scope="col"><span>Compose file</span></th><th scope="col"><span>Markdown</span></th><th scope="col"><span>Mermaid</span></th><th scope="col"><span>HTML</span></th></tr></thead><tbody><tr><th scope="row">entaxis:systems/1</th><td class="declared" title="entaxis:systems/1 to OpenAPI 3.0 and 3.1: both ends ran; this chain did not">○</td><td class="declared" title="entaxis:systems/1 to AsyncAPI 2.6 and 3.0: both ends ran; this chain did not">○</td><td class="declared" title="entaxis:systems/1 to JSON Schema: both ends ran; this chain did not">○</td><td class="proven" title="entaxis:systems/1 to cir/1: a store lowered">✓</td><td class="proven" title="entaxis:systems/1 to Go: the store as a Go package">✓</td><td class="proven" title="entaxis:systems/1 to Rust: the store as a Rust crate">✓</td><td class="proven" title="entaxis:systems/1 to C: the store as C sources">✓</td><td class="open" title="entaxis:systems/1 to Elixir: no writer ran">–</td><td class="open" title="entaxis:systems/1 to Gleam: no writer ran">–</td><td class="open" title="entaxis:systems/1 to Odin: no writer ran">–</td><td class="proven" title="entaxis:systems/1 to x86-64 machine code: the store built and run, held to the interpreter&#39;s trace">✓</td><td class="proven" title="entaxis:systems/1 to WebAssembly: the unit a page runs on the interpreter compiled to WebAssembly">✓</td><td class="proven" title="entaxis:systems/1 to Helm chart: a placement as a chart tree">✓</td><td class="proven" title="entaxis:systems/1 to Kubernetes manifests: the chart rendered to manifests">✓</td><td class="refused" title="entaxis:systems/1 to Compose file: Error: synthesis/ComposeFile render: [&quot;t=-0.000: invariant of synthesis/ComposeFile broken: !known(state.compose.services) || all(values(state.compose.services), s =&gt; contains(s.image, &#39;@&#39;) &amp;&amp; registry_digest_valid(last(split(s.image, &#39;@&#39;))">✕</td><td class="declared" title="entaxis:systems/1 to Markdown: both ends ran; this chain did not">○</td><td class="proven" title="entaxis:systems/1 to Mermaid: a placement drawn">✓</td><td class="open" title="entaxis:systems/1 to HTML: no writer ran">–</td></tr><tr><th scope="row">OpenAPI 3.0 and 3.1</th><td class="proven" title="OpenAPI 3.0 and 3.1 to OpenAPI 3.0 and 3.1: the tickets API, read as 3.0.3 and written as 3.1">✓</td><td class="refused" title="OpenAPI 3.0 and 3.1 to AsyncAPI 2.6 and 3.0: Error: api/AsyncApiDocument render: [&quot;step 5 assemble: refused guard: len(parts.messages.items) &gt; 0, expected accepted&quot;,&quot;end: expected state.doc.asyncapi == params.version (left unknown, right \&quot;3.0.0\&quot;)&quot;,&quot;end: expected len(keys(state.doc.c">✕</td><td class="proven" title="OpenAPI 3.0 and 3.1 to JSON Schema: the tickets API&#39;s schemas">✓</td><td class="declared" title="OpenAPI 3.0 and 3.1 to cir/1: both ends ran; this chain did not">○</td><td class="declared" title="OpenAPI 3.0 and 3.1 to Go: both ends ran; this chain did not">○</td><td class="declared" title="OpenAPI 3.0 and 3.1 to Rust: both ends ran; this chain did not">○</td><td class="declared" title="OpenAPI 3.0 and 3.1 to C: both ends ran; this chain did not">○</td><td class="open" title="OpenAPI 3.0 and 3.1 to Elixir: no writer ran">–</td><td class="open" title="OpenAPI 3.0 and 3.1 to Gleam: no writer ran">–</td><td class="open" title="OpenAPI 3.0 and 3.1 to Odin: no writer ran">–</td><td class="declared" title="OpenAPI 3.0 and 3.1 to x86-64 machine code: both ends ran; this chain did not">○</td><td class="declared" title="OpenAPI 3.0 and 3.1 to WebAssembly: both ends ran; this chain did not">○</td><td class="declared" title="OpenAPI 3.0 and 3.1 to Helm chart: both ends ran; this chain did not">○</td><td class="declared" title="OpenAPI 3.0 and 3.1 to Kubernetes manifests: both ends ran; this chain did not">○</td><td class="open" title="OpenAPI 3.0 and 3.1 to Compose file: no writer ran">–</td><td class="proven" title="OpenAPI 3.0 and 3.1 to Markdown: the read package as a document">✓</td><td class="declared" title="OpenAPI 3.0 and 3.1 to Mermaid: both ends ran; this chain did not">○</td><td class="open" title="OpenAPI 3.0 and 3.1 to HTML: no writer ran">–</td></tr><tr><th scope="row">Swagger 1.x</th><td class="declared" title="Swagger 1.x to OpenAPI 3.0 and 3.1: both ends ran; this chain did not">○</td><td class="declared" title="Swagger 1.x to AsyncAPI 2.6 and 3.0: both ends ran; this chain did not">○</td><td class="declared" title="Swagger 1.x to JSON Schema: both ends ran; this chain did not">○</td><td class="declared" title="Swagger 1.x to cir/1: both ends ran; this chain did not">○</td><td class="declared" title="Swagger 1.x to Go: both ends ran; this chain did not">○</td><td class="declared" title="Swagger 1.x to Rust: both ends ran; this chain did not">○</td><td class="declared" title="Swagger 1.x to C: both ends ran; this chain did not">○</td><td class="open" title="Swagger 1.x to Elixir: no writer ran">–</td><td class="open" title="Swagger 1.x to Gleam: no writer ran">–</td><td class="open" title="Swagger 1.x to Odin: no writer ran">–</td><td class="declared" title="Swagger 1.x to x86-64 machine code: both ends ran; this chain did not">○</td><td class="declared" title="Swagger 1.x to WebAssembly: both ends ran; this chain did not">○</td><td class="declared" title="Swagger 1.x to Helm chart: both ends ran; this chain did not">○</td><td class="declared" title="Swagger 1.x to Kubernetes manifests: both ends ran; this chain did not">○</td><td class="open" title="Swagger 1.x to Compose file: no writer ran">–</td><td class="declared" title="Swagger 1.x to Markdown: both ends ran; this chain did not">○</td><td class="declared" title="Swagger 1.x to Mermaid: both ends ran; this chain did not">○</td><td class="open" title="Swagger 1.x to HTML: no writer ran">–</td></tr><tr><th scope="row">AsyncAPI 2.6 and 3.0</th><td class="declared" title="AsyncAPI 2.6 and 3.0 to OpenAPI 3.0 and 3.1: both ends ran; this chain did not">○</td><td class="proven" title="AsyncAPI 2.6 and 3.0 to AsyncAPI 2.6 and 3.0: the streetlights API, read and written as 3.0">✓</td><td class="declared" title="AsyncAPI 2.6 and 3.0 to JSON Schema: both ends ran; this chain did not">○</td><td class="declared" title="AsyncAPI 2.6 and 3.0 to cir/1: both ends ran; this chain did not">○</td><td class="declared" title="AsyncAPI 2.6 and 3.0 to Go: both ends ran; this chain did not">○</td><td class="declared" title="AsyncAPI 2.6 and 3.0 to Rust: both ends ran; this chain did not">○</td><td class="declared" title="AsyncAPI 2.6 and 3.0 to C: both ends ran; this chain did not">○</td><td class="open" title="AsyncAPI 2.6 and 3.0 to Elixir: no writer ran">–</td><td class="open" title="AsyncAPI 2.6 and 3.0 to Gleam: no writer ran">–</td><td class="open" title="AsyncAPI 2.6 and 3.0 to Odin: no writer ran">–</td><td class="declared" title="AsyncAPI 2.6 and 3.0 to x86-64 machine code: both ends ran; this chain did not">○</td><td class="declared" title="AsyncAPI 2.6 and 3.0 to WebAssembly: both ends ran; this chain did not">○</td><td class="declared" title="AsyncAPI 2.6 and 3.0 to Helm chart: both ends ran; this chain did not">○</td><td class="declared" title="AsyncAPI 2.6 and 3.0 to Kubernetes manifests: both ends ran; this chain did not">○</td><td class="open" title="AsyncAPI 2.6 and 3.0 to Compose file: no writer ran">–</td><td class="declared" title="AsyncAPI 2.6 and 3.0 to Markdown: both ends ran; this chain did not">○</td><td class="declared" title="AsyncAPI 2.6 and 3.0 to Mermaid: both ends ran; this chain did not">○</td><td class="open" title="AsyncAPI 2.6 and 3.0 to HTML: no writer ran">–</td></tr><tr><th scope="row">JSON Schema</th><td class="declared" title="JSON Schema to OpenAPI 3.0 and 3.1: both ends ran; this chain did not">○</td><td class="declared" title="JSON Schema to AsyncAPI 2.6 and 3.0: both ends ran; this chain did not">○</td><td class="declared" title="JSON Schema to JSON Schema: both ends ran; this chain did not">○</td><td class="declared" title="JSON Schema to cir/1: both ends ran; this chain did not">○</td><td class="declared" title="JSON Schema to Go: both ends ran; this chain did not">○</td><td class="declared" title="JSON Schema to Rust: both ends ran; this chain did not">○</td><td class="declared" title="JSON Schema to C: both ends ran; this chain did not">○</td><td class="open" title="JSON Schema to Elixir: no writer ran">–</td><td class="open" title="JSON Schema to Gleam: no writer ran">–</td><td class="open" title="JSON Schema to Odin: no writer ran">–</td><td class="declared" title="JSON Schema to x86-64 machine code: both ends ran; this chain did not">○</td><td class="declared" title="JSON Schema to WebAssembly: both ends ran; this chain did not">○</td><td class="declared" title="JSON Schema to Helm chart: both ends ran; this chain did not">○</td><td class="declared" title="JSON Schema to Kubernetes manifests: both ends ran; this chain did not">○</td><td class="open" title="JSON Schema to Compose file: no writer ran">–</td><td class="declared" title="JSON Schema to Markdown: both ends ran; this chain did not">○</td><td class="declared" title="JSON Schema to Mermaid: both ends ran; this chain did not">○</td><td class="open" title="JSON Schema to HTML: no writer ran">–</td></tr><tr><th scope="row">CloudEvents 1.0</th><td class="declared" title="CloudEvents 1.0 to OpenAPI 3.0 and 3.1: both ends ran; this chain did not">○</td><td class="declared" title="CloudEvents 1.0 to AsyncAPI 2.6 and 3.0: both ends ran; this chain did not">○</td><td class="declared" title="CloudEvents 1.0 to JSON Schema: both ends ran; this chain did not">○</td><td class="declared" title="CloudEvents 1.0 to cir/1: both ends ran; this chain did not">○</td><td class="declared" title="CloudEvents 1.0 to Go: both ends ran; this chain did not">○</td><td class="declared" title="CloudEvents 1.0 to Rust: both ends ran; this chain did not">○</td><td class="declared" title="CloudEvents 1.0 to C: both ends ran; this chain did not">○</td><td class="open" title="CloudEvents 1.0 to Elixir: no writer ran">–</td><td class="open" title="CloudEvents 1.0 to Gleam: no writer ran">–</td><td class="open" title="CloudEvents 1.0 to Odin: no writer ran">–</td><td class="declared" title="CloudEvents 1.0 to x86-64 machine code: both ends ran; this chain did not">○</td><td class="declared" title="CloudEvents 1.0 to WebAssembly: both ends ran; this chain did not">○</td><td class="declared" title="CloudEvents 1.0 to Helm chart: both ends ran; this chain did not">○</td><td class="declared" title="CloudEvents 1.0 to Kubernetes manifests: both ends ran; this chain did not">○</td><td class="open" title="CloudEvents 1.0 to Compose file: no writer ran">–</td><td class="declared" title="CloudEvents 1.0 to Markdown: both ends ran; this chain did not">○</td><td class="declared" title="CloudEvents 1.0 to Mermaid: both ends ran; this chain did not">○</td><td class="open" title="CloudEvents 1.0 to HTML: no writer ran">–</td></tr><tr><th scope="row">ESS</th><td class="declared" title="ESS to OpenAPI 3.0 and 3.1: both ends ran; this chain did not">○</td><td class="declared" title="ESS to AsyncAPI 2.6 and 3.0: both ends ran; this chain did not">○</td><td class="declared" title="ESS to JSON Schema: both ends ran; this chain did not">○</td><td class="declared" title="ESS to cir/1: both ends ran; this chain did not">○</td><td class="declared" title="ESS to Go: both ends ran; this chain did not">○</td><td class="declared" title="ESS to Rust: both ends ran; this chain did not">○</td><td class="declared" title="ESS to C: both ends ran; this chain did not">○</td><td class="open" title="ESS to Elixir: no writer ran">–</td><td class="open" title="ESS to Gleam: no writer ran">–</td><td class="open" title="ESS to Odin: no writer ran">–</td><td class="declared" title="ESS to x86-64 machine code: both ends ran; this chain did not">○</td><td class="declared" title="ESS to WebAssembly: both ends ran; this chain did not">○</td><td class="declared" title="ESS to Helm chart: both ends ran; this chain did not">○</td><td class="declared" title="ESS to Kubernetes manifests: both ends ran; this chain did not">○</td><td class="open" title="ESS to Compose file: no writer ran">–</td><td class="declared" title="ESS to Markdown: both ends ran; this chain did not">○</td><td class="declared" title="ESS to Mermaid: both ends ran; this chain did not">○</td><td class="open" title="ESS to HTML: no writer ran">–</td></tr><tr><th scope="row">cir/1</th><td class="declared" title="cir/1 to OpenAPI 3.0 and 3.1: both ends ran; this chain did not">○</td><td class="declared" title="cir/1 to AsyncAPI 2.6 and 3.0: both ends ran; this chain did not">○</td><td class="proven" title="cir/1 to JSON Schema: a module&#39;s struct as a schema">✓</td><td class="declared" title="cir/1 to cir/1: both ends ran; this chain did not">○</td><td class="declared" title="cir/1 to Go: both ends ran; this chain did not">○</td><td class="declared" title="cir/1 to Rust: both ends ran; this chain did not">○</td><td class="declared" title="cir/1 to C: both ends ran; this chain did not">○</td><td class="open" title="cir/1 to Elixir: no writer ran">–</td><td class="open" title="cir/1 to Gleam: no writer ran">–</td><td class="open" title="cir/1 to Odin: no writer ran">–</td><td class="declared" title="cir/1 to x86-64 machine code: both ends ran; this chain did not">○</td><td class="declared" title="cir/1 to WebAssembly: both ends ran; this chain did not">○</td><td class="declared" title="cir/1 to Helm chart: both ends ran; this chain did not">○</td><td class="declared" title="cir/1 to Kubernetes manifests: both ends ran; this chain did not">○</td><td class="open" title="cir/1 to Compose file: no writer ran">–</td><td class="declared" title="cir/1 to Markdown: both ends ran; this chain did not">○</td><td class="declared" title="cir/1 to Mermaid: both ends ran; this chain did not">○</td><td class="open" title="cir/1 to HTML: no writer ran">–</td></tr><tr><th scope="row">Go</th><td class="declared" title="Go to OpenAPI 3.0 and 3.1: both ends ran; this chain did not">○</td><td class="declared" title="Go to AsyncAPI 2.6 and 3.0: both ends ran; this chain did not">○</td><td class="proven" title="Go to JSON Schema: a Go struct&#39;s state as a schema">✓</td><td class="proven" title="Go to cir/1: a Go package read by the program reader">✓</td><td class="declared" title="Go to Go: both ends ran; this chain did not">○</td><td class="declared" title="Go to Rust: both ends ran; this chain did not">○</td><td class="declared" title="Go to C: both ends ran; this chain did not">○</td><td class="open" title="Go to Elixir: no writer ran">–</td><td class="open" title="Go to Gleam: no writer ran">–</td><td class="open" title="Go to Odin: no writer ran">–</td><td class="declared" title="Go to x86-64 machine code: both ends ran; this chain did not">○</td><td class="declared" title="Go to WebAssembly: both ends ran; this chain did not">○</td><td class="declared" title="Go to Helm chart: both ends ran; this chain did not">○</td><td class="declared" title="Go to Kubernetes manifests: both ends ran; this chain did not">○</td><td class="open" title="Go to Compose file: no writer ran">–</td><td class="declared" title="Go to Markdown: both ends ran; this chain did not">○</td><td class="declared" title="Go to Mermaid: both ends ran; this chain did not">○</td><td class="open" title="Go to HTML: no writer ran">–</td></tr></tbody></table></div></div><div class="demo wide-demo" data-demo="poly"><header><span class="b live">● Live</span><h3>Read one language, write three</h3><span class="status" role="status">Runs in your browser, on the interpreter compiled to WebAssembly.</span></header><p class="note" style="margin:0 0 .6rem">Edit the API document and run it: the reader turns it into a package of the world here, and the writers write the recorded model of that package as documents of other languages, each compared with what the command line wrote.</p><label class="docin">The document read (tickets.openapi.json)<textarea data-doc rows="12" spellcheck="false" placeholder="Loading the document…"></textarea></label><div class="ctl"><button type="button" class="btn" data-run>Read and write here</button></div><div class="out" aria-live="polite"></div></div></section>
+<section class="feature" id="fly_through"><div class="fh"><h2>A world of systems, to fly through</h2><span class="b how">Run while this page was generated</span></div>
+<p class="does">The world is a graph of concepts on five axes (kind of, rests on, part of, realized by, instance of) plus shared contracts and declared relations; related is one edge, similar a weighted overlap of neighbours per axis, computed from the world with no model.</p><p class="lead">Exported while this page was generated by a query of the compiled world: the concepts around software development, each with what it is related to on every axis and what it is most similar to.</p>
+<div class="show" id="a_world_to_fly_through"><div class="fly" data-fly="fly.json"><div class="ftools"><input type="search" data-fsearch list="fly-names" placeholder="Search a concept" aria-label="Search a concept on the map"><datalist id="fly-names"></datalist><button type="button" data-fback>← Back</button><button type="button" data-ffwd>Forward →</button><button type="button" data-fout aria-label="Zoom out">−</button><button type="button" data-fin aria-label="Zoom in">+</button><button type="button" data-fopen>Open its diagram</button><label>Vendor layer <select data-fvendor><option value="counts">as counts</option><option value="hidden">hidden</option></select></label></div><ol class="fcrumbs" aria-label="Concepts visited"></ol><div class="fmain"><figure class="fmap" tabindex="0" aria-label="A map of the world of systems around one concept"><p class="fnone">The map is drawn here when scripts run; the start, its similar and its related concepts are listed beside it.</p></figure><aside class="fside" aria-live="polite"><h3>software-development</h3><p class="fmeta">domain · layer domain · package software-development</p><p class="fsum">The everyday practices of developing software: version control, integration, tests, review, refactoring, versioning and the build.</p><h4>Similar, ranked</h4><ol class="fsim"><li><button type="button" data-go="software-development/build" title="software-development/build">build</button><span class="fsc">0.167</span><span class="fbar" aria-hidden="true"><i class="ax-gen" style="width:8.3%"></i><i class="ax-fnd" style="width:8.3%"></i></span><span class="fbd" role="tooltip"><span class="ax-gen"><i></i>generalization 0.333 × 3</span><span class="ax-fnd"><i></i>foundation 1 × 1</span></span></li><li><button type="button" data-go="software-engineering/software-engineering" title="software-engineering/software-engineering">software-engineering</button><span class="fsc">0.096</span><span class="fbar" aria-hidden="true"><i class="ax-gen" style="width:1.3%"></i><i class="ax-rel" style="width:8.3%"></i></span><span class="fbd" role="tooltip"><span class="ax-gen"><i></i>generalization 0.053 × 3</span><span class="ax-rel"><i></i>relations 1 × 1</span></span></li><li><button type="button" data-go="agentic/agentic" title="agentic/agentic">agentic</button><span class="fsc">0.083</span><span class="fbar" aria-hidden="true"><i class="ax-rel" style="width:8.3%"></i></span><span class="fbd" role="tooltip"><span class="ax-rel"><i></i>relations 1 × 1</span></span></li><li><button type="button" data-go="algorithms/algorithms" title="algorithms/algorithms">algorithms</button><span class="fsc">0.083</span><span class="fbar" aria-hidden="true"><i class="ax-rel" style="width:8.3%"></i></span><span class="fbd" role="tooltip"><span class="ax-rel"><i></i>relations 1 × 1</span></span></li><li><button type="button" data-go="consensus/consensus" title="consensus/consensus">consensus</button><span class="fsc">0.083</span><span class="fbar" aria-hidden="true"><i class="ax-rel" style="width:8.3%"></i></span><span class="fbd" role="tooltip"><span class="ax-rel"><i></i>relations 1 × 1</span></span></li><li><button type="button" data-go="console/console" title="console/console">console</button><span class="fsc">0.083</span><span class="fbar" aria-hidden="true"><i class="ax-rel" style="width:8.3%"></i></span><span class="fbd" role="tooltip"><span class="ax-rel"><i></i>relations 1 × 1</span></span></li></ol><h4>Related, by axis</h4><dl class="frel"><dt class="ax-gen">generalization · 1</dt><dd><button type="button" data-go="software-engineering/construction" title="within software-engineering/construction">construction</button></dd><dt class="ax-rel">relations · 1</dt><dd><button type="button" data-go="industry/computer-programming" title="serves industry/computer-programming">computer-programming</button></dd><dt class="ax-fnd">foundation · 1</dt><dd><button type="button" data-go="software-development" title="declares software-development">software-development</button></dd></dl></aside></div><p class="fstatus" role="status"></p><ul class="flegend"><li class="ax-gen"><i></i><b>generalization</b> × 3: extends, within, in domain</li><li class="ax-cmp"><i></i><b>composition</b> × 2: part</li><li class="ax-rlz"><i></i><b>realization</b> × 2: adapter, implements</li><li class="ax-ctr"><i></i><b>contracts</b> × 2: offers, needs at a port</li><li class="ax-ins"><i></i><b>instantiation</b> × 1: instance of</li><li class="ax-rel"><i></i><b>relations</b> × 1: a relation a domain declares</li><li class="ax-fnd"><i></i><b>foundation</b> × 1: uses, declares</li></ul><p class="note">Related is one edge on an axis. Similar is a weighted Jaccard over the neighbours on each axis x: sim(a, b) = Σ w(x) · |N(a) ∩ N(b)| / |N(a) ∪ N(b)| ÷ Σ w, an axis where neither has a neighbour counting 0; no model and no embedding. Exported by <code>entaxis-systems -w website/tools/fly/fly.yaml query --in world.json &quot;input | select to_json(fly_export(edges, nodes, &#39;software-development/software-development&#39;, 24, 8, 6))&quot;</code> on language build 1acfc0d in 24 572 ms: 487 concepts and 1013 edges around software-development, out of 5 191 concepts and 20 423 edges of the compiled world; the vendor layer is left out and counted per concept, and 5 concepts whose names name a product or a tool are left out.</p></div></div></section>
+<section class="feature" id="one_format"><div class="fh"><h2>One format for every system</h2><span class="b how">Read from the specifications</span></div>
+<p class="does">A system is written as typed data: params, state, operations with guards and effects, events, invariants, ports, scenarios and temporal properties, in one format.</p><p class="lead">Read from the declarations: a counter replicated without coordination, with its params, state, operations, scenarios and temporal properties.</p>
+<div class="show" id="a_replicated_counter"><div class="syscard"><p class="sum">Problem: a count incremented on several replicas without coordination must converge to the number of increments. Forces: messages are delayed, reordered and repeated; adding a received count double-counts a repeat, keeping the larger count loses concurrent increments. Solution: one entry per replica, each replica raising only its own; merge is the entry-wise maximum and the value the sum (shapiro2011, a join, so idempotent, commutative and associative). Explored to depth 6, every order and repetition of merges converges to the count; `explore distributed/GCounter --set merge=sum` fails in three steps (inc, sync, sync: a repeat is counted twice) and `--set merge=max` in four (inc on both, sync both ways: they agree on 1 of 2 increments).</p><section><h4>Params · 1</h4><ul><li>merge</li></ul></section><section><h4>State · 5</h4><ul><li>heard</li><li>values</li><li>p</li><li>n</li><li>expected</li></ul></section><section><h4>Operations · 2</h4><ul><li>inc</li><li>sync</li></ul></section><section><h4>Scenarios · 1</h4><ul><li>concurrent-increments</li></ul></section><section><h4>Properties · 4</h4><ul><li>converges-to-the-count</li><li>sum-double-counts</li><li>max-loses-increments</li><li>replicas-can-always-agree</li></ul></section></div></div></section>
+<section class="feature" id="layers"><div class="fh"><h2>Layered packages</h2><span class="b how">Read from the specifications</span></div>
+<p class="does">Packages are layered: the kernel defines the language, pillars hold the sciences, domains build on them, vendors and worlds sit on top; a package uses only its own layer or a lower one.</p><p class="lead">Read from the declarations: the packages of the world by layer.</p>
+<div class="show" id="packages_by_layer"><table><thead><tr><th scope="col">Layer</th><th scope="col" class="num">Packages</th><th scope="col" class="num">Systems</th><th scope="col" class="num">Contracts</th></tr></thead><tbody><tr><td>pillar</td><td class="num">21</td><td class="num">222</td><td class="num">177</td></tr><tr><td>domain</td><td class="num">182</td><td class="num">1 954</td><td class="num">492</td></tr><tr><td>vendor</td><td class="num">41</td><td class="num">156</td><td class="num">7</td></tr><tr><td>world</td><td class="num">31</td><td class="num">100</td><td class="num">3</td></tr><tr><td>kernel</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr></tbody></table></div></section>
+<section class="feature" id="pillars"><div class="fh"><h2>Grounded in the sciences</h2><span class="b how">Read from the specifications</span></div>
+<p class="does">Every domain grounds in a pillar: mathematics, logic, physics, biology, computer science, systems theory and the other sciences hold the forms the rest extends.</p><p class="lead">Read from the declarations: every pillar with what it declares.</p>
+<div class="show" id="the_pillars"><table><thead><tr><th scope="col">Pillar</th><th scope="col" class="num">Systems</th><th scope="col" class="num">Contracts</th><th scope="col" class="num">Functions</th></tr></thead><tbody><tr><td>computer-science</td><td class="num">61</td><td class="num">33</td><td class="num">39</td></tr><tr><td>systems-theory</td><td class="num">51</td><td class="num">46</td><td class="num">24</td></tr><tr><td>math</td><td class="num">23</td><td class="num">21</td><td class="num">165</td></tr><tr><td>social-science</td><td class="num">13</td><td class="num">11</td><td class="num">0</td></tr><tr><td>astronomy</td><td class="num">11</td><td class="num">3</td><td class="num">21</td></tr><tr><td>geometry</td><td class="num">11</td><td class="num">7</td><td class="num">36</td></tr><tr><td>physics</td><td class="num">11</td><td class="num">8</td><td class="num">29</td></tr><tr><td>biology</td><td class="num">7</td><td class="num">4</td><td class="num">0</td></tr><tr><td>economics</td><td class="num">7</td><td class="num">8</td><td class="num">6</td></tr><tr><td>learning</td><td class="num">7</td><td class="num">7</td><td class="num">0</td></tr><tr><td>concepts</td><td class="num">4</td><td class="num">4</td><td class="num">2</td></tr><tr><td>information</td><td class="num">4</td><td class="num">7</td><td class="num">7</td></tr><tr><td>philosophy</td><td class="num">4</td><td class="num">4</td><td class="num">1</td></tr><tr><td>music-theory</td><td class="num">3</td><td class="num">4</td><td class="num">0</td></tr><tr><td>linguistics</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr><tr><td>logic</td><td class="num">2</td><td class="num">7</td><td class="num">0</td></tr><tr><td>design-science</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr><tr><td>abstraction</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr><tr><td>concepts-generated</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><td>fidelity</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><td>foundation</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr></tbody></table></div></section>
+<section class="feature" id="archetypes"><div class="fh"><h2>Archetypes</h2><span class="b how">Read from the specifications</span></div>
+<p class="does">A system extends an archetype and inherits its params, state, operations and scenarios, so a new system starts from a tested form.</p><p class="lead">Read from the declarations: the archetypes most systems extend.</p>
+<div class="show" id="most_extended_archetypes"><table><thead><tr><th scope="col">Archetype</th><th scope="col" class="num">Extended by</th></tr></thead><tbody><tr><td><code>computer-science/StateMachine</code></td><td class="num">213</td></tr><tr><td><code>systems-theory/BalancedStock</code></td><td class="num">85</td></tr><tr><td><code>computer-science/Process</code></td><td class="num">73</td></tr><tr><td><code>information/Document</code></td><td class="num">72</td></tr><tr><td><code>computer-science/Function</code></td><td class="num">53</td></tr><tr><td><code>systems-theory/Sensor</code></td><td class="num">53</td></tr><tr><td><code>systems-theory/LoadBearer</code></td><td class="num">48</td></tr><tr><td><code>math/DynamicalSystem</code></td><td class="num">42</td></tr><tr><td><code>computer-science/Store</code></td><td class="num">35</td></tr><tr><td><code>systems-theory/Splitter</code></td><td class="num">34</td></tr></tbody></table></div></section>
+<section class="feature" id="contracts"><div class="fh"><h2>Contracts on ports</h2><span class="b how">Read from the specifications</span><span class="b live">● Runs in your browser</span></div>
+<p class="does">Ports offer or require contracts; a contract&#39;s guarantees are checked on every system that offers it.</p><p class="lead">Read from the declarations: the contracts most ports offer.</p>
+<div class="show" id="most_offered_contracts"><table><thead><tr><th scope="col">Contract</th><th scope="col" class="num">Offered by</th><th scope="col">Summary</th></tr></thead><tbody><tr><td><code>computer-science/deterministic</code></td><td class="num">700</td><td>The same state and input give the same result.</td></tr><tr><td><code>math/evolving</code></td><td class="num">246</td><td>The state changes over time by a rule, continuous (flows) or discrete (operations).</td></tr><tr><td><code>computer-science/addressable</code></td><td class="num">152</td><td>The system is reached at a stable address.</td></tr><tr><td><code>systems-theory/balanced</code></td><td class="num">121</td><td class="long">The general balance: accumulation = in - out + generation - consumption, in its integral form, level = opening + inflow_total - outflow_total + produced_total - consumed_total, which holds at every sample exactly when d(level)/dt = inflow - outflow + production - consumption. A conserved quantity (mass, charge, energy, vehicles, money) has no generation or consumption.</td></tr><tr><td><code>information/encoded</code></td><td class="num">113</td><td>Content is in a named format a reader can decode.</td></tr><tr><td><code>computer-science/terminating</code></td><td class="num">110</td><td>Every operation finishes.</td></tr><tr><td><code>systems-theory/rated</code></td><td class="num">103</td><td class="long">The load is never negative and never more than the capacity divided by the design factor: the factor of safety, capacity / load, is at least the design factor.</td></tr><tr><td><code>systems-theory/sensing</code></td><td class="num">71</td><td>Reports a measured value of what it observes.</td></tr><tr><td><code>systems-theory/controllable</code></td><td class="num">63</td><td>Has a setpoint the system is driven toward.</td></tr><tr><td><code>systems-theory/capacity-limited</code></td><td class="num">61</td><td class="long">What passes per unit of time is never negative and never more than the capacity: a pipe, a lane, a cable, a server, a channel (the capacity constraint of a flow network).</td></tr></tbody></table></div><div class="demo" data-demo="counter"><header><span class="b live">● Live</span><h3>Break a replicated counter</h3><span class="status" role="status">Runs in your browser, on the interpreter compiled to WebAssembly.</span></header><p class="note" style="margin:0 0 .6rem">Choose how two replicas merge their counts. Two concurrent increments run, and the guarantees the counter offers through its contracts are checked after every step.</p><div class="ctl"><label>Merge<select data-param="merge"><option>join</option><option>max</option><option selected>sum</option></select></label><button type="button" class="btn" data-run>Run the merge</button></div><div class="out" aria-live="polite"></div></div></section>
+<section class="feature" id="declared_functions"><div class="fh"><h2>Declared functions</h2><span class="b how">Run while this page was generated</span></div>
+<p class="does">Functions are declared once in a specification, with examples that are evaluated like scenarios.</p><p class="lead">Evaluated while this page was generated: a function that writes a time as month-day hour:minute, called on its own examples.</p>
+<div class="show" id="a_function_and_its_examples"><table><thead><tr><th scope="col">Function</th><th scope="col">Called with</th><th scope="col">Returns</th><th scope="col">Expected</th></tr></thead><tbody><tr><td>board_time</td><td>1796134390500</td><td>12-01 14:13</td><td>12-01 14:13</td></tr><tr><td>board_time</td><td>951782400000</td><td>02-29 00:00</td><td>02-29 00:00</td></tr><tr><td>board_time</td><td>0</td><td>01-01 00:00</td><td>01-01 00:00</td></tr></tbody></table></div></section>
+<section class="feature" id="provenance"><div class="fh"><h2>Provenance on every value</h2><span class="b how">Read from the specifications</span></div>
+<p class="does">A declaration or value says where it comes from: imported, cited, authored or recalled; a value without provenance counts as unknown.</p><p class="lead">Read from the declarations: every declaration and value with a provenance, by how it was made.</p>
+<div class="show" id="values_by_provenance"><table><thead><tr><th scope="col">How</th><th scope="col" class="num">Declarations and values</th></tr></thead><tbody><tr><td>imported</td><td class="num">698</td></tr><tr><td>cited</td><td class="num">238</td></tr><tr><td>authored</td><td class="num">33</td></tr><tr><td>recalled</td><td class="num">5</td></tr></tbody></table></div></section>
+<section class="feature" id="looks_as_data"><div class="fh"><h2>Looks as data</h2><span class="b how">Run while this page was generated</span><span class="b live">● Runs in your browser</span></div>
+<p class="does">A look is data: colour tokens per mode with the contrast every pair needs; this site&#39;s colours are params of its specification, and its pages are written by its own declared functions.</p><p class="lead">Computed while this page was generated: the contrast of every colour pair of this site, light and dark, against what it needs.</p>
+<div class="show" id="the_contrast_of_this_site"><table><thead><tr><th scope="col">Pair</th><th scope="col" class="num">Needs</th><th scope="col" class="num">Light</th><th scope="col" class="num">Dark</th></tr></thead><tbody><tr><td>ink on bg</td><td class="num">4.5</td><td class="num">15.99</td><td class="num">16.02</td></tr><tr><td>ink on card</td><td class="num">4.5</td><td class="num">16.89</td><td class="num">14.65</td></tr><tr><td>muted on bg</td><td class="num">4.5</td><td class="num">6</td><td class="num">7.7</td></tr><tr><td>muted on card</td><td class="num">4.5</td><td class="num">6.34</td><td class="num">7.04</td></tr><tr><td>teal-text on bg</td><td class="num">4.5</td><td class="num">5.32</td><td class="num">10.17</td></tr><tr><td>teal-text on card</td><td class="num">4.5</td><td class="num">5.62</td><td class="num">9.3</td></tr><tr><td>bad on card</td><td class="num">4.5</td><td class="num">6.57</td><td class="num">6.21</td></tr><tr><td>warn on card</td><td class="num">4.5</td><td class="num">6.02</td><td class="num">9.37</td></tr><tr><td>warn on bg</td><td class="num">4.5</td><td class="num">5.7</td><td class="num">10.24</td></tr><tr><td>bad on bg</td><td class="num">4.5</td><td class="num">6.23</td><td class="num">6.79</td></tr><tr><td>teal on card</td><td class="num">3</td><td class="num">3.39</td><td class="num">9.3</td></tr><tr><td>teal on bg</td><td class="num">3</td><td class="num">3.21</td><td class="num">10.17</td></tr><tr><td>bg on ink</td><td class="num">4.5</td><td class="num">15.99</td><td class="num">16.02</td></tr><tr><td>ax-gen on card</td><td class="num">4.5</td><td class="num">5.62</td><td class="num">9.3</td></tr><tr><td>ax-fnd on card</td><td class="num">4.5</td><td class="num">6.34</td><td class="num">7.04</td></tr><tr><td>ax-cmp on card</td><td class="num">4.5</td><td class="num">6.7</td><td class="num">6.81</td></tr><tr><td>ax-rlz on card</td><td class="num">4.5</td><td class="num">6.02</td><td class="num">9.37</td></tr><tr><td>ax-ctr on card</td><td class="num">4.5</td><td class="num">7.1</td><td class="num">6.36</td></tr><tr><td>ax-ins on card</td><td class="num">4.5</td><td class="num">6.04</td><td class="num">6.54</td></tr><tr><td>ax-rel on card</td><td class="num">4.5</td><td class="num">7.08</td><td class="num">11.48</td></tr></tbody></table></div><div class="demo" data-demo="theme"><header><span class="b live">● Live</span><h3>Swap the theme of this site</h3><span class="status" role="status">Runs in your browser, on the interpreter compiled to WebAssembly.</span></header><p class="note" style="margin:0 0 .6rem">The colours of this site are params of its specification. Switch them here; every component keeps its markup.</p><div class="ctl"><button type="button" class="btn" data-run>Switch light and dark</button></div><div class="out" aria-live="polite"></div></div></section>
+<section class="feature" id="drawn_by_kind"><div class="fh"><h2>Drawn by kind</h2><span class="b how">Read from the specifications</span></div>
+<p class="does">Objects are drawn by the renderer of their kind from components written once; a domain overrides single slots, and every field is drawn or hidden with a reason.</p><p class="lead">Read from the declarations: the components of the library, each with its slots, variants and the function that draws it.</p>
+<div class="show" id="the_component_library"><table><thead><tr><th scope="col">Component</th><th scope="col">Slots</th><th scope="col">Variants</th><th scope="col">Draws with</th></tr></thead><tbody><tr><td>badge</td><td></td><td>default, ok, bad, mute</td><td>ui_badge</td></tr><tr><td>card</td><td>header, body</td><td>default, compact</td><td>ui_card</td></tr><tr><td>table</td><td>head, row, cell</td><td>default, dense</td><td>ui_table</td></tr></tbody></table></div></section>
+</main>
+<footer>
+<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M23 12 H14 V52 H23" class="s-ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 12 H50 V52 H41" class="s-ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="7.5" class="f-accent"/></svg><span>Entaxis · generated from its specification</span>
+<div class="themes" role="group" aria-label="Colour theme"><button type="button" data-theme-set="auto" aria-pressed="true">Auto</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div>
+</footer>
+</body>
+</html>

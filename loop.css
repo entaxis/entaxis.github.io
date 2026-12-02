@@ -1,112 +1,45 @@
-/* Generated from the specification of the loop. Change the specification, not this file. */
-
-.idea { display: grid; gap: 2.5rem; }
-.idea .wide { margin: 0; }
-
-.cycle-wrap {
-  --T: 57.40s;
-  --t0: 0s;
-  --s: min(440px, calc(100vw - 3rem));
-  display: grid; gap: 2rem; justify-items: center; align-items: center;
-}
-@media (min-width: 900px) {
-  .cycle-wrap { grid-template-columns: auto minmax(0, 1fr); gap: 3.5rem; justify-items: start; }
-}
-
-.cycle-wrap .anim, .sp-names li::before, .sp-names li::after {
-  animation-duration: var(--T);
-  animation-iteration-count: infinite;
-  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-  animation-fill-mode: both;
-  animation-delay: calc(var(--t0) * -1);
-}
-
-.spiral { position: relative; width: var(--s); height: var(--s); }
-.spiral svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.sp-spoke { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 5; }
-.sp-guide { fill: none; stroke: var(--line); stroke-width: 1.5; }
-.sp-lap { fill: none; stroke: var(--teal); stroke-linecap: round; }
-.sp-l1 { stroke-width: 2.5; stroke-opacity: 0.5; }
-.sp-l2 { stroke-width: 4; stroke-opacity: 0.75; }
-.sp-l3 { stroke-width: 6; }
-.sp-node {
-  fill: var(--bg); stroke: var(--line); stroke-width: 1.5;
-  transform-box: fill-box; transform-origin: center;
-}
-
-.spiral .hub {
-  position: absolute; left: 50%; top: 50%;
-  --h: calc(var(--s) * 0.068);
-  width: var(--h); height: calc(var(--h) * 0.85); margin: calc(var(--h) * -0.425) 0 0 calc(var(--h) * -0.5);
-  border-left: 2.5px solid var(--ink); border-right: 2.5px solid var(--ink);
-}
-.spiral .hub::before, .spiral .hub::after {
-  content: ""; position: absolute; left: -2.5px; right: -2.5px; height: 0;
-  border-top: 2.5px solid var(--ink);
-  -webkit-mask: linear-gradient(90deg, #000 0 28%, transparent 28% 72%, #000 0);
-  mask: linear-gradient(90deg, #000 0 28%, transparent 28% 72%, #000 0);
-}
-.spiral .hub::before { top: 0; }
-.spiral .hub::after { bottom: 0; }
-.spiral .hub span {
-  position: absolute; left: 50%; top: 50%;
-  width: 0.45rem; height: 0.45rem; margin: -0.225rem 0 0 -0.225rem;
-  border-radius: 50%; background: var(--teal);
-  animation-name: sp-hub; animation-duration: 1.2s;
-}
-@keyframes sp-hub {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--teal) 55%, transparent); }
-  60%, 100% { box-shadow: 0 0 0 0.4rem transparent; }
-}
-
-.sp-names { list-style: none; margin: 0; padding: 0; }
-.sp-names li {
-  position: absolute; white-space: nowrap;
-  font-size: 0.95rem; font-weight: 600; color: var(--muted);
-}
-.sp-names li::before, .sp-names li::after {
-  position: absolute; top: 0; color: var(--teal-text); font-weight: 700; opacity: 0;
-}
-.sp-names li::before { content: "["; right: calc(100% + 0.2em); }
-.sp-names li::after { content: "]"; left: calc(100% + 0.2em); }
-
-.sp-panel { display: grid; gap: 1.6rem; width: 100%; max-width: 32rem; }
-.sp-laps { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; align-items: center; }
-.sp-lapno { display: grid; margin: 0; font-size: 1.6rem; font-weight: 650; letter-spacing: -0.01em; }
-.sp-lapno span { grid-area: 1 / 1; opacity: 0; }
-.sp-bars { display: grid; gap: 0.3rem; font-size: 0.8rem; color: var(--muted); }
-.sp-bars p { margin: 0; display: grid; grid-template-columns: 1rem minmax(0, 1fr); align-items: center; gap: 0.4rem; }
-.sp-bars p:first-child { display: block; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
-.sp-bars i { display: block; position: relative; overflow: hidden; width: var(--w); height: 0.5rem; border-radius: 999px; background: var(--line); }
-.sp-bars b {
-  position: absolute; inset: 0; background: var(--teal);
-  transform: scaleX(0); transform-origin: left;
-}
-.cycle-wrap .sp-bars b { animation-timing-function: linear; }
-
-.sp-phases { list-style: none; margin: 0; padding: 0; display: grid; }
-.sp-phases > li { grid-area: 1 / 1; opacity: 0; }
-.sp-phases p { margin: 0; }
-.sp-name { display: block; font-size: 1.5rem; font-weight: 650; margin-bottom: 0.7rem; }
-.sp-k {
-  display: block; margin-bottom: 0.15rem;
-  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--teal-text);
-}
-.sp-out { font-size: 1.1rem; }
-.sp-feeds {
-  position: relative;
-  margin: 0.5rem 0 0.7rem 0.4rem !important; padding: 0.5rem 0 0.6rem 1rem;
-  border-left: 2px solid var(--teal);
-  color: var(--muted); font-size: 0.9rem;
-}
-.sp-feeds::after {
-  content: ""; position: absolute; left: -7px; bottom: -6px;
-  width: 12px; height: 8px; background: var(--teal);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-.sp-imp { color: var(--ink); }
-
+/* Generated from the specification of the loop (entaxis.loop.System). Change the specification, not this file. */
+.idea{display:grid;gap:2.5rem}
+.idea .wide{margin:0}
+.cycle-wrap{--T:57.4s;--t0:0s;--s:min(440px,calc(100vw - 3rem));display:grid;gap:2rem;justify-items:center;align-items:center}
+@media (min-width: 900px){.cycle-wrap{grid-template-columns:auto minmax(0,1fr);gap:3.5rem;justify-items:start}}
+.cycle-wrap .anim,.sp-names li::before,.sp-names li::after{animation-duration:var(--T);animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.45,0,.55,1);animation-fill-mode:both;animation-delay:calc(var(--t0) * -1)}
+.spiral{position:relative;width:var(--s);height:var(--s)}
+.spiral svg{display:block;width:100%;height:100%;overflow:visible}
+.sp-spoke{stroke:var(--line);stroke-width:1;stroke-dasharray:2 5}
+.sp-guide{fill:none;stroke:var(--line);stroke-width:1.5}
+.sp-lap{fill:none;stroke:var(--teal);stroke-linecap:round}
+.sp-l1{stroke-width:2.5;stroke-opacity:.5}.sp-l2{stroke-width:4;stroke-opacity:.75}.sp-l3{stroke-width:6}
+.sp-node{fill:var(--bg);stroke:var(--line);stroke-width:1.5;transform-box:fill-box;transform-origin:center}
+.spiral .hub{position:absolute;left:50%;top:50%;--h:calc(var(--s) * .068);width:var(--h);height:calc(var(--h) * .85);margin:calc(var(--h) * -.425) 0 0 calc(var(--h) * -.5);border-left:2.5px solid var(--ink);border-right:2.5px solid var(--ink)}
+.spiral .hub::before,.spiral .hub::after{content:"";position:absolute;left:-2.5px;right:-2.5px;height:0;border-top:2.5px solid var(--ink);-webkit-mask:linear-gradient(90deg,#000 0 28%,transparent 28% 72%,#000 0);mask:linear-gradient(90deg,#000 0 28%,transparent 28% 72%,#000 0)}
+.spiral .hub::before{top:0}.spiral .hub::after{bottom:0}
+.spiral .hub span{position:absolute;left:50%;top:50%;width:.45rem;height:.45rem;margin:-.225rem 0 0 -.225rem;border-radius:50%;background:var(--teal);animation-name:sp-hub;animation-duration:1.2s}
+@keyframes sp-hub{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--teal) 55%,transparent)}60%,100%{box-shadow:0 0 0 .4rem transparent}}
+.sp-names{list-style:none;margin:0;padding:0}
+.sp-names li{position:absolute;white-space:nowrap;font-size:.95rem;font-weight:600;color:var(--muted)}
+.sp-names li::before,.sp-names li::after{position:absolute;top:0;color:var(--teal-text);font-weight:700;opacity:0}
+.sp-names li::before{content:"[";right:calc(100% + .2em)}
+.sp-names li::after{content:"]";left:calc(100% + .2em)}
+.sp-panel{display:grid;gap:1.6rem;width:100%;max-width:32rem}
+.sp-laps{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1rem;align-items:center}
+.sp-lapno{display:grid;margin:0;font-size:1.6rem;font-weight:650;letter-spacing:-.01em}
+.sp-lapno span{grid-area:1 / 1;opacity:0}
+.sp-bars{display:grid;gap:.3rem;font-size:.8rem;color:var(--muted)}
+.sp-bars p{margin:0;display:grid;grid-template-columns:1rem minmax(0,1fr);align-items:center;gap:.4rem}
+.sp-bars p:first-child{display:block;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.sp-bars i{display:block;position:relative;overflow:hidden;width:var(--w);height:.5rem;border-radius:999px;background:var(--line)}
+.sp-bars b{position:absolute;inset:0;background:var(--teal);transform:scaleX(0);transform-origin:left}
+.cycle-wrap .sp-bars b{animation-timing-function:linear}
+.sp-phases{list-style:none;margin:0;padding:0;display:grid}
+.sp-phases > li{grid-area:1 / 1;opacity:0}
+.sp-phases p{margin:0}
+.sp-name{display:block;font-size:1.5rem;font-weight:650;margin-bottom:.7rem}
+.sp-k{display:block;margin-bottom:.15rem;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-text)}
+.sp-out{font-size:1.1rem}
+.sp-feeds{position:relative;margin:.5rem 0 .7rem .4rem!important;padding:.5rem 0 .6rem 1rem;border-left:2px solid var(--teal);color:var(--muted);font-size:.9rem}
+.sp-feeds::after{content:"";position:absolute;left:-7px;bottom:-6px;width:12px;height:8px;background:var(--teal);clip-path:polygon(0 0,100% 0,50% 100%)}
+.sp-imp{color:var(--ink)}
 .sp-l1 { animation-name: sp-draw-1; }
 .sp-l2 { animation-name: sp-draw-2; }
 .sp-l3 { animation-name: sp-draw-3; }
@@ -132,15 +65,15 @@
 .sp-n19 { animation-name: sp-node-19; }
 .sp-n20 { animation-name: sp-node-20; }
 .sp-n21 { animation-name: sp-node-21; }
-.sp-names li:nth-child(1) { left: 50.00%; top: 10.50%; transform: translate(-50.0%, -100.0%); animation-name: sp-lit-1; }
+.sp-names li:nth-child(1) { left: 50%; top: 10.5%; transform: translate(-50%, -100%); animation-name: sp-lit-1; }
 .sp-names li:nth-child(1)::before, .sp-names li:nth-child(1)::after, .sp-phases > li:nth-child(1) { animation-name: sp-show-1; }
 .sp-names li:nth-child(2) { left: 80.88%; top: 25.37%; transform: translate(-10.9%, -81.2%); animation-name: sp-lit-2; }
 .sp-names li:nth-child(2)::before, .sp-names li:nth-child(2)::after, .sp-phases > li:nth-child(2) { animation-name: sp-show-2; }
 .sp-names li:nth-child(3) { left: 88.51%; top: 58.79%; transform: translate(-1.3%, -38.9%); animation-name: sp-lit-3; }
 .sp-names li:nth-child(3)::before, .sp-names li:nth-child(3)::after, .sp-phases > li:nth-child(3) { animation-name: sp-show-3; }
-.sp-names li:nth-child(4) { left: 67.14%; top: 85.59%; transform: translate(-28.3%, -5.0%); animation-name: sp-lit-4; }
+.sp-names li:nth-child(4) { left: 67.14%; top: 85.59%; transform: translate(-28.3%, -5%); animation-name: sp-lit-4; }
 .sp-names li:nth-child(4)::before, .sp-names li:nth-child(4)::after, .sp-phases > li:nth-child(4) { animation-name: sp-show-4; }
-.sp-names li:nth-child(5) { left: 32.86%; top: 85.59%; transform: translate(-71.7%, -5.0%); animation-name: sp-lit-5; }
+.sp-names li:nth-child(5) { left: 32.86%; top: 85.59%; transform: translate(-71.7%, -5%); animation-name: sp-lit-5; }
 .sp-names li:nth-child(5)::before, .sp-names li:nth-child(5)::after, .sp-phases > li:nth-child(5) { animation-name: sp-show-5; }
 .sp-names li:nth-child(6) { left: 11.49%; top: 58.79%; transform: translate(-98.7%, -38.9%); animation-name: sp-lit-6; }
 .sp-names li:nth-child(6)::before, .sp-names li:nth-child(6)::after, .sp-phases > li:nth-child(6) { animation-name: sp-show-6; }
@@ -152,31 +85,30 @@
 .sp-bars p:nth-child(3) b { animation-name: sp-bar-2; }
 .sp-lapno span:nth-child(3) { animation-name: sp-lap-3; }
 .sp-bars p:nth-child(4) b { animation-name: sp-bar-3; }
-
 @keyframes sp-draw-1 {
-  0.000% { stroke-dashoffset: 219.8; opacity: 1 }
+  0% { stroke-dashoffset: 219.8; opacity: 1 }
   3.763% { stroke-dashoffset: 219.8; opacity: 1 }
   6.272% { stroke-dashoffset: 195.4; opacity: 1 }
   10.035% { stroke-dashoffset: 195.4; opacity: 1 }
-  12.544% { stroke-dashoffset: 169.0; opacity: 1 }
-  16.307% { stroke-dashoffset: 169.0; opacity: 1 }
+  12.544% { stroke-dashoffset: 169; opacity: 1 }
+  16.307% { stroke-dashoffset: 169; opacity: 1 }
   18.815% { stroke-dashoffset: 140.4; opacity: 1 }
   22.578% { stroke-dashoffset: 140.4; opacity: 1 }
   25.087% { stroke-dashoffset: 109.4; opacity: 1 }
-  28.850% { stroke-dashoffset: 109.4; opacity: 1 }
+  28.85% { stroke-dashoffset: 109.4; opacity: 1 }
   31.359% { stroke-dashoffset: 75.8; opacity: 1 }
   35.122% { stroke-dashoffset: 75.8; opacity: 1 }
   37.631% { stroke-dashoffset: 39.4; opacity: 1 }
   41.394% { stroke-dashoffset: 39.4; opacity: 1 }
-  43.902% { stroke-dashoffset: 0.0; opacity: 1 }
-  98.955% { stroke-dashoffset: 0.0; opacity: 1 }
-  100.000% { stroke-dashoffset: 0.0; opacity: 0 }
+  43.902% { stroke-dashoffset: 0; opacity: 1 }
+  98.955% { stroke-dashoffset: 0; opacity: 1 }
+  100% { stroke-dashoffset: 0; opacity: 0 }
 }
 @keyframes sp-draw-2 {
-  0.000% { stroke-dashoffset: 384.6; opacity: 1 }
+  0% { stroke-dashoffset: 384.6; opacity: 1 }
   46.516% { stroke-dashoffset: 384.6; opacity: 1 }
-  48.258% { stroke-dashoffset: 342.0; opacity: 1 }
-  50.871% { stroke-dashoffset: 342.0; opacity: 1 }
+  48.258% { stroke-dashoffset: 342; opacity: 1 }
+  50.871% { stroke-dashoffset: 342; opacity: 1 }
   52.613% { stroke-dashoffset: 295.7; opacity: 1 }
   55.226% { stroke-dashoffset: 295.7; opacity: 1 }
   56.969% { stroke-dashoffset: 245.6; opacity: 1 }
@@ -185,14 +117,14 @@
   63.937% { stroke-dashoffset: 191.4; opacity: 1 }
   65.679% { stroke-dashoffset: 132.6; opacity: 1 }
   68.293% { stroke-dashoffset: 132.6; opacity: 1 }
-  70.035% { stroke-dashoffset: 69.0; opacity: 1 }
-  72.648% { stroke-dashoffset: 69.0; opacity: 1 }
-  74.390% { stroke-dashoffset: 0.0; opacity: 1 }
-  98.955% { stroke-dashoffset: 0.0; opacity: 1 }
-  100.000% { stroke-dashoffset: 0.0; opacity: 0 }
+  70.035% { stroke-dashoffset: 69; opacity: 1 }
+  72.648% { stroke-dashoffset: 69; opacity: 1 }
+  74.39% { stroke-dashoffset: 0; opacity: 1 }
+  98.955% { stroke-dashoffset: 0; opacity: 1 }
+  100% { stroke-dashoffset: 0; opacity: 0 }
 }
 @keyframes sp-draw-3 {
-  0.000% { stroke-dashoffset: 673.1; opacity: 1 }
+  0% { stroke-dashoffset: 673.1; opacity: 1 }
   76.167% { stroke-dashoffset: 673.1; opacity: 1 }
   77.352% { stroke-dashoffset: 598.4; opacity: 1 }
   79.129% { stroke-dashoffset: 598.4; opacity: 1 }
@@ -204,236 +136,236 @@
   88.014% { stroke-dashoffset: 334.9; opacity: 1 }
   89.199% { stroke-dashoffset: 232.1; opacity: 1 }
   90.976% { stroke-dashoffset: 232.1; opacity: 1 }
-  92.160% { stroke-dashoffset: 120.7; opacity: 1 }
+  92.16% { stroke-dashoffset: 120.7; opacity: 1 }
   93.937% { stroke-dashoffset: 120.7; opacity: 1 }
-  95.122% { stroke-dashoffset: 0.0; opacity: 1 }
-  98.955% { stroke-dashoffset: 0.0; opacity: 1 }
-  100.000% { stroke-dashoffset: 0.0; opacity: 0 }
+  95.122% { stroke-dashoffset: 0; opacity: 1 }
+  98.955% { stroke-dashoffset: 0; opacity: 1 }
+  100% { stroke-dashoffset: 0; opacity: 0 }
 }
 @keyframes sp-node-0 {
-  0.000% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
+  0% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   3.763% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   6.272% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-1 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   6.132% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   6.272% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   10.035% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   12.544% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-2 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   12.404% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   12.544% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   16.307% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   18.815% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-3 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   18.676% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   18.815% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   22.578% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   25.087% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-4 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   24.948% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   25.087% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
-  28.850% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
+  28.85% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   31.359% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-5 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
-  31.220% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  31.22% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   31.359% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   35.122% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   37.631% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-6 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   37.491% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   37.631% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   41.394% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   43.902% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-7 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   43.763% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   43.902% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   46.516% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   48.258% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-8 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   48.118% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   48.258% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   50.871% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   52.613% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-9 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   52.474% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   52.613% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   55.226% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   56.969% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-10 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   56.829% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   56.969% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   59.582% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   61.324% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-11 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   61.185% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   61.324% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   63.937% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   65.679% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-12 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
-  65.540% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  65.54% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   65.679% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   68.293% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   70.035% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-13 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   69.895% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   70.035% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   72.648% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
-  74.390% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
+  74.39% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-14 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   74.251% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
-  74.390% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
+  74.39% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   76.167% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   77.352% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-15 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   77.213% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   77.352% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   79.129% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   80.314% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-16 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   80.174% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   80.314% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   82.091% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   83.275% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-17 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   83.136% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   83.275% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   85.052% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   86.237% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-18 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   86.098% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   86.237% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   88.014% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   89.199% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-19 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   89.059% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   89.199% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   90.976% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
-  92.160% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
+  92.16% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-20 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   92.021% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
-  92.160% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
+  92.16% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   93.937% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   95.122% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-node-21 {
-  0.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  0% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   94.983% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
   95.122% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
   98.955% { fill: var(--teal); stroke: var(--teal); transform: scale(1.9) }
-  100.000% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
+  100% { fill: var(--bg); stroke: var(--line); transform: scale(1) }
 }
 @keyframes sp-show-1 {
-  0.000% { opacity: 1 }
+  0% { opacity: 1 }
   5.836% { opacity: 1 }
   6.272% { opacity: 0 }
   43.902% { opacity: 0 }
   44.338% { opacity: 1 }
   47.822% { opacity: 1 }
   48.258% { opacity: 0 }
-  74.390% { opacity: 0 }
+  74.39% { opacity: 0 }
   74.826% { opacity: 1 }
   76.916% { opacity: 1 }
   77.352% { opacity: 0 }
-  100.000% { opacity: 0 }
+  100% { opacity: 0 }
 }
 @keyframes sp-lit-1 {
-  0.000% { color: var(--ink) }
+  0% { color: var(--ink) }
   5.836% { color: var(--ink) }
   6.272% { color: var(--muted) }
   43.902% { color: var(--muted) }
   44.338% { color: var(--ink) }
   47.822% { color: var(--ink) }
   48.258% { color: var(--muted) }
-  74.390% { color: var(--muted) }
+  74.39% { color: var(--muted) }
   74.826% { color: var(--ink) }
   76.916% { color: var(--ink) }
   77.352% { color: var(--muted) }
-  100.000% { color: var(--muted) }
+  100% { color: var(--muted) }
 }
 @keyframes sp-show-2 {
-  0.000% { opacity: 0 }
+  0% { opacity: 0 }
   6.272% { opacity: 0 }
   6.707% { opacity: 1 }
   12.108% { opacity: 1 }
@@ -446,10 +378,10 @@
   77.787% { opacity: 1 }
   79.878% { opacity: 1 }
   80.314% { opacity: 0 }
-  100.000% { opacity: 0 }
+  100% { opacity: 0 }
 }
 @keyframes sp-lit-2 {
-  0.000% { color: var(--muted) }
+  0% { color: var(--muted) }
   6.272% { color: var(--muted) }
   6.707% { color: var(--ink) }
   12.108% { color: var(--ink) }
@@ -462,13 +394,13 @@
   77.787% { color: var(--ink) }
   79.878% { color: var(--ink) }
   80.314% { color: var(--muted) }
-  100.000% { color: var(--muted) }
+  100% { color: var(--muted) }
 }
 @keyframes sp-show-3 {
-  0.000% { opacity: 0 }
+  0% { opacity: 0 }
   12.544% { opacity: 0 }
   12.979% { opacity: 1 }
-  18.380% { opacity: 1 }
+  18.38% { opacity: 1 }
   18.815% { opacity: 0 }
   52.613% { opacity: 0 }
   53.049% { opacity: 1 }
@@ -476,15 +408,15 @@
   56.969% { opacity: 0 }
   80.314% { opacity: 0 }
   80.749% { opacity: 1 }
-  82.840% { opacity: 1 }
+  82.84% { opacity: 1 }
   83.275% { opacity: 0 }
-  100.000% { opacity: 0 }
+  100% { opacity: 0 }
 }
 @keyframes sp-lit-3 {
-  0.000% { color: var(--muted) }
+  0% { color: var(--muted) }
   12.544% { color: var(--muted) }
   12.979% { color: var(--ink) }
-  18.380% { color: var(--ink) }
+  18.38% { color: var(--ink) }
   18.815% { color: var(--muted) }
   52.613% { color: var(--muted) }
   53.049% { color: var(--ink) }
@@ -492,12 +424,12 @@
   56.969% { color: var(--muted) }
   80.314% { color: var(--muted) }
   80.749% { color: var(--ink) }
-  82.840% { color: var(--ink) }
+  82.84% { color: var(--ink) }
   83.275% { color: var(--muted) }
-  100.000% { color: var(--muted) }
+  100% { color: var(--muted) }
 }
 @keyframes sp-show-4 {
-  0.000% { opacity: 0 }
+  0% { opacity: 0 }
   18.815% { opacity: 0 }
   19.251% { opacity: 1 }
   24.652% { opacity: 1 }
@@ -510,10 +442,10 @@
   83.711% { opacity: 1 }
   85.801% { opacity: 1 }
   86.237% { opacity: 0 }
-  100.000% { opacity: 0 }
+  100% { opacity: 0 }
 }
 @keyframes sp-lit-4 {
-  0.000% { color: var(--muted) }
+  0% { color: var(--muted) }
   18.815% { color: var(--muted) }
   19.251% { color: var(--ink) }
   24.652% { color: var(--ink) }
@@ -526,42 +458,42 @@
   83.711% { color: var(--ink) }
   85.801% { color: var(--ink) }
   86.237% { color: var(--muted) }
-  100.000% { color: var(--muted) }
+  100% { color: var(--muted) }
 }
 @keyframes sp-show-5 {
-  0.000% { opacity: 0 }
+  0% { opacity: 0 }
   25.087% { opacity: 0 }
   25.523% { opacity: 1 }
   30.923% { opacity: 1 }
   31.359% { opacity: 0 }
   61.324% { opacity: 0 }
-  61.760% { opacity: 1 }
+  61.76% { opacity: 1 }
   65.244% { opacity: 1 }
   65.679% { opacity: 0 }
   86.237% { opacity: 0 }
   86.672% { opacity: 1 }
   88.763% { opacity: 1 }
   89.199% { opacity: 0 }
-  100.000% { opacity: 0 }
+  100% { opacity: 0 }
 }
 @keyframes sp-lit-5 {
-  0.000% { color: var(--muted) }
+  0% { color: var(--muted) }
   25.087% { color: var(--muted) }
   25.523% { color: var(--ink) }
   30.923% { color: var(--ink) }
   31.359% { color: var(--muted) }
   61.324% { color: var(--muted) }
-  61.760% { color: var(--ink) }
+  61.76% { color: var(--ink) }
   65.244% { color: var(--ink) }
   65.679% { color: var(--muted) }
   86.237% { color: var(--muted) }
   86.672% { color: var(--ink) }
   88.763% { color: var(--ink) }
   89.199% { color: var(--muted) }
-  100.000% { color: var(--muted) }
+  100% { color: var(--muted) }
 }
 @keyframes sp-show-6 {
-  0.000% { opacity: 0 }
+  0% { opacity: 0 }
   31.359% { opacity: 0 }
   31.794% { opacity: 1 }
   37.195% { opacity: 1 }
@@ -573,11 +505,11 @@
   89.199% { opacity: 0 }
   89.634% { opacity: 1 }
   91.725% { opacity: 1 }
-  92.160% { opacity: 0 }
-  100.000% { opacity: 0 }
+  92.16% { opacity: 0 }
+  100% { opacity: 0 }
 }
 @keyframes sp-lit-6 {
-  0.000% { color: var(--muted) }
+  0% { color: var(--muted) }
   31.359% { color: var(--muted) }
   31.794% { color: var(--ink) }
   37.195% { color: var(--ink) }
@@ -589,110 +521,103 @@
   89.199% { color: var(--muted) }
   89.634% { color: var(--ink) }
   91.725% { color: var(--ink) }
-  92.160% { color: var(--muted) }
-  100.000% { color: var(--muted) }
+  92.16% { color: var(--muted) }
+  100% { color: var(--muted) }
 }
 @keyframes sp-show-7 {
-  0.000% { opacity: 0 }
+  0% { opacity: 0 }
   37.631% { opacity: 0 }
   38.066% { opacity: 1 }
   43.467% { opacity: 1 }
   43.902% { opacity: 0 }
   70.035% { opacity: 0 }
-  70.470% { opacity: 1 }
+  70.47% { opacity: 1 }
   73.955% { opacity: 1 }
-  74.390% { opacity: 0 }
-  92.160% { opacity: 0 }
+  74.39% { opacity: 0 }
+  92.16% { opacity: 0 }
   92.596% { opacity: 1 }
   98.519% { opacity: 1 }
   98.955% { opacity: 0 }
-  100.000% { opacity: 0 }
+  100% { opacity: 0 }
 }
 @keyframes sp-lit-7 {
-  0.000% { color: var(--muted) }
+  0% { color: var(--muted) }
   37.631% { color: var(--muted) }
   38.066% { color: var(--ink) }
   43.467% { color: var(--ink) }
   43.902% { color: var(--muted) }
   70.035% { color: var(--muted) }
-  70.470% { color: var(--ink) }
+  70.47% { color: var(--ink) }
   73.955% { color: var(--ink) }
-  74.390% { color: var(--muted) }
-  92.160% { color: var(--muted) }
+  74.39% { color: var(--muted) }
+  92.16% { color: var(--muted) }
   92.596% { color: var(--ink) }
   98.519% { color: var(--ink) }
   98.955% { color: var(--muted) }
-  100.000% { color: var(--muted) }
+  100% { color: var(--muted) }
 }
 @keyframes sp-lap-1 {
-  0.000% { opacity: 1 }
+  0% { opacity: 1 }
   43.467% { opacity: 1 }
   43.902% { opacity: 0 }
-  100.000% { opacity: 0 }
+  100% { opacity: 0 }
 }
 @keyframes sp-bar-1 {
-  0.000% { transform: scaleX(0) }
+  0% { transform: scaleX(0) }
   0.001% { transform: scaleX(0) }
   43.902% { transform: scaleX(1) }
   98.955% { transform: scaleX(1) }
-  100.000% { transform: scaleX(0) }
+  100% { transform: scaleX(0) }
 }
 @keyframes sp-lap-2 {
-  0.000% { opacity: 0 }
+  0% { opacity: 0 }
   43.902% { opacity: 0 }
   44.338% { opacity: 1 }
   73.955% { opacity: 1 }
-  74.390% { opacity: 0 }
-  100.000% { opacity: 0 }
+  74.39% { opacity: 0 }
+  100% { opacity: 0 }
 }
 @keyframes sp-bar-2 {
-  0.000% { transform: scaleX(0) }
+  0% { transform: scaleX(0) }
   43.902% { transform: scaleX(0) }
-  74.390% { transform: scaleX(1) }
+  74.39% { transform: scaleX(1) }
   98.955% { transform: scaleX(1) }
-  100.000% { transform: scaleX(0) }
+  100% { transform: scaleX(0) }
 }
 @keyframes sp-lap-3 {
-  0.000% { opacity: 0 }
-  74.390% { opacity: 0 }
+  0% { opacity: 0 }
+  74.39% { opacity: 0 }
   74.826% { opacity: 1 }
   98.519% { opacity: 1 }
   98.955% { opacity: 0 }
-  100.000% { opacity: 0 }
+  100% { opacity: 0 }
 }
 @keyframes sp-bar-3 {
-  0.000% { transform: scaleX(0) }
-  74.390% { transform: scaleX(0) }
+  0% { transform: scaleX(0) }
+  74.39% { transform: scaleX(0) }
   95.122% { transform: scaleX(1) }
   98.955% { transform: scaleX(1) }
-  100.000% { transform: scaleX(0) }
+  100% { transform: scaleX(0) }
 }
 
-.paused .cycle-wrap .anim, .paused .sp-names li::before, .paused .sp-names li::after,
-.static .cycle-wrap .anim, .static .sp-names li::before, .static .sp-names li::after,
-.cycle-wrap.frozen .anim, .cycle-wrap.frozen .sp-names li::before, .cycle-wrap.frozen .sp-names li::after,
-.cycle-wrap.away .anim, .cycle-wrap.away .sp-names li::before, .cycle-wrap.away .sp-names li::after {
-  animation-play-state: paused;
+.paused .cycle-wrap .anim,.paused .sp-names li::before,.paused .sp-names li::after,.static .cycle-wrap .anim,.static .sp-names li::before,.static .sp-names li::after,.cycle-wrap.frozen .anim,.cycle-wrap.frozen .sp-names li::before,.cycle-wrap.frozen .sp-names li::after,.cycle-wrap.away .anim,.cycle-wrap.away .sp-names li::before,.cycle-wrap.away .sp-names li::after{animation-play-state:paused}
+.static .cycle-wrap{--t0:33.45s}
+@media (prefers-reduced-motion: reduce){
+.cycle-wrap .anim,.sp-names li::before,.sp-names li::after{animation-play-state:paused}
+.cycle-wrap:not(.frozen){--t0:56.4s}
+.cycle-wrap{align-items:start}
+.cycle-wrap:not(.frozen) .sp-names li{animation:none;color:var(--ink)}
+.cycle-wrap:not(.frozen) .sp-names li::before,.cycle-wrap:not(.frozen) .sp-names li::after{animation:none}
+.cycle-wrap:not(.frozen) .sp-phases{gap:1.1rem}
+.cycle-wrap:not(.frozen) .sp-phases > li{grid-area:auto;animation:none;opacity:1}
+.cycle-wrap:not(.frozen) .sp-name{display:inline;font-size:1rem;margin:0}
+.cycle-wrap:not(.frozen) .sp-out{display:inline;font-size:1rem}
+.cycle-wrap:not(.frozen) .sp-feeds,.cycle-wrap:not(.frozen) .sp-k{display:none}
+.cycle-wrap:not(.frozen) .sp-name::after{content:"."}
+.cycle-wrap:not(.frozen) .sp-imp{color:var(--muted);font-size:.95rem}
 }
-.static .cycle-wrap { --t0: 33.45s; }
-
-@media (prefers-reduced-motion: reduce) {
-  .cycle-wrap .anim, .sp-names li::before, .sp-names li::after { animation-play-state: paused; }
-  .cycle-wrap:not(.frozen) { --t0: 56.40s; }
-  .cycle-wrap { align-items: start; }
-  .cycle-wrap:not(.frozen) .sp-names li { animation: none; color: var(--ink); }
-  .cycle-wrap:not(.frozen) .sp-names li::before, .cycle-wrap:not(.frozen) .sp-names li::after { animation: none; }
-  .cycle-wrap:not(.frozen) .sp-phases { gap: 1.1rem; }
-  .cycle-wrap:not(.frozen) .sp-phases > li { grid-area: auto; animation: none; opacity: 1; }
-  .cycle-wrap:not(.frozen) .sp-name { display: inline; font-size: 1rem; margin: 0; }
-  .cycle-wrap:not(.frozen) .sp-out { display: inline; font-size: 1rem; }
-  .cycle-wrap:not(.frozen) .sp-feeds, .cycle-wrap:not(.frozen) .sp-k { display: none; }
-  .cycle-wrap:not(.frozen) .sp-name::after { content: "."; }
-  .cycle-wrap:not(.frozen) .sp-imp { color: var(--muted); font-size: 0.95rem; }
-}
-
-@media (max-width: 640px) {
-  .sp-names li { font-size: 0.8rem; }
-  .sp-laps { grid-template-columns: 5rem minmax(0, 1fr); }
-  .sp-lapno { font-size: 1.35rem; }
+@media (max-width: 640px){
+.sp-names li{font-size:.8rem}
+.sp-laps{grid-template-columns:5rem minmax(0,1fr)}
+.sp-lapno{font-size:1.35rem}
 }
