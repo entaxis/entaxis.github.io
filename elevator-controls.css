@@ -1,0 +1,9 @@
+
+:root[data-theme=light] { color-scheme: light; --ink: #0B1F2A; --teal: #0F9D86; --bg: #F7F9FA; --card: #FFFFFF; --muted: #51626C; --line: #DCE3E7; --teal-text: #0A7563; --ok: #0A7563; --bad: #B42318; }
+:root[data-theme=dark] { color-scheme: dark; --ink: #E6EDF3; --teal: #2DD4BF; --bg: #0D1117; --card: #151B23; --muted: #9AA7B2; --line: #2A323C; --teal-text: #2DD4BF; --ok: #2DD4BF; --bad: #F97066; }
+@media (max-width: 760px) {
+  .stage:not(.nogl) { display: grid; grid-template-rows: 5rem minmax(0,1fr) auto; }
+  .stage:not(.nogl) #view { position: absolute; inset: 0; }
+  .stage:not(.nogl) .stepcard { grid-row: 2; align-self: start; position: relative; inset: auto; margin-inline: 16px; max-height: 100%; overflow-y: auto; }
+  .stage:not(.nogl) .hud { grid-row: 3; position: relative; inset: auto; margin: 8px 10px; }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>From the elevator to the electrons in its button · Entaxis</title>
+<script src="../site.js"></script>
+<link rel="stylesheet" href="breakdown.css">
+<link rel="stylesheet" href="../elevator-controls.css">
+</head>
+<body>
+<header class="top"><span class="mark" aria-hidden="true">[<i></i>]</span><span class="name">From the elevator to the electrons in its button</span><nav class="crumbs" id="crumbs" aria-label="Path"></nav></header>
+<div class="stage" id="stage">
+<canvas id="view" role="img" aria-label="One elevator, refined level by level, and one press at floor 5 followed through every level it crosses"></canvas>
+<div class="labels" id="labels"></div>
+<div class="tip" id="tip" hidden></div>
+<aside class="stepcard" id="step" hidden aria-live="polite"></aside>
+<div class="hud"><span id="scale"></span><span id="hint">Click a part to dive in · scroll back or Esc to go up · drag to turn</span><span class="btns"><button type="button" id="tour">Play the trace</button><button type="button" id="heat" aria-pressed="false">Heat</button><button type="button" id="quality">Quality: high</button></span></div>
+<section class="index" aria-label="Every level"><h2>From the elevator to the electrons in its button</h2><ul><li id="level-building"><b>The building and its elevator</b> <code>elevator-building/Elevator</code>: Ten floors of 3.5 m and a group of two cars. A press registers a call and lights its lamp; a car answers with its doors closed, under its governor, and stops level. Its safety properties are model-checked here and on every level that refines it.</li><li id="level-hoistway"><b>Hoistway and machine room</b> <code>elevator-hoistway/Elevator</code>: The car and its counterweight on six ropes over the traction sheave; the machine, its brake and the controller in the machine room; the door operator; a hall fixture at each landing. Power and the shares of the answer time roll up into the building.</li><li id="level-machine"><b>The traction machine</b> <code>elevator-machine/Machine</code>: A gearless permanent-magnet motor, the six-groove sheave, a two-circuit brake on the drum and the encoder. The brake is held shut by springs and lifted by its coil; it may lift only while the drive holds the load.</li><li id="level-controller"><b>The controller cabinet</b> <code>elevator-control/Controller</code>: The group dispatcher, the car controller, the bus master, the contactors, the brake module, the supply and the drive. Every 10 ms the dispatcher gives each hall call to the car that will be there first.</li><li id="level-fixture"><b>The hall fixture at floor 5</b> <code>elevator-fixture/Fixture</code>: The stainless faceplate, the up and down buttons with their lamp rings, the board behind (drawn beside it) and the twisted pair of the hall bus running up the shaft.</li><li id="level-drive"><b>The drive</b> <code>elevator-drive/Drive</code>: A six-pulse rectifier to a 540 V link, its capacitors, three half-bridges of IGBTs switching at 8 kHz, the gate driver, the current controller and its sensors. It drives the winding current that holds the car before the brake lifts.</li><li id="level-board"><b>The fixture board</b> <code>elevator-board/Board</code>: The input stage under the button, the microcontroller, the CAN transceiver, the regulator, the lamp driver and the bus connector on 60 x 80 mm. Below it, the frame as the voltage across the pair, bit by bit.</li><li id="level-input"><b>The input stage</b> <code>elevator-input/InputStage</code>: The switch cut open: the dome over the centre pad; the 4.7 kOhm pull-up, the 10 kOhm and 100 nF filter and the pin of the microcontroller. The filter swallows the bounce; the firmware samples the pin every millisecond.</li><li id="level-electrons"><b>Electrons in the contact</b> <code>elevator-contact/ContactSpot</code>: Where dome and pad touch: one a-spot of 20 um. The current crowds through it, carried by conduction electrons that drift at 0.24 mm/s while each moves at 1.39e6 m/s in random directions. The signal is the field, not the electrons.</li></ul></section>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+<script src="breakdown.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,405 @@
+
+.world-browser {
+  padding: clamp(1.75rem, 3.5vw, 3.5rem) 0 4rem;
+}
+.world-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.9fr);
+  align-items: end;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+.world-kicker,
+.world-stage-head,
+.world-fact-label {
+  font: 600 0.77rem/1.5 var(--mono);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.world-kicker {
+  color: var(--teal);
+  margin: 0 0 0.45rem;
+}
+.world-intro h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 5.5vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+}
+.world-intro > p:last-child {
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: 62ch;
+  margin: 0;
+}
+.world-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.world-search {
+  position: relative;
+  flex: 1 1 18rem;
+  max-width: 34rem;
+  min-width: 0;
+}
+.world-tools label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.world-tools input,
+.world-tools select {
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  padding: 0.58rem 0.75rem;
+  margin-top: 0.25rem;
+  min-height: 2.7rem;
+}
+.world-color {
+  min-width: 8.5rem;
+}
+.world-tools input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+#world-matches {
+  position: absolute;
+  z-index: 4;
+  width: 100%;
+  max-height: 22rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 0.35rem 1rem #0002;
+  border-radius: 0.25rem;
+}
+.world-match {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+}
+.world-match:hover,
+.world-match:focus-visible {
+  background: var(--tint);
+}
+.world-match small {
+  color: var(--muted);
+}
+.world-results-note {
+  padding: 0.55rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.world-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(16rem, 1fr);
+  grid-template-areas: "plot facts" "notes facts";
+  grid-template-rows: min-content 1fr;
+  gap: 0.4rem clamp(1rem, 2.4vw, 2rem);
+  align-items: start;
+}
+.world-notes {
+  grid-area: notes;
+  min-width: 0;
+}
+.world-stage {
+  grid-area: plot;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.45rem;
+  color: var(--panel-ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.world-stage-head {
+  padding: 0.6rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  color: var(--panel-muted);
+}
+#world-context {
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.world-viewport {
+  grid-column: 1 / -1;
+  border-top: 1px solid #758f805c;
+  position: relative;
+  background-image:
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+}
+#world-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(19rem, calc(100svh - 22rem), 36rem);
+  outline-offset: -3px;
+  cursor: grab;
+  touch-action: none;
+}
+#world-canvas:active {
+  cursor: grabbing;
+}
+.world-tip,
+#world-load {
+  position: absolute;
+  pointer-events: none;
+  padding: 0.45rem 0.65rem;
+  color: var(--panel-ink);
+  background: var(--panel);
+  border: 1px solid var(--panel-muted);
+  border-radius: 0.2rem;
+  font-size: 0.8rem;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+#world-load {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.world-camera {
+  padding: 0.55rem 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+.world-browser button {
+  font: inherit;
+  border: 0;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+.world-browser button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+.world-camera button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid #758f8077;
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.88rem;
+}
+.world-camera button:hover,
+.world-camera button[aria-pressed="true"] {
+  background: var(--panel-muted);
+  color: var(--panel);
+}
+.world-how {
+  color: var(--muted);
+  margin: 0.7rem 0 1.15rem;
+  font-size: 0.875rem;
+}
+.world-method {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+.world-method summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--teal);
+}
+.world-method dl {
+  margin: 0.6rem 0;
+  max-width: 32rem;
+}
+#world-pairs {
+  padding-left: 1.55rem;
+}
+#world-pairs li {
+  padding: 0.35rem 0;
+}
+#world-pairs small {
+  display: block;
+  color: var(--muted);
+}
+.world-method p {
+  margin: 0.6rem 0;
+  max-width: 72ch;
+}
+.world-inspector {
+  grid-area: facts;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.world-inspector h2 {
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 0 0 0.75rem;
+}
+.world-inspector h3 {
+  margin: 1.1rem 0 0.45rem;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.world-inspector p {
+  margin: 0.4rem 0 0.8rem;
+  color: var(--muted);
+}
+.world-inspector .world-kicker {
+  color: var(--teal);
+  margin: 0 0 0.3rem;
+}
+.world-inspector dl {
+  margin: 0.6rem 0;
+}
+.world-fact,
+.world-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.38rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.world-fact dt,
+.world-entry small {
+  color: var(--muted);
+}
+.world-entry small {
+  flex: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.world-fact dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.world-browser .world-link {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+.world-back {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+}
+.world-entry a {
+  min-width: 0;
+}
+.world-inspector ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.world-more {
+  margin-top: 0.5rem;
+}
+.world-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.world-jump,
+#world-preview-fact {
+  display: none;
+}
+@media (max-width: 780px) {
+  .world-stage-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    gap: 0 .75rem;
+  }
+  .world-stage-label { display: none; }
+  #world-context { color: var(--panel-ink); font-size: .88rem; }
+  #world-preview-fact {
+    display: block;
+    grid-column: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+  .world-browser .world-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 44px;
+    padding: 0 .3rem;
+    font: 600 .875rem/1.2 Inter, sans-serif;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  #world-open-facts { grid-column: 2; grid-row: 1 / span 2; }
+  .world-inspector-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 .5rem;
+    align-items: start;
+  }
+  .world-inspector-head h2 { grid-column: 1; }
+  #world-return-map { grid-column: 2; grid-row: 1 / span 2; color: var(--teal); }
+  .world-intro {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .world-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "plot" "facts" "notes";
+    grid-template-rows: auto;
+    gap: 1rem;
+  }
+  #world-canvas {
+    height: clamp(18rem, 65vw, 27rem);
+  }
+  .world-search {
+    flex-basis: 10rem;
+  }
+}
+@media (max-width: 560px) {
+  .world-stage {
+    grid-template-columns: 1fr;
+  }
+  .world-camera {
+    justify-content: flex-start;
+    padding: 0 0.7rem 0.65rem;
+  }
+}
+@media (max-width: 440px) {
+  .world-camera button { padding-inline: .4rem; }
+  .world-color {
+    min-width: 6.25rem;
+    width: 7rem;
+  }
+  .world-stage-head {
+    font-size: 0.68rem;
+    padding: 0.6rem 0.7rem;
+  }
+}

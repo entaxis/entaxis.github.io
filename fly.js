@@ -219,6 +219,7 @@
       side.append(el("h3", {}, [label(id)]), el("p", { class: "fmeta" }, [[n.kind, n.layer ? "layer " + n.layer : "", n.package && n.package !== id ? "package " + n.package : ""].filter((x) => x).join(" · ")]));
       if (n.summary) side.append(el("p", { class: "fsum" }, [clip(n.summary, 300)]));
       if (vendorMode === "counts" && n.vendor) side.append(el("p", { class: "fmeta" }, [n.vendor + " vendor packages touch it; the vendor layer is counted, not named."]));
+      if (D.command !== "public-groups") {
       const sims = n.similar || [];
       side.append(el("h4", {}, ["Similar, ranked"]));
       if (!sims.length) side.append(el("p", { class: "fmeta" }, [n.similar === null || n.similar === undefined ? "Not computed for this concept: it is on the edge of the export." : "Nothing shares a neighbour with it."]));
@@ -231,6 +232,7 @@
           ol.append(el("li", {}, [b, el("span", { class: "fsc" }, [s.score.toFixed(3)]), bar, bd]));
         });
         side.append(ol);
+      }
       }
       side.append(el("h4", {}, ["Related, by axis"]));
       const dl = el("dl", { class: "frel" });
