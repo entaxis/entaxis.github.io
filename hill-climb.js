@@ -24,11 +24,11 @@ function scorePlot(rows) {
   const lo = Math.min(...scores), hi = Math.max(...scores);
   get('score-low').textContent = format(lo);
   get('score-high').textContent = format(hi);
-  get('score-limit').textContent = format(rows.length);
-  const x = i => 3 + i * (canvas.width - 6) / Math.max(1,rows.length - 1);
   const y = score => 4 + (hi - score) * (canvas.height - 8) / Math.max(1,hi - lo);
   figure.hidden = false;
-  return samples => {
+  return (samples, limit) => {
+    get('score-limit').textContent = format(limit);
+    const x = i => 3 + i * (canvas.width - 6) / Math.max(1,limit - 1);
     ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.fillStyle = '#9ccbb2';
     let best = -Infinity;
@@ -80,11 +80,25 @@ function playback(run) {
   const count = rows.length;
   const actions = document.querySelector('.shift-actions');
   const plot = scorePlot(rows);
+  // Replay the stopping rule using only scores observed by the end of each round.
+  const patience = fields.length;
+  const rounds = [];
+  let high = base.score, quiet = 0, tested = 1;
+  for (const probe of probes) {
+    const next = Math.max(high, ...probe.tested.map(i => rows[i].score));
+    quiet = next > high ? 0 : quiet + 1;
+    high = next;
+    tested += probe.tested.length;
+    rounds.push({quiet, tested});
+    if (quiet === patience) break;
+  }
+  const shortCount = rounds.length ? rounds[rounds.length - 1].tested : 1;
+  let full = false;
   let round = 0;
   let samples = [baseline];
   let ranking = [baseline];
   let timer = null;
-  const done = () => round === probes.length;
+  const done = () => round === (full ? probes.length : rounds.length);
   function accept(probe) {
     samples.push(...probe.tested);
     ranking = ranking.concat(probe.tested).sort((a,b) => rows[b].score - rows[a].score || a-b).slice(0,12);
@@ -96,16 +110,24 @@ function playback(run) {
     const probe = round ? probes[round - 1] : {parent:baseline, tested:[baseline]};
     get('climb-score').textContent = current.score;
     get('climb-leader').textContent = describe(current);
-    get('leader-title').textContent = done() ? 'Best shift for this workload' : 'Best shift so far';
+    const exhaustive = samples.length === count;
+    get('leader-title').textContent = exhaustive ? 'Best shift for this workload'
+      : done() ? 'Best shift at the stopping point' : 'Best shift so far';
     get('climb-delta').textContent = delta ? '+' + delta + ' vs. the reference shift' : 'Reference score';
-    get('climb-count').textContent = format(samples.length) + ' of ' + format(count) + ' configurations measured';
+    const limit = full ? count : shortCount;
+    get('climb-count').textContent = format(samples.length) + ' of ' + format(limit) + ' configurations in this replay';
+    get('climb-progress').max = limit;
     get('climb-progress').value = samples.length;
-    plot(samples);
+    get('climb-stopping').textContent = exhaustive
+      ? 'Full sweep complete. ' + (high === current.score ? 'It confirmed the same best score.' : 'It found a higher score.')
+      : 'Rounds without a higher score · ' + (round ? rounds[round - 1].quiet : 0) + ' / ' + patience;
+    plot(samples, limit);
     get('climb-comparison').tBodies[0].replaceChildren(...kpis.map(([label,key]) =>
       tableRow(leader,[label,base[key],current[key]])));
     get('climb-parent').textContent = round ? 'Mutations from ' + describe(rows[probe.parent]) : 'Reference shift';
-    get('climb-verdict').textContent = done() ? 'All configurations tested. The best score matches the native objective sweep.'
-      : round ? 'Round ' + format(round) + ' of ' + format(probes.length) + ' · ' + probe.tested.length + ' new configurations.'
+    get('climb-verdict').textContent = exhaustive ? 'All configurations tested. The best score matches the native objective sweep.'
+      : done() ? 'The search stopped after ' + patience + ' rounds without improvement. Check all ' + format(count) + ' configurations to see whether a better shift exists.'
+      : round ? 'Round ' + format(round) + ' · ' + probe.tested.length + ' new configurations.'
       : 'Baseline measurements before the first mutation.';
     get('climb-mutations').tBodies[0].replaceChildren(...probe.tested.map(i => {
       const row = rows[i];
@@ -121,11 +143,13 @@ function playback(run) {
       const r = rows[i];
       return tableRow(i,[...fields.map(([key]) => r[key]),r.shipped,r.backlog,r.waiting,r.cost,r.score]);
     }));
-    get('winner-curve').style.display = done() ? '' : 'none';
-    get('winner-key').hidden = !done();
+    const showTrace = done() && leader === run.winner;
+    get('winner-curve').style.display = showTrace ? '' : 'none';
+    get('winner-key').hidden = !showTrace;
     get('climb-play').textContent = timer !== null ? 'Pause' : done() ? 'Replay' : round ? 'Resume' : 'Play';
     get('climb-play').toggleAttribute('data-playing', timer !== null);
-    get('climb-finish').disabled = done();
+    get('climb-finish').textContent = done() && !exhaustive ? 'Check all ' + format(count) : 'Finish search';
+    get('climb-finish').disabled = exhaustive;
     get('climb-reset').disabled = round === 0;
   }
   function stop() {
@@ -134,12 +158,13 @@ function playback(run) {
   }
   function reset() {
     stop();
+    full = false;
     round = 0;
     samples = [baseline];
     ranking = [baseline];
   }
   function advance(n) {
-    const end = Math.min(round + n, probes.length);
+    const end = Math.min(round + n, full ? probes.length : rounds.length);
     while (round < end) accept(probes[round++]);
     if (done()) {
       stop();
@@ -155,13 +180,14 @@ function playback(run) {
   get('climb-play').onclick = () => {
     if (timer !== null) { pause(); return; }
     if (done()) reset();
-    // Read the first decisions singly, then batch rounds so the full shift search is watchable.
-    const batch = Math.max(1, Math.ceil(probes.length / 100));
-    timer = window.setInterval(() => advance(round < 5 ? 1 : batch), 200);
+    timer = window.setInterval(() => advance(1), 400);
     get('play-status').textContent = 'Playing the configuration search.';
     advance(1);
   };
-  get('climb-finish').onclick = () => advance(probes.length);
+  get('climb-finish').onclick = () => {
+    if (done()) full = true;
+    advance(probes.length);
+  };
   get('climb-reset').onclick = () => { reset(); draw(); get('play-status').textContent = 'Back at the reference shift.'; };
   document.addEventListener('visibilitychange', () => { if (document.hidden && timer !== null) pause(); });
   window.addEventListener('pagehide', () => { if (timer !== null) pause(); });
