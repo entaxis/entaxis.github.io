@@ -9,90 +9,90 @@
 <ul><li><code>package &lt;name&gt;;</code> starts a package (its <em>root file</em>).</li><li><code>part &lt;name&gt;;</code> adds a file to the package <code>&lt;name&gt;</code> (see Parts below).</li></ul>
 <p>A file with neither is refused: <code>ES001 &lt;file&gt;: cannot read: a file holds one package: </code>package &lt;name&gt;;<code></code>. A second <code>package</code> or <code>part</code> statement in one file is refused too (<code>one package per file</code>).</p>
 <p>The package's own fields come before its declarations, in this order in the canonical form (<a href="reference-syntax.html">03-syntax.md</a>):</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// The summary: one or more `///` lines.
-#[&lt;attribute&gt;(&lt;value&gt;)]
-package &lt;name&gt;;
-layer &lt;layer&gt;;
-use &lt;package&gt;, &lt;package&gt;;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// The summary: one or more `///` lines.</span>
+<span class="tok-attr">#[&lt;attribute&gt;(&lt;value&gt;)]</span>
+<span class="tok-keyword">package</span> &lt;name&gt;;
+<span class="tok-keyword">layer</span> &lt;<span class="tok-keyword">layer</span>&gt;;
+<span class="tok-keyword">use</span> &lt;<span class="tok-keyword">package</span>&gt;, &lt;<span class="tok-keyword">package</span>&gt;;</code></pre></figure>
 <ul><li>The <code>///</code> lines before <code>package</code> are the package's summary. Every package needs one: without it <code>check</code> reports <code>ES101 &lt;file&gt;: /: package needs summary</code>.</li><li>A package name is a declaration name: ASCII letters, digits, <code>_</code> and <code>-</code>, starting with a letter (<a href="reference-syntax.html#names">03-syntax.md § Names</a>).</li><li>A package name is unique in the world. A second file with the same <code>package</code> line gives <code>ES003 &lt;file&gt;: package &lt;name&gt; is already defined in &lt;first file&gt;</code>, and the second is not read. The name <code>kernel</code> is reserved for the built-in package (<code>ES003 &lt;file&gt;: the package name kernel is reserved</code>).</li><li><code>layer</code> is described under Layers below, <code>use</code> in the next section.</li></ul>
 <p>After them come the declarations: domains, types, functions, contracts, systems, components, facts, metrics and the other kinds the kernel declares. A declaration is named in its own package by its plain name and from anywhere by its qualified name <code>&lt;package&gt;/&lt;name&gt;</code> (<code>stock/Shelf</code>). A <code>.spec</code> text writes the qualified name <code>stock::Shelf</code>.</p>
 <h3 id='domains'><span class='anchor' id='grammar.domain'></span><span class='anchor' id='kernel.domain'></span><span class='anchor' id='kernel.domain.name'></span><span class='anchor' id='kernel.domain.summary'></span><span class='anchor' id='kernel.domain.within'></span><span class='anchor' id='kernel.domain.code'></span><span class='anchor' id='kernel.domain.relations'></span><span class='anchor' id='kernel.package.domains'></span><a href='#domains'>Domains</a></h3><p>A domain is a family of systems. Every system names one with <code>#[domain(&lt;name&gt;)]</code> (<a href="reference-systems.html">04-systems.md</a>).</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Goods kept for sale.
-#[code(&quot;47&quot;)]
-domain goods within economics::exchange;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Goods kept for sale.</span>
+<span class="tok-attr">#[code("47")]</span>
+<span class="tok-keyword">domain</span> goods <span class="tok-keyword">within</span> economics::exchange;</code></pre></figure>
 <ul><li><code>domain &lt;name&gt; [within &lt;reference&gt;];</code>. The name is a qualified name (<a href="reference-syntax.html#names">03-syntax.md § Names</a>).</li><li>A domain needs a summary.</li><li><code>within</code> gives the broader domain this one refines, in this package or in one it uses.</li><li><code>#[code(..)]</code> is the domain's code in the classification it belongs to, such as a section of an industry classification or a subject class. It is free text, compared as written.</li><li><code>#[relations([..])]</code> relates the domain to other domains beside <code>within</code>: a second parent, a part, what it studies, what it serves. A relation stated on one end may be stated on the other with the inverse kind.</li></ul>
 <h3 id='sources'><span class='anchor' id='grammar.source'></span><span class='anchor' id='kernel.package.sources'></span><span class='anchor' id='kernel.provenance'></span><span class='anchor' id='kernel.provenance.how'></span><span class='anchor' id='kernel.provenance.cite'></span><span class='anchor' id='kernel.provenance.from'></span><span class='anchor' id='kernel.provenance.at'></span><span class='anchor' id='kernel.provenance.license'></span><a href='#sources'>Sources</a></h3><p>A package lists the works it draws on in <code>source</code> statements, in its root file. A declaration then says what it came from in its <code>provenance</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Rails, with the works it cites.
-package rails;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Rails, with the works it cites.</span>
+<span class="tok-keyword">package</span> rails;
 
-source site = &quot;https://example.org/rails&quot;;
+<span class="tok-keyword">source</span> site = <span class="tok-string">"https://example.org/rails"</span>;
 
-source book {
-    how: &quot;cited&quot;;
-    cite: &quot;Railway Engineering, chapter 3.&quot;;
-    at: &quot;2026-01-01&quot;;
-    license: &quot;CC-BY-4.0&quot;;
+<span class="tok-keyword">source</span> book {
+    how: <span class="tok-string">"cited"</span>;
+    cite: <span class="tok-string">"Railway Engineering, chapter 3."</span>;
+    <span class="tok-keyword">at</span>: <span class="tok-string">"2026-01-01"</span>;
+    license: <span class="tok-string">"CC-BY-4.0"</span>;
 }
 
-/// Trains, as the book describes them.
-#[provenance({from: [&quot;book&quot;], how: &quot;cited&quot;})]
-domain rail;</code></pre></figure>
+<span class="tok-doc">/// Trains, as the book describes them.</span>
+<span class="tok-attr">#[provenance({from: ["book"]</span>, how: <span class="tok-string">"cited"</span>})]
+<span class="tok-keyword">domain</span> rail;</code></pre></figure>
 <ul><li><code>source &lt;key&gt; = &lt;value&gt;;</code> gives a source as one value. A string is its citation. It takes no <code>///</code> lines.</li><li><code>source &lt;key&gt; { &lt;field&gt;: &lt;value&gt;; .. }</code> gives a source with fields, the fields of a provenance: <code>how</code>, <code>cite</code>, <code>from</code>, <code>by</code>, <code>at</code>, <code>digest</code>, <code>license</code>, <code>official</code>, <code>ref</code>, <code>locators</code>. <code>how</code> is one of <code>authored</code>, <code>imported</code>, <code>derived</code>, <code>measured</code>, <code>cited</code>, <code>recalled</code>, <code>tuned</code>. <code>cite</code> is the citation as a reader finds it. <code>from</code> is what it came from: a key of the package's sources, a declaration <code>&lt;package&gt;/&lt;name&gt;</code>, <code>file:&lt;path&gt;</code>, a URL. <code>at</code> is a date, a time or a revision. Its <code>///</code> lines are its <code>cite</code> when it gives no <code>cite</code> field.</li><li>A key given twice: a second <code>source &lt;key&gt; = ..;</code> is refused (<code>source &lt;key&gt; is given twice</code>). A second source with fields replaces the first.</li><li>A provenance says how the thing came about, or cites: one of <code>how</code> and <code>cite</code> is needed.</li></ul>
 <h2 id='use'><span class='anchor' id='grammar.use'></span><span class='anchor' id='kernel.package.uses'></span><span class='anchor' id='kernel.package.constructs'></span><a href='#use'>use</a></h2><p>A package that names a declaration of another package lists that package in a <code>use</code> statement:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Shelves and what stands on them.
-package stock;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Shelves and what stands on them.</span>
+<span class="tok-keyword">package</span> stock;
 
-/// Keeping goods.
-domain goods;
+<span class="tok-doc">/// Keeping goods.</span>
+<span class="tok-keyword">domain</span> goods;
 
-/// A shelf that holds items.
-#[domain(goods)]
-system Shelf {
-    state {
-        items: Int = 0;
+<span class="tok-doc">/// A shelf that holds items.</span>
+<span class="tok-attr">#[domain(goods)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Shelf</span> {
+    <span class="tok-keyword">state</span> {
+        items: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    operation put() {
-        update {
-            items: state.items + 1,
+    <span class="tok-keyword">operation</span> put() {
+        <span class="tok-keyword">update</span> {
+            items: <span class="tok-keyword">state</span>.items + <span class="tok-number">1</span>,
         }
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A shop with one shelf.
-package shop;
-use stock;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A shop with one shelf.</span>
+<span class="tok-keyword">package</span> shop;
+<span class="tok-keyword">use</span> stock;
 
-/// A shop.
-#[domain(stock::goods)]
-system Shop {
-    part shelf: stock::Shelf;
+<span class="tok-doc">/// A shop.</span>
+<span class="tok-attr">#[domain(stock::goods)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Shop</span> {
+    <span class="tok-keyword">part</span> shelf: stock::<span class="tok-type">Shelf</span>;
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 3 package(s), 236 declaration(s), 0 problem(s)</code></pre></figure>
 <ul><li><code>use a, b;</code> lists packages. Several <code>use</code> statements add to one list, in text order.</li><li>The built-in package <code>kernel</code> is available to every package without a <code>use</code>.</li><li>A package sees its own declarations, the kernel's, and those of the packages its <code>use</code> lists. It does not see the packages those packages use.</li><li><code>use &lt;package&gt;::{&lt;name&gt;, ..}</code> also takes the named constructs of that package: keywords the package declares with <code>construct</code>, so that this package may write items that start with them.</li></ul>
 <p>A name of another package whose package is not in <code>use</code> is a problem, one per place that names it:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Shelves and what stands on them.
-package stock;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Shelves and what stands on them.</span>
+<span class="tok-keyword">package</span> stock;
 
-/// Keeping goods.
-domain goods;
+<span class="tok-doc">/// Keeping goods.</span>
+<span class="tok-keyword">domain</span> goods;
 
-/// A shelf that holds items.
-#[domain(goods)]
-system Shelf {
-    state {
-        items: Int = 0;
+<span class="tok-doc">/// A shelf that holds items.</span>
+<span class="tok-attr">#[domain(goods)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Shelf</span> {
+    <span class="tok-keyword">state</span> {
+        items: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A shop with one shelf.
-package shop;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A shop with one shelf.</span>
+<span class="tok-keyword">package</span> shop;
 
-/// A shop.
-#[domain(stock::goods)]
-system Shop {
-    part shelf: stock::Shelf;
+<span class="tok-doc">/// A shop.</span>
+<span class="tok-attr">#[domain(stock::goods)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Shop</span> {
+    <span class="tok-keyword">part</span> shelf: stock::<span class="tok-type">Shelf</span>;
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES202 ./shop.spec: /systems/0/domain: stock/goods: package stock is not in uses of shop
   --&gt; ./shop.spec:6:8
 ES202 ./shop.spec: /systems/0/parts/shelf/system: stock/Shelf: package stock is not in uses of shop
@@ -104,67 +104,67 @@ names outside the uses closure: 2 (a run of --closure &lt;package&gt; does not l
 <p>A <code>use</code> of a package the world does not hold is <code>ES201 &lt;file&gt;: /uses: no package &lt;name&gt;</code>. A <code>use</code> whose package no declaration names is not a problem. <code>check</code> lists it after the problems, under <code>uses no declaration names</code>.</p>
 <h2 id='parts-one-package-in-several-files'><span class='anchor' id='grammar.partof'></span><span class='anchor' id='kernel.package.parts'></span><a href='#parts-one-package-in-several-files'>Parts: one package in several files</a></h2><p>A package may be written over several files: a root file and parts.</p>
 <ul><li>The root file of package <code>p</code> is named <code>p.spec</code>.</li><li>A part is a <code>.spec</code> file in the directory <code>p/</code> beside the root file whose first statement is <code>part p;</code>. No <code>///</code> line, attribute or other statement stands before it.</li><li>A part holds declarations only. <code>layer</code>, <code>layering</code>, <code>use</code> and <code>source</code> belong to the root file.</li><li>A declaration of a part is named as if it stood in the root file: <code>p/&lt;name&gt;</code>. A part may use every declaration of its package.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A shop written over two files.
-package shop;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A shop written over two files.</span>
+<span class="tok-keyword">package</span> shop;
 
-/// Selling goods.
-domain retail;
+<span class="tok-doc">/// Selling goods.</span>
+<span class="tok-keyword">domain</span> retail;
 
-/// A shop with a shelf.
-#[domain(retail)]
-system Shop {
-    part shelf: Shelf;
+<span class="tok-doc">/// A shop with a shelf.</span>
+<span class="tok-attr">#[domain(retail)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Shop</span> {
+    <span class="tok-keyword">part</span> shelf: <span class="tok-type">Shelf</span>;
 }</code></pre></figure>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>part shop;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">part</span> shop;
 
-/// A shelf that holds items.
-#[domain(retail)]
-system Shelf {
-    state {
-        items: Int = 0;
+<span class="tok-doc">/// A shelf that holds items.</span>
+<span class="tok-attr">#[domain(retail)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Shelf</span> {
+    <span class="tok-keyword">state</span> {
+        items: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 }</code></pre></figure>
 <p>The problems of parts:</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>problem</th><th>report</th></tr></thead><tbody><tr><td>a part writes <code>use</code> (or <code>layer</code>, <code>layering</code>, <code>source</code>)</td><td><code>ES001 &lt;part&gt;: cannot read: part &lt;p&gt;: uses is the package's own, written in its root file &lt;p&gt;.spec; a part holds declarations only</code></td></tr><tr><td>no file of the world is <code>package &lt;p&gt;;</code></td><td><code>ES005 &lt;part&gt;: part of &lt;p&gt;: no file of the world starts with </code>package &lt;p&gt;;<code></code></td></tr><tr><td>the part is not in the directory <code>&lt;p&gt;/</code> beside the root file</td><td><code>ES005 &lt;part&gt;: part of &lt;p&gt;: a part is a file of the directory &lt;p&gt;/ beside the root file &lt;p&gt;.spec; the root file is &lt;root&gt;</code></td></tr><tr><td>two files of the package declare the same name in one field</td><td><code>ES005 &lt;part&gt;: part of &lt;p&gt;: &lt;field&gt; &lt;name&gt; is declared in two files of the package: here and in &lt;other&gt;</code></td></tr></tbody></table></div>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES005 ./other/shelves.spec: part of shop: a part is a file of the directory shop/ beside the root file shop.spec; the root file is ./shop.spec
 2 package(s), 0 declaration(s), 1 problem(s)</code></pre></figure>
 <p>A part that is refused is refused whole: none of its declarations joins the package.</p>
 <h3 id='continuing-a-system-in-a-part'><span class='anchor' id='grammar.extsys'></span><a href='#continuing-a-system-in-a-part'>Continuing a system in a part</a></h3><p>A system is declared once, in the root file or in a part, and may be continued in other parts of its package: <code>extend system &lt;S&gt; { &lt;members&gt; }</code> adds operations, queries, scenarios, properties, invariants, measures and the system's other members to <code>&lt;S&gt;</code>. The result is one system: <code>check</code>, <code>test</code>, <code>query</code> and every listing see it whole, its members in the order of the declaration and then of each continuation, parts in file name order.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Counters.
-package counters;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Counters.</span>
+<span class="tok-keyword">package</span> counters;
 
-/// Counting.
-domain counting;
+<span class="tok-doc">/// Counting.</span>
+<span class="tok-keyword">domain</span> counting;
 
-/// A counter.
-#[domain(counting)]
-system Counter {
-    state {
-        /// The count.
-        n: Int = 0;
+<span class="tok-doc">/// A counter.</span>
+<span class="tok-attr">#[domain(counting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Counter</span> {
+    <span class="tok-keyword">state</span> {
+        <span class="tok-doc">/// The count.</span>
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    /// Counts one.
-    operation inc() {
-        update {
-            n: state.n + 1,
+    <span class="tok-doc">/// Counts one.</span>
+    <span class="tok-keyword">operation</span> inc() {
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>part counters;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">part</span> counters;
 
-extend system Counter {
-    /// The count so far.
-    query count() -&gt; Int {
-        state.n
+extend <span class="tok-keyword">system</span> <span class="tok-type">Counter</span> {
+    <span class="tok-doc">/// The count so far.</span>
+    <span class="tok-keyword">query</span> count() -&gt; <span class="tok-type">Int</span> {
+        <span class="tok-keyword">state</span>.n
     }
 
-    /// Counts twice.
-    scenario twice {
-        step inc() * 2;
-        expect {
-            state.n == 2;
+    <span class="tok-doc">/// Counts twice.</span>
+    <span class="tok-keyword">scenario</span> twice {
+        <span class="tok-keyword">step</span> inc() * <span class="tok-number">2</span>;
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.n == <span class="tok-number">2</span>;
         }
     }
 }</code></pre></figure>
@@ -178,24 +178,24 @@ extend system Counter {
 <h3 id='the-ignore-file-entaxis-ignore'><a href='#the-ignore-file-entaxis-ignore'>The ignore file .entaxis-ignore</a></h3><p>A directory may hold a file <code>.entaxis-ignore</code> that lists files and directories kept beside the packages that are not package files: data, records, drafts.</p>
 <ul><li>One pattern per line. Blank lines and lines starting with <code>#</code> are skipped. A trailing <code>/</code> is dropped.</li><li><code>*</code> stands for any run of characters without <code>/</code>. Every other character stands for itself.</li><li>A pattern is matched against the entry's path from the directory of the ignore file, parts joined by <code>/</code>. A pattern without <code>/</code> is also matched against the entry's own name, at any depth: <code>drafts/</code> lists the directory <code>drafts</code> beside the ignore file and every entry named <code>drafts</code> below it.</li><li>A listed directory is not walked: nothing in it is read or reported.</li><li>The patterns hold in the directory of the ignore file and every directory below it. An ignore file above a world path is not read.</li></ul>
 <p>A directory holds <code>stock.spec</code>, a note <code>notes.txt</code> and a draft <code>drafts/old.spec</code> that does not parse:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES001 ./drafts/old.spec: cannot read: line 2, column 1: expected `}`, a name, a string, found the end of the file
 2 package(s), 0 declaration(s), 1 problem(s)</code></pre></figure>
 <p><code>notes.txt</code> is passed over. With a file <code>.entaxis-ignore</code> that holds the line <code>drafts/</code>:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 2 package(s), 234 declaration(s), 0 problem(s)</code></pre></figure>
 <h3 id='closure'><span class='anchor' id='opt.global.closure'></span><a href='#closure'>--closure</a></h3><p><code>--closure &lt;package&gt;</code> (repeatable, every command) narrows the world to the named packages and the packages they reach through <code>use</code>. The files of the other packages are not read.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check --closure stock
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check --closure stock</span>
 2 package(s), 235 declaration(s), 0 problem(s)</code></pre></figure>
 <p>Run in the directory of the <code>use</code> example, it leaves out <code>shop</code>. A package no file gives ends the command: <code>Error: --closure: no package &lt;names&gt; under &lt;paths&gt;</code>, exit 1.</p>
 <h3 id='a-package-defined-twice'><a href='#a-package-defined-twice'>A package defined twice</a></h3><p>Two files that declare one package name: the file sorted later gets <code>ES003</code> and is set aside. The <code>ES003</code> stops nothing: every other package is checked, and its problems are reported.</p>
 <h3 id='replace'><span class='anchor' id='opt.global.replace'></span><span class='anchor' id='code.es006'></span><a href='#replace'>--replace</a></h3><p>A project may hold its own copy of a package that a library it loads with <code>-w</code> also gives, to change it or to try a change before it goes into the library. <code>--replace &lt;package&gt;</code> (repeatable, every command) keeps the copy of the last world path that gives the package and leaves its files under the earlier world paths out of the world: the copy kept is checked in their place, every reference to the package resolves to it, and no <code>ES003</code> is given.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w lib -w proj check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w lib -w proj check</span>
 ES201 proj/app.spec: /domains/0/within: no domain named greet/local
   --&gt; proj/app.spec:6:27
 ES003 proj/greet.spec: package greet is already defined in lib/greet.spec
 3 package(s), 235 declaration(s), 2 problem(s)
-$ entaxis-systems -w lib -w proj check --replace greet
+<span class="tok-command">$ entaxis-systems -w lib -w proj check --replace greet</span>
 ES301 proj/greet.spec: /systems/0/operations/0/effect/count: &quot;state.cuont + 1&quot; reads state.cuont, which is not declared; did you mean count?
   --&gt; proj/greet.spec:20:20
 3 package(s), 236 declaration(s), 1 problem(s)</code></pre></figure>
@@ -219,25 +219,25 @@ roots: [specs]</code></pre></figure>
 <p>A library directory may hold a version marker <code>entaxis.library.yaml</code>, a YAML file with <code>format: entaxis:systems-library/1</code> and <code>version: &quot;&lt;version&gt;&quot;</code>. A version other than the one <code>entaxis-systems --version</code> prints ends the command: <code>Error: the standard library at &lt;d&gt; is version &lt;v&gt;, this binary is &lt;mine&gt;: set ENTAXIS_STDLIB to a library of version &lt;mine&gt;</code>. A marker that cannot be read, is not YAML or has another <code>format</code> ends the command too.</p>
 <p>Within one version a <code>std</code> contract only gains operations and never strengthens a guarantee. A change of another kind takes a new contract name. <code>check</code> does not check this rule of the library.</p>
 <p>A package of a manifest world that uses <code>storage</code>, a package of <code>std</code>:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A shop that keeps its orders in a store of the standard library.
-package shop;
-use storage;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A shop that keeps its orders in a store of the standard library.</span>
+<span class="tok-keyword">package</span> shop;
+<span class="tok-keyword">use</span> storage;
 
-/// Selling goods.
-domain retail;
+<span class="tok-doc">/// Selling goods.</span>
+<span class="tok-keyword">domain</span> retail;
 
-/// A shop with a key-value store.
-#[domain(retail)]
-system Shop {
-    part orders: storage::MemoryStore;
+<span class="tok-doc">/// A shop with a key-value store.</span>
+<span class="tok-attr">#[domain(retail)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Shop</span> {
+    <span class="tok-keyword">part</span> orders: storage::<span class="tok-type">MemoryStore</span>;
 
-    scenario keeps-an-order {
-        step orders.put(key: &quot;orders/1&quot;, value: {total: 10});
-        step orders.get(key: &quot;orders/1&quot;) expect { result == {total: 10}; };
+    <span class="tok-keyword">scenario</span> keeps-an-order {
+        <span class="tok-keyword">step</span> orders.put(key: <span class="tok-string">"orders/1"</span>, <span class="tok-keyword">value</span>: {total: <span class="tok-number">10</span>});
+        <span class="tok-keyword">step</span> orders.get(key: <span class="tok-string">"orders/1"</span>) <span class="tok-keyword">expect</span> { result == {total: <span class="tok-number">10</span>}; };
     }
 }</code></pre></figure>
 <p>With <code>entaxis.world.yaml</code> holding <code>roots: [.]</code> and the library found:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 uses no declaration names: 1 (drop each, or keep it to say what the package builds on)
   math -&gt; logic
 hint: computer-science/represents always comes with computer-science/height-balanced (all 2 offerers of computer-science/height-balanced offer it): consider computer-science/height-balanced extends computer-science/represents, or a bundle, extends: [computer-science/height-balanced, computer-science/represents]
@@ -246,7 +246,7 @@ warning: 1 expression(s) over the limits of 200 nodes, 20 lines, 0 assembling ma
   over systems-theory/composition_rule_broken expr: 208 nodes, 9 lines
 warning: ES311 standard library: 269 any position(s) in 5 package(s) the world uses, each counted in the package that writes it; a check of the library lists them</code></pre></figure>
 <p><code>storage</code> reaches five more packages of the library through <code>use</code>. The lines before and after the count are about them. With <code>-w .</code> in place of the manifest the library is added the same way:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check -w .
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check -w .</span>
 uses no declaration names: 1 (drop each, or keep it to say what the package builds on)
   math -&gt; logic
 hint: computer-science/represents always comes with computer-science/height-balanced (all 2 offerers of computer-science/height-balanced offer it): consider computer-science/height-balanced extends computer-science/represents, or a bundle, extends: [computer-science/height-balanced, computer-science/represents]
@@ -255,7 +255,7 @@ warning: 1 expression(s) over the limits of 200 nodes, 20 lines, 0 assembling ma
   over systems-theory/composition_rule_broken expr: 208 nodes, 9 lines
 warning: ES311 standard library: 269 any position(s) in 5 package(s) the world uses, each counted in the package that writes it; a check of the library lists them</code></pre></figure>
 <p><code>--no-stdlib</code> keeps it out:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check -w . --no-stdlib
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check -w . --no-stdlib</span>
 ES201 ./shop.spec: /systems/0/parts/orders/system: no system named storage/MemoryStore
   --&gt; ./shop.spec:11:27
 ES201 ./shop.spec: /uses: no package storage
@@ -270,13 +270,13 @@ ES201 ./shop.spec: /uses: no package storage
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>rank</th><th>layer</th></tr></thead><tbody><tr><td>0</td><td><code>kernel</code> (the built-in package only)</td></tr><tr><td>1</td><td><code>pillar</code></td></tr><tr><td>2</td><td><code>std</code></td></tr><tr><td>3</td><td><code>domain</code></td></tr><tr><td>4</td><td><code>vendor</code></td></tr><tr><td>5</td><td><code>world</code></td></tr></tbody></table></div>
 <ul><li>A package uses only packages of its own layer or a lower one. A use of a higher layer is <code>ES205 &lt;file&gt;: /uses: &lt;mine&gt; package &lt;p&gt; uses &lt;theirs&gt; package &lt;u&gt;; a package uses only its own layer or lower</code>.</li><li>A package under a directory named <code>examples</code> is used only by a <code>world</code> package or by another package under <code>examples</code>.</li></ul>
 <p>A package says its layer with <code>layer &lt;name&gt;;</code> after its <code>package</code> line. Without it, the layer comes from its zone (below), else it is <code>domain</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Words every package shares.
-package low;
-layer pillar;
-use high;</code></pre></figure>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A package of the default layer, domain.
-package high;</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Words every package shares.</span>
+<span class="tok-keyword">package</span> low;
+<span class="tok-keyword">layer</span> pillar;
+<span class="tok-keyword">use</span> high;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A package of the default layer, domain.</span>
+<span class="tok-keyword">package</span> high;</code></pre></figure>
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES205 ./low.spec: /uses: pillar package low uses domain package high; a package uses only its own layer or lower
   --&gt; ./low.spec:4:5
 uses no declaration names: 1 (drop each, or keep it to say what the package builds on)
@@ -285,69 +285,69 @@ uses no declaration names: 1 (drop each, or keep it to say what the package buil
 <h3 id='zones'><a href='#zones'>Zones</a></h3><p>A directory with one of these names is a zone. A package file under it gets the zone's layer:</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>zone</th><th>layer</th></tr></thead><tbody><tr><td><code>pillars</code></td><td><code>pillar</code></td></tr><tr><td><code>std</code></td><td><code>std</code></td></tr><tr><td><code>drivers</code></td><td><code>vendor</code></td></tr><tr><td><code>domains</code></td><td><code>domain</code></td></tr><tr><td><code>vendors</code></td><td><code>vendor</code></td></tr><tr><td><code>examples</code></td><td><code>world</code></td></tr><tr><td><code>brands</code></td><td><code>world</code></td></tr></tbody></table></div>
 <ul><li>The zone is the first zone-named directory of the file's path as printed, from the left. For a world path given as an absolute path, the search starts at the world path's own last directory. With none there or below, the nearest zone-named directory above it counts.</li><li>A file under a directory named <code>incubator</code> has no zone.</li><li>A <code>layer</code> line that differs from the zone's layer is <code>ES208 &lt;file&gt;: /layer: &lt;layer&gt; package &lt;p&gt; is under &lt;zone&gt;/: a package there is a &lt;zone layer&gt; package, and its </code>layer<code> line says so or is left out</code>. Under <code>vendors/</code> a package may also say <code>world</code>.</li><li>A package that says <code>layer vendor;</code> lies under <code>vendors/</code>, <code>drivers/</code> or <code>incubator/</code>, else ES208.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Words every package shares.
-package base;
-layer domain;</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Words every package shares.</span>
+<span class="tok-keyword">package</span> base;
+<span class="tok-keyword">layer</span> <span class="tok-keyword">domain</span>;</code></pre></figure>
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES208 ./pillars/base.spec: /layer: domain package base is under pillars/: a package there is a pillar package, and its `layer` line says so or is left out
   --&gt; ./pillars/base.spec:3:7
 2 package(s), 233 declaration(s), 1 problem(s)</code></pre></figure>
 <h3 id='layers-inside-a-package-layering'><span class='anchor' id='grammar.layering'></span><span class='anchor' id='kernel.package.layering'></span><span class='anchor' id='kernel.layering'></span><span class='anchor' id='kernel.layering.layers'></span><span class='anchor' id='kernel.layering.members'></span><span class='anchor' id='kernel.layering.allow'></span><span class='anchor' id='kernel.layering.about'></span><span class='anchor' id='kernel.layering.reached_by'></span><span class='anchor' id='kernel.layering.cross'></span><span class='anchor' id='kernel.layering.levels'></span><span class='anchor' id='kernel.layering.faults'></span><span class='anchor' id='kernel.layering.offers'></span><span class='anchor' id='kernel.package.member_of'></span><a href='#layers-inside-a-package-layering'>Layers inside a package: layering</a></h3><p>A package may divide declarations into layers of its own with one <code>layering</code> block. Each line declares a layer: its name, its members in <code>[..]</code>, and optionally the layers it may depend on after <code>uses</code>:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>layering {
-    /// Where data is kept.
-    store [Db];
-    service [Api] uses store;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">layering</span> {
+    <span class="tok-doc">/// Where data is kept.</span>
+    store [<span class="tok-type">Db</span>];
+    service [<span class="tok-type">Api</span>] <span class="tok-keyword">uses</span> store;
 }</code></pre></figure>
 <ul><li>Layers are listed lowest first. The <code>///</code> lines above a layer are its summary. A layer may depend on itself and, without <code>uses</code>, on every layer listed before it. With <code>uses</code>, only on the layers it lists (<code>uses []</code>: none).</li><li>A member is a declaration of the package (<code>Db</code>), a declaration of another package (<code>pkg::Thing</code>), or a whole package (<code>pkg</code>, a name the package itself does not declare). Another package may also join a layer from its own side with the attribute <code>member_of</code>.</li><li>A system depends on the systems of its parts, on what its fields name, and along its links. A dependency the layering does not allow is ES207.</li><li>Further keys of a layering add rules: which layers may reach a layer, service levels, fault plans, contracts each layer offers. They are written as its attributes: <code>#[cross(adapter)] layering { .. }</code>. <a href="reference-checking.html">08-checking.md</a> lists their codes.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// An application in two layers.
-package app;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// An application in two layers.</span>
+<span class="tok-keyword">package</span> app;
 
-layering {
-    /// Where data is kept.
-    store [Db];
-    service [Api] uses store;
+<span class="tok-keyword">layering</span> {
+    <span class="tok-doc">/// Where data is kept.</span>
+    store [<span class="tok-type">Db</span>];
+    service [<span class="tok-type">Api</span>] <span class="tok-keyword">uses</span> store;
 }
 
-/// Applications.
-domain apps;
+<span class="tok-doc">/// Applications.</span>
+<span class="tok-keyword">domain</span> apps;
 
-/// A database.
-#[domain(apps)]
-system Db {
-    part api: Api;
+<span class="tok-doc">/// A database.</span>
+<span class="tok-attr">#[domain(apps)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Db</span> {
+    <span class="tok-keyword">part</span> api: <span class="tok-type">Api</span>;
 }
 
-/// An interface over the database.
-#[domain(apps)]
-system Api {
-    state {
-        calls: Int = 0;
+<span class="tok-doc">/// An interface over the database.</span>
+<span class="tok-attr">#[domain(apps)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Api</span> {
+    <span class="tok-keyword">state</span> {
+        calls: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES207 systems[app/Db]: app/Db (layer store) depends on app/Api (layer service); layering of app lets store depend on nothing below it
   --&gt; ./app.spec:15:8
 2 package(s), 236 declaration(s), 1 problem(s)</code></pre></figure>
 <p>The store holds the service as a part, so the store depends on the service. Only the service may depend on the store.</p>
 <h2 id='data-files-beside-a-package'><span class='anchor' id='kernel.data-input'></span><span class='anchor' id='kernel.data-input.name'></span><span class='anchor' id='kernel.data-input.summary'></span><span class='anchor' id='kernel.data-input.file'></span><span class='anchor' id='kernel.data-input.type'></span><span class='anchor' id='kernel.data-input.transform'></span><span class='anchor' id='kernel.data-input.digest'></span><span class='anchor' id='kernel.data-input.bad_lines'></span><span class='anchor' id='kernel.package.inputs'></span><span class='anchor' id='kernel.package.reads_outside'></span><a href='#data-files-beside-a-package'>Data files beside a package</a></h2><p>A package reads data from a file beside it with a <code>data-input</code> declaration. The input becomes a function of the package, <code>&lt;name&gt;()</code>, that gives the file's value.</p>
 <figure class='sample'><figcaption>json</figcaption><pre tabindex='0'><code>{&quot;apple&quot;: 3, &quot;pear&quot;: 5}</code></pre></figure>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Prices read from a file beside the package.
-package prices;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Prices read from a file beside the package.</span>
+<span class="tok-keyword">package</span> prices;
 
-/// The price of one fruit.
-fn price(fruit: String) -&gt; Int {
+<span class="tok-doc">/// The price of one fruit.</span>
+<span class="tok-keyword">fn</span> price(fruit: <span class="tok-type">String</span>) -&gt; <span class="tok-type">Int</span> {
     prices()[fruit]
 }
 
-examples price {
-    case(&quot;pear&quot;) =&gt; 5;
+<span class="tok-keyword">examples</span> price {
+    <span class="tok-keyword">case</span>(<span class="tok-string">"pear"</span>) =&gt; <span class="tok-number">5</span>;
 }
 
-/// The price of each fruit.
-data-input prices {
-    file: &quot;prices.json&quot;;
+<span class="tok-doc">/// The price of each fruit.</span>
+<span class="tok-keyword">data-input</span> prices {
+    file: <span class="tok-string">"prices.json"</span>;
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test</span>
 ok   prices/price / example 1
 1 scenario(s), 0 failed
 inherited: 0 run as obligations, 0 left as examples; 0 redefined, 0 of them no longer needed as overrides

@@ -6,42 +6,42 @@
 <input id="lookup" autocomplete="off" type="search" name="q" placeholder="Search functions, commands, errors…" aria-controls="matches"><kbd>/</kbd></div>
 <p role="status" id="status"></p><ol id="matches" hidden></ol></form><div class='reading'><aside><nav aria-label='Chapters'><a href='reference-tour.html'><span>01</span>A tour of entaxis</a><a href='reference-files-and-worlds.html'><span>02</span>Files, packages and worlds</a><details open><summary><span>03</span>Syntax</summary><a href="#characters">Characters</a><a href="#comments">Comments</a><a href="#summaries-lines">Summaries: /// lines</a><a href="#literals">Literals</a><a href="#names">Names</a><a href="#attributes">Attributes</a><a href="#other-items">Other items</a><a href="#the-canonical-form">The canonical form</a></details><a href='reference-systems.html'><span>04</span>Systems</a><a href='reference-composition.html'><span>05</span>Composition</a><a href='reference-expressions-and-types.html'><span>06</span>Expressions and types</a><a href='reference-functions.html'><span>07</span>Functions</a><a href='reference-checking.html'><span>08</span>Checking</a><a href='reference-running.html'><span>09</span>Running</a><a href='reference-commands.html'><span>10</span>Commands</a><a href='reference-kernel.html'><span>11</span>Kernel</a></nav></aside><article><h1 id='syntax'><a href='#syntax'>Syntax</a></h1><p>This chapter describes the text of a <code>.spec</code> file: characters, comments, <code>///</code> summaries, literals, names and references, attributes, and the canonical form that <code>fmt</code> writes. What each declaration means is in the chapters after it.</p>
 <p>The example below holds most of what this chapter describes. It is canonical.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Comments, summaries and attributes.
-package notes;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Comments, summaries and attributes.</span>
+<span class="tok-keyword">package</span> notes;
 
 /* the domains
-   of this package */
-/// Trains and their tracks.
-///
-/// A second paragraph of the summary.
-#[code(&quot;49.1&quot;)]
-domain rail;
+   of this <span class="tok-keyword">package</span> */
+<span class="tok-doc">/// Trains and their tracks.</span>
+<span class="tok-doc">///</span>
+<span class="tok-doc">/// A second paragraph of the summary.</span>
+<span class="tok-attr">#[code("49.1")]</span>
+<span class="tok-keyword">domain</span> rail;
 
-/// A domain with a name in pieces.
-domain hilbert-s-24th-problem within rail;
+<span class="tok-doc">/// A domain with a name in pieces.</span>
+<span class="tok-keyword">domain</span> hilbert-s-<span class="tok-number">24</span>th-problem <span class="tok-keyword">within</span> rail;
 
-//// four slashes: a comment, not a summary
-/// Twice a number.
-fn twice(x: Int) -&gt; Int { // why twice
-    x * 2 /* the double */ // and no more
+<span class="tok-doc">//// four slashes: a comment, not a summary</span>
+<span class="tok-doc">/// Twice a number.</span>
+<span class="tok-keyword">fn</span> twice(x: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Int</span> { <span class="tok-comment">// why twice</span>
+    x * <span class="tok-number">2</span> /* the double */ <span class="tok-comment">// and no more</span>
 }
 
-/// A track, never built on its own.
-#[abstract(true), domain(rail)]
-system Track {}
+<span class="tok-doc">/// A track, never built on its own.</span>
+<span class="tok-attr">#[abstract(true), domain(rail)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Track</span> {}
 
-/// A train on a track.
-#[domain(rail), computation(entity)]
-system Train {
-    state {
-        km: Number = 0.0;
+<span class="tok-doc">/// A train on a track.</span>
+<span class="tok-attr">#[domain(rail), computation(entity)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Train</span> {
+    <span class="tok-keyword">state</span> {
+        km: <span class="tok-type">Number</span> = <span class="tok-number">0.0</span>;
     }
 
-    see [&quot;Track&quot;];
+    see [<span class="tok-string">"Track"</span>];
 }
-// the end</code></pre></figure>
+<span class="tok-comment">// the end</span></code></pre></figure>
 <p><code>format lower --json</code> prints the package document a file stands for: every summary, attribute and name as the language reads it.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems format lower --json notes.spec
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems format lower --json notes.spec</span>
 {
   &quot;format&quot;: &quot;entaxis:systems/1&quot;,
   &quot;package&quot;: &quot;notes&quot;,
@@ -106,26 +106,26 @@ system Train {
 <h3 id='strings'><a href='#strings'>Strings</a></h3><p>A string is written between double quotes. It may span lines: a line feed in it is part of its value.</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>escape</th><th>value</th></tr></thead><tbody><tr><td><code>\n</code></td><td>line feed</td></tr><tr><td><code>\r</code></td><td>carriage return</td></tr><tr><td><code>\t</code></td><td>tab</td></tr><tr><td><code>\f</code></td><td>form feed, U+000C</td></tr><tr><td><code>\0</code></td><td>the character U+0000</td></tr><tr><td><code>\\</code></td><td><code>\</code></td></tr><tr><td><code>\&quot;</code></td><td><code>&quot;</code></td></tr><tr><td><code>\'</code></td><td><code>'</code></td></tr><tr><td><code>\u{H..}</code></td><td>the character of the hex number <code>H..</code>: one to six hex digits, a Unicode scalar value (<code>\u{200B}</code>, <code>\u{1b}</code>)</td></tr><tr><td><code>\</code> at the end of a line</td><td>nothing: the line feed and the white space after it are dropped</td></tr></tbody></table></div>
 <p>Any other character after <code>\</code> is an error, and so is <code>\u{..}</code> naming a surrogate (<code>\u{D800}</code>) or a number above <code>10FFFF</code>. <code>fmt</code> writes a character named by <code>\u{..}</code> as itself, a form feed as <code>\f</code>. A raw string takes its text as written, with no escapes: <code>r&quot;C:\dir&quot;</code>. With <code>#</code> around the quotes it may hold <code>&quot;</code>: <code>r#&quot;say &quot;hi&quot;&quot;#</code>, ended by <code>&quot;</code> and as many <code>#</code> as opened it.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Literals of the text syntax.
-package literals;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Literals of the text syntax.</span>
+<span class="tok-keyword">package</span> literals;
 
-/// A mask, a flag set, a small step, a large count and a circle's turn.
-fn constants() -&gt; List&lt;Any&gt; {
-    [0xff, 0b101, 2.5e-3, 1e3, 2 * pi]
+<span class="tok-doc">/// A mask, a flag set, a small step, a large count and a circle's turn.</span>
+<span class="tok-keyword">fn</span> constants() -&gt; <span class="tok-type">List</span>&lt;<span class="tok-type">Any</span>&gt; {
+    [<span class="tok-number">0</span>xff, <span class="tok-number">0</span>b101, <span class="tok-number">2.5</span>e-<span class="tok-number">3</span>, <span class="tok-number">1</span>e3, <span class="tok-number">2</span> * pi]
 }
 
-/// Strings with escapes.
-fn texts() -&gt; List&lt;String&gt; {
-    [&quot;tab\there&quot;, &quot;a \&quot;quote\&quot;&quot;, &quot;C:\\dir&quot;, &quot;line\nbreak&quot;, &quot;page\fbreak&quot;]
+<span class="tok-doc">/// Strings with escapes.</span>
+<span class="tok-keyword">fn</span> texts() -&gt; <span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; {
+    [<span class="tok-string">"tab\there"</span>, <span class="tok-string">"a \"quote\""</span>, <span class="tok-string">"C:\\dir"</span>, <span class="tok-string">"line\nbreak"</span>, <span class="tok-string">"page\fbreak"</span>]
 }</code></pre></figure>
 <p>Lists, mappings and the other values: <a href="reference-expressions-and-types.html">06-expressions-and-types.md</a>.</p>
 <h3 id='text-blocks'><span class='anchor' id='grammar.raw'></span><span class='anchor' id='grammar.rawitem'></span><a href='#text-blocks'>Text blocks</a></h3><p>A text block writes a long text without quotes or escapes: <code>text! {..}</code>, <code>md! {..}</code> (Markdown), <code>css! {..}</code> and <code>js! {..}</code>, the name touching <code>!</code>. The body may also stand between <code>&quot;&quot;&quot;</code> fences: <code>md! &quot;&quot;&quot;...&quot;&quot;&quot;</code>. A text block is a string wherever a value stands, in an expression or an attribute.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A page in Markdown.
-fn page() -&gt; String {
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A page in Markdown.</span>
+<span class="tok-keyword">fn</span> page() -&gt; <span class="tok-type">String</span> {
     md! {
-        # Trains
+        # <span class="tok-type">Trains</span>
 
-        A train runs on a track.
+        <span class="tok-type">A</span> train runs on a track.
     }
 }</code></pre></figure>
 <p>The body's text:</p>
@@ -133,32 +133,32 @@ fn page() -&gt; String {
 <p><code>page()</code> gives <code>&quot;# Trains\n\nA train runs on a track.&quot;</code>. <code>fmt</code> writes the value as a string: the canonical form holds no text block.</p>
 <p><code>yaml! {..}</code> and <code>json! {..}</code> blocks are not read: the language is written in its own syntax only. Such a block is <code>ES001 ... yaml! is not read: write its value in the text syntax</code>, and the same for <code>json!</code>. <code>yaml!</code> inside a string or a comment is no block.</p>
 <p>A text block standing alone as an item of a package is refused: <code>a raw block in a package is a mapping of its fields</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Settings.
-package settings;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Settings.</span>
+<span class="tok-keyword">package</span> settings;
 
-/// Defaults.
-fn defaults() -&gt; Any {
+<span class="tok-doc">/// Defaults.</span>
+<span class="tok-keyword">fn</span> defaults() -&gt; <span class="tok-type">Any</span> {
     yaml! {
-        retries: 3
+        retries: <span class="tok-number">3</span>
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES001 ./settings.spec: cannot read: fn defaults: line 6, column 5: yaml! is not read: write its value in the text syntax
 1 package(s), 0 declaration(s), 1 problem(s)</code></pre></figure>
 <h2 id='names'><a href='#names'>Names</a></h2>
 <h3 id='names-and-declaration-names'><span class='anchor' id='grammar.dname'></span><span class='anchor' id='grammar.qname'></span><a href='#names-and-declaration-names'>Names and declaration names</a></h3><ul><li>A name is an ASCII letter followed by ASCII letters, digits and <code>_</code>, or <code>_</code> followed by at least one of them: <code>Train</code>, <code>km</code>, <code>_tmp</code>.</li><li>A declaration name may hold <code>-</code>: <code>hilbert-s-24th-problem</code>, <code>pool-read</code>, <code>a-1.5</code>. Each <code>-</code> touches the pieces on both sides: <code>a - b</code> is no name.</li><li>A qualified name may also hold <code>.</code>: <code>obligation.Obligation</code>. Types, enums, domains, contracts and systems take qualified names, and so do events, ports, operations, queries and a view's actions: <code>operation orders.create() {..}</code>.</li><li>The names of functions, components, <code>examples</code> blocks, function parameters and query arguments are plain names, without <code>-</code> and <code>.</code>.</li></ul>
 <h3 id='references'><span class='anchor' id='grammar.ref'></span><a href='#references'>References</a></h3><p>A reference names a declaration of another package: <code>&lt;package&gt;::&lt;name&gt;</code>. <code>stock::Shelf</code> and <code>stock/Shelf</code> are the same reference, the qualified name <code>stock/Shelf</code>. Spaces around <code>::</code> and <code>/</code> are allowed. Every diagnostic and every command prints the <code>/</code> form.</p>
 <ul><li>A name without a package names a declaration of the package that writes it.</li><li>A reference to another package needs that package in <code>use</code> (<a href="reference-files-and-worlds.html">02-files-and-worlds.md</a>).</li><li>In an expression, <code>&lt;package&gt;::&lt;function&gt;(..)</code> calls a function of another package. <code>a::b</code> stands nowhere else in an expression.</li><li>A name that no declaration has is <code>ES201</code>, and <code>check</code> offers the nearest names:</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Rails.
-package rails;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Rails.</span>
+<span class="tok-keyword">package</span> rails;
 
-/// Trains.
-domain rail;
+<span class="tok-doc">/// Trains.</span>
+<span class="tok-keyword">domain</span> rail;
 
-/// A train.
-#[domain(rails)]
-system Train {}</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<span class="tok-doc">/// A train.</span>
+<span class="tok-attr">#[domain(rails)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Train</span> {}</code></pre></figure>
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES201 ./rails.spec: /systems/0/domain: no domain named rails/rails; did you mean rail?
   --&gt; ./rails.spec:9:8
 2 package(s), 235 declaration(s), 1 problem(s)</code></pre></figure>
@@ -173,13 +173,13 @@ until update use uses value variant verbatim via view when within</code></pre></
 <h2 id='attributes'><span class='anchor' id='grammar.attr'></span><a href='#attributes'>Attributes</a></h2><p>An attribute gives a field of a declaration: <code>#[&lt;key&gt;(&lt;value&gt;)]</code> before it. Several attributes stand in one <code>#[..]</code>, separated by commas, or in several. They mix with the <code>///</code> lines in any order.</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>written</th><th>value of the field</th></tr></thead><tbody><tr><td><code>#[stable]</code>, <code>#[stable()]</code></td><td><code>true</code></td></tr><tr><td><code>#[code(&quot;49.1&quot;)]</code></td><td>the value: <code>&quot;49.1&quot;</code></td></tr><tr><td><code>#[domain(rail)]</code>, <code>#[extends(stock::Shelf)]</code></td><td>a name or reference, as a string: <code>&quot;rail&quot;</code>, <code>&quot;stock/Shelf&quot;</code></td></tr><tr><td><code>#[ratio(0.5)]</code>, <code>#[flag(false)]</code>, <code>#[none(null)]</code></td><td>the number, the boolean, null</td></tr><tr><td><code>#[tags([&quot;a&quot;, &quot;b&quot;])]</code>, <code>#[limits({max: 3})]</code></td><td>the list, the mapping</td></tr><tr><td><code>#[many(1, &quot;two&quot;, x)]</code></td><td>two or more values: the list of them, <code>[1, &quot;two&quot;, &quot;x&quot;]</code></td></tr><tr><td><code>#[guard(state.n &gt; 0)]</code></td><td>an expression where the field holds an expression; refused where it holds data</td></tr></tbody></table></div>
 <ul><li>The key is a field of the declaration's kind (the kernel's metaspec of that kind). A key the kind does not have is <code>ES102 &lt;file&gt;: &lt;place&gt;: &lt;kind&gt; has no field &lt;key&gt;</code>.</li><li>A key the declaration already gives by its own syntax (its name, its summary, <code>within</code> of a domain, ...) is refused: <code>#[&lt;key&gt;] names a field the declaration already gives</code>. So is a key given twice.</li><li>Attributes before <code>package</code> are fields of the package.</li><li>Attributes are read and dropped on <code>layer</code>, <code>use</code>, <code>examples</code>, a <code>source</code> with fields, a struct field, an enum member and a guarantee. They are refused on <code>part</code>, on a query argument and on an entry of a fact, metric, dimension or scorecard.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Rails.
-package rails;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Rails.</span>
+<span class="tok-keyword">package</span> rails;
 
-/// Trains.
-#[stable(true)]
-domain rail;</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<span class="tok-doc">/// Trains.</span>
+<span class="tok-attr">#[stable(true)]</span>
+<span class="tok-keyword">domain</span> rail;</code></pre></figure>
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES102 ./rails.spec: /domains/0: domain has no field stable
   --&gt; ./rails.spec:6:8
 2 package(s), 0 declaration(s), 1 problem(s)</code></pre></figure>
@@ -187,22 +187,22 @@ ES102 ./rails.spec: /domains/0: domain has no field stable
 <h3 id='kernel-declarations'><span class='anchor' id='grammar.kdecl'></span><a href='#kernel-declarations'>Kernel declarations</a></h3><figure class='sample'><figcaption>text</figcaption><pre tabindex='0'><code>&lt;kind&gt; [&lt;name&gt;] { &lt;key&gt;: &lt;value&gt;; .. }</code></pre></figure>
 <p>A declaration of a kind that has no syntax of its own starts with the kind: the name of its kernel metaspec (<code>consumable</code>, <code>provenance</code>, <code>link-admission</code>), not the name of the package field that holds it.</p>
 <ul><li>A key is a name or a string (<code>&quot;odd key&quot;: 1</code>). A value is read as an attribute's value: a literal, a list or a mapping is data. Where the field holds an expression, it is one.</li><li>The package field decides the name:</li><li>a kind the package holds in a list takes an optional name</li><li>one it holds in a mapping by name needs one (<code>a &lt;kind&gt; is named</code>)</li><li>one it holds once takes none (<code>the package holds one &lt;kind&gt;, unnamed</code>)</li><li>A word that is no kind is refused: <code>&lt;kind&gt; is no declaration: no package field holds a kernel kind &lt;kind&gt; that the syntax has no other construct for</code>. A key given twice is refused.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Kernel declarations.
-package kd;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Kernel declarations.</span>
+<span class="tok-keyword">package</span> kd;
 
 provenance {
-    how: &quot;authored&quot;;
-    by: &quot;person:ana&quot;;
+    how: <span class="tok-string">"authored"</span>;
+    by: <span class="tok-string">"person:ana"</span>;
 }
 
-/// Seconds of processor time.
+<span class="tok-doc">/// Seconds of processor time.</span>
 consumable cpu {
-    unit: &quot;s&quot;;
+    unit: <span class="tok-string">"s"</span>;
 }
 
-/// Bytes of memory.
+<span class="tok-doc">/// Bytes of memory.</span>
 consumable mem {
-    unit: &quot;B&quot;;
+    unit: <span class="tok-string">"B"</span>;
 }</code></pre></figure>
 <p><code>provenance</code> is the package's one provenance. <code>cpu</code> and <code>mem</code> go to the mapping <code>consumables</code> by name.</p>
 <h3 id='facts-metrics-dimensions-and-scorecards'><span class='anchor' id='grammar.fact'></span><span class='anchor' id='grammar.metric'></span><span class='anchor' id='grammar.dimension'></span><span class='anchor' id='grammar.scorecard'></span><a href='#facts-metrics-dimensions-and-scorecards'>Facts, metrics, dimensions and scorecards</a></h3><figure class='sample'><figcaption>text</figcaption><pre tabindex='0'><code>fact &lt;name&gt;: &lt;form&gt; { &lt;member&gt;* }
@@ -210,45 +210,45 @@ metric &lt;name&gt;: &lt;fact&gt; { &lt;entry&gt;* }
 dimension &lt;name&gt; { &lt;entry&gt;* }
 scorecard &lt;name&gt; { &lt;entry&gt;* }</code></pre></figure>
 <ul><li>An entry is <code>&lt;key&gt;: &lt;value&gt;;</code>. <code>scope</code> of a fact and <code>filter</code> of a metric, a dimension or a scorecard are expressions. Every other entry is data, and an expression there is refused: write it as a string.</li><li><code>&lt;form&gt;</code> is <code>transaction</code>, <code>periodic</code>, <code>accumulating</code> or <code>factless</code>.</li><li>A fact's members are entries and two statements of their own:</li><li><code>&lt;additivity&gt; measure &lt;name&gt; [: &lt;unit&gt;];</code>, the additivity <code>additive</code>, <code>semi-additive</code> or <code>non-additive</code>.</li><li><code>quality &lt;name&gt;: &lt;kind&gt; [= &lt;expr&gt;] else &lt;severity&gt;;</code>, the kind <code>completeness</code>, <code>validity</code>, <code>uniqueness</code>, <code>consistency</code>, <code>accuracy</code> or <code>timeliness</code>, the severity <code>warn</code>, <code>quarantine</code> or <code>block</code>. <code>validity</code>, <code>consistency</code> and <code>accuracy</code> take <code>= &lt;expr&gt;</code> over <code>row</code>. The other kinds take none, and their field, key or <code>max_age</code> is an attribute.</li><li>An entry, a measure and a quality rule take no <code>///</code> line, and an entry takes no attribute.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Orders and what they earn.
-package shop;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Orders and what they earn.</span>
+<span class="tok-keyword">package</span> shop;
 
-/// Orders placed.
-fact orders: transaction {
-    grain: [&quot;order_id&quot;];
-    fields: [&quot;region&quot;];
-    contract: {version: &quot;1.0.0&quot;, owner: &quot;sales&quot;};
-    additive measure amount: eur;
-    quality positive: validity = row.amount &gt;= 0 else block;
-    #[field(order_id)]
-    quality present: completeness else warn;
+<span class="tok-doc">/// Orders placed.</span>
+<span class="tok-keyword">fact</span> orders: transaction {
+    grain: [<span class="tok-string">"order_id"</span>];
+    fields: [<span class="tok-string">"region"</span>];
+    <span class="tok-keyword">contract</span>: {version: <span class="tok-string">"1.0.0"</span>, owner: <span class="tok-string">"sales"</span>};
+    additive <span class="tok-keyword">measure</span> amount: eur;
+    <span class="tok-keyword">quality</span> positive: validity = row.amount &gt;= <span class="tok-number">0</span> <span class="tok-keyword">else</span> block;
+    <span class="tok-attr">#[field(order_id)]</span>
+    <span class="tok-keyword">quality</span> present: completeness <span class="tok-keyword">else</span> warn;
 }
 
-/// Where an order is placed.
-dimension region {
-    members: [&quot;eu&quot;, &quot;us&quot;];
+<span class="tok-doc">/// Where an order is placed.</span>
+<span class="tok-keyword">dimension</span> region {
+    members: [<span class="tok-string">"eu"</span>, <span class="tok-string">"us"</span>];
 }
 
-/// Revenue of the orders.
-metric revenue: orders {
-    aggregate: &quot;sum&quot;;
-    measure: &quot;amount&quot;;
+<span class="tok-doc">/// Revenue of the orders.</span>
+<span class="tok-keyword">metric</span> revenue: orders {
+    aggregate: <span class="tok-string">"sum"</span>;
+    <span class="tok-keyword">measure</span>: <span class="tok-string">"amount"</span>;
     lifecycle: {
-        status: &quot;certified&quot;,
-        owner: &quot;finance&quot;,
-        author: &quot;ana&quot;,
-        approver: &quot;ben&quot;,
-        version: &quot;1&quot;,
-        digest: &quot;1eea5e04577a&quot;,
+        status: <span class="tok-string">"certified"</span>,
+        owner: <span class="tok-string">"finance"</span>,
+        author: <span class="tok-string">"ana"</span>,
+        approver: <span class="tok-string">"ben"</span>,
+        version: <span class="tok-string">"1"</span>,
+        digest: <span class="tok-string">"1eea5e04577a"</span>,
     };
 }
 
-/// The shop's numbers.
-scorecard shop {
+<span class="tok-doc">/// The shop's numbers.</span>
+<span class="tok-keyword">scorecard</span> shop {
     perspectives: [
         {
-            name: &quot;sales&quot;,
-            items: [{metric: &quot;revenue&quot;, target: 1000, threshold: 800, better: &quot;higher&quot;}],
+            name: <span class="tok-string">"sales"</span>,
+            items: [{<span class="tok-keyword">metric</span>: <span class="tok-string">"revenue"</span>, target: <span class="tok-number">1000</span>, threshold: <span class="tok-number">800</span>, better: <span class="tok-string">"higher"</span>}],
         },
     ];
 }</code></pre></figure>
@@ -256,99 +256,99 @@ scorecard shop {
 <h3 id='constructs'><span class='anchor' id='grammar.cdef'></span><span class='anchor' id='grammar.cuse'></span><a href='#constructs'>Constructs</a></h3><figure class='sample'><figcaption>text</figcaption><pre tabindex='0'><code>construct &lt;name&gt; { grammar { &lt;rules&gt; } &lt;entry&gt;* }</code></pre></figure>
 <p>A construct is a metaspec with a syntax of its own. <code>grammar {..}</code> holds its rules, one per line, <code>&lt;rule&gt; &lt;- &lt;expression&gt;</code>, in the notation of the language's own grammar. <code>start</code> (default: the first rule), <code>examples</code> and <code>refused</code> are entries of that syntax. The other entries are the metaspec's (<code>lift</code>, <code>fields</code>, ...).</p>
 <ul><li>An item that starts with the name of a construct the file declares, or takes with <code>use &lt;package&gt;::{&lt;construct&gt;}</code>, is written in the construct's syntax, from that name to its <code>;</code> or to the brace that closes its block. It takes no <code>///</code> line and no attribute.</li><li><code>check</code> reads the item with the grammar, gives the tree to the function <code>lift</code> names and checks the value it returns against the construct's fields.</li><li>A construct's name is no reserved word.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Notes in a syntax of their own.
-package notes;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Notes in a syntax of their own.</span>
+<span class="tok-keyword">package</span> notes;
 
-/// The note's text, from the tree the grammar gives.
-fn lift_note(tree: Any) -&gt; Any {
-    {text: tree.children[1].text}
+<span class="tok-doc">/// The note's text, from the tree the grammar gives.</span>
+<span class="tok-keyword">fn</span> lift_note(tree: <span class="tok-type">Any</span>) -&gt; <span class="tok-type">Any</span> {
+    {text: tree.children[<span class="tok-number">1</span>].text}
 }
 
-/// A note: one string.
-construct note {
-    lift: &quot;lift_note&quot;;
-    fields: {text: {type: &quot;string&quot;, required: true}};
-    grammar {
-        note &lt;- &quot;note&quot; STR &quot;;&quot; EOF
+<span class="tok-doc">/// A note: one string.</span>
+<span class="tok-keyword">construct</span> note {
+    lift: <span class="tok-string">"lift_note"</span>;
+    fields: {text: {<span class="tok-keyword">type</span>: <span class="tok-string">"string"</span>, required: <span class="tok-keyword">true</span>}};
+    <span class="tok-keyword">grammar</span> {
+        note &lt;- <span class="tok-string">"note"</span> <span class="tok-type">STR</span> <span class="tok-string">";"</span> <span class="tok-type">EOF</span>
     }
-    examples: [&quot;note \&quot;a\&quot;;&quot;];
+    <span class="tok-keyword">examples</span>: [<span class="tok-string">"note \"a\";"</span>];
 }
 
-note &quot;hello&quot;;</code></pre></figure>
+note <span class="tok-string">"hello"</span>;</code></pre></figure>
 <h3 id='code-of-another-language'><span class='anchor' id='grammar.code'></span><a href='#code-of-another-language'>Code of another language</a></h3><figure class='sample'><figcaption>text</figcaption><pre tabindex='0'><code>code &lt;language&gt; &lt;name&gt; { &lt;text&gt; }
 code &lt;language&gt; &lt;name&gt; &quot;&quot;&quot;
 &lt;text&gt;
 &quot;&quot;&quot;</code></pre></figure>
 <p>The text, its shared indentation dropped, goes to the package's list <code>embedded</code> with the name, summary and language. A text between <code>&quot;&quot;&quot;</code> ends at the next <code>&quot;&quot;&quot;</code>. A text between braces ends at the brace that closes the first one. For <code>c</code>, <code>cpp</code>, <code>java</code>, <code>csharp</code>, <code>rust</code>, <code>go</code>, <code>js</code>, <code>ts</code>, <code>kotlin</code>, <code>swift</code>, <code>css</code>, <code>json</code>, <code>python</code> and <code>peg</code>, a brace inside one of the language's comments or strings does not count. For any other language every brace counts.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Code of other languages.
-package emb;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Code of other languages.</span>
+<span class="tok-keyword">package</span> emb;
 
-/// Reads a header.
-code rust read-header {
-    fn read_header(b: &amp;[u8]) -&gt; u8 {
-        b[0] // }
+<span class="tok-doc">/// Reads a header.</span>
+<span class="tok-keyword">code</span> rust read-header {
+    <span class="tok-keyword">fn</span> read_header(b: &amp;[u8]) -&gt; u8 {
+        b[<span class="tok-number">0</span>] <span class="tok-comment">// }</span>
     }
 }
 
-/// Prints a brace.
-code sh brace &quot;&quot;&quot;
-    echo &quot;}&quot;
-&quot;&quot;&quot;</code></pre></figure>
+<span class="tok-doc">/// Prints a brace.</span>
+<span class="tok-keyword">code</span> sh brace <span class="tok-string">""</span><span class="tok-string">"</span>
+    echo <span class="tok-string">"}"</span>
+<span class="tok-string">""</span><span class="tok-string">"</span></code></pre></figure>
 <h3 id='observe'><span class='anchor' id='grammar.observe'></span><a href='#observe'>observe</a></h3><p>In a system, <code>observe { &lt;key&gt;: &lt;value&gt;; .. }</code> is how an instance's state is read from reality, run by the command <code>observe</code> (<a href="reference-commands.html">10-commands.md</a>): the program (<code>run</code>), how its output is read (<code>stdout</code>), and per state field an expression over the result (<code>outputs</code>). A system observes once. The block takes no <code>///</code> line.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A system read from reality.
-package probe;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A system read from reality.</span>
+<span class="tok-keyword">package</span> probe;
 
-/// Disks.
-domain storage;
+<span class="tok-doc">/// Disks.</span>
+<span class="tok-keyword">domain</span> storage;
 
-/// A disk whose free space a script reads.
-#[domain(storage)]
-system Disk {
-    state {
-        free: Int = 0;
+<span class="tok-doc">/// A disk whose free space a script reads.</span>
+<span class="tok-attr">#[domain(storage)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Disk</span> {
+    <span class="tok-keyword">state</span> {
+        free: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    observe {
-        run: [&quot;sh&quot;, &quot;free.sh&quot;];
-        stdout: &quot;json&quot;;
-        outputs: {free: &quot;result.free&quot;};
+    <span class="tok-keyword">observe</span> {
+        run: [<span class="tok-string">"sh"</span>, <span class="tok-string">"free.sh"</span>];
+        stdout: <span class="tok-string">"json"</span>;
+        outputs: {free: <span class="tok-string">"result.free"</span>};
     }
 }</code></pre></figure>
 <h2 id='the-canonical-form'><a href='#the-canonical-form'>The canonical form</a></h2><p>Every package has one canonical text: the text <code>fmt</code> writes for it. A file is canonical when it equals that text byte for byte. The canonical text of a canonical file is the file itself.</p>
 <h3 id='layout'><span class='anchor' id='kernel.print-style'></span><span class='anchor' id='kernel.print-style.width'></span><a href='#layout'>Layout</a></h3><ul><li>Indentation is four spaces per level. Lines end with a line feed, and the file ends with one.</li><li>A line is at most 100 bytes wide where the layout can break it. A world manifest sets another width with <code>print.width</code> (<a href="reference-files-and-worlds.html">02-files-and-worlds.md</a>). A package sets its own with <code>print-style { width: &lt;n&gt;; }</code>.</li><li>One blank line stands between two declarations, and between two members of a system.</li><li>The head of a file is its summary, its attributes, <code>package</code>, <code>layer</code> and <code>use</code>, with no blank line between them. Then the declarations, in this order: <code>layering</code>, sources, domains, types, functions (each followed by its <code>examples</code>), contracts, systems, components, facts, dimensions, metrics, scorecards, then the kernel's other declarations. <code>fmt</code> moves a declaration written elsewhere to its place.</li><li>A value is written in one form: <code>#[stable]</code> becomes <code>#[stable(true)]</code>. A string is written with the escapes of its value: a raw string <code>r&quot;C:\dir&quot;</code> becomes <code>&quot;C:\\dir&quot;</code>, and a text block becomes a string.</li><li>A number keeps the spelling the file gives it when the file spells that value one way only: <code>0xff</code>, <code>0b101</code>, <code>2.5e-3</code> and <code>pi</code> stay as written. When the same value is spelled two ways (<code>0xff</code> here, <code>255</code> there), both are written the printer's way, <code>255</code>. A <code>_</code> in a number is not kept: <code>1_000</code> is written <code>1000</code>.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A narrow package.
-package w;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A narrow package.</span>
+<span class="tok-keyword">package</span> w;
 
-/// The sum and the product of four numbers.
-fn longish(alpha: Int, beta: Int, gamma: Int,
-    delta: Int) -&gt; Int {
+<span class="tok-doc">/// The sum and the product of four numbers.</span>
+<span class="tok-keyword">fn</span> longish(alpha: <span class="tok-type">Int</span>, beta: <span class="tok-type">Int</span>, gamma: <span class="tok-type">Int</span>,
+    delta: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Int</span> {
     alpha + beta + gamma + alpha * beta * gamma * delta
 }
 
 print-style {
-    width: 60;
+    width: <span class="tok-number">60</span>;
 }</code></pre></figure>
 <h3 id='comments-in-the-canonical-form'><a href='#comments-in-the-canonical-form'>Comments in the canonical form</a></h3><p>Every comment stays between the tokens it stood between:</p>
 <ul><li>A comment on lines of its own stays above the token that followed it, above its <code>///</code> lines, indented as that token's line.</li><li>A comment after code on its line stays at the end of the line that code is printed on, also where the printer breaks or joins lines around it.</li><li>A declaration or a system member that <code>fmt</code> moves into its order takes its comments along: those right above it, the one at the end of its last line, those inside it. A comment with blank lines above and below it between two declarations (a section heading) moves with the one below it; a comment right under a declaration with a blank line after it stays with that declaration.</li><li>A comment on lines of its own right before a line that starts with <code>}</code>, <code>]</code> or <code>)</code> is indented as the members of that block, four spaces further in than the closing line. So an end mark keeps its place inside the block, whatever column it was written at:</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// End marks.
-package marks;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// End marks.</span>
+<span class="tok-keyword">package</span> marks;
 
-/// Twice.
-fn twice(x: Int) -&gt; Int {
-    x * 2
-    // end twice
+<span class="tok-doc">/// Twice.</span>
+<span class="tok-keyword">fn</span> twice(x: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Int</span> {
+    x * <span class="tok-number">2</span>
+    <span class="tok-comment">// end twice</span>
 }</code></pre></figure>
 <p><code>fmt</code> writes <code>// end twice</code> at column 5 also when the file has it at column 1.</p>
 <p>A comment the canonical form has no place for makes <code>fmt</code> refuse the file and leave it as it is:</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>comment</th><th>message</th></tr></thead><tbody><tr><td>code follows it on its line (<code>{ /* note */ 1 }</code>)</td><td><code>the comment at line &lt;l&gt; has code after it on its line, or starts after code and ends on a later line: the printed form holds a comment on lines of its own or at the end of a line</code></td></tr><tr><td>it stands between tokens the printer writes on one line</td><td><code>the comment at line &lt;l&gt; stands inside what the printed form writes on one line (its line &lt;n&gt;)</code></td></tr><tr><td>it would end up inside a string of the printed text</td><td><code>the comments of the file (the first at line &lt;l&gt;) do not all stand in the printed form when put back: one would stand inside a text of it</code></td></tr></tbody></table></div>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems fmt --check one.spec
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems fmt --check one.spec</span>
 one.spec: not formatted: the comment at line 6 stands inside what the printed form writes on one line (its line 6)
 1 file(s): 0 not canonical, 1 not formatted</code></pre></figure>
 <p><code>one.spec</code> writes <code>[1, // first</code> and <code>2]</code> on two lines. The printer writes the list on one.</p>
 <h3 id='fmt'><span class='anchor' id='cmd.fmt'></span><span class='anchor' id='opt.fmt.check'></span><span class='anchor' id='opt.fmt.json'></span><a href='#fmt'>fmt</a></h3><figure class='sample'><figcaption>text</figcaption><pre tabindex='0'><code>entaxis-systems fmt [--check [--json]] [&lt;file or directory&gt;]...</code></pre></figure>
 <ul><li>Each file named is formatted, whatever its name. A directory gives every <code>.spec</code> file below it, in name order. Names starting with <code>.</code> and directories named <code>target</code> are passed over.</li><li>A file already canonical is not touched. Another is rewritten whole, and <code>&lt;file&gt;: formatted</code> is printed.</li><li>A file that does not read, or whose comments have no place, is left as it is: <code>&lt;file&gt;: not formatted: &lt;reason&gt;</code>.</li><li>A file ending in <code>.yaml</code> or <code>.yml</code> is not read: <code>&lt;file&gt;: not formatted: YAML</code>.</li><li>The last line counts the files: <code>&lt;n&gt; file(s): &lt;f&gt; formatted, &lt;r&gt; not formatted</code>.</li><li>With no file, <code>fmt</code> reads standard input and writes its canonical text on standard output. On a problem it writes the input unchanged and <code>&lt;stdin&gt;: &lt;reason&gt;</code> on standard error.</li><li><code>fmt</code> reads no world: the files it formats are its arguments alone. It reads the world manifest for <code>print.width</code>.</li></ul>
 <p><code>--check</code> writes nothing. For each file that is not canonical it prints the first line that differs, as written and as canonical, then <code>&lt;n&gt; file(s): &lt;d&gt; not canonical, &lt;r&gt; not formatted</code>:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems fmt --check gate.spec
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems fmt --check gate.spec</span>
 gate.spec:10: written       params { capacity: Int = 2; }
 gate.spec:10: canonical     params {
 1 file(s): 1 not canonical, 0 not formatted</code></pre></figure>

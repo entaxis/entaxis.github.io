@@ -5,56 +5,56 @@
 <div><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
 <input id="lookup" autocomplete="off" type="search" name="q" placeholder="Search functions, commands, errors…" aria-controls="matches"><kbd>/</kbd></div>
 <p role="status" id="status"></p><ol id="matches" hidden></ol></form><div class='reading'><aside><nav aria-label='Chapters'><a href='reference-tour.html'><span>01</span>A tour of entaxis</a><a href='reference-files-and-worlds.html'><span>02</span>Files, packages and worlds</a><a href='reference-syntax.html'><span>03</span>Syntax</a><details open><summary><span>04</span>Systems</summary><a href="#s4.1">4.1 A system</a><a href="#s4.2">4.2 Params</a><a href="#s4.3">4.3 State</a><a href="#s4.4">4.4 Lets</a><a href="#s4.5">4.5 Flows</a><a href="#s4.6">4.6 Invariants</a><a href="#s4.7">4.7 Events</a><a href="#s4.8">4.8 Operations</a><a href="#s4.9">4.9 Queries</a><a href="#s4.10">4.10 Views</a><a href="#s4.11">4.11 Measures</a><a href="#s4.12">4.12 Scenarios</a><a href="#s4.13">4.13 Properties</a><a href="#s4.14">4.14 Objectives and variants</a><a href="#s4.15">4.15 Other system fields</a><a href="#s4.16">4.16 Callers</a></details><a href='reference-composition.html'><span>05</span>Composition</a><a href='reference-expressions-and-types.html'><span>06</span>Expressions and types</a><a href='reference-functions.html'><span>07</span>Functions</a><a href='reference-checking.html'><span>08</span>Checking</a><a href='reference-running.html'><span>09</span>Running</a><a href='reference-commands.html'><span>10</span>Commands</a><a href='reference-kernel.html'><span>11</span>Kernel</a></nav></aside><article><h1 id='4-systems'><a href='#4-systems'>Systems</a></h1><p>A system declares what an instance holds and how it changes: its params, its state, the operations that change the state, the events they emit, the conditions that must always hold, and the scenarios and properties that test it. This chapter covers the members of one system. Parts, ports, links and inheritance are in <a href="reference-composition.html">05-composition.md</a>, the expressions inside the members in <a href="reference-expressions-and-types.html">06-expressions-and-types.md</a>.</p>
-<h2 id='s4.1'><span class='anchor' id='grammar.system'></span><span class='anchor' id='kernel.system'></span><span class='anchor' id='kernel.system.name'></span><span class='anchor' id='kernel.system.summary'></span><span class='anchor' id='kernel.system.domain'></span><span class='anchor' id='kernel.system.explore'></span><span class='anchor' id='kernel.system.state'></span><span class='anchor' id='kernel.system.params'></span><span class='anchor' id='kernel.system.valid_when'></span><a href='#s4.1'>4.1 A system</a></h2><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// &lt;summary&gt;
-#[domain(&lt;domain&gt;)]
-system &lt;Name&gt; {
+<h2 id='s4.1'><span class='anchor' id='grammar.system'></span><span class='anchor' id='kernel.system'></span><span class='anchor' id='kernel.system.name'></span><span class='anchor' id='kernel.system.summary'></span><span class='anchor' id='kernel.system.domain'></span><span class='anchor' id='kernel.system.explore'></span><span class='anchor' id='kernel.system.state'></span><span class='anchor' id='kernel.system.params'></span><span class='anchor' id='kernel.system.valid_when'></span><a href='#s4.1'>4.1 A system</a></h2><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// &lt;summary&gt;</span>
+<span class="tok-attr">#[domain(&lt;domain&gt;)]</span>
+<span class="tok-keyword">system</span> &lt;<span class="tok-type">Name</span>&gt; {
     &lt;members&gt;
 }</code></pre></figure>
 <ul><li>The name is a declaration name. It may hold <code>.</code> between its parts (<code>deploy.Queue</code>).</li><li>Every system needs a summary and a domain, else <code>check</code> reports <code>ES101 ... system needs summary</code> and <code>ES101 ... system needs domain</code>. The summary is the <code>///</code> lines before the system. The domain is the attribute <code>domain</code>, naming a <code>domain</code> of the package or one it uses.</li><li>Inside the system, members may stand in any order. <code>fmt</code> prints them in the order of the table below.</li><li>The qualified name of a system is <code>&lt;package&gt;/&lt;Name&gt;</code>. Commands name a system that way: <code>simulate counter/Counter fills-up</code>.</li></ul>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Member</th><th>Form</th><th>Section</th></tr></thead><tbody><tr><td>effects</td><td><code>effects Db, Clock;</code></td><td>§4.15</td></tr><tr><td>params</td><td><code>params { limit: Int = 3; }</code></td><td>§4.2</td></tr><tr><td>state</td><td><code>state { n: Int = 0; }</code></td><td>§4.3</td></tr><tr><td>let</td><td><code>let room = params.cap - state.n;</code></td><td>§4.4</td></tr><tr><td>flow</td><td><code>flow temp = -params.k * state.temp;</code></td><td>§4.5</td></tr><tr><td>invariant</td><td><code>invariant state.n &gt;= 0;</code></td><td>§4.6</td></tr><tr><td>event</td><td><code>event Added { k: Int }</code></td><td>§4.7</td></tr><tr><td>observe</td><td><code>observe { .. }</code></td><td><a href="reference-syntax.html#observe">03-syntax.md § observe</a></td></tr><tr><td>view</td><td><code>view gauge { level: state.n, action inc }</code></td><td>§4.10</td></tr><tr><td>part</td><td><code>part q: Queue;</code></td><td><a href="reference-composition.html#s5.3">05-composition.md § Parts</a></td></tr><tr><td>measure</td><td><code>measure peak = state.n;</code></td><td>§4.11</td></tr><tr><td>link</td><td><code>link a.out -&gt; b.in;</code></td><td><a href="reference-composition.html#s5.4">05-composition.md § Links</a></td></tr><tr><td>port</td><td><code>port in: offers takes-jobs;</code></td><td><a href="reference-composition.html#s5.2">05-composition.md § Ports</a></td></tr><tr><td>operation</td><td><code>operation inc() { .. }</code></td><td>§4.8</td></tr><tr><td>query</td><td><code>query free() -&gt; Any { .. }</code></td><td>§4.9</td></tr><tr><td>scenario</td><td><code>scenario fills-up { .. }</code></td><td>§4.12</td></tr><tr><td>objective</td><td><code>objective fastest { .. }</code></td><td>§4.14</td></tr><tr><td>property</td><td><code>property bounded { formula: &quot;..&quot;; }</code></td><td>§4.13</td></tr><tr><td>variant</td><td><code>variant big { params: {limit: 100}; }</code></td><td>§4.14</td></tr><tr><td>other fields</td><td><code>explore { depth: 4; }</code>, <code>valid_when [state.n &gt;= 0];</code></td><td>§4.15</td></tr></tbody></table></div>
 <p>A first system: a counter that refuses to pass its limit.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A counter.
-package counter;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A counter.</span>
+<span class="tok-keyword">package</span> counter;
 
-/// Counting things.
-domain counting;
+<span class="tok-doc">/// Counting things.</span>
+<span class="tok-keyword">domain</span> counting;
 
-/// Counts up to a limit.
-#[domain(counting)]
-system Counter {
-    params {
-        /// The highest count.
-        limit: Int = 3;
+<span class="tok-doc">/// Counts up to a limit.</span>
+<span class="tok-attr">#[domain(counting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Counter</span> {
+    <span class="tok-keyword">params</span> {
+        <span class="tok-doc">/// The highest count.</span>
+        limit: <span class="tok-type">Int</span> = <span class="tok-number">3</span>;
     }
 
-    state {
-        /// The count so far.
-        n: Int = 0;
+    <span class="tok-keyword">state</span> {
+        <span class="tok-doc">/// The count so far.</span>
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    invariant state.n &lt;= params.limit;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.n &lt;= <span class="tok-keyword">params</span>.limit;
 
-    /// Adds one.
-    operation inc() {
-        require state.n &lt; params.limit else full;
-        update {
-            n: state.n + 1,
+    <span class="tok-doc">/// Adds one.</span>
+    <span class="tok-keyword">operation</span> inc() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.n &lt; <span class="tok-keyword">params</span>.limit <span class="tok-keyword">else</span> full;
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
     }
 
-    /// Counts to the limit, then refuses.
-    scenario fills-up {
-        step inc() * 3;
-        step inc() reason(full);
-        expect {
-            state.n == 3;
+    <span class="tok-doc">/// Counts to the limit, then refuses.</span>
+    <span class="tok-keyword">scenario</span> fills-up {
+        <span class="tok-keyword">step</span> inc() * <span class="tok-number">3</span>;
+        <span class="tok-keyword">step</span> inc() <span class="tok-keyword">reason</span>(full);
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.n == <span class="tok-number">3</span>;
         }
     }
 }</code></pre></figure>
 <p>In a directory that holds only this file as <code>counter.spec</code>:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 2 package(s), 234 declaration(s), 0 problem(s)
-$ entaxis-systems test
+<span class="tok-command">$ entaxis-systems test</span>
 ok   counter/Counter / fills-up
 1 scenario(s), 0 failed
 inherited: 0 run as obligations, 0 left as examples; 0 redefined, 0 of them no longer needed as overrides
@@ -63,25 +63,25 @@ coverage: 1 system(s) with behaviour to cover, mean share 1 (operations called, 
 metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <p>The count of packages includes the kernel, the package that defines the language.</p>
 <h2 id='s4.2'><span class='anchor' id='grammar.sysparams'></span><span class='anchor' id='kernel.param'></span><span class='anchor' id='kernel.param.unit'></span><span class='anchor' id='kernel.param.source'></span><span class='anchor' id='kernel.param.min'></span><span class='anchor' id='kernel.param.max'></span><span class='anchor' id='kernel.param.init'></span><span class='anchor' id='kernel.param.choices'></span><span class='anchor' id='kernel.field.init'></span><span class='anchor' id='kernel.field.unit'></span><span class='anchor' id='kernel.field.source'></span><a href='#s4.2'>4.2 Params</a></h2><p>Params are the settings of an instance. An operation does not change them. Only a link's <code>carry</code> may write a part's param (<a href="reference-composition.html#s5.4">05-composition.md § Links</a>).</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>params {
-    /// How many litres the tank holds.
-    #[min(1)]
-    capacity: Int = 10;
-    /// Computed from another param when nothing gives it a value.
-    low: Int = params.capacity / 5;
-    rate: Number;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">params</span> {
+    <span class="tok-doc">/// How many litres the tank holds.</span>
+    <span class="tok-attr">#[min(1)]</span>
+    capacity: <span class="tok-type">Int</span> = <span class="tok-number">10</span>;
+    <span class="tok-doc">/// Computed from another param when nothing gives it a value.</span>
+    low: <span class="tok-type">Int</span> = <span class="tok-keyword">params</span>.capacity / <span class="tok-number">5</span>;
+    rate: <span class="tok-type">Number</span>;
 }</code></pre></figure>
 <ul><li>Each field is <code>name: Type = value;</code>. The type and the value are each optional: <code>name: Type;</code>, <code>name = value;</code> and <code>name;</code> are fields too.</li><li>A literal value is the field's default: a number, a string, <code>true</code>, <code>false</code>, <code>null</code>, a list or a mapping of literals. Any other expression is its <code>init</code>, computed when the instance is built, over the params set before it (§4.3.2).</li><li><code>name;</code> and <code>name = value;</code> without a type are for a system that inherits the field: they keep the inherited type and change the value or the attributes (<a href="reference-composition.html#s5.6">05-composition.md § Extension and inheritance</a>).</li><li>A field written twice, in one block or in two, replaces the earlier one at the earlier one's place.</li><li>Expressions read a param as <code>params.&lt;name&gt;</code>.</li><li>A param without a value starts at the zero of its type (§4.3.1).</li><li><code>simulate</code> and <code>test</code> take <code>-p &lt;param&gt;=&lt;value&gt;</code> to set a param for a run. A scenario's <code>given { params: {..} }</code> and a variant set params too.</li></ul>
 <p>Attributes of a param, from the kernel's metaspec <code>param</code>:</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Attribute</th><th>Meaning</th></tr></thead><tbody><tr><td><code>min</code>, <code>max</code></td><td>the range an objective may vary the param in</td></tr><tr><td><code>choices</code></td><td>the values an objective may choose from</td></tr><tr><td><code>unit</code></td><td>the unit of a number (<code>s</code>, <code>m</code>, <code>W</code>, <code>EUR</code>)</td></tr><tr><td><code>source</code></td><td>a key of the package's sources, or <code>tuned</code></td></tr><tr><td><code>init</code></td><td>the start value as an expression, written as an attribute where a default is also given</td></tr></tbody></table></div>
 <h2 id='s4.3'><span class='anchor' id='grammar.state'></span><span class='anchor' id='kernel.field'></span><span class='anchor' id='kernel.field.update'></span><span class='anchor' id='kernel.field.persistent'></span><span class='anchor' id='kernel.field.journal'></span><span class='anchor' id='kernel.field.observed'></span><span class='anchor' id='kernel.field.role'></span><a href='#s4.3'>4.3 State</a></h2><p>State fields are what changes over the life of an instance. Operations, flows, the field's own <code>update</code> and a link's <code>carry</code> change them.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>state {
-    /// Litres in the tank.
-    level: Int = 0;
-    /// Whether the outlet is open; starts at the zero of Bool, false.
-    open: Bool;
-    /// Computed when the instance is built.
-    half: Int = params.capacity / 2;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">state</span> {
+    <span class="tok-doc">/// Litres in the tank.</span>
+    level: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
+    <span class="tok-doc">/// Whether the outlet is open; starts at the zero of Bool, false.</span>
+    open: <span class="tok-type">Bool</span>;
+    <span class="tok-doc">/// Computed when the instance is built.</span>
+    half: <span class="tok-type">Int</span> = <span class="tok-keyword">params</span>.capacity / <span class="tok-number">2</span>;
 }</code></pre></figure>
 <p>The forms are those of params (§4.2). Expressions read a field as <code>state.&lt;name&gt;</code>.</p>
 <h3 id='s4.3.1'><a href='#s4.3.1'>4.3.1 The zero of a type</a></h3><p>A field with no default starts at the zero of its declared type:</p>
@@ -94,279 +94,279 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Attribute</th><th>Meaning</th></tr></thead><tbody><tr><td><code>unit</code></td><td>the unit of a number</td></tr><tr><td><code>source</code></td><td>a key of the package's sources, or <code>tuned</code></td></tr><tr><td><code>persistent</code></td><td>the field survives a restart (§4.8.9) and a loss; every other field starts over</td></tr><tr><td><code>update</code></td><td>a value the field takes at every instant a run lands on: the start, the end of every integration step, after every command</td></tr><tr><td><code>observed</code></td><td>the field holds what a client learned from a read; a query writes it</td></tr><tr><td><code>journal</code></td><td>a history no behaviour reads; <code>explore</code> and <code>check-model</code> keep it out of a state's identity</td></tr><tr><td><code>role</code></td><td>what the field is: <code>stock</code>, <code>mode</code>, <code>flag</code>, <code>input</code>, <code>variable</code>, <code>parameter</code>, <code>config</code></td></tr></tbody></table></div>
 <p>A field has an <code>update</code> or a flow (§4.5), not both.</p>
 <h2 id='s4.4'><span class='anchor' id='grammar.let'></span><span class='anchor' id='kernel.system.let'></span><a href='#s4.4'>4.4 Lets</a></h2><p>A <code>let</code> names a value computed from the state and the params.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>let room = params.capacity - state.level;
-let full: Bool = state.level == params.capacity;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">let</span> room = <span class="tok-keyword">params</span>.capacity - <span class="tok-keyword">state</span>.level;
+<span class="tok-keyword">let</span> full: <span class="tok-type">Bool</span> = <span class="tok-keyword">state</span>.level == <span class="tok-keyword">params</span>.capacity;</code></pre></figure>
 <ul><li>Expressions read a let as <code>let.&lt;name&gt;</code>. In the members of the system, the bare name reads it too: after <code>let room = ..;</code>, <code>room</code> in an operation is <code>let.room</code>. <code>fmt</code> writes <code>let.room</code>.</li><li>In other lets, flows and invariants, a bare name reads only the lets written before it. In every other member it reads every let of the system. In <code>params {..}</code> and <code>state {..}</code> values a bare name is never a let.</li><li>A let is evaluated over the current state wherever it is read. Lets are evaluated in the order of their dependencies.</li><li>A let that gives unknown, or fails, is left out: <code>let.&lt;name&gt;</code> reads unknown. A system let that fails and is read by an invariant, a guarantee, a measure or a flow fails the sample: <code>t=&lt;t&gt;: let.&lt;name&gt; of &lt;System&gt; failed: &lt;message&gt;</code>.</li><li>A let takes no <code>///</code> line and no attribute, only a <code>//</code> comment. A let declared twice is refused (<code>ES001 ... let &lt;x&gt; is declared twice</code>).</li><li><code>let x: T = e;</code> records the type <code>T</code> with the let.</li></ul>
 <h2 id='s4.5'><span class='anchor' id='grammar.flow'></span><span class='anchor' id='kernel.system.flows'></span><a href='#s4.5'>4.5 Flows</a></h2><p>A flow gives the rate of change of a state field over model time.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>flow temp = -params.k * (state.temp - params.room);</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">flow</span> temp = -<span class="tok-keyword">params</span>.k * (<span class="tok-keyword">state</span>.temp - <span class="tok-keyword">params</span>.room);</code></pre></figure>
 <ul><li><code>flow &lt;field&gt; = &lt;expr&gt;;</code> names a field of the system's <code>state {..}</code>. A system that inherits may name an inherited field.</li><li>Between the steps of a scenario, time passes in steps of at most <code>dt</code> (default <code>0.1</code>) and the flowed fields are integrated, by classical Runge-Kutta unless the scenario attribute <code>#[integrator(implicit)]</code> takes an implicit method for stiff systems.</li><li>Time passes when a step has <code>at &lt;t&gt;</code>, and after the last step up to the scenario's <code>until</code>.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A body that cools towards the room.
-package heat;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A body that cools towards the room.</span>
+<span class="tok-keyword">package</span> heat;
 
-/// Heat and temperature.
-domain thermal;
+<span class="tok-doc">/// Heat and temperature.</span>
+<span class="tok-keyword">domain</span> thermal;
 
-/// Newton's law of cooling: the temperature falls in proportion to its distance from the room.
-#[domain(thermal)]
-system Cooling {
-    params {
-        /// The room's temperature.
-        room: Number = 20.0;
-        /// How fast the body follows the room, per second.
-        k: Number = 0.5;
+<span class="tok-doc">/// Newton's law of cooling: the temperature falls in proportion to its distance from the room.</span>
+<span class="tok-attr">#[domain(thermal)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Cooling</span> {
+    <span class="tok-keyword">params</span> {
+        <span class="tok-doc">/// The room's temperature.</span>
+        room: <span class="tok-type">Number</span> = <span class="tok-number">20.0</span>;
+        <span class="tok-doc">/// How fast the body follows the room, per second.</span>
+        k: <span class="tok-type">Number</span> = <span class="tok-number">0.5</span>;
     }
 
-    state {
-        /// The body's temperature.
-        temp: Number = 80.0;
+    <span class="tok-keyword">state</span> {
+        <span class="tok-doc">/// The body's temperature.</span>
+        temp: <span class="tok-type">Number</span> = <span class="tok-number">80.0</span>;
     }
 
-    flow temp = -params.k * (state.temp - params.room);
+    <span class="tok-keyword">flow</span> temp = -<span class="tok-keyword">params</span>.k * (<span class="tok-keyword">state</span>.temp - <span class="tok-keyword">params</span>.room);
 
-    /// The body gets warmer at once.
-    operation heat(by: Number) {
-        update {
-            temp: state.temp + by,
+    <span class="tok-doc">/// The body gets warmer at once.</span>
+    <span class="tok-keyword">operation</span> heat(by: <span class="tok-type">Number</span>) {
+        <span class="tok-keyword">update</span> {
+            temp: <span class="tok-keyword">state</span>.temp + by,
         }
     }
 
-    /// After ten seconds the body is close to the room.
-    #[dt(0.01), until(10)]
-    scenario cools {
-        step at 1 expect { state.temp &lt; 60; };
-        expect {
-            abs(state.temp - params.room) &lt; 1;
+    <span class="tok-doc">/// After ten seconds the body is close to the room.</span>
+    <span class="tok-attr">#[dt(0.01), until(10)]</span>
+    <span class="tok-keyword">scenario</span> cools {
+        <span class="tok-keyword">step</span> <span class="tok-keyword">at</span> <span class="tok-number">1</span> <span class="tok-keyword">expect</span> { <span class="tok-keyword">state</span>.temp &lt; <span class="tok-number">60</span>; };
+        <span class="tok-keyword">expect</span> {
+            abs(<span class="tok-keyword">state</span>.temp - <span class="tok-keyword">params</span>.room) &lt; <span class="tok-number">1</span>;
         }
     }
 }</code></pre></figure>
-<h2 id='s4.6'><span class='anchor' id='grammar.invariant'></span><span class='anchor' id='kernel.system.invariants'></span><a href='#s4.6'>4.6 Invariants</a></h2><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>invariant state.level &gt;= 0 &amp;&amp; state.level &lt;= params.capacity;</code></pre></figure>
+<h2 id='s4.6'><span class='anchor' id='grammar.invariant'></span><span class='anchor' id='kernel.system.invariants'></span><a href='#s4.6'>4.6 Invariants</a></h2><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.level &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.level &lt;= <span class="tok-keyword">params</span>.capacity;</code></pre></figure>
 <ul><li>An invariant must hold in every reachable state.</li><li><code>simulate</code> and <code>test</code> check every invariant at every sample of a run: at the start, after every command a step runs, and while time passes. While time passes, a sample is every integration step, or every <code>sample</code> of model time when the scenario sets one (§4.12.6).</li><li>A broken invariant is the failure line <code>t=&lt;t&gt;: invariant of &lt;System&gt; broken: &lt;expr&gt;</code>, and the run goes on.</li><li>Only <code>true</code> holds. An invariant that gives unknown, or a value that is no boolean, fails with <code>t=&lt;t&gt;: invariant of &lt;System&gt; is unknown: &lt;expr&gt;</code>.</li><li><code>explore</code> and <code>check-model</code> check the invariants in every state they reach. The formula atom <code>invariants</code> stands for all of them (<a href="reference-expressions-and-types.html#s6.10">06-expressions-and-types.md § Formulas of properties</a>).</li><li>An invariant takes no <code>///</code> line and no attribute.</li></ul>
 <h2 id='s4.7'><span class='anchor' id='grammar.event'></span><span class='anchor' id='kernel.system.events'></span><span class='anchor' id='kernel.event'></span><a href='#s4.7'>4.7 Events</a></h2><p>An event is a record an operation emits.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>event Overflowed { litres: Int }
-event deployments.Registered { id: String, &quot;content-type&quot;: String }
-event Done {}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">event</span> <span class="tok-type">Overflowed</span> { litres: <span class="tok-type">Int</span> }
+<span class="tok-keyword">event</span> deployments.<span class="tok-type">Registered</span> { id: <span class="tok-type">String</span>, <span class="tok-string">"content-type"</span>: <span class="tok-type">String</span> }
+<span class="tok-keyword">event</span> <span class="tok-type">Done</span> {}</code></pre></figure>
 <ul><li><code>event &lt;Name&gt; { &lt;field&gt;: &lt;Type&gt;, .. }</code>. A field whose name is no declaration name is written as a string.</li><li>A field given twice is refused.</li><li><code>event Done {}</code> has no data. An event whose data is the empty mapping is written <code>#[data({})] event Done {}</code>.</li><li>An operation emits an event with <code>emit</code> (§4.8.6). Links deliver events to other parts (<a href="reference-composition.html#s5.4">05-composition.md § Links</a>).</li></ul>
 <h2 id='s4.8'><span class='anchor' id='grammar.operation'></span><span class='anchor' id='kernel.system.operations'></span><span class='anchor' id='kernel.operation'></span><span class='anchor' id='kernel.operation.refines'></span><span class='anchor' id='kernel.operation.at'></span><span class='anchor' id='kernel.operation.choice'></span><span class='anchor' id='kernel.operation.kind'></span><span class='anchor' id='kernel.operation.on_refuse'></span><span class='anchor' id='kernel.operation.name'></span><span class='anchor' id='kernel.operation.until'></span><span class='anchor' id='kernel.operation.returns'></span><span class='anchor' id='kernel.operation.then'></span><span class='anchor' id='kernel.operation.answers'></span><span class='anchor' id='kernel.operation.on'></span><span class='anchor' id='kernel.operation.auto'></span><span class='anchor' id='kernel.operation.via'></span><span class='anchor' id='kernel.operation.callers'></span><span class='anchor' id='kernel.operation.restart'></span><span class='anchor' id='kernel.operation.every'></span><a href='#s4.8'>4.8 Operations</a></h2><p>An operation is a command: it takes inputs, is accepted or refused, and when accepted changes the state, emits events and answers.</p>
-<h3 id='s4.8.1'><a href='#s4.8.1'>4.8.1 The header</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>operation drain(litres: Int, note: String?) { .. }</code></pre></figure>
+<h3 id='s4.8.1'><a href='#s4.8.1'>4.8.1 The header</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">operation</span> drain(litres: <span class="tok-type">Int</span>, note: <span class="tok-type">String</span>?) { .. }</code></pre></figure>
 <ul><li>Each input is <code>name: Type</code>. Expressions in the body read an input by its bare name, and <code>fmt</code> writes it bare too.</li><li>An input or a body <code>let</code> may not take a reserved name, <code>answer</code>, <code>args</code> or <code>item</code> (<code>item is a reserved name, which no parameter is named</code>), nor <code>state</code>, <code>params</code> or <code>input</code>: declare such an input with <code>#[input({item: &quot;string&quot;})]</code> and read it as <code>input.item</code>. A step names the inputs of either form: <code>step take(item: &quot;x&quot;);</code>.</li><li>An input whose type ends in <code>?</code> is optional: a call that leaves it out reads <code>null</code>.</li><li>An input key the operation does not declare is an error of the run when a step gives it: <code>&lt;op&gt; has no input &lt;key&gt;</code>. A delivery or a reaction drops such keys.</li><li>The <code>///</code> lines before an operation are its summary.</li><li>The name is a qualified name: it may hold <code>.</code> between its parts, <code>operation orders.create() {..}</code>, kept as written. A step calls it by that name, <code>step orders.create();</code>, also when the system has a part <code>orders</code>: <code>&lt;part&gt;.&lt;op&gt;</code> names a part's operation only when no operation of the system has that name. An example is in §4.10.</li></ul>
 <h3 id='s4.8.2'><a href='#s4.8.2'>4.8.2 The body</a></h3><p>The body is a list of statements:</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Statement</th><th>Effect</th></tr></thead><tbody><tr><td><code>let x = e;</code></td><td>names a value for the rest of the body</td></tr><tr><td><code>require c;</code></td><td>a guard: the command is refused unless <code>c</code> is <code>true</code></td></tr><tr><td><code>require c else reason;</code></td><td>a named guard: refused with that reason</td></tr><tr><td><code>update { f: e, .. }</code></td><td>the new values of state fields; ends the path</td></tr><tr><td><code>return update { f: e, .. };</code></td><td>the same, inside an <code>if</code> branch</td></tr><tr><td><code>returns e;</code></td><td>the answer of the command</td></tr><tr><td><code>emit E { k: e, .. };</code></td><td>an event, emitted when the command is accepted</td></tr><tr><td><code>for x in xs { emit ..; }</code></td><td>one event per element of a list</td></tr><tr><td><code>if c { .. } else { .. }</code></td><td>two paths (§4.8.5)</td></tr><tr><td><code>outcome name if c1, c2 { .. }</code></td><td>one of several named results (§4.8.7)</td></tr><tr><td><code>match s { .. }</code></td><td>outcomes by the value of <code>s</code> (§4.8.8)</td></tr></tbody></table></div>
 <ul><li>The body ends in <code>update {..}</code> or in outcomes. <code>update {}</code> changes nothing.</li><li>A statement after an <code>update</code> is never reached and is refused.</li><li><code>require</code> stands at the top of the body, before any <code>if</code>.</li><li>A <code>let</code> is computed when it is first read, so the order of lets and <code>require</code>s says nothing: <code>fmt</code> writes the lets first, then the guards, then the named guards.</li></ul>
 <h3 id='s4.8.3'><span class='anchor' id='grammar.require'></span><span class='anchor' id='kernel.refusal'></span><a href='#s4.8.3'>4.8.3 Guards and refusals</a></h3><p>A call is judged so:</p>
 <ol><li>The guards, in the order written: first every <code>require c;</code>, then every <code>require c else reason;</code>. The first guard that does not give <code>true</code> refuses the command, and the later ones are not evaluated.</li><li>A refused command changes nothing and answers a refusal: <code>{&quot;refused&quot;: &lt;reason&gt;, &quot;guard&quot;: &lt;the guard's text&gt;}</code>. The reason of a plain <code>require</code> is <code>guard</code>. When a plain guard refuses while a named guard is <code>false</code> too, the answer takes the first such named reason.</li><li>A guard that gives unknown refuses too, and the answer carries <code>unknown</code>. Such a refusal does not satisfy a step that expects a refusal (§4.12.2).</li><li>A guard whose evaluation fails is an error of the run.</li></ol>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>operation drain(litres: Int) {
-    require state.open else closed;
-    require litres &lt;= state.level else too-little;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">operation</span> drain(litres: <span class="tok-type">Int</span>) {
+    <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.open <span class="tok-keyword">else</span> closed;
+    <span class="tok-keyword">require</span> litres &lt;= <span class="tok-keyword">state</span>.level <span class="tok-keyword">else</span> too-little;
     ..
 }</code></pre></figure>
 <p>A step <code>drain(litres: 1)</code> on a closed tank answers <code>{&quot;refused&quot;: &quot;closed&quot;, &quot;guard&quot;: &quot;state.open&quot;}</code>.</p>
 <ul><li>The <code>///</code> lines before a named <code>require</code> are the summary of that refusal.</li><li>The attributes before a named <code>require</code> are fields of that refusal: <code>#[data({limit: 10})] require x &lt; 10 else too-big;</code> gives the refused answer the data <code>{limit: 10}</code>. A plain <code>require</code> takes no attribute (<code>a require without else takes no attribute</code>). <code>fmt</code> writes such a refusal in the operation's <code>#[refuse([..])]</code> attribute.</li><li>A refusal whose guards are each implied by an earlier reason's guards can never be the answer, and <code>check</code> reports it (ES776).</li></ul>
-<h3 id='s4.8.4'><span class='anchor' id='grammar.update'></span><span class='anchor' id='grammar.ret'></span><span class='anchor' id='grammar.returns'></span><a href='#s4.8.4'>4.8.4 Updates and the answer</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>returns state.level - litres;
-update {
-    drained: state.drained + litres,
-    level: state.level - litres,
+<h3 id='s4.8.4'><span class='anchor' id='grammar.update'></span><span class='anchor' id='grammar.ret'></span><span class='anchor' id='grammar.returns'></span><a href='#s4.8.4'>4.8.4 Updates and the answer</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">returns</span> <span class="tok-keyword">state</span>.level - litres;
+<span class="tok-keyword">update</span> {
+    drained: <span class="tok-keyword">state</span>.drained + litres,
+    level: <span class="tok-keyword">state</span>.level - litres,
 }</code></pre></figure>
 <ul><li>Each entry of <code>update</code> names a state field of the system and its new value. A field the system does not declare is refused (<code>ES001 ... update names &lt;f&gt;, no state field of the system</code>), unless the system extends another and inherits it.</li><li>Every value, every emitted event's data and the answer read the state as it was before the command. All updates are written together, after them.</li><li><code>returns e;</code> sets the answer for the statements after it. Without one the answer is <code>null</code>. An answer that gives unknown is <code>null</code>.</li><li>A value that gives unknown stops the run with <code>&lt;op&gt;: the effect on &lt;f&gt; is unknown: &lt;expr&gt; (unknown: &lt;names&gt;)</code>.</li><li>A state value that breaks a declared struct or enum refuses the command.</li></ul>
 <h3 id='s4.8.5'><span class='anchor' id='grammar.ifstmt'></span><a href='#s4.8.5'>4.8.5 Conditional paths</a></h3><p>An <code>if</code> statement splits the body into paths.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>operation pick(k: Int) {
-    if k &lt; 0 {
-        return update { b: 0, a: 1 };
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">operation</span> pick(k: <span class="tok-type">Int</span>) {
+    <span class="tok-keyword">if</span> k &lt; <span class="tok-number">0</span> {
+        <span class="tok-keyword">return</span> <span class="tok-keyword">update</span> { b: <span class="tok-number">0</span>, a: <span class="tok-number">1</span> };
     }
-    update { a: k };
+    <span class="tok-keyword">update</span> { a: k };
 }</code></pre></figure>
 <ul><li>A branch that ends in an update (<code>update</code> or <code>return update</code>, or an <code>if</code> with an <code>else</code> whose branches both end so) ends its path there. A branch that does not goes on with the statements after the <code>if</code>, as if they were written at its end. When both branches of an <code>if</code> with <code>else</code> end in an update, no statement may follow the <code>if</code>.</li><li>An <code>if</code> without <code>else</code> whose branch ends in an update makes the statements after it the other path.</li><li><code>if c { .. } else if d { .. } else { .. }</code> nests.</li><li>The operation keeps one effect per field: on each path a field not updated keeps its value. <code>fmt</code> writes the operation in that form:</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>operation pick(k: Int) {
-    update {
-        b: if k &lt; 0 { 0 } else { state.b },
-        a: if k &lt; 0 { 1 } else { k },
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">operation</span> pick(k: <span class="tok-type">Int</span>) {
+    <span class="tok-keyword">update</span> {
+        b: <span class="tok-keyword">if</span> k &lt; <span class="tok-number">0</span> { <span class="tok-number">0</span> } <span class="tok-keyword">else</span> { <span class="tok-keyword">state</span>.b },
+        a: <span class="tok-keyword">if</span> k &lt; <span class="tok-number">0</span> { <span class="tok-number">1</span> } <span class="tok-keyword">else</span> { k },
     }
 }</code></pre></figure>
 <p>The canonical form keeps an <code>if</code> statement only for events emitted on one path:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>if k &gt; 100 {
-    emit Big {n: k};
-    update {
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">if</span> k &gt; <span class="tok-number">100</span> {
+    <span class="tok-keyword">emit</span> <span class="tok-type">Big</span> {n: k};
+    <span class="tok-keyword">update</span> {
         n: next,
     }
 }
-update {
+<span class="tok-keyword">update</span> {
     n: next,
 }</code></pre></figure>
-<h3 id='s4.8.6'><span class='anchor' id='grammar.emit'></span><span class='anchor' id='grammar.foremit'></span><span class='anchor' id='kernel.emit'></span><a href='#s4.8.6'>4.8.6 Emitting events</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>emit Drained {litres: litres};
-for x in state.items {
-    emit Each {x: x};
+<h3 id='s4.8.6'><span class='anchor' id='grammar.emit'></span><span class='anchor' id='grammar.foremit'></span><span class='anchor' id='kernel.emit'></span><a href='#s4.8.6'>4.8.6 Emitting events</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">emit</span> <span class="tok-type">Drained</span> {litres: litres};
+<span class="tok-keyword">for</span> x <span class="tok-keyword">in</span> <span class="tok-keyword">state</span>.items {
+    <span class="tok-keyword">emit</span> <span class="tok-type">Each</span> {x: x};
 }</code></pre></figure>
 <ul><li><code>emit E;</code>, <code>emit E {}</code> and <code>emit E { k: e, .. }</code> emit the event <code>E</code> when the command is accepted. The data's keys are names.</li><li><code>for x in xs { emit ..; }</code> emits one event per element of the list <code>xs</code>, in order, with the element bound to <code>x</code>. A list that is <code>null</code> or unknown emits nothing, and any other value that is no list stops the run.</li><li>An <code>emit</code> inside a branch of an <code>if</code> is emitted only on that path.</li><li>Each event is recorded as <code>{&quot;t&quot;, &quot;event&quot;, &quot;from&quot;, &quot;data&quot;}</code>. <code>from</code> is the part path of the emitting instance, <code>&quot;&quot;</code> for the system under test. A data field that gives unknown is left out.</li></ul>
 <h3 id='s4.8.7'><span class='anchor' id='grammar.outcome'></span><span class='anchor' id='kernel.outcome'></span><span class='anchor' id='kernel.outcome.returns'></span><a href='#s4.8.7'>4.8.7 Outcomes</a></h3><p>An operation may end in outcomes: named results, each with its own conditions, update, events and answer.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>operation fill(litres: Int) {
-    require litres &gt; 0 else nothing-to-pour;
-    outcome spills if litres &gt; let.room {
-        update {
-            level: params.capacity,
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">operation</span> fill(litres: <span class="tok-type">Int</span>) {
+    <span class="tok-keyword">require</span> litres &gt; <span class="tok-number">0</span> <span class="tok-keyword">else</span> nothing-to-pour;
+    <span class="tok-keyword">outcome</span> spills <span class="tok-keyword">if</span> litres &gt; <span class="tok-keyword">let</span>.room {
+        <span class="tok-keyword">update</span> {
+            level: <span class="tok-keyword">params</span>.capacity,
         }
-        emit Overflowed {litres: litres - let.room};
+        <span class="tok-keyword">emit</span> <span class="tok-type">Overflowed</span> {litres: litres - <span class="tok-keyword">let</span>.room};
     }
-    outcome fits {
-        update {
-            level: state.level + litres,
+    <span class="tok-keyword">outcome</span> fits {
+        <span class="tok-keyword">update</span> {
+            level: <span class="tok-keyword">state</span>.level + litres,
         }
     }
 }</code></pre></figure>
 <ul><li><code>outcome &lt;name&gt; [if c1, c2, ..] { .. }</code>: the outcome applies when all its conditions hold. Its body holds one <code>update</code>, <code>emit</code> and <code>for</code> statements, and <code>returns</code>.</li><li>The first outcome, in the order written, whose conditions all hold is taken.</li><li>When no outcome's conditions hold, the command is refused with the reason <code>no-outcome</code>. An outcome without <code>if</code> always applies.</li><li>Outcomes stand at the end of the body, not under an <code>if</code>, and only outcomes follow an outcome.</li><li>The answer of the command is the outcome's <code>returns</code>, else the operation's, else the outcome's name.</li><li>The attribute <code>#[choice(true)]</code> makes the choice nondeterministic: the optional input <code>outcome</code> is the name of the outcome to take. When its conditions do not hold, the command is refused with <code>no-outcome</code>.</li></ul>
 <h3 id='s4.8.8'><span class='anchor' id='grammar.matchstmt'></span><a href='#s4.8.8'>4.8.8 Match statements</a></h3><p>A <code>match</code> statement chooses an arm by a value, and each arm becomes an outcome.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>operation act(name: String) {
-    match name {
-        &quot;stop&quot; =&gt; { update { a: 0 } }
-        &quot;go&quot; | &quot;run&quot; =&gt; { emit Big { k: 1 }; update { a: 1 } }
-        _ =&gt; { returns &quot;ignored&quot;; }
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">operation</span> act(name: <span class="tok-type">String</span>) {
+    <span class="tok-keyword">match</span> name {
+        <span class="tok-string">"stop"</span> =&gt; { <span class="tok-keyword">update</span> { a: <span class="tok-number">0</span> } }
+        <span class="tok-string">"go"</span> | <span class="tok-string">"run"</span> =&gt; { <span class="tok-keyword">emit</span> <span class="tok-type">Big</span> { k: <span class="tok-number">1</span> }; <span class="tok-keyword">update</span> { a: <span class="tok-number">1</span> } }
+        <span class="tok-keyword">_</span> =&gt; { <span class="tok-keyword">returns</span> <span class="tok-string">"ignored"</span>; }
     }
-    update { total: state.total + 1 };
+    <span class="tok-keyword">update</span> { total: <span class="tok-keyword">state</span>.total + <span class="tok-number">1</span> };
 }</code></pre></figure>
 <ul><li>A pattern is a string, a number (with a leading <code>-</code>), <code>true</code>, <code>false</code> or <code>null</code>. <code>|</code> joins patterns. <code>_</code> takes every other value and must be the last arm.</li><li>A pattern taken by an earlier arm is refused (<code>ES541</code>). An arm after <code>_</code> is refused too.</li><li>The statements after the <code>match</code> run after each arm.</li><li>Each arm gives an outcome named by its patterns joined by <code>-or-</code> (<code>go-or-run</code>), <code>otherwise</code> for <code>_</code>. <code>fmt</code> writes the outcomes:</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>operation act(name: String) {
-    outcome stop if name == &quot;stop&quot; {
-        update {
-            a: 0,
-            total: state.total + 1,
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">operation</span> act(name: <span class="tok-type">String</span>) {
+    <span class="tok-keyword">outcome</span> stop <span class="tok-keyword">if</span> name == <span class="tok-string">"stop"</span> {
+        <span class="tok-keyword">update</span> {
+            a: <span class="tok-number">0</span>,
+            total: <span class="tok-keyword">state</span>.total + <span class="tok-number">1</span>,
         }
     }
-    outcome go-or-run if name == &quot;go&quot; || name == &quot;run&quot; {
-        update {
-            a: 1,
-            total: state.total + 1,
+    <span class="tok-keyword">outcome</span> go-or-run <span class="tok-keyword">if</span> name == <span class="tok-string">"go"</span> || name == <span class="tok-string">"run"</span> {
+        <span class="tok-keyword">update</span> {
+            a: <span class="tok-number">1</span>,
+            total: <span class="tok-keyword">state</span>.total + <span class="tok-number">1</span>,
         }
-        emit Big {k: 1};
+        <span class="tok-keyword">emit</span> <span class="tok-type">Big</span> {k: <span class="tok-number">1</span>};
     }
-    outcome otherwise {
-        update {
-            total: state.total + 1,
+    <span class="tok-keyword">outcome</span> otherwise {
+        <span class="tok-keyword">update</span> {
+            total: <span class="tok-keyword">state</span>.total + <span class="tok-number">1</span>,
         }
-        returns &quot;ignored&quot;;
+        <span class="tok-keyword">returns</span> <span class="tok-string">"ignored"</span>;
     }
 }</code></pre></figure>
 <ul><li>When the subject is an input, a state field or a param whose type is an enum of the file, a pattern that is no member is refused, and so is a match without <code>_</code> that misses a member (<code>ES540</code>).</li></ul>
 <h3 id='s4.8.9'><a href='#s4.8.9'>4.8.9 Operation attributes</a></h3><p>Attributes before an operation set the other fields of the kernel's metaspec <code>operation</code>. The common ones:</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Attribute</th><th>Meaning</th></tr></thead><tbody><tr><td><code>kind(query)</code></td><td>the operation reads the state and changes nothing (§4.9 is the usual form)</td></tr><tr><td><code>callers([..])</code></td><td>who may call it; a step whose <code>as</code> names another caller is refused with <code>not-granted</code></td></tr><tr><td><code>auto(true)</code></td><td>fires by itself as soon as every guard holds</td></tr><tr><td><code>at(&lt;expr&gt;)</code></td><td>fires by itself when model time reaches the value and every guard holds; <code>null</code> disarms it</td></tr><tr><td><code>every(&lt;expr&gt;)</code></td><td>fires by itself at every multiple of this period while its guards hold</td></tr><tr><td><code>on([..])</code></td><td>reacts to events of other systems in the same transition (<a href="reference-composition.html#s5.5">05-composition.md § Compositions</a>)</td></tr><tr><td><code>then(&lt;op&gt;)</code></td><td>an operation of the same system that runs after the command and every delivery it caused</td></tr><tr><td><code>until(&lt;expr&gt;)</code></td><td>the operation runs again with the same input until this holds</td></tr><tr><td><code>restart(true)</code></td><td>before the effects are written, every state field that is not <code>persistent</code> returns to its start value</td></tr><tr><td><code>on_refuse({..})</code></td><td>state fields written when a guard refuses the command</td></tr><tr><td><code>choice(true)</code></td><td>the outcome is chosen by the optional input <code>outcome</code> (§4.8.7)</td></tr><tr><td><code>refines(true)</code></td><td>refines the inherited operation of this name (<a href="reference-composition.html#s5.6.4">05-composition.md § Refining an operation</a>)</td></tr></tbody></table></div>
 <p>The full list:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems query 'metaspecs kernel/operation | each fields | count'
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems query 'metaspecs kernel/operation | each fields | count'</span>
 value
 41
 1 row(s)</code></pre></figure>
 <p><code>select [key, value.summary]</code> in place of <code>count</code> lists each field with its line.</p>
 <h3 id='s4.8.10'><span class='anchor' id='grammar.answers'></span><span class='anchor' id='grammar.via'></span><a href='#s4.8.10'>4.8.10 Answers from outside</a></h3><p>An operation whose result comes from outside the model, such as a file or an HTTP call, declares the answers the environment gives and the primitive call that gives them.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>operation get(path: String) answers { code: Int, body: Any } via boundary-http::http {
-    request: { url: params.base + path, method: &quot;GET&quot; },
-    retries: 3,
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">operation</span> get(path: <span class="tok-type">String</span>) <span class="tok-keyword">answers</span> { <span class="tok-keyword">code</span>: <span class="tok-type">Int</span>, body: <span class="tok-type">Any</span> } <span class="tok-keyword">via</span> boundary-http::http {
+    request: { url: <span class="tok-keyword">params</span>.base + path, method: <span class="tok-string">"GET"</span> },
+    retries: <span class="tok-number">3</span>,
 } {
-    let ok = answer.code == 200;
-    update { status: answer.code, token: if ok { answer.body.token } else { state.token } };
+    <span class="tok-keyword">let</span> ok = answer.<span class="tok-keyword">code</span> == <span class="tok-number">200</span>;
+    <span class="tok-keyword">update</span> { status: answer.<span class="tok-keyword">code</span>, token: <span class="tok-keyword">if</span> ok { answer.body.token } <span class="tok-keyword">else</span> { <span class="tok-keyword">state</span>.token } };
 }</code></pre></figure>
 <ul><li><code>answers { a: Type, .. }</code> lists the answers, and the body reads them as <code>answer.&lt;a&gt;</code>.</li><li><code>via &lt;primitive&gt; { k: e, .. }</code> is the one primitive call that realizes the operation. Its arguments may not read the answers. It gives every argument of the primitive but the optional ones (a type ending in <code>?</code>), which it may leave out: <code>via boundary::fs_read_from { path: p, offset: 0 }</code> reads to the file's end, <code>{ path: p, offset: 0, max: 4 }</code> at most 4 octets. Any other set of arguments is ES408.</li><li>Answers without <code>via</code> are refused.</li><li>An answer's type is the primitive's answer type or a narrower one: <code>Secret</code> for <code>String</code>, a record whose fields narrow those of the primitive's record, any type for <code>Any</code>, and <code>List&lt;T&gt;</code>, <code>Set&lt;T&gt;</code>, <code>Map&lt;K, T&gt;</code> (the same <code>K</code>), <code>Stream&lt;T&gt;</code> or <code>T?</code> whose <code>T</code> narrows the primitive's. So an operation over <code>exec_all</code>, which answers <code>List&lt;Any&gt;</code>, may take <code>results: List&lt;R&gt;</code> for a declared record <code>R</code>. Any other type is ES408 <code>answer &lt;a&gt; is &lt;type&gt;; &lt;primitive&gt; answers &lt;type&gt;</code>. A run still refuses an answer that breaks the record or enum its type names.</li><li>In a scenario no call is made: the step gives the answers (<code>step get(path: &quot;/&quot;) answers { code: 200, body: {} };</code>).</li></ul>
 <h3 id='s4.8.11'><a href='#s4.8.11'>4.8.11 What the reader refuses</a></h3><p>Mistakes in an operation's body are reported as <code>ES001</code> with the line and column:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A counter.
-package counter;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A counter.</span>
+<span class="tok-keyword">package</span> counter;
 
-/// Counting things.
-domain counting;
+<span class="tok-doc">/// Counting things.</span>
+<span class="tok-keyword">domain</span> counting;
 
-/// Counts.
-#[domain(counting)]
-system Counter {
-    state {
-        n: Int = 0;
+<span class="tok-doc">/// Counts.</span>
+<span class="tok-attr">#[domain(counting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Counter</span> {
+    <span class="tok-keyword">state</span> {
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    operation inc() {
-        update {
-            n: state.n + 1,
+    <span class="tok-keyword">operation</span> inc() {
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
-        require state.n &lt; 10;
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.n &lt; <span class="tok-number">10</span>;
     }
 }</code></pre></figure>
 <p><code>check</code> prints <code>ES001 ./counter.spec: cannot read: line 18, column 9: operation inc: a statement after an update is never reached</code>. The other refusals of a body:</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Message (after <code>operation &lt;op&gt;: </code>)</th><th>Cause</th></tr></thead><tbody><tr><td><code>a statement after an update is never reached</code></td><td>a statement after <code>update</code> or <code>return update</code></td></tr><tr><td><code>a statement after an if whose branches both update is never reached</code></td><td>a statement after an <code>if</code> with <code>else</code></td></tr><tr><td><code>a `require` stands at the top of the body, before any `if`</code></td><td><code>require</code> after an <code>if</code></td></tr><tr><td><code>its body ends in `update {..}` or in outcomes (`update {}` changes nothing)</code></td><td>no update and no outcome</td></tr><tr><td><code>update names &lt;f&gt;, no state field of the system</code></td><td>an undeclared field</td></tr><tr><td><code>update names &lt;f&gt; twice</code></td><td>one field twice in one update</td></tr><tr><td><code>outcomes stand at the end of the body, not under an `if`</code></td><td>an outcome inside an <code>if</code></td></tr><tr><td><code>only outcomes follow an outcome</code></td><td>another statement after an outcome</td></tr><tr><td><code>an outcome has one update</code></td><td>a second update in an outcome</td></tr></tbody></table></div>
 <h2 id='s4.9'><span class='anchor' id='grammar.query'></span><span class='anchor' id='kernel.operation.returns_type'></span><a href='#s4.9'>4.9 Queries</a></h2><p>A query answers a value and changes nothing.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// How many litres fit before it runs over.
-query free() -&gt; Any {
-    let.room
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// How many litres fit before it runs over.</span>
+<span class="tok-keyword">query</span> free() -&gt; <span class="tok-type">Any</span> {
+    <span class="tok-keyword">let</span>.room
 }
 
-query count(min: Int) -&gt; Int {
-    require min &gt;= 0;
-    let hits = filter(state.items, |x| x &gt;= min);
+<span class="tok-keyword">query</span> count(min: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Int</span> {
+    <span class="tok-keyword">require</span> min &gt;= <span class="tok-number">0</span>;
+    <span class="tok-keyword">let</span> hits = filter(<span class="tok-keyword">state</span>.items, |x| x &gt;= min);
     len(hits)
 }</code></pre></figure>
 <ul><li><code>query &lt;name&gt;(&lt;inputs&gt;) -&gt; &lt;Type&gt; { [let ..;] [require ..;] &lt;expr&gt; }</code>. The last expression is the answer. The name is a qualified name, as an operation's (§4.8.1): <code>query orders.count() -&gt; Any {..}</code>.</li><li>The guards work as an operation's (§4.8.3): a refused query answers the refusal.</li><li>An answer that gives unknown is <code>null</code>.</li><li>The document keeps the result type as <code>returns_type</code> (<code>&quot;int&quot;</code>, <code>&quot;any&quot;</code>), and <code>fmt</code> writes it as written: <code>-&gt; Int</code> stays <code>-&gt; Int</code>. A query stays a query in <code>fmt</code>: what its body cannot write (a refusal with <code>data</code>, inputs with no type) stays an attribute above it.</li><li>A step calls a query like an operation, and its <code>expect</code> reads the answer as <code>result</code>.</li><li><code>#[over(instances)]</code> asks the query of every instance of the system in the run and answers the list of their answers.</li></ul>
 <h2 id='s4.10'><span class='anchor' id='grammar.sysview'></span><span class='anchor' id='kernel.system.views'></span><span class='anchor' id='kernel.system-view'></span><span class='anchor' id='kernel.system-view.when'></span><a href='#s4.10'>4.10 Views</a></h2><p>A view is what a person sees of an instance and the actions they may take.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// The tank as a person sees it.
-view gauge {
-    level: state.level,
-    low: state.level &lt;= params.low,
-    action fill { litres: 1 },
-    action set_outlet { open: true },
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// The tank as a person sees it.</span>
+<span class="tok-keyword">view</span> gauge {
+    level: <span class="tok-keyword">state</span>.level,
+    low: <span class="tok-keyword">state</span>.level &lt;= <span class="tok-keyword">params</span>.low,
+    <span class="tok-keyword">action</span> fill { litres: <span class="tok-number">1</span> },
+    <span class="tok-keyword">action</span> set_outlet { open: <span class="tok-keyword">true</span> },
 }
 
-view main(role: String) when state.n &gt; 0 {
-    count: state.n,
+<span class="tok-keyword">view</span> main(role: <span class="tok-type">String</span>) <span class="tok-keyword">when</span> <span class="tok-keyword">state</span>.n &gt; <span class="tok-number">0</span> {
+    count: <span class="tok-keyword">state</span>.n,
     who: role,
-    action add,
+    <span class="tok-keyword">action</span> add,
 }</code></pre></figure>
 <ul><li><code>view &lt;name&gt;[(&lt;arg&gt;: &lt;Type&gt;, ..)] [when &lt;condition&gt;] { &lt;item&gt;, .. }</code>.</li><li>An item <code>key: e</code> is a field shown. <code>action op</code> offers the operation <code>op</code>; <code>action op { k: e, .. }</code> offers it with those inputs.</li><li>A field may be typed, <code>key: Type = e</code>: the type is kept with the field. <code>check</code> does not compare the value with it.</li><li>The <code>///</code> lines before a field or an action are its summary.</li><li>An action names an operation as declared, <code>.</code> included: <code>action orders.create</code>.</li><li>An arg <code>x</code> is read as <code>args.x</code>, and <code>fmt</code> writes it bare.</li><li><code>when</code> says when the view applies. A view that does not apply is <code>null</code>.</li><li>An action is enabled exactly when the operation's guards hold for its inputs.</li><li><code>examples { &lt;name&gt; { .. }, .. }</code> holds the view's examples (§4.10.2).</li><li><code>check</code> reports a name a view cannot read, and a field and an action of one name (ES460), and an action that is no command or gives a wrong input (ES461).</li><li>A key named twice among the fields and actions is refused.</li><li>A view at the top of a file, outside a system, is a function that gives an element (<a href="reference-expressions-and-types.html#s6.9">06-expressions-and-types.md § Elements</a>).</li></ul>
 <p>Operations and a query with qualified names, and a view with typed fields and summaries:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A shop.
-package shop;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A shop.</span>
+<span class="tok-keyword">package</span> shop;
 
-/// Selling.
-domain selling;
+<span class="tok-doc">/// Selling.</span>
+<span class="tok-keyword">domain</span> selling;
 
-/// Orders by their kind.
-#[domain(selling)]
-system Shop {
-    state {
-        /// Orders made.
-        n: Int = 0;
+<span class="tok-doc">/// Orders by their kind.</span>
+<span class="tok-attr">#[domain(selling)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Shop</span> {
+    <span class="tok-keyword">state</span> {
+        <span class="tok-doc">/// Orders made.</span>
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    /// The shop as a clerk sees it.
-    view desk {
-        /// Orders so far.
-        orders: Int = state.n,
-        recent: List&lt;Int&gt; = [state.n],
-        plain: state.n,
-        /// Make one.
-        action orders.create,
-        action orders.add { k: 2 },
+    <span class="tok-doc">/// The shop as a clerk sees it.</span>
+    <span class="tok-keyword">view</span> desk {
+        <span class="tok-doc">/// Orders so far.</span>
+        orders: <span class="tok-type">Int</span> = <span class="tok-keyword">state</span>.n,
+        recent: <span class="tok-type">List</span>&lt;<span class="tok-type">Int</span>&gt; = [<span class="tok-keyword">state</span>.n],
+        plain: <span class="tok-keyword">state</span>.n,
+        <span class="tok-doc">/// Make one.</span>
+        <span class="tok-keyword">action</span> orders.create,
+        <span class="tok-keyword">action</span> orders.add { k: <span class="tok-number">2</span> },
     }
 
-    /// Creates an order.
-    operation orders.create() {
-        update {
-            n: state.n + 1,
+    <span class="tok-doc">/// Creates an order.</span>
+    <span class="tok-keyword">operation</span> orders.create() {
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
     }
 
-    /// Adds k orders.
-    operation orders.add(k: Int) {
-        update {
-            n: state.n + k,
+    <span class="tok-doc">/// Adds k orders.</span>
+    <span class="tok-keyword">operation</span> orders.add(k: <span class="tok-type">Int</span>) {
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + k,
         }
     }
 
-    /// How many orders there are.
-    query orders.count() -&gt; Any {
-        state.n
+    <span class="tok-doc">/// How many orders there are.</span>
+    <span class="tok-keyword">query</span> orders.count() -&gt; <span class="tok-type">Any</span> {
+        <span class="tok-keyword">state</span>.n
     }
 
-    /// Two orders.
-    scenario two {
-        step orders.create();
-        step orders.add(k: 1);
-        step orders.count() expect { result == 2; };
-        expect {
-            state.n == 2;
+    <span class="tok-doc">/// Two orders.</span>
+    <span class="tok-keyword">scenario</span> two {
+        <span class="tok-keyword">step</span> orders.create();
+        <span class="tok-keyword">step</span> orders.add(k: <span class="tok-number">1</span>);
+        <span class="tok-keyword">step</span> orders.count() <span class="tok-keyword">expect</span> { result == <span class="tok-number">2</span>; };
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.n == <span class="tok-number">2</span>;
         }
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test</span>
 ok   shop/Shop / two
 1 scenario(s), 0 failed
 inherited: 0 run as obligations, 0 left as examples; 0 redefined, 0 of them no longer needed as overrides
@@ -377,90 +377,90 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <h3 id='s4.10.1'><span class='anchor' id='kernel.system-view.fields'></span><span class='anchor' id='kernel.system-view.actions'></span><span class='anchor' id='kernel.system-view.args'></span><a href='#s4.10.1'>4.10.1 A view taken</a></h3><p>A view is taken over an instance as it stands: each field's value, and per action whether its operation would be accepted now.</p>
 <ul><li>The value is <code>{&quot;$view&quot;: &quot;&lt;System&gt;#&lt;view&gt;&quot;, &lt;field&gt;: &lt;value&gt;, .., &lt;action&gt;: {..}, ..}</code>, the fields first, then the actions, each in its order. A view that does not apply is <code>null</code>.</li><li>An action is <code>{&quot;$action&quot;: &lt;name&gt;, &quot;operation&quot;: &lt;op&gt;, &quot;path&quot;: [&lt;part&gt;, ..], &quot;enabled&quot;: &lt;bool&gt;, &quot;input&quot;: {..}, &quot;free&quot;: [..]}</code>: <code>path</code> the part it runs on from the run's root, <code>input</code> the inputs it binds, <code>free</code> the inputs the caller gives.</li><li><code>enabled</code> evaluates the operation's guards over the bound inputs and changes nothing: no update, no event, no call outside the model. A guard that reads an input the caller gives holds until the call decides it, so <code>false || note != &quot;&quot;</code> holds and <code>false &amp;&amp; note != &quot;&quot;</code> does not. A guard that is <code>false</code>, or fails, makes the action not enabled.</li><li>An action that is not enabled has <code>&quot;refused&quot;</code>, the reason its call would be refused with, and <code>&quot;guard&quot;</code>, that guard's text, after <code>free</code>.</li><li>A composition reads a part's views as <code>parts.&lt;part&gt;.views.&lt;view&gt;</code> in a query, an operation, a measure, an <code>expect</code> and a view; <code>parts.&lt;part&gt;.views</code> reads all of them. A keyed part gives the list of its instances' views, by key. <code>parts.&lt;p&gt;.parts.&lt;q&gt;.views.&lt;view&gt;</code> reads a part's part.</li><li>A view read so takes its args by name from the view that reads it, else from the inputs of the query or operation that reads it.</li><li>Whether an operation is allowed with given inputs is the <code>enabled</code> of a view's action that binds them: <code>action reject { note: args.note }</code> in <code>view request(note: String)</code>, read by <code>query can_reject(note: String) -&gt; Any { parts.review.views.request.reject.enabled }</code>.</li><li>A component that binds an element's event to an action of a taken view (<code>onClick={v.approve}</code>) writes its operation and part path, and <code>disabled</code> while the action is not enabled.</li><li><code>check</code> reports a view the part does not have, and a field or action the view does not have (ES301).</li></ul>
 <h3 id='s4.10.2'><span class='anchor' id='kernel.system-view.examples'></span><span class='anchor' id='code.es465'></span><a href='#s4.10.2'>4.10.2 Examples</a></h3><p>A view's examples show the view over starts and steps, and <code>test</code> runs them.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Reviewing requests.
-package review;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Reviewing requests.</span>
+<span class="tok-keyword">package</span> review;
 
-/// Reviewing.
-domain reviewing;
+<span class="tok-doc">/// Reviewing.</span>
+<span class="tok-keyword">domain</span> reviewing;
 
-/// A request: a draft, then open, then approved or rejected.
-#[domain(reviewing)]
-system Request {
-    state {
-        /// Where it stands.
-        status: String = &quot;draft&quot;;
+<span class="tok-doc">/// A request: a draft, then open, then approved or rejected.</span>
+<span class="tok-attr">#[domain(reviewing)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Request</span> {
+    <span class="tok-keyword">state</span> {
+        <span class="tok-doc">/// Where it stands.</span>
+        status: <span class="tok-type">String</span> = <span class="tok-string">"draft"</span>;
     }
 
-    /// The request as a reviewer sees it.
-    view card(id: String) {
+    <span class="tok-doc">/// The request as a reviewer sees it.</span>
+    <span class="tok-keyword">view</span> card(id: <span class="tok-type">String</span>) {
         id: id,
-        status: state.status,
-        action submit,
-        action approve,
-        action reject { note: &quot;no&quot; },
-        examples {
-            /// Only the submit at the start.
+        status: <span class="tok-keyword">state</span>.status,
+        <span class="tok-keyword">action</span> submit,
+        <span class="tok-keyword">action</span> approve,
+        <span class="tok-keyword">action</span> reject { note: <span class="tok-string">"no"</span> },
+        <span class="tok-keyword">examples</span> {
+            <span class="tok-doc">/// Only the submit at the start.</span>
             starts {
-                args: {id: &quot;r1&quot;},
-                expect: {id: &quot;r1&quot;, enabled: [&quot;submit&quot;], disabled: [&quot;approve&quot;, &quot;reject&quot;]},
+                args: {id: <span class="tok-string">"r1"</span>},
+                <span class="tok-keyword">expect</span>: {id: <span class="tok-string">"r1"</span>, enabled: [<span class="tok-string">"submit"</span>], disabled: [<span class="tok-string">"approve"</span>, <span class="tok-string">"reject"</span>]},
             },
             opened {
-                steps: [{do: &quot;submit&quot;}],
-                expect: {status: &quot;open&quot;, enabled: [&quot;approve&quot;, &quot;reject&quot;]},
+                steps: [{do: <span class="tok-string">"submit"</span>}],
+                <span class="tok-keyword">expect</span>: {status: <span class="tok-string">"open"</span>, enabled: [<span class="tok-string">"approve"</span>, <span class="tok-string">"reject"</span>]},
             },
         },
     }
 
-    /// Sends it for review.
-    operation submit() {
-        require state.status == &quot;draft&quot; else not-draft;
-        update {
-            status: &quot;open&quot;,
+    <span class="tok-doc">/// Sends it for review.</span>
+    <span class="tok-keyword">operation</span> submit() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.status == <span class="tok-string">"draft"</span> <span class="tok-keyword">else</span> not-draft;
+        <span class="tok-keyword">update</span> {
+            status: <span class="tok-string">"open"</span>,
         }
     }
 
-    /// Approves it.
-    operation approve() {
-        require state.status == &quot;open&quot; else not-open;
-        update {
-            status: &quot;approved&quot;,
+    <span class="tok-doc">/// Approves it.</span>
+    <span class="tok-keyword">operation</span> approve() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.status == <span class="tok-string">"open"</span> <span class="tok-keyword">else</span> not-open;
+        <span class="tok-keyword">update</span> {
+            status: <span class="tok-string">"approved"</span>,
         }
     }
 
-    /// Rejects it with a note.
-    operation reject(note: String) {
-        require state.status == &quot;open&quot; else not-open;
-        update {
-            status: &quot;rejected&quot;,
+    <span class="tok-doc">/// Rejects it with a note.</span>
+    <span class="tok-keyword">operation</span> reject(note: <span class="tok-type">String</span>) {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.status == <span class="tok-string">"open"</span> <span class="tok-keyword">else</span> not-open;
+        <span class="tok-keyword">update</span> {
+            status: <span class="tok-string">"rejected"</span>,
         }
     }
 }
 
-/// A page over one request.
-#[domain(reviewing)]
-system Page {
-    part request: Request;
+<span class="tok-doc">/// A page over one request.</span>
+<span class="tok-attr">#[domain(reviewing)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Page</span> {
+    <span class="tok-keyword">part</span> request: <span class="tok-type">Request</span>;
 
-    /// The card the page shows.
-    query card(id: String) -&gt; Any {
+    <span class="tok-doc">/// The card the page shows.</span>
+    <span class="tok-keyword">query</span> card(id: <span class="tok-type">String</span>) -&gt; <span class="tok-type">Any</span> {
         parts.request.views.card
     }
 
-    /// The page offers the approve once the request is open.
-    scenario approve-when-open {
-        step card(id: &quot;r1&quot;) expect {
-            result.id == &quot;r1&quot;;
+    <span class="tok-doc">/// The page offers the approve once the request is open.</span>
+    <span class="tok-keyword">scenario</span> approve-when-open {
+        <span class="tok-keyword">step</span> card(id: <span class="tok-string">"r1"</span>) <span class="tok-keyword">expect</span> {
+            result.id == <span class="tok-string">"r1"</span>;
             result.submit.enabled;
             !result.approve.enabled;
-            result.approve.refused == &quot;not-open&quot;;
+            result.approve.<span class="tok-keyword">refused</span> == <span class="tok-string">"not-open"</span>;
         };
-        step request.submit();
-        expect {
+        <span class="tok-keyword">step</span> request.submit();
+        <span class="tok-keyword">expect</span> {
             parts.request.views.card.approve.enabled;
         }
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test</span>
 ok   review/Page / approve-when-open
 ok   review/Request / view card: starts
 ok   review/Request / view card: opened
@@ -472,159 +472,159 @@ metrics: 3 job(s), 0.0 s in jobs, 104 evals</code></pre></figure>
 <ul><li><code>examples { &lt;name&gt; { .. }, .. }</code> is an item of the view. The <code>///</code> lines before an example are its summary.</li><li>An example's entries, each a value and each at most once: <code>given</code>, the start as a scenario's <code>given</code> gives it; <code>steps</code>, a list of <code>{do, at, input}</code>, each run as a scenario's step, a refusal included; <code>args</code>, the view's args; <code>expect</code>, the view taken after the steps.</li><li><code>expect</code> is <code>null</code> when the view does not apply. Else each key is a field or action of the view and its value, and <code>enabled</code> and <code>disabled</code> list actions. Without <code>expect</code> only the steps are judged.</li><li><code>test</code> gives each example a row <code>&lt;System&gt; / view &lt;view&gt;: &lt;example&gt;</code> after the system's scenarios. A failed example lists what differs: <code>status: expected &quot;open&quot;, got &quot;draft&quot;</code>, <code>action approve: expected enabled, it is disabled</code>.</li><li><code>check</code> reports an example that cannot hold: a key that is no field or action of the view, a step without <code>do</code> or one that names no operation, an arg the view does not have (ES465).</li><li><code>fmt</code> writes the examples as this block; <code>#[examples([..])]</code> before the view says the same.</li></ul>
 <h3 id='s4.10.3'><a href='#s4.10.3'>4.10.3 Screens over views</a></h3><p>A <code>screen</code> (a kernel declaration, <a href="reference-kernel.html#s11.7.8">11-kernel.md § screen</a>) whose <code>view</code> names <code>&lt;System&gt;#&lt;view&gt;</code> shows that view: a <code>field</code> node shows the view's field of its <code>name</code>, an <code>action</code> node runs the view's action, and a node of kind <code>view</code> with <code>of: &quot;&lt;System&gt;#&lt;view&gt;&quot;</code> shows its children once per instance of that system (each item of a keyed part).</p>
 <ul><li><code>check</code> reports a screen's <code>view</code>, or a view node's <code>of</code>, that names no view, and a field or action node that names what its view lacks (ES466).</li><li><code>entaxis-realize serve --system &lt;System&gt; --screen &lt;package&gt;/&lt;screen&gt;</code> serves the screen as a page over the running system: a button is on exactly when its action is enabled, a disabled one says why (the <code>///</code> line of the refusal), and a click runs the operation and draws the page anew. The page is drawn by <code>uc_web_page</code> of the standard library's <code>ui-web</code>: write <code>use ui-web;</code>.</li><li>The page is live: when the running system changes (another reader's click, a call from outside), the page is drawn anew without a reload, and only what changed is replaced.</li><li>The look is the project's own: the screen's <code>styles</code> name its style sheets, relative to the screen. <code>serve --screen-files &lt;dir&gt;</code> (or <code>screen_files</code> in the world manifest, <a href="reference-files-and-worlds.html">02-files-and-worlds.md</a>) is the directory they are read from; <code>check</code> warns of one that is not there (ES468).</li><li><code>page: &quot;&lt;function&gt;&quot;</code> draws the screen with a function of the project's own, written <code>fn &lt;name&gt;(s: Any) -&gt; String</code> as <code>uc_web_page</code> is: it gets the screen with its view's values and gives the page's HTML (ES466 when it is not so). It may also change the screen and give it to <code>uc_web_page</code>.</li><li>A field whose view field is typed <code>Url</code> shows as a link when its value starts with <code>http:</code>, <code>https:</code> or <code>mailto:</code>; any other value shows as text.</li><li><code>test</code> runs each scenario of a system through the screens that name its views, a row <code>&lt;System&gt; / screens: &lt;scenario&gt;</code> after the view examples, which fails when the page would end elsewhere than <code>simulate</code>.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Items that wait for the owner, shown on one screen.
-package inbox;
-use ui-web;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Items that wait for the owner, shown on one screen.</span>
+<span class="tok-keyword">package</span> inbox;
+<span class="tok-keyword">use</span> ui-web;
 
-/// Items that wait.
-domain waiting;
+<span class="tok-doc">/// Items that wait.</span>
+<span class="tok-keyword">domain</span> waiting;
 
-/// One item: given a proposed action, then done, which ends it.
-#[domain(waiting)]
-system Item {
-    state {
-        /// The proposed action.
-        proposal: String = &quot;&quot;;
+<span class="tok-doc">/// One item: given a proposed action, then done, which ends it.</span>
+<span class="tok-attr">#[domain(waiting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Item</span> {
+    <span class="tok-keyword">state</span> {
+        <span class="tok-doc">/// The proposed action.</span>
+        proposal: <span class="tok-type">String</span> = <span class="tok-string">""</span>;
     }
 
-    /// The item as the owner sees it.
-    view card {
-        proposal: state.proposal,
-        action done,
+    <span class="tok-doc">/// The item as the owner sees it.</span>
+    <span class="tok-keyword">view</span> card {
+        proposal: <span class="tok-keyword">state</span>.proposal,
+        <span class="tok-keyword">action</span> done,
     }
 
-    /// Proposes an action.
-    operation propose(id: String, proposal: String) {
-        update {
+    <span class="tok-doc">/// Proposes an action.</span>
+    <span class="tok-keyword">operation</span> propose(id: <span class="tok-type">String</span>, proposal: <span class="tok-type">String</span>) {
+        <span class="tok-keyword">update</span> {
             proposal: proposal,
         }
     }
 
-    /// Runs the proposed action.
-    operation done(id: String) {
-        /// Nothing is proposed yet.
-        require state.proposal != &quot;&quot; else nothing-proposed;
-        update {}
+    <span class="tok-doc">/// Runs the proposed action.</span>
+    <span class="tok-keyword">operation</span> done(id: <span class="tok-type">String</span>) {
+        <span class="tok-doc">/// Nothing is proposed yet.</span>
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.proposal != <span class="tok-string">""</span> <span class="tok-keyword">else</span> nothing-proposed;
+        <span class="tok-keyword">update</span> {}
     }
 }
 
-/// The items by key, each ended by its done.
-#[domain(waiting)]
-system Desk {
-    /// How many wait.
-    view summary {
+<span class="tok-doc">/// The items by key, each ended by its done.</span>
+<span class="tok-attr">#[domain(waiting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Desk</span> {
+    <span class="tok-doc">/// How many wait.</span>
+    <span class="tok-keyword">view</span> summary {
         waiting: len(keys(parts.items.parts)),
     }
 
-    #[end(done)]
-    part items: Item[id];
+    <span class="tok-attr">#[end(done)]</span>
+    <span class="tok-keyword">part</span> items: <span class="tok-type">Item</span>[id];
 
-    /// One item proposed and done.
-    scenario one-done {
-        step items.propose(id: &quot;a1&quot;, proposal: &quot;renew the certificate&quot;);
-        step items.done(id: &quot;a1&quot;);
-        expect {
+    <span class="tok-doc">/// One item proposed and done.</span>
+    <span class="tok-keyword">scenario</span> one-done {
+        <span class="tok-keyword">step</span> items.propose(id: <span class="tok-string">"a1"</span>, proposal: <span class="tok-string">"renew the certificate"</span>);
+        <span class="tok-keyword">step</span> items.done(id: <span class="tok-string">"a1"</span>);
+        <span class="tok-keyword">expect</span> {
             keys(parts.items.parts) == [];
         }
     }
 }
 
-/// The items that wait, each with the action proposed and its button.
+<span class="tok-doc">/// The items that wait, each with the action proposed and its button.</span>
 screen waiting {
-    title: &quot;Waiting&quot;;
-    view: &quot;inbox/Desk#summary&quot;;
+    title: <span class="tok-string">"Waiting"</span>;
+    <span class="tok-keyword">view</span>: <span class="tok-string">"inbox/Desk#summary"</span>;
     root: {
-        kind: &quot;stack&quot;,
+        kind: <span class="tok-string">"stack"</span>,
         children: [
-            {kind: &quot;field&quot;, name: &quot;waiting&quot;, label: &quot;Waiting&quot;},
+            {kind: <span class="tok-string">"field"</span>, name: <span class="tok-string">"waiting"</span>, label: <span class="tok-string">"Waiting"</span>},
             {
-                kind: &quot;view&quot;,
-                of: &quot;inbox/Item#card&quot;,
+                kind: <span class="tok-string">"view"</span>,
+                of: <span class="tok-string">"inbox/Item#card"</span>,
                 children: [
-                    {kind: &quot;field&quot;, name: &quot;proposal&quot;, label: &quot;Proposed&quot;},
-                    {kind: &quot;action&quot;, action: &quot;done&quot;, text: &quot;Run it&quot;},
+                    {kind: <span class="tok-string">"field"</span>, name: <span class="tok-string">"proposal"</span>, label: <span class="tok-string">"Proposed"</span>},
+                    {kind: <span class="tok-string">"action"</span>, <span class="tok-keyword">action</span>: <span class="tok-string">"done"</span>, text: <span class="tok-string">"Run it"</span>},
                 ],
             },
         ],
     };
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test --system inbox/Desk
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test --system inbox/Desk</span>
 ok   inbox/Desk / one-done
 ok   inbox/Desk / screens: one-done
 2 scenario(s), 0 failed
 inherited: 0 run as obligations, 0 left as examples; 0 redefined, 0 of them no longer needed as overrides
 metrics: 2 job(s), 0.0 s in jobs, 526 evals</code></pre></figure>
 <h2 id='s4.11'><span class='anchor' id='grammar.measure'></span><span class='anchor' id='kernel.system.measures'></span><span class='anchor' id='kernel.measure'></span><span class='anchor' id='kernel.measure.aggregate'></span><a href='#s4.11'>4.11 Measures</a></h2><p>A measure is a value computed over a run.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Latency.
-#[better(lower)]
-measure latency: &quot;ms/op&quot; = state.n * 2;
-#[aggregate(max)]
-measure peak = state.level;
-measure planned;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Latency.</span>
+<span class="tok-attr">#[better(lower)]</span>
+<span class="tok-keyword">measure</span> latency: <span class="tok-string">"ms/op"</span> = <span class="tok-keyword">state</span>.n * <span class="tok-number">2</span>;
+<span class="tok-attr">#[aggregate(max)]</span>
+<span class="tok-keyword">measure</span> peak = <span class="tok-keyword">state</span>.level;
+<span class="tok-keyword">measure</span> planned;</code></pre></figure>
 <ul><li><code>measure &lt;name&gt;[: &lt;unit&gt;][= &lt;expr&gt;];</code>. A unit that is no declaration name is a string.</li><li>A measure without an expression is planned: declared, not computed.</li><li>The value is sampled at every sample of a run and aggregated by <code>aggregate</code>: <code>last</code> (the default), <code>first</code>, <code>mean</code>, <code>min</code>, <code>max</code>, <code>integral</code>, <code>trend</code> and others.</li><li>A scenario's <code>expect</code> reads the final values as <code>measures.&lt;name&gt;</code>, and <code>simulate</code> prints them under <code>measures</code>.</li><li>Measures over a run, references and ratchets: <a href="reference-running.html">09-running.md</a>.</li></ul>
 <h2 id='s4.12'><span class='anchor' id='grammar.scenario'></span><span class='anchor' id='kernel.system.scenarios'></span><span class='anchor' id='kernel.scenario'></span><span class='anchor' id='kernel.scenario.warmup'></span><span class='anchor' id='kernel.scenario.seeds'></span><span class='anchor' id='kernel.scenario.breaks'></span><span class='anchor' id='kernel.scenario.sample'></span><span class='anchor' id='kernel.scenario.until'></span><span class='anchor' id='kernel.scenario.given_with'></span><span class='anchor' id='kernel.scenario.expect'></span><span class='anchor' id='kernel.scenario.cases'></span><span class='anchor' id='kernel.scenario.zeno'></span><span class='anchor' id='kernel.scenario.dt'></span><span class='anchor' id='kernel.scenario.kind'></span><span class='anchor' id='kernel.scenario.given'></span><span class='anchor' id='kernel.scenario.variant'></span><a href='#s4.12'>4.12 Scenarios</a></h2><p>A scenario is a run of the system: a start, steps, and expectations.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Draining needs an open outlet.
-scenario drain-needs-outlet {
-    given { level: 4 }
-    step drain(litres: 1) reason(closed);
-    step set_outlet(open: true);
-    step drain(litres: 3) bind { left: result };
-    step drain(litres: 2) reason(too-little);
-    expect {
-        state.drained == 3;
-        bound.left == 1;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Draining needs an open outlet.</span>
+<span class="tok-keyword">scenario</span> drain-needs-outlet {
+    <span class="tok-keyword">given</span> { level: <span class="tok-number">4</span> }
+    <span class="tok-keyword">step</span> drain(litres: <span class="tok-number">1</span>) <span class="tok-keyword">reason</span>(closed);
+    <span class="tok-keyword">step</span> set_outlet(open: <span class="tok-keyword">true</span>);
+    <span class="tok-keyword">step</span> drain(litres: <span class="tok-number">3</span>) <span class="tok-keyword">bind</span> { left: result };
+    <span class="tok-keyword">step</span> drain(litres: <span class="tok-number">2</span>) <span class="tok-keyword">reason</span>(too-little);
+    <span class="tok-keyword">expect</span> {
+        <span class="tok-keyword">state</span>.drained == <span class="tok-number">3</span>;
+        bound.left == <span class="tok-number">1</span>;
     }
 }</code></pre></figure>
 <h3 id='s4.12.1'><span class='anchor' id='grammar.given'></span><a href='#s4.12.1'>4.12.1 The start: given</a></h3><ul><li><code>given { &lt;field&gt;: &lt;value&gt;, .. }</code> sets state fields at the start. Values are literals.</li><li><code>given { params: {&lt;param&gt;: &lt;value&gt;} }</code> sets params.</li><li><code>given { parts: {&lt;part&gt;: {&lt;field&gt;: &lt;value&gt;, params: {..}}} }</code> starts a part. A part's part is started by its dotted path, <code>{&quot;team.facts&quot;: {..}}</code>, or nested, <code>{team: {parts: {facts: {..}}}}</code>.</li><li>Several <code>given</code> blocks are joined, and a field given twice keeps the later value.</li><li>A field or param the system does not declare is an error of the run: <code>&lt;System&gt; has no state field &lt;f&gt;</code>, <code>&lt;System&gt; has no param &lt;p&gt;</code>.</li><li><code>#[given_with({..})]</code> computes start values by expressions over the given params.</li><li><code>given { linked: {&lt;port&gt;: &lt;reply&gt;} }</code> gives a system that runs alone, outside a composition, the reply through a port that requires a contract. <code>linked.&lt;port&gt;</code> reads the reply as given for the whole run: no instance runs behind it, no command changes it, and it is not checked against the contract's guarantees. A port it does not name reads unknown.</li><li>A key that is no required port of the system is the error <code>&lt;System&gt; has no required port &lt;p&gt;</code>. A <code>linked</code> that is no mapping is the error <code>&lt;System&gt;: given.linked is a mapping of required ports to their replies</code>.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Asking.
-package rq;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Asking.</span>
+<span class="tok-keyword">package</span> rq;
 
-/// Asking.
-domain asking;
+<span class="tok-doc">/// Asking.</span>
+<span class="tok-keyword">domain</span> asking;
 
-/// Something with a count.
-#[domain(asking)]
-contract counted {
-    guarantee state.n &gt;= 0;
+<span class="tok-doc">/// Something with a count.</span>
+<span class="tok-attr">#[domain(asking)]</span>
+<span class="tok-keyword">contract</span> counted {
+    <span class="tok-keyword">guarantee</span> <span class="tok-keyword">state</span>.n &gt;= <span class="tok-number">0</span>;
 }
 
-/// Asks the teller for its count.
-#[domain(asking)]
-system Asker {
-    state {
-        got: Int = 0;
+<span class="tok-doc">/// Asks the teller for its count.</span>
+<span class="tok-attr">#[domain(asking)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Asker</span> {
+    <span class="tok-keyword">state</span> {
+        got: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    port src: requires counted;
+    <span class="tok-keyword">port</span> src: <span class="tok-keyword">requires</span> counted;
 
-    /// Reads the count it is given.
-    operation ask() {
-        update {
+    <span class="tok-doc">/// Reads the count it is given.</span>
+    <span class="tok-keyword">operation</span> ask() {
+        <span class="tok-keyword">update</span> {
             got: linked.src.n,
         }
     }
 
-    /// The reply comes from the start.
-    scenario given-linked {
-        given { linked: {src: {n: 4}} }
-        step ask();
-        expect {
-            state.got == 4;
+    <span class="tok-doc">/// The reply comes from the start.</span>
+    <span class="tok-keyword">scenario</span> given-linked {
+        <span class="tok-keyword">given</span> { linked: {src: {n: <span class="tok-number">4</span>}} }
+        <span class="tok-keyword">step</span> ask();
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.got == <span class="tok-number">4</span>;
         }
     }
 
-    /// No such port.
-    scenario bad-port {
-        given { linked: {nope: {n: 4}} }
-        step ask();
+    <span class="tok-doc">/// No such port.</span>
+    <span class="tok-keyword">scenario</span> bad-port {
+        <span class="tok-keyword">given</span> { linked: {nope: {n: <span class="tok-number">4</span>}} }
+        <span class="tok-keyword">step</span> ask();
     }
 
-    /// No reply.
-    scenario none {
-        step ask();
+    <span class="tok-doc">/// No reply.</span>
+    <span class="tok-keyword">scenario</span> none {
+        <span class="tok-keyword">step</span> ask();
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test</span>
 ok   rq/Asker / given-linked
 FAIL rq/Asker / bad-port
        rq/Asker has no required port nope
@@ -636,59 +636,59 @@ affected: 1 package(s) ran, 0 kept their rows (0 of them from another build); lo
 coverage: 1 system(s) with behaviour to cover, mean share 1 (operations called, refusals met, mode values held; format § 13.2)
 metrics: 3 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <p><code>explore</code> and <code>check-model</code> take the replies from <code>explore { start: {linked: {..}}; }</code> (<a href="reference-running.html#s9.6.1">09-running.md § The graph</a>).</p>
-<h3 id='s4.12.2'><span class='anchor' id='grammar.step'></span><span class='anchor' id='kernel.step'></span><span class='anchor' id='kernel.step.bind'></span><span class='anchor' id='kernel.step.refused'></span><span class='anchor' id='kernel.step.expect'></span><span class='anchor' id='kernel.step.reason'></span><a href='#s4.12.2'>4.12.2 Steps</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>step &lt;op&gt;(&lt;args&gt;) [* n] [at t] [as caller] [until c] [when c] [bind {..}] [answers {..}]
-     [refused | refused(r) | reason(r)] [expect {..}];</code></pre></figure>
+<h3 id='s4.12.2'><span class='anchor' id='grammar.step'></span><span class='anchor' id='kernel.step'></span><span class='anchor' id='kernel.step.bind'></span><span class='anchor' id='kernel.step.refused'></span><span class='anchor' id='kernel.step.expect'></span><span class='anchor' id='kernel.step.reason'></span><a href='#s4.12.2'>4.12.2 Steps</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">step</span> &lt;op&gt;(&lt;args&gt;) [* n] [<span class="tok-keyword">at</span> t] [<span class="tok-keyword">as</span> caller] [<span class="tok-keyword">until</span> c] [<span class="tok-keyword">when</span> c] [<span class="tok-keyword">bind</span> {..}] [<span class="tok-keyword">answers</span> {..}]
+     [<span class="tok-keyword">refused</span> | <span class="tok-keyword">refused</span>(r) | <span class="tok-keyword">reason</span>(r)] [<span class="tok-keyword">expect</span> {..}];</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Clause</th><th>Meaning</th></tr></thead><tbody><tr><td><code>op(k: v, ..)</code></td><td>the command and its inputs; <code>p.op(..)</code> an operation of the part <code>p</code></td></tr><tr><td><code>* n</code></td><td>run the command <code>n</code> times (1 to 10,000,000)</td></tr><tr><td><code>at t</code></td><td>advance the model time to <code>t</code> first</td></tr><tr><td><code>as caller</code></td><td>the caller, checked against the operation's <code>callers</code></td></tr><tr><td><code>until c</code></td><td>run the command until <code>c</code> holds, checked before every run (at most 10,000 runs)</td></tr><tr><td><code>when c</code></td><td>run the step only when <code>c</code> holds before it; else it is skipped</td></tr><tr><td><code>bind { k: e }</code></td><td>name values after the command; later steps and the end read them as <code>bound.k</code></td></tr><tr><td><code>answers { a: v }</code></td><td>the answers of an operation <code>via</code> a primitive (§4.8.10)</td></tr><tr><td><code>refused</code></td><td>every run is expected refused by a guard</td></tr><tr><td><code>refused(r)</code>, <code>reason(r)</code></td><td>every run is expected refused with reason <code>r</code></td></tr><tr><td><code>expect { c; .. }</code></td><td>conditions that must hold after the command</td></tr></tbody></table></div>
 <ul><li>Arguments are given by name. For an operation the system declares, an argument without a name takes the input at its position: <code>step add(1, &quot;a&quot;)</code>. A part's operation takes its arguments by name.</li><li>An argument that is a literal is the input as written. Any other expression is computed before every run.</li><li><code>///</code> lines and attributes may stand before a step.</li><li><code>#[lose(&lt;name&gt;)]</code> before a step is a loss before its command: <code>&lt;name&gt;</code> is a part path, a unit of the system's placement (every part it holds) or <code>self</code>, the system. Every state field of the lost instances and of their parts that is not <code>persistent</code> goes back to its default, else its zero. Another name is an error of the run: <code>step &lt;i&gt;: lose &lt;name&gt;: &lt;System&gt; has no part, unit or self by that name</code>.</li><li>A step expects the command accepted unless it says <code>refused</code>, <code>refused(r)</code> or <code>reason(r)</code>. A refusal by a guard that gave unknown satisfies neither.</li></ul>
-<h3 id='s4.12.3'><a href='#s4.12.3'>4.12.3 Steps without an operation</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>step at 3 expect { state.n == 1; t == 3; };
-step;</code></pre></figure>
+<h3 id='s4.12.3'><a href='#s4.12.3'>4.12.3 Steps without an operation</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">step</span> <span class="tok-keyword">at</span> <span class="tok-number">3</span> <span class="tok-keyword">expect</span> { <span class="tok-keyword">state</span>.n == <span class="tok-number">1</span>; t == <span class="tok-number">3</span>; };
+<span class="tok-keyword">step</span>;</code></pre></figure>
 <p>A step may name no operation: no command runs. Its <code>at</code> lets time pass, then <code>bind</code> and <code>expect</code> are read there.</p>
 <p>A loss with no command:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Losses.
-package lo;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Losses.</span>
+<span class="tok-keyword">package</span> lo;
 
-/// Counting.
-domain counting;
+<span class="tok-doc">/// Counting.</span>
+<span class="tok-keyword">domain</span> counting;
 
-/// A counter that keeps its total.
-#[domain(counting)]
-system Counter {
-    state {
-        n: Int = 0;
-        #[persistent(true)]
-        total: Int = 0;
+<span class="tok-doc">/// A counter that keeps its total.</span>
+<span class="tok-attr">#[domain(counting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Counter</span> {
+    <span class="tok-keyword">state</span> {
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
+        <span class="tok-attr">#[persistent(true)]</span>
+        total: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    /// Adds one.
-    operation inc() {
-        update {
-            n: state.n + 1,
-            total: state.total + 1,
+    <span class="tok-doc">/// Adds one.</span>
+    <span class="tok-keyword">operation</span> inc() {
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
+            total: <span class="tok-keyword">state</span>.total + <span class="tok-number">1</span>,
         }
     }
 }
 
-/// Two counters.
-#[domain(counting)]
-system Pair {
-    part a: Counter;
+<span class="tok-doc">/// Two counters.</span>
+<span class="tok-attr">#[domain(counting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Pair</span> {
+    <span class="tok-keyword">part</span> a: <span class="tok-type">Counter</span>;
 
-    part b: Counter;
+    <span class="tok-keyword">part</span> b: <span class="tok-type">Counter</span>;
 
-    /// Losing a part starts its fields over, but the persistent ones.
-    scenario lose-a {
-        step a.inc();
-        step b.inc();
-        #[lose(a)]
-        step;
-        expect {
-            parts.a.n == 0;
-            parts.a.total == 1;
-            parts.b.n == 1;
+    <span class="tok-doc">/// Losing a part starts its fields over, but the persistent ones.</span>
+    <span class="tok-keyword">scenario</span> lose-a {
+        <span class="tok-keyword">step</span> a.inc();
+        <span class="tok-keyword">step</span> b.inc();
+        <span class="tok-attr">#[lose(a)]</span>
+        <span class="tok-keyword">step</span>;
+        <span class="tok-keyword">expect</span> {
+            parts.a.n == <span class="tok-number">0</span>;
+            parts.a.total == <span class="tok-number">1</span>;
+            parts.b.n == <span class="tok-number">1</span>;
         }
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test</span>
 ok   lo/Pair / lose-a
 1 scenario(s), 0 failed
 inherited: 0 run as obligations, 0 left as examples; 0 redefined, 0 of them no longer needed as overrides
@@ -698,7 +698,7 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Name</th><th>Value</th></tr></thead><tbody><tr><td><code>result</code></td><td>the answer of the last run: an accepted command's answer, the refusal of a refused one, <code>null</code> without a run</td></tr><tr><td><code>bound</code></td><td>the values earlier steps bound</td></tr><tr><td><code>emitted</code></td><td>the events the step's command and its deliveries emitted, each <code>{t, event, from, data}</code> as in <code>events</code>; an automatic operation firing after it or while time passes adds none, and a step without a command reads <code>[]</code></td></tr><tr><td><code>events</code></td><td>the events recorded so far in the run</td></tr><tr><td><code>deliveries</code></td><td>a row per entry the step's command's transition logged after its own (a delivery, a failure operation), named as the step log names them (<code>s.read</code>, <code>k.load</code>); <code>[]</code> without a command</td></tr><tr><td><code>measures</code></td><td>the measures over the samples so far</td></tr></tbody></table></div>
 <p><code>n</code>, the runs of this step so far, is read by <code>with</code>-computed arguments and <code>after</code>.</p>
 <h3 id='s4.12.5'><span class='anchor' id='grammar.expect'></span><a href='#s4.12.5'>4.12.5 How a scenario is judged</a></h3><ul><li>A failure line does not stop the run: the next step runs. Only an error of the run stops it.</li><li>After each run of a step: accepted or refused as expected, else <code>step &lt;i&gt; &lt;op&gt;: refused &lt;reason&gt;: &lt;guard&gt;, expected accepted</code> or <code>step &lt;i&gt; &lt;op&gt;: accepted, expected refused</code>. Steps are numbered from 0.</li><li>After a step: each <code>expect</code> condition must be <code>true</code>, else <code>step &lt;i&gt;: expected &lt;expr&gt;</code>.</li><li>At every sample: the invariants (§4.6) and the guarantees the system offers (<a href="reference-composition.html#s5.1">05-composition.md § Contracts</a>).</li><li>At the end: the scenario's <code>expect</code> conditions.</li><li>Only <code>true</code> passes: unknown and any other value fail.</li><li>An evaluation error in a step's <code>expect</code>, <code>bind</code>, <code>until</code> or <code>when</code>, or in the end <code>expect</code>, is an error of the run: it stops the run and fails it.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test</span>
 ok   meters/Meter / fills-up
 ok   meters/Meter / one-step
 FAIL meters/UpDown / fills-up
@@ -712,154 +712,154 @@ metrics: 4 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <p>The package of this run is in <a href="reference-composition.html#s5.6">05-composition.md § Extension and inheritance</a>.</p>
 <h3 id='s4.12.6'><a href='#s4.12.6'>4.12.6 Scenario attributes</a></h3><div class='table-scroll' tabindex='0'><table><thead><tr><th>Attribute</th><th>Meaning</th></tr></thead><tbody><tr><td><code>until(t)</code></td><td>model time to run to after the last step</td></tr><tr><td><code>dt(d)</code></td><td>the largest integration step (default <code>0.1</code>)</td></tr><tr><td><code>sample(s)</code></td><td>a sample every <code>s</code> of model time; without it, after every step</td></tr><tr><td><code>warmup(w)</code></td><td>model time run before 0; its samples do not count</td></tr><tr><td><code>variant(v)</code></td><td>the variant the scenario starts from (§4.14)</td></tr><tr><td><code>given_with({..})</code></td><td>start values computed by expressions</td></tr><tr><td><code>kind(obligation)</code>, <code>kind(example)</code></td><td>which extensions run it (<a href="reference-composition.html#s5.6.3">05-composition.md § Inherited scenarios and properties</a>)</td></tr><tr><td><code>seeds(n)</code></td><td>run it <code>n</code> times with <code>params.seed</code> 1, 2, ..; measures are aggregated over the runs</td></tr><tr><td><code>cases([..])</code></td><td>run it once per record of the table</td></tr><tr><td><code>breaks([..])</code></td><td>the run must break a guarantee of each listed contract</td></tr><tr><td><code>breaks_guarantees([{contract: c, guarantee: g}])</code></td><td>the run must break that one guarantee, named by its text in the contract or its index, as the port's <code>with</code> binds it</td></tr><tr><td><code>zeno(true)</code></td><td>the run is expected to reach a Zeno point</td></tr></tbody></table></div>
 <h2 id='s4.13'><span class='anchor' id='grammar.named'></span><span class='anchor' id='kernel.system.properties'></span><span class='anchor' id='kernel.property'></span><span class='anchor' id='kernel.property.kind'></span><span class='anchor' id='kernel.property.length'></span><span class='anchor' id='kernel.property.max_mb'></span><span class='anchor' id='kernel.property.max_states'></span><span class='anchor' id='kernel.property.max_ms'></span><span class='anchor' id='kernel.property.class'></span><span class='anchor' id='kernel.property.formula'></span><span class='anchor' id='kernel.property.fairness'></span><span class='anchor' id='kernel.property.expect'></span><span class='anchor' id='kernel.property.params'></span><a href='#s4.13'>4.13 Properties</a></h2><p>A property is a temporal formula that <code>check-model</code> decides over the system's reachable states.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// The level never leaves the tank.
-property bounded {
-    formula: &quot;AG {state.level &gt;= 0 &amp;&amp; state.level &lt;= params.capacity}&quot;;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// The level never leaves the tank.</span>
+<span class="tok-keyword">property</span> bounded {
+    formula: <span class="tok-string">"AG {state.level &gt;= 0 &amp;&amp; state.level &lt;= params.capacity}"</span>;
 }</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>formula</code></td><td>the formula, a string (<a href="reference-expressions-and-types.html#s6.10">06-expressions-and-types.md § Formulas of properties</a>); required</td></tr><tr><td><code>expect</code></td><td><code>holds</code> (default) or <code>violated</code>: a violated property passes when a counterexample is found</td></tr><tr><td><code>kind</code></td><td><code>obligation</code> or <code>example</code>, as for scenarios</td></tr><tr><td><code>class</code></td><td><code>safety</code>, <code>guarantee</code> or <code>liveness</code>; a declared class the formula does not have fails</td></tr><tr><td><code>fairness</code></td><td><code>{weak: [..], strong: [..]}</code>: actions that must be taken</td></tr><tr><td><code>params</code></td><td>params of the system for this property</td></tr><tr><td><code>length</code></td><td>with <code>expect: violated</code>, the commands of the counterexample</td></tr><tr><td><code>max_states</code>, <code>max_mb</code>, <code>max_ms</code></td><td>bounds of this property's search</td></tr></tbody></table></div>
 <ul><li>The graph <code>check-model</code> builds starts from the system's start state and takes the operations as its actions, with the inputs <code>explore { inputs: .. }</code> lists (§4.15).</li><li>An abstract system leaves to its concrete extensions a property with <code>kind: obligation</code>, or with no <code>kind</code> and an <code>expect</code> other than <code>violated</code>; a property with <code>expect: violated</code> and no <code>kind</code> stays with the abstract system, an example of it. A scenario without <code>kind</code> follows the rules of inherited scenarios instead (what the extension keeps), so give a violated property <code>kind: obligation</code> to have every extension break it.</li><li><code>test</code> checks the properties of every system that has one and prints a row per property: <code>ok   tank/Tank / property bounded: holds, 22 states, 119 transitions</code>.</li></ul>
-<h2 id='s4.14'><span class='anchor' id='grammar.objective'></span><span class='anchor' id='kernel.system.objectives'></span><span class='anchor' id='kernel.system.variants'></span><span class='anchor' id='kernel.objective'></span><span class='anchor' id='kernel.variant'></span><span class='anchor' id='kernel.objective.vary'></span><span class='anchor' id='kernel.objective.minimize'></span><span class='anchor' id='kernel.objective.maximize'></span><span class='anchor' id='kernel.objective.pareto'></span><a href='#s4.14'>4.14 Objectives and variants</a></h2><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Fastest.
-objective fastest {
-    scenario: train;
+<h2 id='s4.14'><span class='anchor' id='grammar.objective'></span><span class='anchor' id='kernel.system.objectives'></span><span class='anchor' id='kernel.system.variants'></span><span class='anchor' id='kernel.objective'></span><span class='anchor' id='kernel.variant'></span><span class='anchor' id='kernel.objective.vary'></span><span class='anchor' id='kernel.objective.minimize'></span><span class='anchor' id='kernel.objective.maximize'></span><span class='anchor' id='kernel.objective.pareto'></span><a href='#s4.14'>4.14 Objectives and variants</a></h2><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Fastest.</span>
+<span class="tok-keyword">objective</span> fastest {
+    <span class="tok-keyword">scenario</span>: train;
     minimize: measures.loss;
-    vary: {rate: [0.5, 1.0], gain: {min: 1, max: 4, step: 1}};
-    subject_to: measures.m &lt; 2;
+    <span class="tok-keyword">vary</span>: {rate: [<span class="tok-number">0.5</span>, <span class="tok-number">1.0</span>], gain: {min: <span class="tok-number">1</span>, max: <span class="tok-number">4</span>, <span class="tok-keyword">step</span>: <span class="tok-number">1</span>}};
+    subject_to: measures.m &lt; <span class="tok-number">2</span>;
     method: grid;
 }
 
-variant short {
-    params: {bound: 1};
+<span class="tok-keyword">variant</span> short {
+    <span class="tok-keyword">params</span>: {bound: <span class="tok-number">1</span>};
 }</code></pre></figure>
 <ul><li>An objective names a scenario and exactly one of <code>minimize</code>, <code>maximize</code> and <code>pareto</code>. <code>vary</code> maps params to a range <code>{min, max, step}</code> or a list of values. <code>optimize</code> runs it (<a href="reference-running.html">09-running.md</a>).</li><li>A variant gives other params, state and part starts. A scenario starts from it with <code>#[variant(&lt;name&gt;)]</code>, and <code>check-model --variants</code> checks each.</li></ul>
 <h2 id='s4.15'><span class='anchor' id='grammar.sysdata'></span><span class='anchor' id='grammar.effects'></span><span class='anchor' id='kernel.system.effects'></span><span class='anchor' id='kernel.system.see'></span><span class='anchor' id='kernel.system.placement'></span><span class='anchor' id='kernel.system.in_service'></span><span class='anchor' id='kernel.system.computation'></span><a href='#s4.15'>4.15 Other system fields</a></h2><p>A member <code>&lt;key&gt; { &lt;entry&gt;; .. }</code> or <code>&lt;key&gt; [&lt;item&gt;, ..];</code> that is none of the above sets the system field <code>&lt;key&gt;</code> of the kernel's metaspec <code>system</code>. Each entry is read by the kernel's type of that field: an expression where it takes one, else data.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>explore {
-    depth: 4;
-    inputs: {fill: {litres: [3, 9]}, drain: {litres: [2]}};
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">explore</span> {
+    depth: <span class="tok-number">4</span>;
+    inputs: {fill: {litres: [<span class="tok-number">3</span>, <span class="tok-number">9</span>]}, drain: {litres: [<span class="tok-number">2</span>]}};
 }
-valid_when [state.n &gt;= 0];
+valid_when [<span class="tok-keyword">state</span>.n &gt;= <span class="tok-number">0</span>];
 budgets {
-    &quot;cost.per_work&quot;: 0.5;
-    lcp: 2500;
+    <span class="tok-string">"cost.per_work"</span>: <span class="tok-number">0.5</span>;
+    lcp: <span class="tok-number">2500</span>;
 }</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>explore</code></td><td>the bounds and inputs of <code>explore</code> and <code>check-model</code>: <code>depth</code>, <code>inputs</code>, <code>constraint</code>, <code>max_states</code>, <code>fairness</code>, <code>symmetric</code>, <code>random</code>; <code>depth</code> bounds <code>explore</code>, <code>derive-suite</code> and <code>mutants --derived</code>, and <code>check-model</code> only through its <code>--depth</code></td></tr><tr><td><code>valid_when</code></td><td>conditions that say where the model applies; a run that leaves them is reported</td></tr><tr><td><code>in_service</code></td><td>when the instance is in service; offered guarantees are checked only then</td></tr><tr><td><code>computation</code></td><td><code>entity</code>, <code>actor</code>, <code>dataflow</code>, <code>continuous</code> or <code>hybrid</code>; <code>check</code> holds the system to it</td></tr><tr><td><code>placement</code></td><td>where the parts of a composition run (<a href="reference-composition.html#s5.8">05-composition.md § Placements</a>)</td></tr><tr><td><code>see</code></td><td>related systems</td></tr></tbody></table></div>
 <ul><li>A key that a statement writes (<code>params</code>, <code>state</code>, <code>operations</code>, ..) is refused here. An empty list or mapping under such a key is written as a system attribute, <code>#[ports([]), events([])]</code>.</li><li>A key already set, by an attribute or an earlier member, is refused.</li><li>Such a member takes no <code>///</code> line and no attribute.</li></ul>
 <p>The tank of this chapter, whole:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A water tank.
-package tank;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A water tank.</span>
+<span class="tok-keyword">package</span> tank;
 
-/// Storing liquids.
-domain storage;
+<span class="tok-doc">/// Storing liquids.</span>
+<span class="tok-keyword">domain</span> storage;
 
-/// A tank that fills and drains in whole litres.
-#[domain(storage)]
-system Tank {
-    params {
-        /// How many litres the tank holds.
-        #[min(1)]
-        capacity: Int = 10;
-        /// The level at which the tank counts as low.
-        low: Int = params.capacity / 5;
+<span class="tok-doc">/// A tank that fills and drains in whole litres.</span>
+<span class="tok-attr">#[domain(storage)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Tank</span> {
+    <span class="tok-keyword">params</span> {
+        <span class="tok-doc">/// How many litres the tank holds.</span>
+        <span class="tok-attr">#[min(1)]</span>
+        capacity: <span class="tok-type">Int</span> = <span class="tok-number">10</span>;
+        <span class="tok-doc">/// The level at which the tank counts as low.</span>
+        low: <span class="tok-type">Int</span> = <span class="tok-keyword">params</span>.capacity / <span class="tok-number">5</span>;
     }
 
-    state {
-        /// Litres in the tank.
-        level: Int = 0;
-        /// Litres taken out so far.
-        drained: Int = 0;
-        /// Whether the outlet is open.
-        open: Bool;
+    <span class="tok-keyword">state</span> {
+        <span class="tok-doc">/// Litres in the tank.</span>
+        level: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
+        <span class="tok-doc">/// Litres taken out so far.</span>
+        drained: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
+        <span class="tok-doc">/// Whether the outlet is open.</span>
+        open: <span class="tok-type">Bool</span>;
     }
 
-    let room = params.capacity - state.level;
+    <span class="tok-keyword">let</span> room = <span class="tok-keyword">params</span>.capacity - <span class="tok-keyword">state</span>.level;
 
-    invariant state.level &gt;= 0 &amp;&amp; state.level &lt;= params.capacity;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.level &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.level &lt;= <span class="tok-keyword">params</span>.capacity;
 
-    event Overflowed { litres: Int }
-    event Drained { litres: Int }
+    <span class="tok-keyword">event</span> <span class="tok-type">Overflowed</span> { litres: <span class="tok-type">Int</span> }
+    <span class="tok-keyword">event</span> <span class="tok-type">Drained</span> { litres: <span class="tok-type">Int</span> }
 
-    /// The tank as a person sees it.
-    view gauge {
-        level: state.level,
-        low: state.level &lt;= params.low,
-        action fill { litres: 1 },
-        action set_outlet { open: true },
+    <span class="tok-doc">/// The tank as a person sees it.</span>
+    <span class="tok-keyword">view</span> gauge {
+        level: <span class="tok-keyword">state</span>.level,
+        low: <span class="tok-keyword">state</span>.level &lt;= <span class="tok-keyword">params</span>.low,
+        <span class="tok-keyword">action</span> fill { litres: <span class="tok-number">1</span> },
+        <span class="tok-keyword">action</span> set_outlet { open: <span class="tok-keyword">true</span> },
     }
 
-    /// Pours litres in; what does not fit runs over.
-    operation fill(litres: Int) {
-        require litres &gt; 0 else nothing-to-pour;
-        outcome spills if litres &gt; let.room {
-            update {
-                level: params.capacity,
+    <span class="tok-doc">/// Pours litres in; what does not fit runs over.</span>
+    <span class="tok-keyword">operation</span> fill(litres: <span class="tok-type">Int</span>) {
+        <span class="tok-keyword">require</span> litres &gt; <span class="tok-number">0</span> <span class="tok-keyword">else</span> nothing-to-pour;
+        <span class="tok-keyword">outcome</span> spills <span class="tok-keyword">if</span> litres &gt; <span class="tok-keyword">let</span>.room {
+            <span class="tok-keyword">update</span> {
+                level: <span class="tok-keyword">params</span>.capacity,
             }
-            emit Overflowed {litres: litres - let.room};
+            <span class="tok-keyword">emit</span> <span class="tok-type">Overflowed</span> {litres: litres - <span class="tok-keyword">let</span>.room};
         }
-        outcome fits {
-            update {
-                level: state.level + litres,
+        <span class="tok-keyword">outcome</span> fits {
+            <span class="tok-keyword">update</span> {
+                level: <span class="tok-keyword">state</span>.level + litres,
             }
         }
     }
 
-    /// Takes litres out through the open outlet and answers the level left.
-    operation drain(litres: Int) {
-        require state.open else closed;
-        require litres &lt;= state.level else too-little;
-        emit Drained {litres: litres};
-        returns state.level - litres;
-        update {
-            drained: state.drained + litres,
-            level: state.level - litres,
+    <span class="tok-doc">/// Takes litres out through the open outlet and answers the level left.</span>
+    <span class="tok-keyword">operation</span> drain(litres: <span class="tok-type">Int</span>) {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.open <span class="tok-keyword">else</span> closed;
+        <span class="tok-keyword">require</span> litres &lt;= <span class="tok-keyword">state</span>.level <span class="tok-keyword">else</span> too-little;
+        <span class="tok-keyword">emit</span> <span class="tok-type">Drained</span> {litres: litres};
+        <span class="tok-keyword">returns</span> <span class="tok-keyword">state</span>.level - litres;
+        <span class="tok-keyword">update</span> {
+            drained: <span class="tok-keyword">state</span>.drained + litres,
+            level: <span class="tok-keyword">state</span>.level - litres,
         }
     }
 
-    /// Opens or closes the outlet.
-    operation set_outlet(open: Bool) {
-        update {
+    <span class="tok-doc">/// Opens or closes the outlet.</span>
+    <span class="tok-keyword">operation</span> set_outlet(open: <span class="tok-type">Bool</span>) {
+        <span class="tok-keyword">update</span> {
             open: open,
         }
     }
 
-    /// How many litres fit before it runs over.
-    query free() -&gt; Any {
-        let.room
+    <span class="tok-doc">/// How many litres fit before it runs over.</span>
+    <span class="tok-keyword">query</span> free() -&gt; <span class="tok-type">Any</span> {
+        <span class="tok-keyword">let</span>.room
     }
 
-    /// Filling past the top keeps the tank full and reports the overflow.
-    scenario overflow {
-        step fill(litres: 8) expect { result == &quot;fits&quot;; };
-        step fill(litres: 5) expect { result == &quot;spills&quot;; len(emitted) == 1; };
-        step free() expect { result == 0; };
-        expect {
-            state.level == 10;
-            len(events) == 1;
+    <span class="tok-doc">/// Filling past the top keeps the tank full and reports the overflow.</span>
+    <span class="tok-keyword">scenario</span> overflow {
+        <span class="tok-keyword">step</span> fill(litres: <span class="tok-number">8</span>) <span class="tok-keyword">expect</span> { result == <span class="tok-string">"fits"</span>; };
+        <span class="tok-keyword">step</span> fill(litres: <span class="tok-number">5</span>) <span class="tok-keyword">expect</span> { result == <span class="tok-string">"spills"</span>; len(emitted) == <span class="tok-number">1</span>; };
+        <span class="tok-keyword">step</span> free() <span class="tok-keyword">expect</span> { result == <span class="tok-number">0</span>; };
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.level == <span class="tok-number">10</span>;
+            len(events) == <span class="tok-number">1</span>;
         }
     }
 
-    /// Draining needs an open outlet.
-    scenario drain-needs-outlet {
-        given { level: 4 }
-        step drain(litres: 1) reason(closed);
-        step set_outlet(open: true);
-        step drain(litres: 3) bind { left: result };
-        step drain(litres: 2) reason(too-little);
-        expect {
-            state.drained == 3;
-            bound.left == 1;
+    <span class="tok-doc">/// Draining needs an open outlet.</span>
+    <span class="tok-keyword">scenario</span> drain-needs-outlet {
+        <span class="tok-keyword">given</span> { level: <span class="tok-number">4</span> }
+        <span class="tok-keyword">step</span> drain(litres: <span class="tok-number">1</span>) <span class="tok-keyword">reason</span>(closed);
+        <span class="tok-keyword">step</span> set_outlet(open: <span class="tok-keyword">true</span>);
+        <span class="tok-keyword">step</span> drain(litres: <span class="tok-number">3</span>) <span class="tok-keyword">bind</span> { left: result };
+        <span class="tok-keyword">step</span> drain(litres: <span class="tok-number">2</span>) <span class="tok-keyword">reason</span>(too-little);
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.drained == <span class="tok-number">3</span>;
+            bound.left == <span class="tok-number">1</span>;
         }
     }
 
-    /// The level never leaves the tank.
-    property bounded {
-        formula: &quot;AG {state.level &gt;= 0 &amp;&amp; state.level &lt;= params.capacity}&quot;;
+    <span class="tok-doc">/// The level never leaves the tank.</span>
+    <span class="tok-keyword">property</span> bounded {
+        formula: <span class="tok-string">"AG {state.level &gt;= 0 &amp;&amp; state.level &lt;= params.capacity}"</span>;
     }
 
-    explore {
-        depth: 4;
-        inputs: {fill: {litres: [3, 9]}, drain: {litres: [2]}, set_outlet: {open: [true, false]}};
+    <span class="tok-keyword">explore</span> {
+        depth: <span class="tok-number">4</span>;
+        inputs: {fill: {litres: [<span class="tok-number">3</span>, <span class="tok-number">9</span>]}, drain: {litres: [<span class="tok-number">2</span>]}, set_outlet: {open: [<span class="tok-keyword">true</span>, <span class="tok-keyword">false</span>]}};
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test</span>
 ok   tank/Tank / overflow
 ok   tank/Tank / drain-needs-outlet
 ok   tank/Tank / property bounded: holds, 22 states, 119 transitions
@@ -869,59 +869,59 @@ affected: 1 package(s) ran, 0 kept their rows (0 of them from another build); lo
 coverage: 1 system(s) with behaviour to cover, mean share 0.888889 (operations called, refusals met, mode values held; format § 13.2)
 metrics: 3 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <h2 id='s4.16'><span class='anchor' id='grammar.callerbind'></span><span class='anchor' id='grammar.stepcaller'></span><span class='anchor' id='kernel.system.caller'></span><span class='anchor' id='kernel.operation.public'></span><span class='anchor' id='kernel.operation.internal'></span><span class='anchor' id='kernel.operation.from_caller'></span><span class='anchor' id='kernel.step.caller'></span><span class='anchor' id='kernel.step.flaw'></span><a href='#s4.16'>4.16 Callers</a></h2><p>A system says once how the callers of its commands are judged: a member <code>caller: token {..}</code>, a signed token (a JSON Web Token in the JWS compact form) that a served unit reads from a request header and judges before any guard. Its claims are the value <code>caller</code> in the operations' texts, typed by a record you declare.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Files judged by the platform's tokens.
-package callers;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Files judged by the platform's tokens.</span>
+<span class="tok-keyword">package</span> callers;
 
-/// Storing files.
-domain storage;
+<span class="tok-doc">/// Storing files.</span>
+<span class="tok-keyword">domain</span> storage;
 
-/// What a token says of its caller.
-struct Claims {
-    sub: String,
-    exp: Int,
+<span class="tok-doc">/// What a token says of its caller.</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">Claims</span> {
+    sub: <span class="tok-type">String</span>,
+    exp: <span class="tok-type">Int</span>,
 }
 
-/// A store of files per tenant.
-#[domain(storage)]
-system Files {
-    params {
-        /// The public key the platform signs tokens with (a JWK).
-        caller_key: Any;
+<span class="tok-doc">/// A store of files per tenant.</span>
+<span class="tok-attr">#[domain(storage)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Files</span> {
+    <span class="tok-keyword">params</span> {
+        <span class="tok-doc">/// The public key the platform signs tokens with (a JWK).</span>
+        caller_key: <span class="tok-type">Any</span>;
     }
 
-    state {
-        owners: Map&lt;String, String&gt; = {};
+    <span class="tok-keyword">state</span> {
+        owners: <span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">String</span>&gt; = {};
     }
 
-    /// The platform's callers.
+    <span class="tok-doc">/// The platform's callers.</span>
     caller: token {
-        alg: &quot;ES256&quot;,
-        key: params.caller_key,
-        issuer: &quot;https://issuer.test&quot;,
-        audience: &quot;files&quot;,
-        claims: Claims,
-        leeway: 30,
+        alg: <span class="tok-string">"ES256"</span>,
+        key: <span class="tok-keyword">params</span>.caller_key,
+        issuer: <span class="tok-string">"https://issuer.test"</span>,
+        audience: <span class="tok-string">"files"</span>,
+        claims: <span class="tok-type">Claims</span>,
+        leeway: <span class="tok-number">30</span>,
     }
 
-    /// Puts a file under the caller's own directory.
-    operation put(p: String) {
-        require startswith(p, caller.sub + &quot;/&quot;) else forbidden;
-        update {
-            owners: put(state.owners, p, caller.sub),
+    <span class="tok-doc">/// Puts a file under the caller's own directory.</span>
+    <span class="tok-keyword">operation</span> put(p: <span class="tok-type">String</span>) {
+        <span class="tok-keyword">require</span> startswith(p, caller.sub + <span class="tok-string">"/"</span>) <span class="tok-keyword">else</span> forbidden;
+        <span class="tok-keyword">update</span> {
+            owners: put(<span class="tok-keyword">state</span>.owners, p, caller.sub),
         }
     }
 
-    /// The unit's probe, asked without a token.
-    #[public(&quot;the unit's probe&quot;)]
-    query health() -&gt; Bool {
-        true
+    <span class="tok-doc">/// The unit's probe, asked without a token.</span>
+    <span class="tok-attr">#[public("the unit's probe")]</span>
+    <span class="tok-keyword">query</span> health() -&gt; <span class="tok-type">Bool</span> {
+        <span class="tok-keyword">true</span>
     }
 
-    scenario owner {
-        step put(p: &quot;a/x&quot;) caller {sub: &quot;a&quot;, exp: 60};
-        step put(p: &quot;b/x&quot;) caller {sub: &quot;a&quot;, exp: 60} reason(forbidden);
-        step put(p: &quot;a/y&quot;) caller {sub: &quot;a&quot;, exp: 60} flaw(expiry) reason(unauthenticated);
-        step put(p: &quot;a/z&quot;) reason(unauthenticated);
+    <span class="tok-keyword">scenario</span> owner {
+        <span class="tok-keyword">step</span> put(p: <span class="tok-string">"a/x"</span>) caller {sub: <span class="tok-string">"a"</span>, exp: <span class="tok-number">60</span>};
+        <span class="tok-keyword">step</span> put(p: <span class="tok-string">"b/x"</span>) caller {sub: <span class="tok-string">"a"</span>, exp: <span class="tok-number">60</span>} <span class="tok-keyword">reason</span>(forbidden);
+        <span class="tok-keyword">step</span> put(p: <span class="tok-string">"a/y"</span>) caller {sub: <span class="tok-string">"a"</span>, exp: <span class="tok-number">60</span>} flaw(expiry) <span class="tok-keyword">reason</span>(unauthenticated);
+        <span class="tok-keyword">step</span> put(p: <span class="tok-string">"a/z"</span>) <span class="tok-keyword">reason</span>(unauthenticated);
     }
 }</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Entry</th><th>Meaning</th></tr></thead><tbody><tr><td><code>alg</code></td><td>the one JWS algorithm a token is signed with (<code>HS256</code> .. <code>EdDSA</code>); a token whose header names another is refused</td></tr><tr><td><code>key</code></td><td>an expression over params and state: the public JWK (RS, PS, ES, EdDSA) or the secret (HS) a signature is verified with</td></tr><tr><td><code>keys</code></td><td>in place of <code>key</code>: an expression over params and state, a JWK Set <code>{keys: [..]}</code> or a list of public JWKs; the token's header <code>kid</code> selects the key (a header without <code>kid</code> only with a set of one key). A binding names <code>key</code> or <code>keys</code>, one of them; an HS binding names <code>key</code></td></tr><tr><td><code>issuer</code></td><td>an expression: the text a token's <code>iss</code> must be, identical</td></tr><tr><td><code>audience</code></td><td>an expression: the text a token's <code>aud</code> names (or a list holding it); <code>&quot;files&quot;</code> is that text</td></tr><tr><td><code>claims</code></td><td>the declared record the token's claims are read into; members it does not declare are passed over and kept nowhere</td></tr><tr><td><code>header</code></td><td>the request header that carries <code>Bearer &lt;token&gt;</code>; <code>authorization</code> by default</td></tr><tr><td><code>leeway</code></td><td>seconds a token is still taken after its <code>exp</code> (and before its <code>nbf</code>): 0 to 60, default 0</td></tr><tr><td><code>max_age</code></td><td>seconds after its <code>iat</code> a token is taken, whatever its <code>exp</code>: 1 to 86400, default 300</td></tr></tbody></table></div>

@@ -6,18 +6,18 @@
 <input id="lookup" autocomplete="off" type="search" name="q" placeholder="Search functions, commands, errors…" aria-controls="matches"><kbd>/</kbd></div>
 <p role="status" id="status"></p><ol id="matches" hidden></ol></form><div class='reading'><aside><nav aria-label='Chapters'><a href='reference-tour.html'><span>01</span>A tour of entaxis</a><a href='reference-files-and-worlds.html'><span>02</span>Files, packages and worlds</a><a href='reference-syntax.html'><span>03</span>Syntax</a><a href='reference-systems.html'><span>04</span>Systems</a><a href='reference-composition.html'><span>05</span>Composition</a><a href='reference-expressions-and-types.html'><span>06</span>Expressions and types</a><a href='reference-functions.html'><span>07</span>Functions</a><details open><summary><span>08</span>Checking</summary><a href="#s8.1">8.1 Running check</a><a href="#s8.2">8.2 Diagnostics</a><a href="#s8.3">8.3 The phases</a><a href="#s8.4">8.4 Order of the diagnostics</a><a href="#s8.5">8.5 What check prints after the diagnostics</a><a href="#s8.6">8.6 The summary line and exit codes</a><a href="#s8.7">8.7 Options</a><a href="#s8.8">8.8 Packages that must be refused</a><a href="#s8.9">8.9 Other commands on a world with problems</a><a href="#s8.10">8.10 Common problems</a><a href="#s8.11">8.11 Diagnostic codes</a></details><a href='reference-running.html'><span>09</span>Running</a><a href='reference-commands.html'><span>10</span>Commands</a><a href='reference-kernel.html'><span>11</span>Kernel</a></nav></aside><article><h1 id='8-checking'><a href='#8-checking'>Checking</a></h1><p>This chapter describes the command <code>check</code>: what it reads, the phases it runs, the form of a diagnostic, what it prints after the diagnostics, its options and exit codes. It ends with every diagnostic code, its meaning and a fix. How a world is found is <a href="reference-files-and-worlds.html">02-files-and-worlds.md</a>; the other commands are <a href="reference-commands.html">10-commands.md</a>.</p>
 <h2 id='s8.1'><a href='#s8.1'>8.1 Running check</a></h2><p><code>check</code> loads the world, checks every package against the metaspecs of the kernel and against its own metaspecs, and prints each problem it finds. It changes no package file.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check -w house
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check -w house</span>
 3 package(s), 236 declaration(s), 0 problem(s)</code></pre></figure>
 <p>The world here is the directory <code>house</code> with two packages, <code>lamps</code> and <code>rooms</code>. The kernel is always part of the world, so the line counts three packages.</p>
 <p>When a package has a problem, <code>check</code> prints one diagnostic per problem, then the summary line, and exits 1:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check -w house
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check -w house</span>
 ES301 house/lamps.spec: /systems/0/operations/0/effect/on: &quot;!state.of&quot; reads state.of, which is not declared; did you mean on?
   --&gt; house/lamps.spec:16:18
 3 package(s), 236 declaration(s), 1 problem(s)</code></pre></figure>
 <p>The world to check is given with <code>-w</code> (repeatable), a world manifest, <code>--discover</code> or <code>--closure</code>, as for every command. <code>--select</code> is accepted and changes nothing: <code>check</code> always checks the whole world.</p>
 <h2 id='s8.2'><a href='#s8.2'>8.2 Diagnostics</a></h2>
 <h3 id='s8.2.1'><a href='#s8.2.1'>8.2.1 The diagnostic line</a></h3><p>A diagnostic is one line: a code, a place, a message.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check -w parents.spec
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check -w parents.spec</span>
 ES201 parents.spec: /systems/0/extends: no system named parents/Light
   --&gt; parents.spec:9:8
 2 package(s), 234 declaration(s), 1 problem(s)</code></pre></figure>
@@ -31,14 +31,14 @@ ES201 parents.spec: /systems/0/extends: no system named parents/Light
 <h2 id='s8.3'><a href='#s8.3'>8.3 The phases</a></h2><p><code>check</code> runs its checks in phases, in this order:</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Phase</th><th>What it checks</th><th>Stops the check</th></tr></thead><tbody><tr><td>reading</td><td>the <code>-w</code> paths exist; each file reads and parses; parts and component files join their package; package names are distinct</td><td>no</td></tr><tr><td>structure</td><td>each declaration against its metaspec: required fields, known fields, field types, names, expressions parse</td><td>yes</td></tr><tr><td>names</td><td>declarations are entered; references, type expressions, <code>uses</code> and layers resolve</td><td>yes</td></tr><tr><td>inheritance</td><td><code>extends</code> is merged in, with what each declaration inherits</td><td>yes</td></tr><tr><td>cycles</td><td><code>extends</code>, parts, aliases, calls and <code>let</code> values form no cycle</td><td>yes</td></tr><tr><td>semantics</td><td>the names expressions read; links, ports, contracts, instances, sources, units, placements, views and the rest</td><td>no</td></tr><tr><td>rules</td><td>the rules of the kernel's metaspecs and of the packages' metaspecs</td><td>no</td></tr><tr><td>after rules</td><td>dialect documents and embedded code</td><td>no</td></tr></tbody></table></div>
 <ul><li>A phase that stops the check: when any diagnostic exists after it, from it or from an earlier phase, no later phase runs.</li><li>A file that does not read still lets the other packages be checked for structure. Then the check stops, and the summary counts 0 declarations.</li><li>A structure problem hides every name, inheritance, expression and rule problem. Fix the first problems first; the next run may show more.</li><li>The phases from semantics on do not hide each other: a world with an expression problem also gets its rule problems.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check -w house
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check -w house</span>
 ES001 house/lamps.spec: cannot read: line 14, column 23: expected `)`, a name, found `{`
 2 package(s), 0 declaration(s), 1 problem(s)</code></pre></figure>
 <p>Here <code>lamps.spec</code> does not parse. The package <code>rooms</code>, which uses <code>lamps</code>, is not checked further, and the world has no declaration yet.</p>
 <h2 id='s8.4'><a href='#s8.4'>8.4 Order of the diagnostics</a></h2><ul><li>The diagnostics are sorted by place, then by code, then by message, as text.</li><li>A diagnostic equal to the one before it in all three is dropped.</li><li>The problems of an input read on first use come last, in their own order.</li></ul>
 <h2 id='s8.5'><a href='#s8.5'>8.5 What check prints after the diagnostics</a></h2><p>On standard output, in this order. Each block is printed only when it has an entry.</p>
 <ol><li><strong>Stand-ins.</strong> A system, operation or function with a <code>stand_in</code> is listed under <code>stand-ins: &lt;n&gt; (&lt;h&gt; high, &lt;m&gt; medium, &lt;l&gt; low)</code>. Each stand-in's gap must be an open security gap of a gap log: the nearest <code>docs/gaps.yaml</code> from the package file upward, else the file <code>--gaps</code> names. A stand-in whose gap is not is ES417. A line <code>stand-ins not checked: &lt;n&gt; ...</code> says how many found no gap log.</li><li><strong>Names outside the uses closure.</strong> <code>names outside the uses closure: &lt;n&gt; (...)</code>, then <code>  &lt;package&gt; -&gt; &lt;package&gt;/&lt;name&gt;</code> for each text that names a declaration of a package the package does not reach through <code>uses</code>. Add the package to <code>uses</code>.</li><li><strong>Derived links.</strong> <code>derived links: &lt;n&gt; (...)</code>, then the links auto-wiring added, one per line. <code>wire --system &lt;q&gt; --pin</code> writes them into the package as declared links.</li><li><strong>Uses no declaration names.</strong> <code>uses no declaration names: &lt;n&gt; (...)</code>, then <code>  &lt;package&gt; -&gt; &lt;used package&gt;</code> for each <code>use</code> that no text of the package names. Drop the <code>use</code>, or keep it to say what the package builds on.</li><li><strong>Rules across revisions.</strong> With <code>--since</code>, when the world has no problem: the ES716 lines (§8.7), each with its position line.</li><li><strong>Hints.</strong> Lines <code>hint: ...</code> for contracts that are always offered together by at least two systems: consider a contract that extends both. At most five lines and a count of the rest.</li><li><strong>The summary line</strong> (§8.6).</li><li>Only when the world has no problem: the expression warning, a line <code>warning: &lt;n&gt; expression(s) over the limits of &lt;nodes&gt; nodes, &lt;lines&gt; lines, &lt;m&gt; assembling markup in strings ...</code> and up to five lines naming them; then the map types warning (ES310), a line <code>warning: ES310 &lt;n&gt; map type(s) in &lt;m&gt; file(s) name no key type: ...</code> and up to five lines <code>  &lt;file&gt;:&lt;line&gt;:&lt;column&gt; &lt;type&gt;</code> naming each <code>Map&lt;V&gt;</code> a <code>.spec</code> file of the world writes (not the library's), which <code>fmt</code> writes as <code>Map&lt;String, V&gt;</code>; the ES431 warnings of programs started in no sandbox; the ES665 lines of public operations that change state (<code>warning: ES665 ...</code>, §8.10); the ES402 warnings of a param an offered contract's guarantees read that the offering system lacks (<code>warning: ES402 ...</code>); one ES422 warning, with its position line, for each delivery over a link of an operation its contract does not list (<code>warning: ES422 ...</code>); one ES994 warning, with its position line, for each required port of a part that no link of its composition serves (<code>warning: ES994 ...</code>); one ES468 warning for each style sheet a screen names that is no file of the world's screen files (<code>warning: ES468 ...</code>); one ES311 warning for each <code>Any</code> a package writes; then the boilerplate gate (§8.7).</li></ol>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check -w w
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check -w w</span>
 uses no declaration names: 1 (drop each, or keep it to say what the package builds on)
   hall -&gt; lamps
 3 package(s), 235 declaration(s), 0 problem(s)</code></pre></figure>
@@ -49,273 +49,273 @@ uses no declaration names: 1 (drop each, or keep it to say what the package buil
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Exit</th><th>When</th></tr></thead><tbody><tr><td>0</td><td>no diagnostic, no refused stand-in, no <code>--since</code> problem, no boilerplate line</td></tr><tr><td>1</td><td>any of these; <code>--verify</code> found a difference; the command failed with <code>Error: &lt;text&gt;</code></td></tr><tr><td>2</td><td>the command line does not parse</td></tr></tbody></table></div>
 <h2 id='s8.7'><a href='#s8.7'>8.7 Options</a></h2><div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Effect</th></tr></thead><tbody><tr><td><code>--affected</code></td><td>Check again only the packages whose files changed since the last check kept in the run home, and the packages that reach them through <code>uses</code>. Standard error gets <code>affected: &lt;n&gt; package(s) checked, &lt;k&gt; kept; &lt;ms&gt; ms</code>. No derived links, hints or expression warnings.</td></tr><tr><td><code>--verify</code></td><td>With <code>--affected</code>: also check the whole world and compare. Standard error gets <code>verify: per-package and whole checks agree (...)</code>, or <code>DIFFER</code> with the differing lines and exit 1.</td></tr><tr><td><code>--gaps &lt;file&gt;</code></td><td>The gap log a stand-in is checked against when no <code>docs/gaps.yaml</code> is found upward from its package. Default <code>docs/gaps.yaml</code>.</td></tr><tr><td><code>--since &lt;revision&gt;</code></td><td>Also check the rules across revisions (a metaspec's <code>across</code> rules) against the world as committed at that git revision, or as a directory holds it. Only when the world has no problem. Each broken rule is ES716.</td></tr><tr><td><code>--boilerplate &lt;file&gt;</code></td><td>The boilerplate ratchet the world is held to when the file exists. Default <code>verification/ratchets/boilerplate.json</code> when the directory <code>verification/ratchets</code> exists, else <code>ratchets/boilerplate.json</code>. A count above the ratchet is an ES830 or ES831 line after the summary, and exit 1.</td></tr></tbody></table></div>
 <p>The global options (<code>-w</code>, <code>--discover</code>, <code>--closure</code>, <code>--select</code>, <code>--via</code>, <code>--run-home</code>) are in <a href="reference-commands.html">10-commands.md</a>.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check --affected --verify -w house
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check --affected --verify -w house</span>
 3 package(s), 236 declaration(s), 0 problem(s)
 affected: 3 package(s) checked, 0 kept; 7 ms
 verify: per-package and whole checks agree (0 against 0 problem(s), 234 against 235 declaration(s)); whole 7 ms</code></pre></figure>
 <h2 id='s8.8'><a href='#s8.8'>8.8 Packages that must be refused</a></h2><p>A package with <code>expect_refused</code> is a fixture: a package <code>check</code> must refuse. It lists the problems expected, each a code and, optionally, texts the diagnostic must hold in its place or message.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>#[expect_refused({problems: [{code: &quot;ES201&quot;, names: [&quot;fixture/Light&quot;]}]})]
-package fixture;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-attr">#[expect_refused({problems: [{code: "ES201", names: ["fixture/Light"]</span>}]})]
+<span class="tok-keyword">package</span> fixture;</code></pre></figure>
 <ul><li>Each expected problem is met by the first diagnostic of the package with that code that holds every text of <code>names</code>. A met diagnostic is removed: it is no problem of the world.</li><li>An expected problem no diagnostic meets is ES717 at <code>/expect_refused</code>.</li><li>With <code>exact: true</code>, every other diagnostic of the package becomes ES717 too.</li></ul>
 <h2 id='s8.9'><a href='#s8.9'>8.9 Other commands on a world with problems</a></h2><p>A command that needs the whole world refuses a world with problems. It prints the diagnostics on standard error, without position lines, then <code>Error: &lt;K&gt; problem(s) in the world</code>, and exits 1:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems compile -w house
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems compile -w house</span>
 ES301 house/lamps.spec: /systems/0/operations/0/effect/on: &quot;!state.of&quot; reads state.of, which is not declared; did you mean on?
 Error: 1 problem(s) in the world</code></pre></figure>
 <p><code>simulate</code>, <code>test</code>, <code>score</code> and <code>query</code> run over the healthy part of the world. They set aside each package with a problem and every package that uses it, print the diagnostics and <code>set aside (problems): &lt;files&gt;</code> on standard error, and refuse a system that was set aside:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems simulate -w house lamps/Lamp x
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems simulate -w house lamps/Lamp x</span>
 Error: lamps/Lamp is set aside: its package or one it uses has problems
 ES301 house/lamps.spec: /systems/0/operations/0/effect/on: &quot;!state.of&quot; reads state.of, which is not declared; did you mean on?</code></pre></figure>
 <h2 id='s8.10'><a href='#s8.10'>8.10 Common problems</a></h2><p>Each block below is a whole package; <code>check</code> gives it the code named before it.</p>
 <p>A system needs a domain (ES101):</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// No domain.
-package nodomain;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// No domain.</span>
+<span class="tok-keyword">package</span> nodomain;
 
-/// A system with no domain.
-system Lamp {
-    state {
-        on: Bool = false;
+<span class="tok-doc">/// A system with no domain.</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Lamp</span> {
+    <span class="tok-keyword">state</span> {
+        on: <span class="tok-type">Bool</span> = <span class="tok-keyword">false</span>;
     }
 }</code></pre></figure>
 <p>An attribute the metaspec does not declare (ES102):</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// An unknown attribute.
-package colours;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// An unknown attribute.</span>
+<span class="tok-keyword">package</span> colours;
 
-/// Lighting.
-domain lighting;
+<span class="tok-doc">/// Lighting.</span>
+<span class="tok-keyword">domain</span> lighting;
 
-/// A lamp.
-#[domain(lighting), colour(red)]
-system Lamp {
-    state {
-        on: Bool = false;
+<span class="tok-doc">/// A lamp.</span>
+<span class="tok-attr">#[domain(lighting), colour(red)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Lamp</span> {
+    <span class="tok-keyword">state</span> {
+        on: <span class="tok-type">Bool</span> = <span class="tok-keyword">false</span>;
     }
 }</code></pre></figure>
 <p>A call of a function that does not exist (ES105):</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// An unknown function.
-package calls;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// An unknown function.</span>
+<span class="tok-keyword">package</span> calls;
 
-/// Doubles a number.
-fn double(x: Int) -&gt; Int {
+<span class="tok-doc">/// Doubles a number.</span>
+<span class="tok-keyword">fn</span> double(x: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Int</span> {
     twice(x)
 }</code></pre></figure>
 <p>A package function named like a built-in function (ES106):</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A built-in name.
-package names;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A built-in name.</span>
+<span class="tok-keyword">package</span> names;
 
-/// Length of a list.
-fn len(x: Int) -&gt; Int {
+<span class="tok-doc">/// Length of a list.</span>
+<span class="tok-keyword">fn</span> len(x: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Int</span> {
     x
 }</code></pre></figure>
 <p>A system that extends a system nobody declares (ES201):</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A missing parent.
-package parents;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A missing parent.</span>
+<span class="tok-keyword">package</span> parents;
 
-/// Lighting.
-domain lighting;
+<span class="tok-doc">/// Lighting.</span>
+<span class="tok-keyword">domain</span> lighting;
 
-/// A lamp that extends nothing declared.
-#[domain(lighting), extends(Light)]
-system Lamp {}</code></pre></figure>
+<span class="tok-doc">/// A lamp that extends nothing declared.</span>
+<span class="tok-attr">#[domain(lighting), extends(Light)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Lamp</span> {}</code></pre></figure>
 <p>A reference into a package that is not in <code>uses</code> (ES202):</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A package not used.
-package users;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A package not used.</span>
+<span class="tok-keyword">package</span> users;
 
-/// Lighting.
-domain lighting;
+<span class="tok-doc">/// Lighting.</span>
+<span class="tok-keyword">domain</span> lighting;
 
-/// A lamp.
-#[domain(lighting), extends(lamps::Lamp)]
-system Spot {}</code></pre></figure>
+<span class="tok-doc">/// A lamp.</span>
+<span class="tok-attr">#[domain(lighting), extends(lamps::Lamp)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Spot</span> {}</code></pre></figure>
 <p>Two systems that extend each other (ES203, one line for each):</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A cycle.
-package loops;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A cycle.</span>
+<span class="tok-keyword">package</span> loops;
 
-/// Lighting.
-domain lighting;
+<span class="tok-doc">/// Lighting.</span>
+<span class="tok-keyword">domain</span> lighting;
 
-/// A lamp.
-#[domain(lighting), extends(Light)]
-system Lamp {}
+<span class="tok-doc">/// A lamp.</span>
+<span class="tok-attr">#[domain(lighting), extends(Light)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Lamp</span> {}
 
-/// A light.
-#[domain(lighting), extends(Lamp)]
-system Light {}</code></pre></figure>
+<span class="tok-doc">/// A light.</span>
+<span class="tok-attr">#[domain(lighting), extends(Lamp)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Light</span> {}</code></pre></figure>
 <p>A read of a state field that is not declared (ES301):</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A misspelt field.
-package lamps;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A misspelt field.</span>
+<span class="tok-keyword">package</span> lamps;
 
-/// Lighting.
-domain lighting;
+<span class="tok-doc">/// Lighting.</span>
+<span class="tok-keyword">domain</span> lighting;
 
-/// A lamp.
-#[domain(lighting)]
-system Lamp {
-    state {
-        on: Bool = false;
+<span class="tok-doc">/// A lamp.</span>
+<span class="tok-attr">#[domain(lighting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Lamp</span> {
+    <span class="tok-keyword">state</span> {
+        on: <span class="tok-type">Bool</span> = <span class="tok-keyword">false</span>;
     }
 
-    operation toggle() {
-        update {
-            on: !state.of,
+    <span class="tok-keyword">operation</span> toggle() {
+        <span class="tok-keyword">update</span> {
+            on: !<span class="tok-keyword">state</span>.of,
         }
     }
 }</code></pre></figure>
 <p>A read of <code>caller</code> in a system with no caller binding (ES663): declare <code>caller: token {..}</code>, or take the caller as an input.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A caller with no binding.
-package callers;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A caller with no binding.</span>
+<span class="tok-keyword">package</span> callers;
 
-/// Files.
-domain files;
+<span class="tok-doc">/// Files.</span>
+<span class="tok-keyword">domain</span> files;
 
-/// Files of tenants.
-#[domain(files)]
-system Files {
-    state {
-        owners: Map&lt;String&gt; = {};
+<span class="tok-doc">/// Files of tenants.</span>
+<span class="tok-attr">#[domain(files)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Files</span> {
+    <span class="tok-keyword">state</span> {
+        owners: <span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>&gt; = {};
     }
 
-    /// Store a file.
-    operation put(path: String) {
-        update {
-            owners: put(state.owners, path, caller.sub),
+    <span class="tok-doc">/// Store a file.</span>
+    <span class="tok-keyword">operation</span> put(path: <span class="tok-type">String</span>) {
+        <span class="tok-keyword">update</span> {
+            owners: put(<span class="tok-keyword">state</span>.owners, path, caller.sub),
         }
     }
 }</code></pre></figure>
 <p>A caller binding its system cannot keep (ES662): here an operation that fires on its own reads <code>caller</code>, and a firing has no caller. The same code names a <code>let</code> or an input called <code>caller</code>, an operation both <code>#[internal]</code> and <code>#[public]</code>, a step or delivery that gives a caller no binding judges, and a placement that cannot judge the token.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A firing that reads the caller.
-package hidden;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A firing that reads the caller.</span>
+<span class="tok-keyword">package</span> hidden;
 
-/// Files.
-domain files;
+<span class="tok-doc">/// Files.</span>
+<span class="tok-keyword">domain</span> files;
 
-/// Who calls.
-struct Caller {
-    sub: String,
+<span class="tok-doc">/// Who calls.</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">Caller</span> {
+    sub: <span class="tok-type">String</span>,
 }
 
-/// Files whose callers a signed token names.
-#[domain(files)]
-system Files {
-    params {
-        key: Any;
+<span class="tok-doc">/// Files whose callers a signed token names.</span>
+<span class="tok-attr">#[domain(files)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Files</span> {
+    <span class="tok-keyword">params</span> {
+        key: <span class="tok-type">Any</span>;
     }
 
-    state {
-        n: Int = 0;
+    <span class="tok-keyword">state</span> {
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
     caller: token {
-        alg: &quot;ES256&quot;,
-        key: params.key,
-        issuer: &quot;https://issuer.test&quot;,
-        audience: &quot;files&quot;,
-        claims: Caller,
+        alg: <span class="tok-string">"ES256"</span>,
+        key: <span class="tok-keyword">params</span>.key,
+        issuer: <span class="tok-string">"https://issuer.test"</span>,
+        audience: <span class="tok-string">"files"</span>,
+        claims: <span class="tok-type">Caller</span>,
     }
 
-    /// Counts every minute, for a caller a firing never has.
-    #[every(60)]
-    operation tick() {
-        require caller.sub != &quot;&quot;;
-        update {
-            n: state.n + 1,
+    <span class="tok-doc">/// Counts every minute, for a caller a firing never has.</span>
+    <span class="tok-attr">#[every(60)]</span>
+    <span class="tok-keyword">operation</span> tick() {
+        <span class="tok-keyword">require</span> caller.sub != <span class="tok-string">""</span>;
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
     }
 }</code></pre></figure>
 <p>Claims that no token gives (ES664): a token's claims are JSON, so a member typed <code>Any</code>, <code>Secret</code>, <code>Html</code> or a system, a claims type that is no record, or a member named <code>token</code> cannot hold them.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Claims no token gives.
-package claims;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Claims no token gives.</span>
+<span class="tok-keyword">package</span> claims;
 
-/// Files.
-domain files;
+<span class="tok-doc">/// Files.</span>
+<span class="tok-keyword">domain</span> files;
 
-/// Who calls.
-struct Caller {
-    sub: String,
-    extra: Any,
+<span class="tok-doc">/// Who calls.</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">Caller</span> {
+    sub: <span class="tok-type">String</span>,
+    extra: <span class="tok-type">Any</span>,
 }
 
-/// Files whose callers a signed token names.
-#[domain(files)]
-system Files {
-    params {
-        key: Any;
+<span class="tok-doc">/// Files whose callers a signed token names.</span>
+<span class="tok-attr">#[domain(files)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Files</span> {
+    <span class="tok-keyword">params</span> {
+        key: <span class="tok-type">Any</span>;
     }
 
     caller: token {
-        alg: &quot;HS256&quot;,
-        key: params.key,
-        issuer: &quot;https://issuer.test&quot;,
-        audience: params.key,
-        claims: Caller,
+        alg: <span class="tok-string">"HS256"</span>,
+        key: <span class="tok-keyword">params</span>.key,
+        issuer: <span class="tok-string">"https://issuer.test"</span>,
+        audience: <span class="tok-keyword">params</span>.key,
+        claims: <span class="tok-type">Caller</span>,
     }
 }</code></pre></figure>
 <p>A public operation that changes state (ES665, a warning: the check passes). <code>#[public]</code>, written <code>#[public(true)]</code> in canonical form, lets anyone run <code>join</code>; a reason silences the warning, as on <code>register</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Public operations.
-package signup;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Public operations.</span>
+<span class="tok-keyword">package</span> signup;
 
-/// Accounts.
-domain accounts;
+<span class="tok-doc">/// Accounts.</span>
+<span class="tok-keyword">domain</span> accounts;
 
-/// Who calls.
-struct Caller {
-    sub: String,
+<span class="tok-doc">/// Who calls.</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">Caller</span> {
+    sub: <span class="tok-type">String</span>,
 }
 
-/// Accounts whose callers a signed token names.
-#[domain(accounts)]
-system Accounts {
-    params {
-        key: Any;
+<span class="tok-doc">/// Accounts whose callers a signed token names.</span>
+<span class="tok-attr">#[domain(accounts)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Accounts</span> {
+    <span class="tok-keyword">params</span> {
+        key: <span class="tok-type">Any</span>;
     }
 
-    state {
-        names: List&lt;String&gt; = [];
+    <span class="tok-keyword">state</span> {
+        names: <span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; = [];
     }
 
     caller: token {
-        alg: &quot;ES256&quot;,
-        key: params.key,
-        issuer: &quot;https://issuer.test&quot;,
-        audience: &quot;accounts&quot;,
-        claims: Caller,
+        alg: <span class="tok-string">"ES256"</span>,
+        key: <span class="tok-keyword">params</span>.key,
+        issuer: <span class="tok-string">"https://issuer.test"</span>,
+        audience: <span class="tok-string">"accounts"</span>,
+        claims: <span class="tok-type">Caller</span>,
     }
 
-    /// Anyone may sign up: check warns (ES665).
-    #[public(true)]
-    operation join(name: String) {
-        update {
-            names: state.names + [name],
+    <span class="tok-doc">/// Anyone may sign up: check warns (ES665).</span>
+    <span class="tok-attr">#[public(true)]</span>
+    <span class="tok-keyword">operation</span> join(name: <span class="tok-type">String</span>) {
+        <span class="tok-keyword">update</span> {
+            names: <span class="tok-keyword">state</span>.names + [name],
         }
     }
 
-    /// A reason says why it is public: no warning.
-    #[public(&quot;a sign-up before any token exists&quot;)]
-    operation register(name: String) {
-        update {
-            names: state.names + [name],
+    <span class="tok-doc">/// A reason says why it is public: no warning.</span>
+    <span class="tok-attr">#[public("a sign-up before any token exists")]</span>
+    <span class="tok-keyword">operation</span> register(name: <span class="tok-type">String</span>) {
+        <span class="tok-keyword">update</span> {
+            names: <span class="tok-keyword">state</span>.names + [name],
         }
     }
 
-    /// Only a judged caller renames itself.
-    operation rename(name: String) {
-        update {
-            names: state.names + [caller.sub + &quot;=&quot; + name],
+    <span class="tok-doc">/// Only a judged caller renames itself.</span>
+    <span class="tok-keyword">operation</span> rename(name: <span class="tok-type">String</span>) {
+        <span class="tok-keyword">update</span> {
+            names: <span class="tok-keyword">state</span>.names + [caller.sub + <span class="tok-string">"="</span> + name],
         }
     }
 }</code></pre></figure>
 <figure class='sample'><figcaption>text</figcaption><pre tabindex='0'><code>warning: ES665 systems[signup/Accounts].operations[join]: is public and changes state: anyone may run it; judge it, or give the reason, #[public(&quot;&lt;reason&gt;&quot;)]</code></pre></figure>
 <p>A rule of the kernel that is false (ES501): a continuous system changes its state by flows.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A rule of the kernel.
-package tanks;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A rule of the kernel.</span>
+<span class="tok-keyword">package</span> tanks;
 
-/// Storage.
-domain storage;
+<span class="tok-doc">/// Storage.</span>
+<span class="tok-keyword">domain</span> storage;
 
-/// A tank declared continuous with no flow.
-#[domain(storage), computation(continuous)]
-system Tank {
-    state {
-        level: Number = 0;
+<span class="tok-doc">/// A tank declared continuous with no flow.</span>
+<span class="tok-attr">#[domain(storage), computation(continuous)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Tank</span> {
+    <span class="tok-keyword">state</span> {
+        level: <span class="tok-type">Number</span> = <span class="tok-number">0</span>;
     }
 }</code></pre></figure>
 <h2 id='s8.11'><a href='#s8.11'>8.11 Diagnostic codes</a></h2><p>Every code a user can meet, grouped by range. A code given by another command than <code>check</code> says so first; that command prints it on standard error. The message text of each code is the command's; the meaning below says what it refuses.</p>

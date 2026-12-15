@@ -6,46 +6,46 @@
 <input id="lookup" autocomplete="off" type="search" name="q" placeholder="Search functions, commands, errors…" aria-controls="matches"><kbd>/</kbd></div>
 <p role="status" id="status"></p><ol id="matches" hidden></ol></form><div class='reading'><aside><nav aria-label='Chapters'><a href='reference-tour.html'><span>01</span>A tour of entaxis</a><a href='reference-files-and-worlds.html'><span>02</span>Files, packages and worlds</a><a href='reference-syntax.html'><span>03</span>Syntax</a><a href='reference-systems.html'><span>04</span>Systems</a><a href='reference-composition.html'><span>05</span>Composition</a><a href='reference-expressions-and-types.html'><span>06</span>Expressions and types</a><a href='reference-functions.html'><span>07</span>Functions</a><a href='reference-checking.html'><span>08</span>Checking</a><a href='reference-running.html'><span>09</span>Running</a><details open><summary><span>10</span>Commands</summary><a href="#s10.1">10.1 Invocation</a><a href="#s10.2">10.2 Write and check a package</a><a href="#s10.3">10.3 Run scenarios</a><a href="#s10.4">10.4 Analyse a model</a><a href="#s10.5">10.5 Plan and operate</a><a href="#s10.6">10.6 Process and repository</a><a href="#s10.7">10.7 Serve and bundle</a></details><a href='reference-kernel.html'><span>11</span>Kernel</a></nav></aside><article><h1 id='10-commands'><a href='#10-commands'>Commands</a></h1><p>This chapter lists every command of <code>entaxis-systems</code>: what it does, its usage line, its options, what it prints and its exit codes. §10.1 gives what all commands share: the command line, the global options, parameter values, output streams, exit codes, help and environment variables. §10.2 to §10.7 group the commands by task. What <code>test</code>, <code>simulate</code>, <code>explore</code>, <code>check-model</code>, <code>optimize</code> and <code>accept</code> compute is described in <a href="reference-running.html">09-running.md</a>; what <code>check</code> reports is described in <a href="reference-checking.html">08-checking.md</a>.</p>
 <p>The examples run in a directory that holds one file, <code>counter.spec</code>:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A counter that counts up to a limit.
-package counter;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A counter that counts up to a limit.</span>
+<span class="tok-keyword">package</span> counter;
 
-/// Counting.
-domain counting;
+<span class="tok-doc">/// Counting.</span>
+<span class="tok-keyword">domain</span> counting;
 
-/// Counts up to a limit.
-#[domain(counting)]
-system Counter {
-    params {
-        limit: Int = 3;
+<span class="tok-doc">/// Counts up to a limit.</span>
+<span class="tok-attr">#[domain(counting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Counter</span> {
+    <span class="tok-keyword">params</span> {
+        limit: <span class="tok-type">Int</span> = <span class="tok-number">3</span>;
     }
 
-    state {
-        n: Int = 0;
+    <span class="tok-keyword">state</span> {
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    #[aggregate(last)]
-    measure count = state.n;
+    <span class="tok-attr">#[aggregate(last)]</span>
+    <span class="tok-keyword">measure</span> count = <span class="tok-keyword">state</span>.n;
 
-    operation inc() {
-        require state.n &lt; params.limit;
-        update {
-            n: state.n + 1,
+    <span class="tok-keyword">operation</span> inc() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.n &lt; <span class="tok-keyword">params</span>.limit;
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
     }
 
-    scenario two {
-        step inc();
-        step inc();
-        expect {
-            state.n == 2;
+    <span class="tok-keyword">scenario</span> two {
+        <span class="tok-keyword">step</span> inc();
+        <span class="tok-keyword">step</span> inc();
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.n == <span class="tok-number">2</span>;
         }
     }
 }
 
-/// The systems, one row each.
-#[command(list-systems)]
-query systems-list(
-    /// How many rows.
+<span class="tok-doc">/// The systems, one row each.</span>
+<span class="tok-attr">#[command(list-systems)]</span>
+<span class="tok-keyword">query</span> systems-list(
+    <span class="tok-doc">/// How many rows.</span>
     limit,
 ) {
     systems
@@ -56,7 +56,7 @@ query systems-list(
 <h3 id='s10.1.2'><a href='#s10.1.2'>10.1.2 Global options</a></h3><p>Every command accepts these options.</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>-w</code>, <code>--world &lt;path&gt;</code> <span class='anchor' id='opt.global.world'></span></td><td>file or directory, repeatable</td><td>The package files of the world. The kernel is always included. Without <code>-w</code>: the <code>roots</code> of the nearest world manifest <code>entaxis.world.yaml</code> upward from the working directory, else <code>.</code>.</td></tr><tr><td><code>--discover</code> <span class='anchor' id='opt.global.discover'></span></td><td>flag</td><td>Add to the world what world discovery finds from the working directory: local, surrounding, library and global specifications.</td></tr><tr><td><code>--closure &lt;package&gt;</code> <span class='anchor' id='opt.global.closure'></span></td><td>package name, repeatable</td><td>Load only these packages of the world paths and the packages they reach through <code>use</code>. An unknown package: <code>Error: --closure: no package &lt;p&gt; under &lt;paths&gt;</code>, exit 1.</td></tr><tr><td><code>--replace &lt;package&gt;</code> <span class='anchor' id='opt.global.replace'></span></td><td>package name, repeatable</td><td>Keep this package of the last world path that gives it and leave its files under the earlier world paths out of the world (<a href="reference-files-and-worlds.html">02-files-and-worlds.md</a>). A package no two world paths give: <code>Error: ES006 --replace &lt;p&gt;: ...</code>, exit 1.</td></tr><tr><td><code>--no-stdlib</code> <span class='anchor' id='opt.global.no-stdlib'></span></td><td>flag</td><td>Add no standard library to the world, with or without <code>-w</code>; <code>--discover</code> passes over the library's place (<a href="reference-files-and-worlds.html">02-files-and-worlds.md</a>).</td></tr><tr><td><code>--select &lt;package&gt;/&lt;world&gt;</code> <span class='anchor' id='opt.global.select'></span></td><td>a declared world</td><td>Run on one declared world: its systems, their adapters and its environment. <code>check</code> ignores it and checks the whole world. An unknown world: <code>Error: no world &lt;package&gt;/&lt;world&gt;</code>, exit 1.</td></tr><tr><td><code>--via &lt;url&gt;</code> <span class='anchor' id='opt.global.via'></span></td><td><code>http://</code> URL</td><td>Post the command to the job queue of the page server at that URL, which runs it, and print the job's output (§10.1.9). Default: <code>ENTAXIS_VIA</code>; an empty value is none. Every command but <code>serve</code> and <code>serve-page</code> takes it.</td></tr><tr><td><code>--run-home &lt;dir&gt;</code> <span class='anchor' id='opt.global.run-home'></span></td><td>directory</td><td>Write this command's run data under <code>&lt;dir&gt;/.entaxis-run/</code>. Default: <code>ENTAXIS_RUN_HOME</code>, else the manifest's <code>run_home</code>, else the home of the world paths.</td></tr></tbody></table></div>
 <ul><li>Without <code>-w</code>, a world manifest found upward also gives the default <code>--closure</code>, the default <code>--replace</code> and the default run home (<a href="reference-files-and-worlds.html">02-files-and-worlds.md</a>). A manifest that is refused ends any command.</li><li>A command that loads a world adds the standard library for the packages the roots use and do not hold: the <code>-w</code> paths when given, else the manifest's roots, else <code>.</code>. <code>--no-stdlib</code> keeps it out; without <code>-w</code>, so does the manifest's <code>stdlib: false</code>. <code>fmt</code>, <code>format lower</code>, <code>tokens</code>, <code>features</code>, <code>gaps</code>, <code>repo</code> and <code>oci</code> load no world and add none.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec --closure nope check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec --closure nope check</span>
 Error: --closure: no package nope under counter.spec</code></pre></figure>
 <h3 id='s10.1.3'><a href='#s10.1.3'>10.1.3 Parameter values</a></h3><p>The options <code>-p k=v</code> and <code>--set k=v</code> of <code>simulate</code>, <code>explore</code>, <code>check-model</code>, <code>query</code>, <code>optimize</code>, <code>observe</code>, <code>measure</code> and <code>run</code> read their value the same way:</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Form</th><th>Value</th></tr></thead><tbody><tr><td><code>k=&lt;text&gt;</code></td><td>the JSON value when <code>&lt;text&gt;</code> parses as JSON, else the text as a string: <code>-p limit=3</code> is the number 3, <code>-p name=x</code> the string <code>&quot;x&quot;</code></td></tr><tr><td><code>k=@&lt;file&gt;</code></td><td>the file's document, read as JSON or YAML; a <code>.jsonl</code> file is the list of its non-empty lines, each JSON</td></tr><tr><td><code>k=@text:&lt;f1&gt;,&lt;f2&gt;,...</code></td><td>the texts of the files, concatenated, as one string</td></tr><tr><td><code>k=@&lt;dir&gt;</code></td><td>a mapping from each file's path under the directory to that file's value, sorted by path</td></tr><tr><td><code>k=@&lt;dir&gt;#&lt;glob&gt;</code></td><td>the same, only the files whose path under the directory matches the glob</td></tr></tbody></table></div>
@@ -66,7 +66,7 @@ Error: --closure: no package nope under counter.spec</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>0</td><td>Done. Every check, scenario or rule the command judges held.</td></tr><tr><td>1</td><td>An error, or a check, scenario, rule or gate the command judges failed.</td></tr><tr><td>2</td><td>A usage error. Some commands also use it for &quot;refused&quot; or &quot;nothing found&quot;; their sections say so.</td></tr><tr><td>3</td><td>A verdict a search bound left unknown (<code>explore</code>, <code>check-model</code>, <code>equivalent</code>, <code>derive-suite --max-ms</code>), or a <code>store write</code> or <code>store remove</code> refused as stale.</td></tr></tbody></table></div>
 <p>A command that runs a program (<code>run --entry</code>, <code>ops toil run</code>, <code>ops merge run</code>, <code>ops import</code>, <code>import-run</code>) exits with that program's exit code. For <code>ops</code> and <code>import-run</code>, a program ended by a signal gives 128 plus the signal's number.</p>
 <h3 id='s10.1.5'><a href='#s10.1.5'>10.1.5 Usage errors, help and version</a></h3><p>A usage error (an unknown option, a missing argument, a value of the wrong form) prints a message, a <code>Usage:</code> line and a hint on standard error, and exits 2:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems simulate
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems simulate</span>
 error: the following required arguments were not provided:
   &lt;SYSTEM&gt;
 
@@ -74,15 +74,15 @@ Usage: entaxis-systems simulate &lt;SYSTEM&gt; [SCENARIO]
 
 For more information, try '--help'.</code></pre></figure>
 <ul><li>An unknown option gets a tip when a similar option exists: <code>tip: a similar argument exists: '--json'</code>.</li><li><code>-h</code> or <code>--help</code> after a command prints that command's help on standard output and exits 0. <code>entaxis-systems --help</code> and <code>entaxis-systems help</code> print the list of commands.</li><li><code>-V</code> or <code>--version</code> prints one line and exits 0: <code>&lt;binary&gt; &lt;version&gt; (commit &lt;commit&gt; &lt;clean|dirty&gt;, kernel sha256:&lt;hex&gt;)</code>. The commit is the one the binary was built from, <code>clean</code> or <code>dirty</code> whether its files differed from that commit, and the kernel digest the SHA-256 of the kernel the binary embeds. The binaries of a release are built from two repositories and name both, the binary's own first: <code>entaxis-systems 0.6.2 (commit &lt;zigcore&gt; clean, zigrealize &lt;zigrealize&gt; clean, kernel sha256:&lt;hex&gt;)</code>.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems --version
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems --version</span>
 entaxis-systems 0.4.0 (commit adb105f7f7212077f71471511934304dc651c616 clean, kernel sha256:c1bdd09ef8d86d5ef099f752eb6fa3caec2ef6415c7477a3cff6dd03c60b8022)</code></pre></figure>
 <h3 id='s10.1.6'><a href='#s10.1.6'>10.1.6 Declared commands</a></h3><p>A name that is no built-in command is looked up among the views of the loaded world that declare a command (<code>#[command(&lt;name&gt;)]</code>). The command then runs that view as <code>query @&lt;package&gt;/&lt;view&gt;</code> does (§10.2.7).</p>
 <ul><li>It takes the output options of <code>query</code>: <code>--json</code>, <code>--yaml</code>, <code>--lines</code>, <code>-e</code>/<code>--exit-status</code>, <code>--in</code>, <code>--raw</code>, <code>--bad-lines</code>, <code>--run</code>, <code>--gaps</code>, <code>--now</code>.</li><li>Every other <code>--&lt;name&gt; &lt;value&gt;</code> or <code>--&lt;name&gt;=&lt;value&gt;</code> is read by the query as <code>args.&lt;name&gt;</code>; a <code>-</code> in the name is read as <code>_</code>. The value is JSON when it parses, else text. An option with no value is <code>true</code>.</li><li>A word that is no option: <code>Error: &lt;command&gt;: `&lt;word&gt;` is no option; a declared command takes --&lt;name&gt; &lt;value&gt;</code>, exit 1.</li><li><code>--help</code> prints the command, its view, its summary, its arguments and its query.</li><li>A built-in command always wins over a declared one. Two views that declare one name are an error at <code>check</code>.</li><li>No view declares the name: <code>Error: no command &lt;name&gt;: neither a built-in command nor one a view of this world declares</code>, exit 1; when views declare other commands, <code> (declared: &lt;names&gt;)</code> follows.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec list-systems
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec list-systems</span>
 kind    key              summary
 system  counter/Counter  Counts up to a limit.
 1 row(s)
-$ entaxis-systems -w counter.spec list-systems --help
+<span class="tok-command">$ entaxis-systems -w counter.spec list-systems --help</span>
 list-systems (view counter/systems-list)
 
 The systems, one row each.
@@ -94,7 +94,7 @@ Output: a table, or --json, --yaml, --lines; -e exits 1 when there is no row or 
 Also: --in [name=]file, --bad-lines refuse|skip, --run &lt;dir&gt;, --gaps &lt;file&gt;, --now &lt;ms or date-time&gt; (the query's `now`).
 
 Query: systems
-$ entaxis-systems -w counter.spec nope
+<span class="tok-command">$ entaxis-systems -w counter.spec nope</span>
 Error: no command nope: neither a built-in command nor one a view of this world declares (declared: list-systems)</code></pre></figure>
 <h3 id='s10.1.7'><a href='#s10.1.7'>10.1.7 Environment variables</a></h3><div class='table-scroll' tabindex='0'><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>ENTAXIS_RUN_HOME</code> <span class='anchor' id='env.ENTAXIS_RUN_HOME'></span></td><td>The run home of every command, as <code>--run-home</code> gives it.</td></tr><tr><td><code>ENTAXIS_STDLIB</code> <span class='anchor' id='env.ENTAXIS_STDLIB'></span></td><td>The directory of the standard library (<code>pillars/</code>, <code>std/</code>) a world manifest adds.</td></tr><tr><td><code>ENTAXIS_JOB_LIMIT</code> <span class='anchor' id='env.ENTAXIS_JOB_LIMIT'></span></td><td>The time limit of a test job in seconds, as <code>test --job-limit</code> gives it; also the time limit of <code>check-model</code>.</td></tr><tr><td><code>ENTAXIS_LOAD_SNAPSHOT</code> <span class='anchor' id='env.ENTAXIS_LOAD_SNAPSHOT'></span></td><td><code>0</code>: no load snapshots; every load reads and checks its files again. A command prints the same with snapshots and without them (§10.1.8).</td></tr><tr><td><code>ENTAXIS_STORE</code> <span class='anchor' id='env.ENTAXIS_STORE'></span></td><td><code>0</code>: no load snapshots, as <code>ENTAXIS_LOAD_SNAPSHOT=0</code>.</td></tr><tr><td><code>XDG_CACHE_HOME</code> <span class='anchor' id='env.XDG_CACHE_HOME'></span></td><td>The per-user cache of load snapshots is <code>entaxis-systems/</code> under this directory (an absolute path), else <code>$HOME/.cache/entaxis-systems</code>.</td></tr><tr><td><code>ENTAXIS_EXPRS</code> <span class='anchor' id='env.ENTAXIS_EXPRS'></span></td><td><code>1</code>: a command that runs jobs writes the cost of every expression to <code>metrics/exprs.jsonl</code> of the run home (<code>test --exprs</code>).</td></tr><tr><td><code>ENTAXIS_PROGRESS</code> <span class='anchor' id='env.ENTAXIS_PROGRESS'></span></td><td>Print a line on standard error as each test job starts and ends.</td></tr><tr><td><code>ENTAXIS_BY</code> <span class='anchor' id='env.ENTAXIS_BY'></span></td><td>The author of a run line, a revision or a change event.</td></tr><tr><td><code>ENTAXIS_BY_KIND</code> <span class='anchor' id='env.ENTAXIS_BY_KIND'></span></td><td>The kind of that author: <code>person</code>, else <code>agent</code>.</td></tr><tr><td><code>ENTAXIS_WAVE</code> <span class='anchor' id='env.ENTAXIS_WAVE'></span></td><td>The wave of the author of a run line, a revision or a change event.</td></tr><tr><td><code>ENTAXIS_SUGGEST_BUDGET_MS</code> <span class='anchor' id='env.ENTAXIS_SUGGEST_BUDGET_MS'></span></td><td>How long the page server ranks suggestions per world, in milliseconds.</td></tr><tr><td><code>ENTAXIS_UI_DIR</code> <span class='anchor' id='env.ENTAXIS_UI_DIR'></span></td><td>The checkout whose <code>page/</code> holds the live page the page server serves. Unset: the release's <code>ui/</code> (the directory above the binary's <code>bin/</code>), else <code>../ui</code> of the working directory.</td></tr><tr><td><code>ENTAXIS_VIA</code> <span class='anchor' id='env.ENTAXIS_VIA'></span></td><td>The URL of <code>--via</code>: every command is posted to that server's job queue (§10.1.9). Empty: none.</td></tr><tr><td><code>ENTAXIS_WRITES</code> <span class='anchor' id='env.ENTAXIS_WRITES'></span></td><td><code>queue-only</code>: a command that writes world data runs only through the queue (§10.6.8).</td></tr><tr><td><code>ENTAXIS_RUN_SLOTS</code>, <code>ENTAXIS_WRITE_SLOTS</code> <span class='anchor' id='env.ENTAXIS_RUN_SLOTS'></span><span class='anchor' id='env.ENTAXIS_WRITE_SLOTS'></span></td><td>How many jobs of the page server's queue run at once: jobs that only read (default 4), jobs that write world data (default 2).</td></tr><tr><td><code>ENTAXIS_JOB_THREADS</code> <span class='anchor' id='env.ENTAXIS_JOB_THREADS'></span></td><td>The worker threads of each job of the queue (default 2).</td></tr><tr><td><code>ENTAXIS_JOB_EXE</code> <span class='anchor' id='env.ENTAXIS_JOB_EXE'></span></td><td>The program the queue runs each job with. Default: the server's own executable.</td></tr><tr><td><code>ENTAXIS_JOB_SUPERVISOR</code> <span class='anchor' id='env.ENTAXIS_JOB_SUPERVISOR'></span></td><td>The program that supervises each job of the queue and writes its exit code. Default: the server's own executable.</td></tr><tr><td><code>ENTAXIS_QUEUE_JOB</code> <span class='anchor' id='env.ENTAXIS_QUEUE_JOB'></span></td><td>Set by the queue to the job's id in each job it runs. A command run with it set and not empty ignores <code>--via</code> and <code>ENTAXIS_VIA</code>, is not refused by the queue-only policy, and names the job in the store's journal (§10.6.8).</td></tr><tr><td><code>ENTAXIS_SUPERVISE_JOB</code> <span class='anchor' id='env.ENTAXIS_SUPERVISE_JOB'></span></td><td>Set by the queue when it starts a job's supervisor: the file the job's exit code goes to. An <code>entaxis-systems</code> started with it set reads no command line: it runs its first argument with the others as that program's arguments, waits for it and writes its exit code to the file.</td></tr><tr><td><code>ENTAXIS_WORLDS</code> <span class='anchor' id='env.ENTAXIS_WORLDS'></span></td><td>The machine-wide index of world homes.</td></tr><tr><td><code>XDG_STATE_HOME</code> <span class='anchor' id='env.XDG_STATE_HOME'></span></td><td>Where the index of world homes lives when <code>ENTAXIS_WORLDS</code> is not set.</td></tr><tr><td><code>ENTAXIS_BINARY_STORE</code> <span class='anchor' id='env.ENTAXIS_BINARY_STORE'></span></td><td>The root of the store of binaries by commit, as <code>bin-store --root</code> gives it (§10.6.12).</td></tr><tr><td><code>ENTAXIS_LANGUAGE_MIRROR</code> <span class='anchor' id='env.ENTAXIS_LANGUAGE_MIRROR'></span></td><td>The local checkout <code>bin-store fetch</code> exports a commit from, as <code>--mirror</code> gives it.</td></tr></tbody></table></div>
 <p><code>features</code> (§10.2.11) lists the variables a build reads, each with a one-line summary.</p>
@@ -102,18 +102,18 @@ Error: no command nope: neither a built-in command nor one a view of this world 
 <h3 id='s10.1.9'><a href='#s10.1.9'>10.1.9 The job queue (--via)</a></h3><p>The page server (<code>serve</code>, §10.7.1) keeps a job queue. A command run with <code>--via &lt;url&gt;</code>, or with <code>ENTAXIS_VIA</code> set, does not run here: it posts its command line to the server at that URL, which runs it as a job in the client's working directory, and prints what the job printed.</p>
 <ul><li>The URL starts with <code>http://</code>; its host and port name the server, a path after them is ignored. Another scheme: <code>via: &lt;url&gt;: only http:// is supported</code>, then as when no server answers.</li><li>The command line is read first: a usage error is printed here and nothing is posted. The posted arguments are the command line without <code>--via</code> and its value; the job's author is <code>ENTAXIS_BY</code>.</li><li>Standard error gets <code>via: job &lt;id&gt; queued at &lt;url&gt;</code>. When the job has ended, its standard output and standard error are written to the command's, then <code>via: job &lt;id&gt; &lt;status&gt;; waited &lt;ms&gt; ms, ran &lt;ms&gt; ms</code> to standard error. The status is <code>done</code> or <code>failed</code>, for a command that writes world data <code>accepted</code> or <code>refused</code>. The exit code is the job's.</li><li>A command that writes world data waits for the earlier jobs that write the same data (its lane) and adds <code> (writes: lane &lt;lane&gt;, in order)</code> to the first line. These are <code>store write</code> and <code>remove</code>, <code>overlay new</code>, <code>add</code>, <code>check</code> and <code>test</code>, <code>integrate</code>, <code>revision record</code> and <code>compact</code>, <code>gaps record</code>, <code>migrate</code> and <code>render --out</code>, <code>refactor --write</code>, <code>wire --pin</code> and <code>ops import</code>. The others run at once, while the server has a free slot (<code>ENTAXIS_RUN_SLOTS</code>, <code>ENTAXIS_WRITE_SLOTS</code>).</li><li>No server answers: a command that only reads prints <code>via: no server at &lt;url&gt;: &lt;system message&gt;; a read-only command runs here</code> and runs here. A command that writes world data prints <code>via: no server at &lt;url&gt;: &lt;system message&gt;; this command writes world data, and writes go through the server's queue only: start the server (</code>serve<code>) and post again</code> and exits 2.</li><li>The server refuses the job (<code>via: the server refused the job (&lt;code&gt;): &lt;body&gt;</code>), forgets it (<code>via: job &lt;id&gt; is gone from the server at &lt;url&gt;</code>), or gives no answer about it for 60 s: exit 2.</li><li><code>store read</code>, <code>digest</code>, <code>write</code> and <code>remove</code> use the server's store instead of a command job (§10.6.8).</li><li>Inside a job of the queue, <code>--via</code> and <code>ENTAXIS_VIA</code> are ignored. <code>--via</code> given twice is a usage error.</li><li>The server keeps each job in <code>.entaxis-run/queue/</code> of its run home and logs it in <code>.entaxis-run/activity/queue.jsonl</code>.</li></ul>
 <p>With a server started as <code>entaxis-systems -w specs serve --addr 127.0.0.1:47391</code> in the directory of the examples of §10.6.9, and none at port 9:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w specs check --via http://127.0.0.1:47391
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w specs check --via http://127.0.0.1:47391</span>
 via: job j1796757563859-1 queued at http://127.0.0.1:47391
 4 package(s), 236 declaration(s), 0 problem(s)
 via: job j1796757563859-1 done; waited 10 ms, ran 252 ms
-$ entaxis-systems -w specs overlay new o8 --via http://127.0.0.1:47391
+<span class="tok-command">$ entaxis-systems -w specs overlay new o8 --via http://127.0.0.1:47391</span>
 via: job j1796757568836-5 queued at http://127.0.0.1:47391 (writes: lane overlay:o8, in order)
 {
   &quot;format&quot;: &quot;entaxis:systems-overlay/1&quot;,
 ...
 }
 via: job j1796757568836-5 accepted; waited 15 ms, ran 252 ms
-$ entaxis-systems -w counter.spec check --via http://127.0.0.1:9
+<span class="tok-command">$ entaxis-systems -w counter.spec check --via http://127.0.0.1:9</span>
 via: no server at http://127.0.0.1:9: Connection refused (os error 111); a read-only command runs here
 2 package(s), 235 declaration(s), 0 problem(s)</code></pre></figure>
 <h3 id='s10.1.10'><a href='#s10.1.10'>10.1.10 Platforms</a></h3><p><code>entaxis-systems</code> and <code>entaxis-realize</code> run on Linux (x86-64, or 64-bit ARM: AArch64, ARMv8.0-A or later) and on macOS 13 or later (Apple silicon or Intel). Commands and their output are the same on both, with three exceptions on macOS:</p>
@@ -124,12 +124,12 @@ via: no server at http://127.0.0.1:9: Connection refused (os error 111); a read-
 <p>Usage: <code>entaxis-systems check [options]</code></p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--affected</code> <span class='anchor' id='opt.check.affected'></span></td><td>flag</td><td>Check the packages whose basis changed since the last check kept in the run home, and the packages that reach them through <code>use</code>; the others may keep their result. Standard error ends with <code>affected: &lt;n&gt; package(s) checked, &lt;k&gt; kept; &lt;ms&gt; ms</code>.</td></tr><tr><td><code>--verify</code> <span class='anchor' id='opt.check.verify'></span></td><td>flag</td><td>With <code>--affected</code>: also check the whole world and compare. Standard error <code>verify: per-package and whole checks agree</code> or <code>DIFFER</code>; exit 1 on a difference.</td></tr><tr><td><code>--gaps &lt;file&gt;</code> <span class='anchor' id='opt.check.gaps'></span></td><td>path, default <code>docs/gaps.yaml</code></td><td>The gap log every stand-in's gap must be an open security gap of (ES417).</td></tr><tr><td><code>--since &lt;rev|dir&gt;</code> <span class='anchor' id='opt.check.since'></span></td><td>git revision or directory</td><td>Also check the metaspecs' rules across revisions against the world as committed at that revision, or as the directory holds it (ES716).</td></tr><tr><td><code>--boilerplate &lt;file&gt;</code> <span class='anchor' id='opt.check.boilerplate'></span></td><td>path, default <code>ratchets/boilerplate.json</code></td><td>The boilerplate ratchet the world is held to, when the file exists (ES830, ES831).</td></tr><tr><td><code>--json</code> <span class='anchor' id='opt.check.json'></span></td><td>flag</td><td>Print the world's problems with their places as one JSON document, in place of the lines (below). Not with <code>--affected</code>, <code>--verify</code> or <code>--since</code>.</td></tr></tbody></table></div>
 <ul><li>Prints: the diagnostics, the blocks after them and the summary line <code>&lt;p&gt; package(s), &lt;d&gt; declaration(s), &lt;n&gt; problem(s)</code> on standard output.</li><li>Exit: 1 when any diagnostic, stand-in problem, cross-revision problem or boilerplate problem was printed; else 0.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec check</span>
 2 package(s), 235 declaration(s), 0 problem(s)</code></pre></figure>
 <p>With <code>--json</code>, standard output is one document <code>{problems, packages, declarations, problems_counted, files}</code>, and nothing else:</p>
 <ul><li><code>problems</code>: each <code>{file, line, column, length, code, severity, message, related}</code>. Errors come first, one per diagnostic; then warnings, only when there is no error; then hints with <code>code</code> <code>&quot;&quot;</code> (a <code>use</code> that names no declaration).</li><li><code>file</code> is an absolute path; <code>line</code> and <code>column</code> count from 1; <code>length</code> is the number of characters of the name at the place, 0 when the place is no name; <code>related</code> lists further places, each <code>{file, line, column, message}</code>.</li><li><code>packages</code>, <code>declarations</code>, <code>problems_counted</code>: the three numbers of the summary line. <code>files</code>: the files the check read.</li><li>Standard error is as without <code>--json</code>. The boilerplate ratchet is not judged.</li><li>Exit: 1 when a problem has severity <code>error</code>; else 0. With <code>--affected</code>, <code>--verify</code> or <code>--since</code>: <code>Error: --json writes the world's problems; give it without --since, --affected and --verify</code>, exit 1.</li></ul>
 <p>Here the guard of <code>inc</code> reads <code>state.m</code> (<code>&lt;dir&gt;</code> stands for the directory of the file):</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec check --json
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec check --json</span>
 {
   &quot;problems&quot;: [
     {
@@ -155,20 +155,20 @@ via: no server at http://127.0.0.1:9: Connection refused (os error 111); a read-
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>[FILES]...</code></td><td>files or directories</td><td>The files to format. A directory is walked recursively, entries sorted by name; names starting with <code>.</code> and directories named <code>target</code> are skipped; only files ending in <code>.spec</code> are taken. A file named directly is taken whatever its name.</td></tr><tr><td><code>--check</code> <span class='anchor' id='opt.fmt.check'></span></td><td>flag</td><td>Write nothing. For each file that differs print two lines at its first differing line: <code>&lt;file&gt;:&lt;n&gt;: written   &lt;text&gt;</code> and <code>&lt;file&gt;:&lt;n&gt;: canonical &lt;text&gt;</code>.</td></tr><tr><td><code>--json</code> <span class='anchor' id='opt.fmt.json'></span></td><td>flag</td><td>With <code>--check</code>: print only one JSON line <code>{&quot;files&quot;, &quot;canonical&quot;, &quot;differ&quot;: [{file, line}], &quot;refused&quot;: [{file, reason}], &quot;yaml&quot;: [...]}</code> and exit 0.</td></tr></tbody></table></div>
 <ul><li>Without a file, <code>fmt</code> reads standard input and prints its canonical text on standard output. On a problem it prints the input unchanged, <code>&lt;stdin&gt;: &lt;error&gt;</code> on standard error, and exits 1.</li><li>Per file: a file that has no canonical form (a parse or lowering error, a comment the printer cannot place) prints <code>&lt;file&gt;: not formatted: &lt;error&gt;</code>; a rewritten file prints <code>&lt;file&gt;: formatted</code>. A file ending in <code>.yaml</code> or <code>.yml</code> prints <code>&lt;file&gt;: not formatted: YAML</code> and is left as it is.</li><li>The last line counts the files: <code>&lt;total&gt; file(s): &lt;w&gt; formatted, &lt;r&gt; not formatted</code>, or with <code>--check</code> <code>&lt;total&gt; file(s): &lt;d&gt; not canonical, &lt;r&gt; not formatted</code>.</li><li>The line width is the world manifest's <code>print.width</code>, else 100.</li><li>Exit: 1 when a file was not formatted, or with <code>--check</code> when a file differs; else 0. A file that cannot be read: <code>Error: read &lt;file&gt;: &lt;system message&gt;</code>, exit 1.</li></ul>
 <p>Here <code>lamp.spec</code> writes a <code>state</code> block on one line:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems fmt --check lamp.spec
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems fmt --check lamp.spec</span>
 lamp.spec:6: written       state { on: Bool = false; }
 lamp.spec:6: canonical     state {
 1 file(s): 1 not canonical, 0 not formatted
-$ entaxis-systems fmt lamp.spec
+<span class="tok-command">$ entaxis-systems fmt lamp.spec</span>
 lamp.spec: formatted
 1 file(s): 1 formatted, 0 not formatted
-$ entaxis-systems fmt --check lamp.spec
+<span class="tok-command">$ entaxis-systems fmt --check lamp.spec</span>
 1 file(s): 0 not canonical, 0 not formatted</code></pre></figure>
 <h3 id='s10.2.3'><span class='anchor' id='cmd.format'></span><span class='anchor' id='cmd.format.lower'></span><a href='#s10.2.3'>10.2.3 format lower and format show</a></h3><p>Prints the package document a <code>.spec</code> file lowers to. It reads the one file and loads no world; no check runs.</p>
 <p>Usage: <code>entaxis-systems format lower [options] &lt;FILE&gt;</code></p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--json</code> <span class='anchor' id='opt.format.lower.json'></span></td><td>flag</td><td>Print the document as JSON instead of YAML; the same document, keys in the same order.</td></tr></tbody></table></div>
 <ul><li>Exit: 1 when the file does not parse or lower (<code>Error: &lt;file&gt;: line &lt;l&gt;, column &lt;c&gt;: &lt;message&gt;</code>) or cannot be read; else 0.</li><li><code>format</code> has one other subcommand, <code>format show</code>; <code>entaxis-systems format help</code> lists both.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems format lower --json counter.spec
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems format lower --json counter.spec</span>
 {
   &quot;format&quot;: &quot;entaxis:systems/1&quot;,
   &quot;package&quot;: &quot;counter&quot;,
@@ -189,7 +189,7 @@ $ entaxis-systems fmt --check lamp.spec
 <p>Usage: <code>entaxis-systems tokens [options] &lt;FILE&gt;</code></p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--json</code> <span class='anchor' id='opt.tokens.json'></span></td><td>flag</td><td>One JSON line <code>{&quot;format&quot;:&quot;entaxis:systems-tokens/1&quot;,&quot;tokens&quot;:[{class, line, col, start, end, text}, ...]}</code>; <code>start</code> and <code>end</code> are byte offsets, <code>end</code> exclusive.</td></tr></tbody></table></div>
 <ul><li>Text output: one line per token, <code>&lt;line&gt;:&lt;column&gt; &lt;class&gt; &quot;&lt;text&gt;&quot;</code>. Line and column count from 1; the column counts characters. In the text, <code>&quot;</code>, <code>\</code>, control characters and invisible characters are escaped (<code>\&quot;</code>, <code>\\</code>, <code>\n</code>, <code>\t</code>, <code>\u{a0}</code>).</li><li>A file that does not parse still gives the tokens read up to the error, classed by the token alone; the error goes to standard error (with <code>--json</code>, into an <code>error</code> member). Exit 0.</li><li>Exit: 1 when the file cannot be read or does not split into tokens (an unterminated string); else 0.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems tokens counter.spec
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems tokens counter.spec</span>
 1:1 doc &quot;/// A counter that counts up to a limit.&quot;
 2:1 keyword &quot;package&quot;
 2:9 name &quot;counter&quot;
@@ -203,7 +203,7 @@ $ entaxis-systems fmt --check lamp.spec
 <p>Usage: <code>entaxis-systems spans [options]</code></p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--decl &lt;name&gt;</code> <span class='anchor' id='opt.spans.decl'></span></td><td><code>&lt;package&gt;/&lt;Name&gt;</code> or a package</td><td>Only that declaration and its members, or a package's declarations.</td></tr><tr><td><code>--ref &lt;ref&gt;</code> <span class='anchor' id='opt.spans.ref'></span></td><td><code>[&lt;kind&gt;:]&lt;key&gt;[#&lt;member&gt;]</code></td><td>Only the one declaration or member this reference names. None or several: ES1134, exit 1.</td></tr><tr><td><code>--text</code> <span class='anchor' id='opt.spans.text'></span></td><td>flag</td><td>With <code>--ref</code>: also its source text, at most 6 KB.</td></tr><tr><td><code>--json</code> <span class='anchor' id='opt.spans.json'></span></td><td>flag</td><td>Print <code>{spans: [{decl, kind, file, line, column, byte, start, end, first_line, last_line}], files, unread}</code>.</td></tr></tbody></table></div>
 <ul><li>Text output: one line per span, <code>&lt;file&gt;:&lt;line&gt;:&lt;column&gt;  &lt;kind&gt;  &lt;name&gt;</code>, the position of the declaration's name. Files come in load order; inside a package, declarations come in document order, each followed by its members.</li><li>With <code>--ref</code>: <code>&lt;file&gt;:&lt;first line&gt;-&lt;last line&gt;  &lt;kind&gt;  &lt;kind&gt;:&lt;key&gt;#&lt;member&gt;</code>, then with <code>--text</code> the declaration's text.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec spans
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec spans</span>
 counter.spec:2:9  package  counter
 counter.spec:5:8  domain  counter/counting
 counter.spec:9:8  system  counter/Counter
@@ -212,7 +212,7 @@ counter.spec:15:9  state field  counter/Counter.state.n
 counter.spec:19:13  measure  counter/Counter.measures.count
 counter.spec:21:15  operation  counter/Counter.operations.inc
 counter.spec:28:14  scenario  counter/Counter.scenarios.two
-$ entaxis-systems -w counter.spec spans --ref counter/Counter#inc --text
+<span class="tok-command">$ entaxis-systems -w counter.spec spans --ref counter/Counter#inc --text</span>
 counter.spec:21-26  operation  operation:counter/Counter#inc
 operation inc() {
         require state.n &lt; params.limit;
@@ -224,7 +224,7 @@ operation inc() {
 <p>Usage: <code>entaxis-systems refs [options] &lt;Q&gt;</code></p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>&lt;Q&gt;</code></td><td>name</td><td>A package, a declaration <code>&lt;package&gt;/&lt;Name&gt;</code>, or a member <code>&lt;package&gt;/&lt;Name&gt;.&lt;field&gt;.&lt;member&gt;</code>.</td></tr><tr><td><code>--json</code> <span class='anchor' id='opt.refs.json'></span></td><td>flag</td><td>Print <code>{decl, declared, uses, used_by, unread}</code>; each use <code>{from, kind, name, to, file, line, column, byte, exact, target}</code>.</td></tr></tbody></table></div>
 <ul><li>Text output: <code>&lt;Q&gt; declared at &lt;file&gt;:&lt;line&gt;:&lt;column&gt;</code>, then <code>uses:</code> and <code>used by:</code>, each followed by one line per use: <code>  &lt;file&gt;:&lt;line&gt;:&lt;column&gt;  &lt;kind&gt;  &lt;from&gt;  &lt;name&gt; -&gt; &lt;to&gt;  (&lt;target file&gt;:&lt;line&gt;:&lt;column&gt;)</code>.</li><li>Kinds: <code>reference</code>, <code>type</code>, <code>call</code>, <code>state</code>, <code>param</code>, <code>let</code>.</li><li>Exit: 1 when <code>&lt;Q&gt;</code> names no declaration of the world's files; else 0.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec refs counter/Counter.params.limit
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec refs counter/Counter.params.limit</span>
 counter/Counter.params.limit declared at counter.spec:11:9
 uses:
 used by:
@@ -233,13 +233,13 @@ used by:
 <p>Usage: <code>entaxis-systems query [options] &lt;TEXT&gt;</code></p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>&lt;TEXT&gt;</code></td><td>query</td><td>The query, or <code>@&lt;package&gt;/&lt;view&gt;</code> to run a declared query view.</td></tr><tr><td><code>--json</code> <span class='anchor' id='opt.query.json'></span></td><td>flag</td><td>The rows as one JSON list.</td></tr><tr><td><code>--yaml</code> <span class='anchor' id='opt.query.yaml'></span></td><td>flag</td><td>One row as one YAML document; several (or none) as one YAML list.</td></tr><tr><td><code>--lines</code> <span class='anchor' id='opt.query.lines'></span></td><td>flag</td><td>One line per row: a string as it is, any other value as compact JSON.</td></tr><tr><td><code>--in &lt;file&gt;</code> <span class='anchor' id='opt.query.in'></span></td><td>path, repeatable</td><td>A document the start <code>input</code> gives; <code>-</code> reads standard input. <code>name=&lt;file&gt;</code> gives <code>inputs.&lt;name&gt;</code> instead, read when the query first reads it.</td></tr><tr><td><code>--raw</code> <span class='anchor' id='opt.query.raw'></span></td><td>flag</td><td>Read every <code>--in</code> as text: the document is the list of its lines.</td></tr><tr><td><code>--bad-lines &lt;how&gt;</code> <span class='anchor' id='opt.query.bad-lines'></span></td><td><code>refuse</code> (default) or <code>skip</code></td><td>A JSON-lines line that is not JSON: refuse it (the read fails naming the line) or skip it (named on standard error).</td></tr><tr><td><code>--set &lt;k=v&gt;</code> <span class='anchor' id='opt.query.set'></span></td><td>repeatable</td><td>A value the query reads as <code>args.&lt;k&gt;</code> (§10.1.3).</td></tr><tr><td><code>-e</code>, <code>--exit-status</code> <span class='anchor' id='opt.query.exit-status'></span></td><td>flag</td><td>Exit 1 when the query gives no row, or its last row is <code>false</code> or <code>null</code>.</td></tr><tr><td><code>--run &lt;dir&gt;</code> <span class='anchor' id='opt.query.run'></span></td><td>directory, default <code>.entaxis-run</code></td><td>The run directory read for revisions, changes, verdicts and measure points.</td></tr><tr><td><code>--gaps &lt;file&gt;</code> <span class='anchor' id='opt.query.gaps'></span></td><td>path, default <code>docs/gaps.yaml</code></td><td>The gap log.</td></tr><tr><td><code>--now &lt;time&gt;</code> <span class='anchor' id='opt.query.now'></span></td><td>milliseconds since 1970, or a date-time <code>2026-12-03T10:00:00Z</code></td><td>The instant the query reads as <code>now</code>. Default: the clock, read once before the query.</td></tr></tbody></table></div>
 <ul><li>The world is loaded only when the query reads it: a query over <code>input</code> alone loads none.</li><li>An <code>--in</code> file is read as JSON values one after another, else as one YAML document, else as JSON lines.</li><li>Table output (the default): a header, one line per row, then <code>&lt;n&gt; row(s)</code>. A row of nodes shows <code>kind</code>, <code>key</code> and <code>summary</code>; a row of objects shows the union of their keys; anything else one column <code>value</code>. A cell over 72 characters is cut and ends in <code>...</code>.</li><li>A <code>select</code>, <code>answer</code>, <code>group</code> or <code>sort</code> stage whose expression is unknown on a row reads it as <code>null</code>, and says so once on standard error after the rows: <code>query: select gave unknown on 1 row(s), read as null; first on row 2: (unknown: host)</code>.</li><li>Exit: 0; 1 with <code>-e</code> when the answer does not hold; 1 on an error in the query (<code>Error: &lt;query text&gt;: &lt;error&gt;</code>).</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec query systems
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec query systems</span>
 kind    key              summary
 system  counter/Counter  Counts up to a limit.
 1 row(s)
-$ entaxis-systems -w counter.spec query --lines 'systems | count'
+<span class="tok-command">$ entaxis-systems -w counter.spec query --lines 'systems | count'</span>
 1
-$ entaxis-systems -w counter.spec query -e &quot;systems | where name == 'nothing'&quot;
+<span class="tok-command">$ entaxis-systems -w counter.spec query -e &quot;systems | where name == 'nothing'&quot;</span>
 value
 0 row(s)</code></pre></figure>
 <p>The last command exits 1.</p>
@@ -247,12 +247,12 @@ value
 <p>Usage: <code>entaxis-systems compile [options]</code></p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--out &lt;file&gt;</code> <span class='anchor' id='opt.compile.out'></span></td><td>path</td><td>Write the document there instead of standard output; missing directories are created.</td></tr></tbody></table></div>
 <ul><li>The document's keys, in order: <code>format</code>, <code>packages</code> (one entry per package, the kernel included, each <code>{digest, summary}</code>), <code>declarations</code> (26 sections such as <code>types</code>, <code>systems</code>, <code>contracts</code>, <code>adapters</code>, <code>functions</code>, <code>views</code>, each a mapping from qualified name to the checked declaration), <code>digest</code>.</li><li>A digest is <code>sha256:</code> and the SHA-256 of the value's compact JSON text with every mapping's keys sorted. Two worlds that differ only in key order, in the order of a set, or in where a declaration is written have the same digests.</li><li>With <code>--select</code>, <code>declarations</code> holds what the selection keeps.</li><li>The format id holds the top-level keys and the 26 sections, nothing more: a declaration's keys follow the language and may change from one release to the next under the same id.</li><li>Exit: 1 for a world with problems (§10.1.4); else 0.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec compile --out build/ir.json</code></pre></figure>
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec compile --out build/ir.json</span></code></pre></figure>
 <h3 id='s10.2.9'><span class='anchor' id='cmd.render'></span><a href='#s10.2.9'>10.2.9 render</a></h3><p>Writes a package as Markdown: its summary, domains, systems, contracts, adapters and metaspecs.</p>
 <p>Usage: <code>entaxis-systems render [options] &lt;PACKAGE&gt;</code></p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>&lt;PACKAGE&gt;</code></td><td>package name</td><td>The package; <code>render kernel</code> renders the kernel.</td></tr><tr><td><code>--out &lt;file&gt;</code> <span class='anchor' id='opt.render.out'></span></td><td>path</td><td>Write the text there, with a generated-by line, instead of standard output.</td></tr></tbody></table></div>
 <ul><li>Under each operation of a system, lines indented two spaces say what it takes (its inputs and their types), each reason it refuses with (<code>guard</code> for a plain <code>require</code>, else the named refusal, with its guards; <code>(from &lt;system&gt;)</code> when an ancestor wrote it), the state fields it writes, each event it emits (and in which outcome), its outcomes, and the declared functions its guards, lets and effects call. <code>essence</code> gives the same as data.</li><li>Exit: 1 for a world with problems, <code>Error: no package &lt;p&gt;</code>, or a failed write; else 0.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec render counter
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec render counter</span>
 # counter
 
 A counter that counts up to a limit.
@@ -280,7 +280,7 @@ Counts up to a limit.
 <p>Usage: <code>entaxis-systems graph [options]</code></p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--system &lt;q&gt;</code> <span class='anchor' id='opt.graph.system'></span></td><td>system</td><td>Draw this composition: its parts as nodes, its links as edges labelled with the offering port. Without it: every system as a node, every adapter as an edge.</td></tr></tbody></table></div>
 <ul><li>A node's id is its name with every <code>/</code>, <code>.</code> and <code>-</code> replaced by <code>_</code>.</li><li>Exit: 1 for a world with problems or <code>Error: no system &lt;q&gt;</code>; else 0.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec graph
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec graph</span>
 flowchart LR
   counter_Counter[&quot;counter/Counter&quot;]</code></pre></figure>
 <h3 id='s10.2.11'><span class='anchor' id='cmd.features'></span><a href='#s10.2.11'>10.2.11 features</a></h3><p>Prints what this build offers, as JSON. It loads no world.</p>
@@ -294,7 +294,7 @@ flowchart LR
 <figure class='sample'><figcaption>text</figcaption><pre tabindex='0'><code>  $ entaxis-systems test -w specs --under specs/billing --except specs/billing/legacy</code></pre></figure>
 <p>With <code>--json</code>, standard output is one document <code>{rows, trailer}</code>, printed once every row is known. The jobs, the kept rows, standard error and the exit code are as without it.</p>
 <ul><li>Each row: <code>group</code> (<code>scenario</code>, <code>example</code>, <code>property</code> or <code>goal</code>), <code>system</code>, <code>name</code>, <code>mark</code> (<code>ok</code>, <code>FAIL</code> or <code>skip</code>), <code>kept</code> (true for a row kept from an earlier run, which has no further keys), <code>failures</code> (the failure lines), <code>notes</code> (the other lines under the row).</li><li>A scenario row then has <code>steps</code>, each <code>{index, do, line}</code> (<code>index</code> from 0, <code>do</code> null for a step with no operation), and <code>expects</code>, each <code>{at, expect, line, ok, value, left, right}</code>: <code>at</code> is <code>step &lt;index&gt;</code> or <code>end</code>; <code>ok</code> is null when the run ended before the expectation was judged; <code>left</code> and <code>right</code> are the values of the two sides of a comparison (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>), else null.</li><li>An example row has <code>call</code>, <code>value</code> (the value the call gave), <code>want</code> and <code>line</code>. A property row has <code>figures</code>: <code>{verdict, states, transitions, bound, truncated, counterexample, skipped}</code>, or null.</li><li><code>line</code> is the line where the item is written in its <code>.spec</code> file; null when it is written in none (a raw block, an attribute).</li><li><code>trailer</code>: <code>{rows, failed, lines}</code>, the two numbers of the trailer's first line and every trailer line as text.</li><li>With <code>--scenario</code> or <code>-p</code>: <code>Error: --json writes the rows of a test run; give it without --scenario and -p</code>, exit 1.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec test --full --json
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec test --full --json</span>
 {
   &quot;rows&quot;: [
     {
@@ -347,7 +347,7 @@ flowchart LR
 <p>Usage: <code>entaxis-systems accept &lt;SYSTEM&gt; &lt;SCENARIO&gt;</code></p>
 <ul><li>The package file must be in canonical form: else <code>Error: &lt;file&gt; is not in canonical form: run fmt first</code>, exit 1.</li><li>Prints one line per failing expectation: <code>&lt;at&gt;: &lt;expr&gt; -&gt; &lt;new expr&gt;</code> when it was written, or <code>&lt;at&gt;: &lt;expr&gt;: not written, measured &lt;value&gt;</code>, or <code>&lt;at&gt;: &lt;expr&gt;: not written, its text is not on the scenario's lines</code>.</li><li>Exit: 1 on an error (a world with problems, <code>no system &lt;q&gt;</code>, <code>&lt;q&gt; has no scenario &lt;name&gt;</code>, an inherited scenario, a printed text that does not lower back); else 0.</li></ul>
 <p>With the expectation of scenario <code>two</code> changed to <code>state.n == 5</code>:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec accept counter/Counter two
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec accept counter/Counter two</span>
 end: state.n == 5 -&gt; state.n == 2
 metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <h3 id='s10.3.4'><span class='anchor' id='cmd.measure'></span><a href='#s10.3.4'>10.3.4 measure</a></h3><p>Computes a system's measures over the trace of a realized program and holds them to a scenario's expectations; or records a value measured outside any scenario.</p>
@@ -358,7 +358,7 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <p>Usage: <code>entaxis-systems metrics [options]</code></p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--by &lt;figure&gt;</code> <span class='anchor' id='opt.metrics.by'></span></td><td>default <code>ms</code></td><td>The figure the rows are ordered by: <code>ms</code>, <code>peak_kb</code>, <code>alloc_kb</code>, <code>allocs</code>, <code>evals</code>, <code>retained_kb</code>, <code>mc_states</code>, <code>mc_transitions</code>, <code>mc_truncated</code>, <code>mc_counterexample</code>. With <code>--exprs</code>: <code>ms</code>, <code>nodes</code>, <code>calls</code>, <code>per_call</code>, <code>ast_nodes</code>, <code>loop_depth</code>.</td></tr><tr><td><code>--top &lt;n&gt;</code> <span class='anchor' id='opt.metrics.top'></span></td><td>number, default 20</td><td>The most rows printed; 0 prints none.</td></tr><tr><td><code>--exprs</code> <span class='anchor' id='opt.metrics.exprs'></span></td><td>flag</td><td>The costliest expressions of the last run that measured them (<code>test --exprs</code>) instead of its jobs.</td></tr></tbody></table></div>
 <ul><li>Exit: 1 for another <code>--by</code> value, a file that cannot be read, or an extra word; else 0.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec metrics --top 3
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec metrics --top 3</span>
       0.1 ms         0 KB peak          0 KB alloc         0 allocs          0 evals  scenario counter/Counter / two</code></pre></figure>
 <h3 id='s10.3.6'><span class='anchor' id='cmd.derive-suite'></span><a href='#s10.3.6'>10.3.6 derive-suite</a></h3><p>Derives the scenarios a system's declaration asks for: per target below, the shortest sequence of the system's explore commands (<a href="reference-running.html#s9.6.1">09-running.md § The graph</a>) that reaches it. Each is run again and printed as YAML when it holds.</p>
 <p>Usage: <code>entaxis-systems derive-suite [options] &lt;SYSTEM&gt;</code></p>
@@ -367,51 +367,51 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Target</th><th>Reached when a command</th></tr></thead><tbody><tr><td><code>&lt;op&gt; accepted</code></td><td>runs the operation (not a query) and it is accepted</td></tr><tr><td><code>&lt;op&gt; refused &lt;reason&gt;</code></td><td>is refused by <code>require &lt;guard&gt; else &lt;reason&gt;;</code></td></tr><tr><td><code>&lt;op&gt; refused by guard &lt;guard&gt;</code></td><td>is refused by a <code>require</code> without a reason; <code>&lt;guard&gt;</code> is its condition's text</td></tr><tr><td><code>reach &lt;field&gt; = &lt;value&gt;</code></td><td>leaves a state field of an enum type at the value; one target per value</td></tr><tr><td><code>invariant &lt;i&gt; witnessed</code></td><td>leaves a state field that invariant <code>&lt;i&gt;</code> (from 0) reads, its own (<code>state.&lt;f&gt;</code>), a part's (<code>parts.&lt;p&gt;.&lt;f&gt;</code>) or one read through a let of the system (<code>let.&lt;x&gt;</code>), other than at the start</td></tr><tr><td><code>move &lt;field&gt; &lt;a&gt; -&gt; &lt;b&gt;</code></td><td>changes an enum field from <code>&lt;a&gt;</code> to <code>&lt;b&gt;</code>; listed when found, never as unreached</td></tr></tbody></table></div>
 <ul><li>The search runs breadth first from the default start: default params (with <code>--set</code>, those given), no <code>given</code>; with <code>--scenario</code>, from where that scenario ends. Time does not pass; an operation fired by <code>at</code> or <code>every</code> is a command like the others. A command that fails, or leaves a state that breaks an invariant or a guarantee, is passed over.</li><li>A scenario's name is its target's text with ASCII letters and digits kept and lowered and every other run of characters written <code>-</code>; a name already taken gets <code>-2</code>, <code>-3</code>, ... Its summary is <code>Derived: &lt;target&gt;.</code> The refused step of a refusal carries <code>refused: true</code> and its <code>reason</code>, <code>guard</code> for a guard.</li><li>Each scenario runs as <code>simulate</code> runs one. One that does not hold is left out and named on standard error: <code>failed again: &lt;target&gt;</code>.</li><li>Standard output: the YAML document <code>scenarios:</code>, the scenarios in byte order of their targets (<code>scenarios: []</code> when none). Standard error: per target not found, <code>unreached: &lt;target&gt; (not reached from the default start within &lt;depth&gt; commands and &lt;max-states&gt; states over &lt;k&gt; explore command(s))</code>, <code>the default start with --set</code> or <code>the end of scenario &lt;s&gt;</code> after <code>from</code> with those options; when the target's guards read params (<code>params.&lt;k&gt;</code>), the line ends <code>, guarded by params.&lt;k&gt; = &lt;v&gt;)</code> instead, more joined <code> and </code>, each with its value at the start, so it says which <code>--set</code> may reach it; then <code>&lt;SYSTEM&gt;: &lt;n&gt; scenario(s) over &lt;states&gt; state(s), &lt;u&gt; target(s) unreached</code>. When <code>--max-ms</code> stopped the search, that line ends <code>, the search stopped at --max-ms</code>.</li><li>Writes nothing under the run home.</li><li>Exit: 0; 3 when <code>--max-ms</code> stopped the search; 1 on an error (<code>Error: no system &lt;q&gt;</code>, a world with problems, <code>Error: write &lt;file&gt;: &lt;cause&gt;</code>).</li></ul>
 <p>The examples of §10.3.6 and §10.3.7 run in a directory that holds <code>gate.spec</code>:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A gate for the derived scenarios.
-package gate;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A gate for the derived scenarios.</span>
+<span class="tok-keyword">package</span> gate;
 
-/// Gates.
-domain gates;
+<span class="tok-doc">/// Gates.</span>
+<span class="tok-keyword">domain</span> gates;
 
-/// Where a gate stands.
-enum Position { shut, open }
+<span class="tok-doc">/// Where a gate stands.</span>
+<span class="tok-keyword">enum</span> <span class="tok-type">Position</span> { shut, open }
 
-/// A gate that opens and lets one through at a time.
-#[domain(gates)]
-system Gate {
-    state {
-        position: Position = &quot;shut&quot;;
-        passes: Int = 0;
+<span class="tok-doc">/// A gate that opens and lets one through at a time.</span>
+<span class="tok-attr">#[domain(gates)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Gate</span> {
+    <span class="tok-keyword">state</span> {
+        position: <span class="tok-type">Position</span> = <span class="tok-string">"shut"</span>;
+        passes: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    invariant state.passes &gt;= 0;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.passes &gt;= <span class="tok-number">0</span>;
 
-    /// Open it.
-    operation open() {
-        require state.position == &quot;shut&quot; else already-open;
-        update {
-            position: &quot;open&quot;,
+    <span class="tok-doc">/// Open it.</span>
+    <span class="tok-keyword">operation</span> open() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.position == <span class="tok-string">"shut"</span> <span class="tok-keyword">else</span> already-open;
+        <span class="tok-keyword">update</span> {
+            position: <span class="tok-string">"open"</span>,
         }
     }
 
-    /// Let one through; it shuts behind.
-    operation pass() {
-        require state.position == &quot;open&quot;;
-        update {
-            passes: state.passes + 1,
-            position: &quot;shut&quot;,
+    <span class="tok-doc">/// Let one through; it shuts behind.</span>
+    <span class="tok-keyword">operation</span> pass() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.position == <span class="tok-string">"open"</span>;
+        <span class="tok-keyword">update</span> {
+            passes: <span class="tok-keyword">state</span>.passes + <span class="tok-number">1</span>,
+            position: <span class="tok-string">"shut"</span>,
         }
     }
 
-    scenario one {
-        step open();
-        step pass();
-        expect {
-            state.passes == 1;
+    <span class="tok-keyword">scenario</span> one {
+        <span class="tok-keyword">step</span> open();
+        <span class="tok-keyword">step</span> pass();
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.passes == <span class="tok-number">1</span>;
         }
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w gate.spec derive-suite gate/Gate
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w gate.spec derive-suite gate/Gate</span>
 scenarios:
 - name: invariant-0-witnessed
   summary: 'Derived: invariant 0 witnessed.'
@@ -454,7 +454,7 @@ scenarios:
   steps:
   - do: open
 gate/Gate: 8 scenario(s) over 6 state(s), 0 target(s) unreached
-$ entaxis-systems -w gate.spec derive-suite gate/Gate --depth 1 --out suite.yaml
+<span class="tok-command">$ entaxis-systems -w gate.spec derive-suite gate/Gate --depth 1 --out suite.yaml</span>
 unreached: open refused already-open (not reached from the default start within 1 commands and 2000 states over 2 explore command(s))
 unreached: pass accepted (not reached from the default start within 1 commands and 2000 states over 2 explore command(s))
 unreached: invariant 0 witnessed (not reached from the default start within 1 commands and 2000 states over 2 explore command(s))
@@ -466,7 +466,7 @@ gate/Gate: 4 scenario(s) over 1 state(s), 3 target(s) unreached</code></pre></fi
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Kind</th><th><code>what</code></th><th>The change</th></tr></thead><tbody><tr><td><code>negate-guard</code></td><td>the guard's text</td><td>One guard of a <code>require</code>, with or without a reason, is negated.</td></tr><tr><td><code>drop-refusal</code></td><td>the reason</td><td>One <code>require &lt;guard&gt; else &lt;reason&gt;;</code> is removed.</td></tr><tr><td><code>drop-effect</code></td><td>the field</td><td>One field of the <code>update</code> is removed.</td></tr><tr><td><code>swap-emit</code></td><td><code>&lt;e&gt; -&gt; &lt;x&gt;</code> or <code>&lt;e&gt; dropped</code></td><td>One emitted event <code>&lt;e&gt;</code> is replaced by the system's first other event <code>&lt;x&gt;</code>, or removed when it has none.</td></tr></tbody></table></div>
 <ul><li>The passing scenarios are the system's scenarios that hold when run as <code>simulate</code> runs them. A mutant is killed when one of them does not hold on it or fails to run.</li><li>Standard output: per survivor <code>survived: &lt;operation&gt; &lt;kind&gt; &lt;what&gt;</code>, then <code>&lt;SYSTEM&gt;: &lt;m&gt; mutant(s), &lt;k&gt; killed, &lt;s&gt; survived, over &lt;p&gt; passing scenario(s)</code>. Standard error: the <code>metrics:</code> line.</li><li>Writes <code>.entaxis-run/mutants/&lt;SYSTEM with / as ~&gt;.json</code> under the run home, replaced on every run: <code>{system, scenarios, mutants: [{operation, kind, what, killed, by}], killed, survived, basis}</code>, <code>by</code> the first scenario that killed the mutant or null, <code>basis</code> a digest of the system's declaration.</li><li>Exit: 0, also with survivors; 1 on an error (<code>Error: no system &lt;q&gt;</code>, a world with problems).</li></ul>
 <p>Scenario <code>one</code> of the gate (§10.3.6) never opens an open gate and never reads the position after <code>pass</code>:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w gate.spec mutants gate/Gate
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w gate.spec mutants gate/Gate</span>
 survived: open drop-refusal already-open
 survived: pass drop-effect position
 gate/Gate: 6 mutant(s), 4 killed, 2 survived, over 1 passing scenario(s)
@@ -476,50 +476,50 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--out &lt;file&gt;</code> <span class='anchor' id='opt.vectors.out'></span></td><td>path</td><td>Write the document there instead of standard output; missing directories are created.</td></tr><tr><td><code>--package &lt;p&gt;</code> <span class='anchor' id='opt.vectors.package'></span></td><td>repeatable</td><td>Only the functions and systems these packages declare.</td></tr><tr><td><code>--function &lt;q&gt;</code> <span class='anchor' id='opt.vectors.function'></span></td><td>repeatable</td><td>This function's examples.</td></tr><tr><td><code>--system &lt;q&gt;</code> <span class='anchor' id='opt.vectors.system'></span></td><td>repeatable</td><td>This system's scenarios.</td></tr><tr><td><code>--scenario &lt;s&gt;</code> <span class='anchor' id='opt.vectors.scenario'></span></td><td>repeatable</td><td>With <code>--system</code>: only the scenarios of these names.</td></tr><tr><td><code>--format &lt;id&gt;</code> <span class='anchor' id='opt.vectors.format'></span></td><td>format id</td><td>The format written: <code>entaxis:systems-test-vectors/1</code>, the default and the only one.</td></tr></tbody></table></div>
 <ul><li>The candidates are every declared function with examples and every system's scenarios as <code>test</code> runs them, the kernel's aside. With <code>--function</code> or <code>--system</code>, only the named ones; with <code>--package</code>, only those its packages declare.</li><li>A world with problems is refused as <code>compile</code> refuses it. An example that does not pass or a scenario that fails fails the command: its rows on standard error as <code>test</code> prints them, then <code>Error: &lt;n&gt; example(s) and scenario(s) fail in the model; no vectors written</code>, and nothing is written.</li><li>A function whose types reach <code>Secret</code> is left out; so is a scenario of a system with parts or a secret, a scenario with cases, seeds, compared runs or replies through required ports, one with a step that is no call or has <code>as</code>, <code>at</code>, <code>until</code>, <code>when</code>, <code>#[after]</code>, <code>caller</code>, <code>#[call]</code>, <code>#[lose]</code> or <code>#[consumes]</code>, and one whose run draws random values or takes answers from outside the system. Each prints <code>vectors: &lt;q&gt; left out: &lt;why&gt;</code> or <code>vectors: &lt;q&gt; / &lt;scenario&gt; left out: &lt;why&gt;</code> on standard error and stands in the document's <code>left_out</code>.</li><li>The document's keys, in order: <code>format</code>, <code>revision</code>, <code>world</code> (the digest <code>compile</code> gives), <code>types</code> (every declared type a written type names), <code>functions</code> (per function its <code>params</code>, <code>returns</code>, <code>needs</code> and <code>examples</code>: <code>index</code>, <code>summary</code>, <code>line</code>, <code>args</code>, <code>returns</code>, <code>tolerance</code>), <code>systems</code> (per system its <code>params</code>, <code>state</code>, the <code>operations</code> its scenarios call and its <code>scenarios</code>: <code>name</code>, <code>needs</code>, <code>start</code> and one record per call: <code>step</code>, <code>run</code>, <code>line</code>, <code>op</code>, <code>input</code>, <code>ok</code>, then <code>result</code> and <code>outcome</code> or <code>reason</code>, then <code>state</code>), <code>left_out</code>, <code>digest</code>.</li><li>A type is written as JSON (<code>&quot;int&quot;</code>, <code>{&quot;optional&quot;: ..}</code>, <code>{&quot;list&quot;: ..}</code>, <code>{&quot;set&quot;: ..}</code>, <code>{&quot;map&quot;: .., &quot;key&quot;: ..}</code>, <code>{&quot;type&quot;: &quot;&lt;q&gt;&quot;}</code>); a decimal is always a string, as the model holds it.</li><li>The same world and options give the same bytes on every host and with any <code>ENTAXIS_THREADS</code>.</li><li>Exit: 0 when the document is written; 1 for a world with problems, a name the world does not have (<code>Error: no package &lt;p&gt;</code>, <code>no function &lt;q&gt;</code>, <code>&lt;q&gt; has no examples</code>, <code>no system &lt;q&gt;</code>, <code>no system given to --system has the scenario &lt;s&gt;</code>), a selection that keeps nothing, <code>--scenario</code> without <code>--system</code>, another format, a failing example or scenario, or a failed write.</li></ul>
 <p>Replaying the vectors, in any language: refuse a <code>format</code> you do not implement; read integers exactly; decode each argument, input and start value by its type; call your function, or start your system at the scenario's <code>start</code> and make each call in order; compare as <code>test</code> does, with a decimal compared by its unscaled value and its scale (<code>&quot;001.00&quot;</code> is <code>&quot;1.00&quot;</code>, <code>&quot;1.0&quot;</code> is not), a set without order and a record's missing member as null; end a scenario at its first record that differs; report a vector you do not replay (no adapter, a <code>needs</code> entry you do not implement) and a state field you never read, never as passed.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Loans of a shelf, for test vectors.
-package tv;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Loans of a shelf, for test vectors.</span>
+<span class="tok-keyword">package</span> tv;
 
-/// Lending.
-domain lending;
+<span class="tok-doc">/// Lending.</span>
+<span class="tok-keyword">domain</span> lending;
 
-/// The fee of a loan of some days at a daily rate, to the cent.
-fn fee(days: Int, rate: decimal) -&gt; decimal {
-    dec_round(dec_mul(rate, days), 2)
+<span class="tok-doc">/// The fee of a loan of some days at a daily rate, to the cent.</span>
+<span class="tok-keyword">fn</span> fee(days: <span class="tok-type">Int</span>, rate: decimal) -&gt; decimal {
+    dec_round(dec_mul(rate, days), <span class="tok-number">2</span>)
 }
 
-examples fee {
-    case(3, &quot;0.335&quot;) =&gt; &quot;1.00&quot;;
-    case(2, &quot;1.5&quot;) =&gt; &quot;3.00&quot;;
+<span class="tok-keyword">examples</span> fee {
+    <span class="tok-keyword">case</span>(<span class="tok-number">3</span>, <span class="tok-string">"0.335"</span>) =&gt; <span class="tok-string">"1.00"</span>;
+    <span class="tok-keyword">case</span>(<span class="tok-number">2</span>, <span class="tok-string">"1.5"</span>) =&gt; <span class="tok-string">"3.00"</span>;
 }
 
-/// A shelf that lends its copies.
-#[domain(lending)]
-system Shelf {
-    state {
-        left: Int = 3;
+<span class="tok-doc">/// A shelf that lends its copies.</span>
+<span class="tok-attr">#[domain(lending)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Shelf</span> {
+    <span class="tok-keyword">state</span> {
+        left: <span class="tok-type">Int</span> = <span class="tok-number">3</span>;
     }
 
-    /// Lends one copy and answers how many are left.
-    operation lend() {
-        require state.left &gt; 0 else none-left;
-        returns state.left - 1;
-        update {
-            left: state.left - 1,
+    <span class="tok-doc">/// Lends one copy and answers how many are left.</span>
+    <span class="tok-keyword">operation</span> lend() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.left &gt; <span class="tok-number">0</span> <span class="tok-keyword">else</span> none-left;
+        <span class="tok-keyword">returns</span> <span class="tok-keyword">state</span>.left - <span class="tok-number">1</span>;
+        <span class="tok-keyword">update</span> {
+            left: <span class="tok-keyword">state</span>.left - <span class="tok-number">1</span>,
         }
     }
 
-    /// Lends every copy, then one too many.
-    scenario until-empty {
-        step lend() * 3;
-        step lend() reason(none-left);
+    <span class="tok-doc">/// Lends every copy, then one too many.</span>
+    <span class="tok-keyword">scenario</span> until-empty {
+        <span class="tok-keyword">step</span> lend() * <span class="tok-number">3</span>;
+        <span class="tok-keyword">step</span> lend() <span class="tok-keyword">reason</span>(none-left);
     }
 
-    /// Lends until none is left.
-    scenario until-none {
-        step lend() until state.left == 0;
+    <span class="tok-doc">/// Lends until none is left.</span>
+    <span class="tok-keyword">scenario</span> until-none {
+        <span class="tok-keyword">step</span> lend() <span class="tok-keyword">until</span> <span class="tok-keyword">state</span>.left == <span class="tok-number">0</span>;
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w tv.spec vectors --out vectors.json
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w tv.spec vectors --out vectors.json</span>
 vectors: tv/Shelf / until-none left out: step lend has until, which the vectors do not evaluate</code></pre></figure>
 <p><code>vectors.json</code> then holds, among its keys (short objects on one line here):</p>
 <figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>&quot;functions&quot;: {
@@ -558,16 +558,16 @@ vectors: tv/Shelf / until-none left out: step lend has until, which the vectors 
 ],</code></pre></figure>
 <p>The vector keeps each computed <code>result</code>, here 2, 1 and 0. A generated HTTP client needs a declared result type to check those values. Give <code>lend</code> the attribute <code>#[results([&quot;int&quot;])]</code> as well as a route. Without a result type its client case records null on success. A refusal still records the reason.</p>
 <h3 id='s10.3.9'><a href='#s10.3.9'>10.3.9 Check an existing HTTP service</a></h3><p>Use the combined release binary for <code>conform</code>. Bind the model's operations and queries to the service with <code>#[http(...)]</code>. In the same package as the model, declare an implementation such as the following for a system named <code>Shelf</code> in package <code>library</code>.</p>
-<figure class='sample'><figcaption>spec</figcaption><pre tabindex='0'><code>/// Check the existing shelf service on a fresh instance per run.
+<figure class='sample'><figcaption>spec</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Check the existing shelf service on a fresh instance per run.</span>
 implementation existing {
-    system: &quot;library/Shelf&quot;;
-    kind: &quot;hand-written&quot;;
-    http: {setup: &quot;./fixture&quot;};
-    checks: [{name: &quot;scenarios&quot;, differential: []}];
+    <span class="tok-keyword">system</span>: <span class="tok-string">"library/Shelf"</span>;
+    kind: <span class="tok-string">"hand-written"</span>;
+    http: {setup: <span class="tok-string">"./fixture"</span>};
+    checks: [{name: <span class="tok-string">"scenarios"</span>, differential: []}];
 }</code></pre></figure>
 <p>The executable <code>./fixture setup &lt;name&gt;</code> reads the initial state as one JSON line or <code>null</code> for the default start. It starts an isolated instance, waits for readiness, prints its base URL on the first line and exits. <code>./fixture teardown &lt;name&gt;</code> releases that instance, including after a failed setup. Every scenario, walk and shrink attempt gets a fresh start. The service needs no reset endpoint with this setup.</p>
-<figure class='sample'><figcaption>sh</figcaption><pre tabindex='0'><code>entaxis-systems -w specs conform library/existing --logs checks
-entaxis-systems -w specs conform library/existing --explore --seeds 10 --steps 20 --logs walks</code></pre></figure>
+<figure class='sample'><figcaption>sh</figcaption><pre tabindex='0'><code><span class="tok-command">entaxis-systems -w specs conform library/existing --logs checks</span>
+<span class="tok-command">entaxis-systems -w specs conform library/existing --explore --seeds 10 --steps 20 --logs walks</span></code></pre></figure>
 <p>The first command compares the scenario replies. The second mixes commands with bound queries, so a query can expose an earlier incorrect write. Both compare acceptance and either the result or the refusal reason. They cannot see private state or unpublished events. A step requiring a caller or advancing time fails before sending the scenario.</p>
 <p>When a walk differs, inspect <code>walks/conform/library.existing/explore/</code>. The <code>*.shrunk.calls.json</code> file holds the reduced input, <code>*.http.jsonl</code> the requests' targets and response bodies, and <code>*.trace.jsonl</code> the decoded answers. Keep these artifacts private if the service handles sensitive data.</p>
 <p>For a dedicated test service with the Entaxis reset route, use <code>http: {base: &quot;http://127.0.0.1:8000&quot;, reset_env: &quot;TEST_RESET&quot;}</code> in place of <code>setup</code>. Set <code>TEST_RESET</code> in the environment. The reset must return 204. Use <code>token_env</code> for a separate bearer credential on the ordinary routes.</p>
@@ -608,7 +608,7 @@ entaxis-systems -w specs conform library/existing --explore --seeds 10 --steps 2
 <p>Usage: <code>entaxis-systems score [options]</code></p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--against &lt;path&gt;</code> <span class='anchor' id='opt.score.against'></span></td><td>repeatable</td><td>The base world's paths: compare every measure, hold the ratchets and the scores, and list the semantic changes with each package's version bump.</td></tr><tr><td><code>--without &lt;package&gt;</code> <span class='anchor' id='opt.score.without'></span></td><td>repeatable</td><td>The base world is the world without this package and the packages that use it. Not with <code>--against</code>.</td></tr><tr><td><code>--mode &lt;mode&gt;</code> <span class='anchor' id='opt.score.mode'></span></td><td>name</td><td>The mode of every measure's direction and gate.</td></tr><tr><td><code>--json</code> <span class='anchor' id='opt.score.json'></span></td><td>flag</td><td>Print the scores, the gates and, with a base, the comparison as one JSON document, in place of the lines.</td></tr></tbody></table></div>
 <ul><li>Exit: 1 when a gate is missed (<code>&lt;n&gt; gate(s) missed</code>), when the change makes the world model worse than the base, or on an error; else 0.</li><li>With <code>--json</code>, standard output is one document; standard error, the exit code and the errors are as without it. Its keys:</li><li><code>scores</code>: per metaspec, in the order of the lines, <code>{metaspec, score, rating, planned, measures}</code>; <code>rating</code> is null when there is none, <code>planned</code> counts the planned measures; <code>measures</code> lists each measure that is not planned as <code>{measure, value, rating}</code>, a value that is a mapping as it is.</li><li><code>gates</code>: each gate not held, <code>{metaspec, measure, value, gate, better, held}</code>, <code>held</code> false, or null when unknown.</li><li>With <code>--against</code> or <code>--without</code> also: <code>comparison</code>, one <code>{metaspec, measure, before, after, label, guard}</code> per measure (<code>label</code> <code>same</code>, <code>better</code>, <code>worse</code>, <code>changed</code>, <code>new</code> or <code>-</code>; <code>guard</code> <code>ratchet</code>, <code>lower priority</code> or null); <code>semantic</code>, one <code>{declaration, change, bump}</code> per semantic change; <code>bumps</code>, one <code>{package, bump}</code> per package; <code>worse</code>, true when the change makes the world model worse.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec score --json
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec score --json</span>
 {
   &quot;scores&quot;: [
     {
@@ -641,57 +641,57 @@ entaxis-systems -w specs conform library/existing --explore --seeds 10 --steps 2
 <ol><li><code>&lt;name&gt;@&lt;rev&gt;</code>: <code>&lt;name&gt;</code> as below, its package read as committed at the git revision <code>&lt;rev&gt;</code> (<code>counter@HEAD</code>, <code>counter/Counter@HEAD~1</code>), from the git working tree that holds its file. When the text before or after the last <code>@</code> is empty, the operand is a name.</li><li>A path to an existing file: a package file, which must end in <code>.spec</code>. The part files in the directory <code>&lt;package&gt;/</code> beside it join it. It takes the place of the world's package of that name, or is added when the world has none.</li><li>A package of the world.</li><li>A qualified name <code>&lt;package&gt;/&lt;name&gt;</code>, or a bare name that names exactly one declaration.</li></ol>
 <ul><li>For a revision or a file, the side's world is the loaded world with the one package replaced, checked again. Its problems are counted (<code>b (&lt;B&gt;): &lt;n&gt; problem(s) in its world</code> under the first line), not printed.</li><li>Two packages are compared declaration by declaration, matched by section and name; a declaration only one side has is <code>added</code> or <code>removed</code>. When the two packages differ in name, B's names of its own package are read as A's.</li><li>Prints: <code>diff &lt;A&gt; -&gt; &lt;B&gt;</code>; per declaration that differs <code>&lt;section&gt; &lt;name&gt;: &lt;status&gt;, &lt;bump&gt;</code> (<code>added</code>, <code>removed</code> or <code>changed</code>; <code>&lt;name&gt;</code> is <code>&lt;a&gt; -&gt; &lt;b&gt;</code> when the names differ), then each layer with changes and one line per change: a sign (<code>+</code> added, <code>-</code> removed, <code>~</code> changed), what changed, <code>: &lt;before&gt; -&gt; &lt;after&gt;</code> when there is a value to show, and the meaning in brackets, with the bump for an interface change. The last line counts the declarations and changes and gives the largest bump, <code>none</code> when no declaration differs.</li><li>Meanings: <code>narrows</code> (a caller may do less, or is promised less), <code>widens</code> (more), <code>changes result</code>, <code>internal</code> (a <code>let</code>), <code>none</code>, <code>unknown</code>. An interface change needs a bump <code>major</code>, <code>minor</code> or <code>patch</code>: an added operation <code>minor</code>; a removed operation, a new input or a tightened guard <code>major</code>. A declaration's bump is the largest of its interface changes, else <code>patch</code>.</li><li>With <code>--json</code>: <code>{a, b, declarations, same, counts, bump, run, model_check}</code>. <code>a</code> and <code>b</code> are <code>{operand, package, problems, declarations}</code>; each declaration that differs is <code>{section, a, b, interface, structure, behaviour, status, bump}</code>; an interface change is <code>{kind, what, meaning, bump}</code>, a structure or behaviour change <code>{kind, what, meaning}</code> with <code>before</code> and <code>after</code> when there are; <code>same</code> counts the declarations without change; <code>counts</code> is <code>{interface, structure, behaviour}</code>; <code>bump</code> is null when nothing differs; <code>run</code> is false with <code>--no-run</code>, <code>model_check</code> true with <code>--model-check</code>.</li><li>Standard error: the diagnostics and <code>set aside (problems): &lt;files&gt;</code> of packages set aside; the <code>metrics:</code> line when a scenario ran.</li><li>Exit: 0 when the comparison is made, whatever it finds. 1 on an operand error: <code>Error: no package or declaration &lt;name&gt;</code>, <code>Error: &lt;name&gt; names &lt;n&gt; declarations: &lt;q1&gt;, ...</code>, <code>Error: &lt;A&gt; and &lt;B&gt;: compare two declarations, or two packages or files</code>, <code>Error: &lt;f&gt; is no package file: a package file ends in .spec</code>, <code>Error: &lt;file&gt; at &lt;rev&gt;: unknown revision &lt;rev&gt;</code>, <code>Error: &lt;file&gt;: not in a git working tree</code>. 2 for a usage error.</li></ul>
 <p>The examples of this section and of <code>essence</code> run in a world of one package with two versions of a counter:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Two versions of a counter.
-package versions;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Two versions of a counter.</span>
+<span class="tok-keyword">package</span> versions;
 
-/// Counting.
-domain counting;
+<span class="tok-doc">/// Counting.</span>
+<span class="tok-keyword">domain</span> counting;
 
-/// Counts by one.
-#[domain(counting)]
-system Counter {
-    state {
-        n: Int = 0;
+<span class="tok-doc">/// Counts by one.</span>
+<span class="tok-attr">#[domain(counting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Counter</span> {
+    <span class="tok-keyword">state</span> {
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    operation inc() {
-        update {
-            n: state.n + 1,
+    <span class="tok-keyword">operation</span> inc() {
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
     }
 
-    scenario two {
-        step inc();
-        step inc();
-        expect {
-            state.n == 2;
+    <span class="tok-keyword">scenario</span> two {
+        <span class="tok-keyword">step</span> inc();
+        <span class="tok-keyword">step</span> inc();
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.n == <span class="tok-number">2</span>;
         }
     }
 }
 
-/// Counts by two, below five.
-#[domain(counting)]
-system Counter2 {
-    state {
-        n: Int = 0;
+<span class="tok-doc">/// Counts by two, below five.</span>
+<span class="tok-attr">#[domain(counting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Counter2</span> {
+    <span class="tok-keyword">state</span> {
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    operation inc() {
-        require state.n &lt; 5;
-        update {
-            n: state.n + 2,
+    <span class="tok-keyword">operation</span> inc() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.n &lt; <span class="tok-number">5</span>;
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">2</span>,
         }
     }
 
-    scenario two {
-        step inc();
-        step inc();
-        expect {
-            state.n == 2;
+    <span class="tok-keyword">scenario</span> two {
+        <span class="tok-keyword">step</span> inc();
+        <span class="tok-keyword">step</span> inc();
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.n == <span class="tok-number">2</span>;
         }
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems diff versions/Counter versions/Counter2
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems diff versions/Counter versions/Counter2</span>
 diff versions/Counter -&gt; versions/Counter2
 system versions/Counter -&gt; versions/Counter2: changed, major
   interface
@@ -703,7 +703,7 @@ system versions/Counter -&gt; versions/Counter2: changed, major
     ~ scenario two: state.n: 2 -&gt; 4  [changes result]
 1 declaration(s) differ, 0 the same; interface 1, structure 1, behaviour 2; bump major
 metrics: 2 job(s), 0.0 s in jobs, 0 evals
-$ entaxis-systems diff versions/Counter versions/Counter2 --no-run --model-check --max-states 100
+<span class="tok-command">$ entaxis-systems diff versions/Counter versions/Counter2 --no-run --model-check --max-states 100</span>
 diff versions/Counter -&gt; versions/Counter2
 system versions/Counter -&gt; versions/Counter2: changed, major
   interface
@@ -715,7 +715,7 @@ system versions/Counter -&gt; versions/Counter2: changed, major
     ~ property invariants (model check): unknown within 100 states -&gt; holds  [changes result]
 1 declaration(s) differ, 0 the same; interface 1, structure 1, behaviour 2; bump major</code></pre></figure>
 <p><code>Counter</code> counts without end, so its graph reaches the bound. In a git working tree where <code>counter.spec</code> was committed and then <code>limit</code> set to 5 and an operation <code>reset</code> added:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec diff counter@HEAD counter --no-run
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec diff counter@HEAD counter --no-run</span>
 diff counter@HEAD -&gt; counter
 system counter/Counter: changed, minor
   interface
@@ -727,7 +727,7 @@ system counter/Counter: changed, minor
 <p>Usage: <code>entaxis-systems essence [options] &lt;DECL&gt;...</code></p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>&lt;DECL&gt;...</code></td><td>names</td><td>Declarations <code>&lt;package&gt;/&lt;name&gt;</code>, or a package: its systems, contracts, adapters, instances and worlds; every declaration of it when it has none of these.</td></tr><tr><td><code>--sizes</code> <span class='anchor' id='opt.essence.sizes'></span></td><td>flag</td><td>Print one line per drawing with its nodes and edges in the full and the essential view, instead of the document.</td></tr><tr><td><code>--page &lt;file&gt;</code> <span class='anchor' id='opt.essence.page'></span></td><td>path</td><td>Write a self-contained HTML page that draws the essence of one declaration to the file, instead of the document, and print <code>wrote &lt;file&gt;</code>.</td></tr></tbody></table></div>
 <ul><li>One declaration named: its document. Several, or a package: a list of documents.</li><li>The document's keys: <code>q</code>, <code>section</code>, <code>package</code>, <code>layer</code>, <code>summary</code>, <code>abstract</code>; then for a system <code>interface</code> (ports, inputs, outputs, operations, events), <code>state</code>, <code>derived</code>, <code>drawings</code>; for any other declaration <code>interface</code> and <code>drawings</code> (a function also <code>signature</code>); then <code>lineage</code>, <code>sizes</code> and <code>source</code> (<code>{ref, file, first_line, last_line}</code>).</li><li>An operation of <code>interface.operations</code> gives its <code>name</code>, <code>kind</code>, <code>input</code>, <code>guards</code> (a count), <code>writes</code>, <code>emits</code> and <code>level</code>, then what it refuses, emits and calls: <code>refuses</code>, per reason <code>{reason, when, summary, level, inherited}</code> in the order a call tries them (<code>guard</code> for a plain <code>require</code>, then each named refusal; the guards in canonical text; <code>inherited</code> when an ancestor wrote it); <code>outcomes</code>, per outcome <code>{name, summary, when, writes, emits}</code>; <code>emitted</code>, per emit <code>{event, when, each, outcome}</code>; <code>calls</code>, the declared functions its expressions call, by qualified name.</li><li><code>state</code> lists each state field with its role (<code>stock</code>, <code>mode</code>, <code>flag</code>, <code>variable</code>, <code>input</code>, <code>parameter</code>, <code>config</code>), whether it is essential, its type, default, unit and the operations that write it; then the params, role <code>param</code>. <code>derived</code> lists the lets and the measures. <code>lineage</code> lists each level of the <code>extends</code> (or <code>within</code>) chain, root first, with what it adds and overrides.</li><li>A drawing is <code>{kind, title, layout, nodes, edges, size}</code>. Its kinds: <code>block</code> (a system's interface, its composition, an instance, a world), <code>stock-flow</code>, <code>state-machine</code> (a mode or flag field and the operations that move it), <code>operations</code>, <code>contract</code> (who offers and requires it), <code>adapter</code>, <code>references</code> (what a declaration names and what names it), <code>lineage</code>.</li><li><code>--sizes</code> prints, per document, <code>&lt;section&gt; &lt;q&gt;</code>, then per drawing a line with its kind, <code>full &lt;nodes&gt;/&lt;edges&gt;</code>, <code>essential &lt;nodes&gt;/&lt;edges&gt;</code> and its title.</li><li><code>--page</code> reads the page script <code>page/essence.js</code> of the directory <code>ENTAXIS_UI_DIR</code> names (unset: the release's <code>ui/</code> above the binary's <code>bin/</code>, else <code>../ui</code>); this build embeds none. The file is created or replaced; its directory must exist.</li><li>Exit: 0; 1 on an error: <code>Error: no declaration or package &lt;name&gt;</code>, <code>Error: no declaration &lt;q&gt;</code>, a world with problems, <code>Error: essence --page draws one declaration, not &lt;n&gt;</code>, <code>Error: no file page/essence.js: this build embeds none and &lt;dir&gt; has none; set ENTAXIS_UI_DIR to a checkout of the ui repository</code>, a file that cannot be written.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems essence versions --sizes
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems essence versions --sizes</span>
 systems versions/Counter
   operations     full 2/1  essential 2/1  operations, the fields their guards read and their effects write
   block          full 2/0  essential 1/0  interface of Counter
@@ -736,7 +736,7 @@ systems versions/Counter2
   operations     full 2/2  essential 2/2  operations, the fields their guards read and their effects write
   block          full 2/0  essential 1/0  interface of Counter2
   lineage        full 1/0  essential 1/0  lineage of Counter2</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w counter.spec essence counter/Counter
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w counter.spec essence counter/Counter</span>
 {
   &quot;q&quot;: &quot;counter/Counter&quot;,
   &quot;section&quot;: &quot;systems&quot;,
@@ -764,46 +764,46 @@ systems versions/Counter2
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--random &lt;n&gt;</code> <span class='anchor' id='opt.compose.random'></span></td><td>number, default 3</td><td>How many systems are picked; the named ones count. The pick draws from the systems that are not abstract, have ports, and are not of the kernel or of a <code>compose-</code> package.</td></tr><tr><td><code>--seed &lt;n&gt;</code> <span class='anchor' id='opt.compose.seed'></span></td><td>number, default 1</td><td>The seed of every draw. The same world, options and seed give the same record, but its time <code>t</code>.</td></tr><tr><td><code>--from &lt;system&gt;</code> <span class='anchor' id='opt.compose.from'></span></td><td>system</td><td>The first stage of every pipeline.</td></tr><tr><td><code>--to &lt;system&gt;</code> <span class='anchor' id='opt.compose.to'></span></td><td>system</td><td>The last stage of every pipeline.</td></tr><tr><td><code>--system &lt;system&gt;</code> <span class='anchor' id='opt.compose.system'></span></td><td>system, repeatable</td><td>A system to include.</td></tr><tr><td><code>--variants &lt;n&gt;</code> <span class='anchor' id='opt.compose.variants'></span></td><td>number, default 12</td><td>Compositions per stage order; the two best stage orders are taken.</td></tr><tr><td><code>--samples &lt;n&gt;</code> <span class='anchor' id='opt.compose.samples'></span></td><td>number, default 3</td><td>Settings of the free params per composition, all defaults first.</td></tr><tr><td><code>--dir &lt;dir&gt;</code> <span class='anchor' id='opt.compose.dir'></span></td><td>directory, default <code>.entaxis-run/compose</code> of the run home</td><td>Where the record and the generated package are written.</td></tr><tr><td><code>--json</code> <span class='anchor' id='opt.compose.json'></span></td><td>flag</td><td>Print the whole record instead of the summary.</td></tr></tbody></table></div>
 <ul><li>A system name is a qualified name, or the name after the last <code>/</code> of exactly one system.</li><li>The run's id is <code>n&lt;N&gt;-s&lt;seed&gt;</code>; when <code>--system</code>, <code>--from</code> or <code>--to</code> is given, <code>-</code> and six hex digits of a digest of their values follow. The generated package is <code>compose-&lt;id&gt;</code>: the mappers and the variants <code>Pipeline&lt;v&gt;</code> that check, each variant with a scenario <code>run</code>.</li><li>Writes <code>&lt;dir&gt;/&lt;id&gt;.spec</code>, the generated package in canonical form, and <code>&lt;dir&gt;/&lt;id&gt;.json</code>, the record (<code>entaxis:systems-compose/1</code>); files of those names are replaced. The runs' job metrics go to <code>.entaxis-run/metrics/</code> of the run home. A <code>--dir</code> under the world's paths puts the generated package into the world the next command loads, where it clashes with the package that command generates: keep it outside them.</li><li>The record's keys: <code>format</code>, <code>id</code>, <code>package</code>, <code>seed</code>, <code>n</code>, <code>t</code> (milliseconds since 1970), <code>world</code> (the world's digest), <code>options</code>, <code>objectives</code>, <code>counts</code>, <code>stages</code>, <code>pairs</code>, <code>orders</code>, <code>edge_options</code>, <code>mappers</code>, <code>variants</code>, <code>points</code> (one per setting, with its <code>objectives</code> and, when it ran, <code>pareto</code>), <code>naive</code> (the best order wired port to port, without mappers), <code>problems</code>, <code>files</code>.</li><li>Prints: <code>&lt;id&gt; · &lt;the picked systems&gt;</code>, a line of counts, one line <code>  pareto Pipeline&lt;v&gt; [&lt;the option of each edge&gt;] &lt;objectives&gt; &lt;params&gt;</code> per setting in the Pareto set, then the paths of the record and of the package. Standard error: the set-aside line, then the <code>metrics:</code> line when a variant ran.</li><li>Exit: 0 when the files were written, whether or not a variant checked or ran. 1 on an error: <code>Error: no system &lt;name&gt;</code>, <code>Error: &lt;name&gt; is ambiguous: &lt;q1&gt;, &lt;q2&gt;, ...</code>, <code>Error: --from and --to name one system &lt;q&gt;</code>, <code>Error: a pipeline needs two or more systems; the pool has &lt;n&gt;</code>, <code>Error: create &lt;dir&gt;</code> or <code>Error: write &lt;file&gt;</code> with the cause. 2 when a number option is not a whole number.</li></ul>
 <p>Here <code>Src</code> gives a delay in milliseconds on a port that offers <code>feed</code>, and <code>Dst</code> takes a delay in seconds on a port that requires <code>take</code>:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A source and a target to compose.
-package pipe;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A source and a target to compose.</span>
+<span class="tok-keyword">package</span> pipe;
 
-/// Pipelines.
-domain flow;
+<span class="tok-doc">/// Pipelines.</span>
+<span class="tok-keyword">domain</span> <span class="tok-keyword">flow</span>;
 
-/// What the source offers.
-contract feed {}
+<span class="tok-doc">/// What the source offers.</span>
+<span class="tok-keyword">contract</span> feed {}
 
-/// What the target takes.
-contract take {}
+<span class="tok-doc">/// What the target takes.</span>
+<span class="tok-keyword">contract</span> take {}
 
-/// A source whose delay grows by one each tick.
-#[domain(flow)]
-system Src {
-    state {
-        #[unit(ms)]
-        delay: Number = 0;
+<span class="tok-doc">/// A source whose delay grows by one each tick.</span>
+<span class="tok-attr">#[domain(flow)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Src</span> {
+    <span class="tok-keyword">state</span> {
+        <span class="tok-attr">#[unit(ms)]</span>
+        delay: <span class="tok-type">Number</span> = <span class="tok-number">0</span>;
     }
 
-    port out: offers feed;
+    <span class="tok-keyword">port</span> out: <span class="tok-keyword">offers</span> feed;
 
-    operation tick() {
-        update {
-            delay: state.delay + 1,
+    <span class="tok-keyword">operation</span> tick() {
+        <span class="tok-keyword">update</span> {
+            delay: <span class="tok-keyword">state</span>.delay + <span class="tok-number">1</span>,
         }
     }
 }
 
-/// A target that takes a delay in seconds.
-#[domain(flow)]
-system Dst {
-    state {
-        #[unit(s)]
-        delay: Number = 0;
+<span class="tok-doc">/// A target that takes a delay in seconds.</span>
+<span class="tok-attr">#[domain(flow)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Dst</span> {
+    <span class="tok-keyword">state</span> {
+        <span class="tok-attr">#[unit(s)]</span>
+        delay: <span class="tok-type">Number</span> = <span class="tok-number">0</span>;
     }
 
-    port in: requires take;
+    <span class="tok-keyword">port</span> <span class="tok-keyword">in</span>: <span class="tok-keyword">requires</span> take;
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems compose --from Src --to Dst --dir out
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems compose --from Src --to Dst --dir out</span>
 n3-s1-d21460 · pipe/Src, pipe/Dst
 pairs 1 (direct 0, adapter 0 with 0 paths, gaps 1) · mappers 3 (3 check) · variants 3 (2 check, 2 run) · settings 4 (4 run) · pareto 1 · naive wiring checks: false
   pareto Pipeline1 [unit-convert] {&quot;cost&quot;:1.3,&quot;uncovered&quot;:0.0,&quot;error&quot;:0.0,&quot;systems&quot;:0.0} {}
@@ -816,27 +816,27 @@ metrics: 2 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--top &lt;n&gt;</code> <span class='anchor' id='opt.exprs.top'></span></td><td>number, default 10</td><td>How many expressions <code>largest:</code> lists, largest first.</td></tr><tr><td><code>--json</code> <span class='anchor' id='opt.exprs.json'></span></td><td>flag</td><td>Print the report as one JSON document in place of the lines (below).</td></tr><tr><td><code>--ratchet &lt;file&gt;</code> <span class='anchor' id='opt.exprs.ratchet'></span></td><td>path from the working directory, default <code>ratchets/exprs.json</code></td><td>The ratchet: the world's <code>max_nodes</code>, <code>max_lines</code>, <code>over_limit</code> and <code>markup_concat</code>, none of which may rise, and the limits.</td></tr><tr><td><code>--check</code> <span class='anchor' id='opt.exprs.check'></span></td><td>flag</td><td>Hold the world to the ratchet: each figure above it prints <code>ES837 exprs: world &lt;figure&gt; &lt;now&gt; &gt; &lt;held&gt; (ratchet)</code> on standard error, and the exit is 1. Else standard error gets <code>exprs: held to &lt;file&gt;</code>.</td></tr><tr><td><code>--lower</code> <span class='anchor' id='opt.exprs.lower'></span></td><td>flag</td><td>Write the ratchet with each figure the lower of the file's and the one measured now, never higher; a missing file is written with the figures measured now. Standard error gets <code>exprs: ratchet &lt;file&gt; written</code>. With <code>--check</code>, the check comes first.</td></tr><tr><td><code>--decl &lt;name&gt;</code> <span class='anchor' id='opt.exprs.decl'></span></td><td><code>&lt;package&gt;/&lt;name&gt;</code> of a function or system, or a package; repeatable</td><td>Measure only those declarations' expressions (a package: each of its declarations). Every figure, list and warning is over them alone, and <code>largest:</code> lists each of them unless <code>--top</code> is given. Not with <code>--check</code> or <code>--lower</code> (<code>Error: --decl measures a part of the world; --check and --lower hold the whole world to the ratchet</code>, exit 1); a name that is none of these: <code>Error: --decl &lt;name&gt;: no package, function or system &lt;name&gt;</code>, exit 1.</td></tr></tbody></table></div>
 <ul><li>Per expression: <code>nodes</code>, the nodes of its tree; <code>depth</code>, its nesting depth (a field read adds no level, a chain of one binary operator is one level); <code>lines</code>, the non-blank lines of its text in the package document (<code>format lower</code>, §10.2.3), a line over 120 characters counting as the lines it fills at that width.</li><li>The limits are the kernel's <code>expr_limits</code>, 200 nodes and 20 lines; a package of layer <code>world</code> may lower them. A function or system raises them for its own expressions with <code>#[expr_limit({nodes: &lt;n&gt;, lines: &lt;n&gt;, reason: &quot;&lt;why&gt;&quot;})]</code>.</li><li>Prints on standard output: <code>&lt;n&gt; expression(s); limits &lt;nodes&gt; nodes, &lt;lines&gt; lines</code>, the distribution of each figure (<code>max</code>, <code>p50</code>, <code>p90</code>, <code>p99</code>), a line of counts (over the limit, markup assembled in strings, declarations that raise the limit), then <code>largest:</code> and one line <code>&lt;declaration&gt; &lt;field&gt;: &lt;n&gt; nodes, depth &lt;d&gt;, &lt;l&gt; lines</code> per expression. <code>&lt;field&gt;</code> is the expression's place in its declaration (<code>expr</code>, <code>operations.inc.effect.n</code>).</li><li>Standard error: <code>exprs: &lt;ms&gt; ms</code>, then a line for each expression over its limits, <code>warning: ES835 &lt;declaration&gt; &lt;field&gt;: expression of &lt;n&gt; nodes, &lt;l&gt; lines over the limit of &lt;nodes&gt; nodes, &lt;lines&gt; lines: split it into functions or lets of their own, or raise the limit for this declaration with expr_limit: {nodes, lines, reason}</code>, and one for each that assembles markup, <code>warning: ES836 &lt;declaration&gt; &lt;field&gt;: assembles &lt;kinds&gt; out of string literals: ...</code> (<code>&lt;kinds&gt;</code> among <code>html</code>, <code>css</code>, <code>script</code>). <code>check</code> counts both in one warning line, without the codes (<a href="reference-checking.html#s8.5">08-checking.md § What check prints after the diagnostics</a>).</li><li>An expression assembles markup when it joins text (<code>+</code>, <code>join_with</code>, <code>join</code>, <code>concat</code>, <code>str_join</code>, anywhere in its tree), the text it joins is at least 12 bytes, and that text reads as HTML (two opening element tags or more), CSS or script.</li><li>With <code>--json</code>, standard output is one document of format <code>entaxis:systems-exprs/1</code>: <code>format</code>, <code>limits</code>, <code>world</code> (the count, the distributions, <code>max_nodes</code>, <code>max_lines</code>, <code>over_limit</code>, <code>over_default</code>, <code>markup_concat</code>, <code>raised</code>), <code>by_kind</code> and <code>packages</code> (counts and maxima of each), <code>top</code> (the largest, each <code>{name, decl, kind, field, nodes, depth, lines}</code>), <code>over</code> (the expressions over their limits), <code>markup</code> (those that assemble markup, with their <code>markup</code> kinds) and <code>raised</code> (each declaration that raises the limit, <code>{name, nodes, lines, reason}</code>). Standard error is as without <code>--json</code>.</li><li>The ratchet file is a document of the same format with <code>format</code>, <code>limits</code> and <code>world</code> (<code>max_nodes</code>, <code>max_lines</code>, <code>over_limit</code>, <code>markup_concat</code>).</li><li>Exit: 1 with <code>--check</code> when a figure rose; 1 with <code>Error: ES837 exprs: no ratchet at &lt;file&gt;; write it with --lower</code> (<code>--check</code> with no file) or <code>Error: ES837 exprs: &lt;file&gt; is no entaxis:systems-exprs/1</code> (<code>--check</code> or <code>--lower</code> with a file that is no ratchet); 1 for a world with problems; else 0. The warnings do not change it.</li></ul>
 <p>Here <code>card</code> builds markup out of strings:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// The parts of a shop page.
-package page;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// The parts of a shop page.</span>
+<span class="tok-keyword">package</span> page;
 
-/// A card of a product: its name in a heading.
-fn card(name: String) -&gt; String {
-    &quot;&lt;div class=\&quot;card\&quot;&gt;&lt;h2&gt;&quot; + name + &quot;&lt;/h2&gt;&lt;/div&gt;&quot;
+<span class="tok-doc">/// A card of a product: its name in a heading.</span>
+<span class="tok-keyword">fn</span> card(name: <span class="tok-type">String</span>) -&gt; <span class="tok-type">String</span> {
+    <span class="tok-string">"&lt;div class=\"card\"&gt;&lt;h2&gt;"</span> + name + <span class="tok-string">"&lt;/h2&gt;&lt;/div&gt;"</span>
 }
 
-examples card {
-    case(&quot;Tea&quot;) =&gt; &quot;&lt;div class=\&quot;card\&quot;&gt;&lt;h2&gt;Tea&lt;/h2&gt;&lt;/div&gt;&quot;;
+<span class="tok-keyword">examples</span> card {
+    <span class="tok-keyword">case</span>(<span class="tok-string">"Tea"</span>) =&gt; <span class="tok-string">"&lt;div class=\"card\"&gt;&lt;h2&gt;Tea&lt;/h2&gt;&lt;/div&gt;"</span>;
 }
 
-/// The total of a list of prices with a tax rate.
-fn gross(prices: List&lt;Number&gt;, rate: Number) -&gt; Number {
-    fold(prices, 0, |acc, p| acc + p * (1 + rate))
+<span class="tok-doc">/// The total of a list of prices with a tax rate.</span>
+<span class="tok-keyword">fn</span> gross(prices: <span class="tok-type">List</span>&lt;<span class="tok-type">Number</span>&gt;, rate: <span class="tok-type">Number</span>) -&gt; <span class="tok-type">Number</span> {
+    fold(prices, <span class="tok-number">0</span>, |acc, p| acc + p * (<span class="tok-number">1</span> + rate))
 }
 
-examples gross {
-    case([10, 20], 0.5) =&gt; 45;
+<span class="tok-keyword">examples</span> gross {
+    <span class="tok-keyword">case</span>([<span class="tok-number">10</span>, <span class="tok-number">20</span>], <span class="tok-number">0.5</span>) =&gt; <span class="tok-number">45</span>;
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems exprs
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems exprs</span>
 2 expression(s); limits 200 nodes, 20 lines
   nodes max 12 p50 5 p90 12 p99 12
   depth max 7 p50 2 p90 7 p99 7
@@ -847,7 +847,7 @@ largest:
   page/card expr: 5 nodes, depth 2, 1 lines
 exprs: 0 ms
 warning: ES836 page/card expr: assembles html out of string literals: build the page from components (`component` with JSX, nodes `html(node)` writes) and keep CSS and script in `css!` and `js!` blocks or input files
-$ entaxis-systems exprs --lower --top 1
+<span class="tok-command">$ entaxis-systems exprs --lower --top 1</span>
 2 expression(s); limits 200 nodes, 20 lines
   nodes max 12 p50 5 p90 12 p99 12
   depth max 7 p50 2 p90 7 p99 7
@@ -858,7 +858,7 @@ largest:
 exprs: 0 ms
 warning: ES836 page/card expr: assembles html out of string literals: build the page from components (`component` with JSX, nodes `html(node)` writes) and keep CSS and script in `css!` and `js!` blocks or input files
 exprs: ratchet ratchets/exprs.json written
-$ entaxis-systems exprs --check --top 1
+<span class="tok-command">$ entaxis-systems exprs --check --top 1</span>
 2 expression(s); limits 200 nodes, 20 lines
   nodes max 12 p50 5 p90 12 p99 12
   depth max 7 p50 2 p90 7 p99 7
@@ -879,61 +879,61 @@ exprs: held to ratchets/exprs.json</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--top &lt;n&gt;</code> <span class='anchor' id='opt.boilerplate.top'></span></td><td>number, default 12</td><td>How many package lines are printed.</td></tr><tr><td><code>--json</code> <span class='anchor' id='opt.boilerplate.json'></span></td><td>flag</td><td>Print the report as one JSON document in place of the lines (below).</td></tr><tr><td><code>--sites</code> <span class='anchor' id='opt.boilerplate.sites'></span></td><td>flag</td><td>Also print every place of markup: <code>&lt;kind&gt; &lt;package&gt; &lt;declaration&gt; &lt;path&gt;: &lt;n&gt; line(s)</code>.</td></tr><tr><td><code>--repeats &lt;package&gt;</code> <span class='anchor' id='opt.boilerplate.repeats'></span></td><td>a package, or <code>*</code> for every package</td><td>Also print each entry the package's systems declare again: <code>repeat &lt;system&gt;: &lt;section&gt; &lt;key&gt; (first in &lt;system&gt;)</code>.</td></tr><tr><td><code>--no-near</code> <span class='anchor' id='opt.boilerplate.no-near'></span></td><td>flag</td><td>Leave out the near-duplicate systems, the costliest reading: their counts are 0.</td></tr><tr><td><code>--ratchet &lt;file&gt;</code> <span class='anchor' id='opt.boilerplate.ratchet'></span></td><td>path from the working directory, default <code>ratchets/boilerplate.json</code></td><td>The ratchet: per package and for the world the counts that may not rise.</td></tr><tr><td><code>--check</code> <span class='anchor' id='opt.boilerplate.check'></span></td><td>flag</td><td>Hold the world to the ratchet: each package count above it prints <code>ES830 boilerplate: package &lt;p&gt; &lt;count&gt; &lt;now&gt; &gt; &lt;held&gt; (ratchet)</code> on standard error, each world count <code>ES830 boilerplate: world &lt;count&gt; &lt;now&gt; &gt; &lt;held&gt; (ratchet)</code>, a package with markup that had none or is new <code>ES831 ...</code>, and the exit is 1. Else standard error gets <code>boilerplate: held to &lt;file&gt;</code>.</td></tr><tr><td><code>--lower</code> <span class='anchor' id='opt.boilerplate.lower'></span></td><td>flag</td><td>Write the ratchet: each package count the lower of the file's and the one measured now, never higher, the world counts the sums of the packages'; a missing file is written with the counts measured now. Standard error gets <code>boilerplate: ratchet &lt;file&gt; written</code>.</td></tr></tbody></table></div>
 <ul><li><code>duplicated</code>: per system of a package that is not generated, each entry it declares itself (a port, a param or state field, an operation, an invariant, a property, a measure, its <code>explore</code>, a part, a link) that a system read before holds alike counts 1 for its package. Systems are read lower layer first, then by name.</li><li><code>near-duplicates</code>: the systems that repeat a shape three or more systems share without an abstract system they extend, of <code>systems</code> (the concrete systems of packages neither kernel nor generated).</li><li>Markup is read from strings that are no prose (<code>summary</code>, <code>description</code>, ...): a string with two HTML tags or more, CSS declarations or script signals. Markup under <code>scenarios</code> or <code>examples</code> is <code>fixture_markup</code>, counted apart.</li><li>Prints on standard output a world line: the packages, the counts, <code>near-duplicate systems &lt;n&gt; of &lt;systems&gt; (&lt;share&gt;)</code>, the markup, <code>&lt;lines&gt; line(s) per behaviour unit</code> and the prose; a line per markup kind; then a line per package that has a duplicated entry, a repeated key, a near-duplicate or markup, the most duplicated first (a markup line weighs 4). Standard error: <code>boilerplate: &lt;ms&gt; ms</code>.</li><li>With <code>--json</code>, standard output is one document of format <code>entaxis:systems-boilerplate/1</code>: <code>format</code>, <code>world</code> (every count, <code>near_duplicate_share</code>, <code>lines</code>, <code>behaviour_units</code>, <code>lines_per_unit</code>, <code>near</code>), <code>packages</code> (by name, the counts of each) and <code>sites</code> (each place of markup, <code>{package, decl, path, kind, lines, chars}</code>).</li><li><code>check</code> holds the world to the same ratchet, without near-duplicates, when the file exists (<a href="reference-checking.html#s8.5">08-checking.md § What check prints after the diagnostics</a>).</li><li><code>boilerplate discover</code> is not built: <code>Error: boilerplate discover is not in this build</code>, exit 1. Another word: <code>Error: ES834 boilerplate: &lt;word&gt; is no subcommand of boilerplate (discover)</code>, exit 1.</li><li>Exit: 1 with <code>--check</code> when a count rose; 1 with <code>Error: ES832 boilerplate: no ratchet at &lt;file&gt;; write it with --lower</code> (<code>--check</code> with no file) or <code>Error: ES832 boilerplate: &lt;file&gt; is no entaxis:systems-boilerplate/1</code> (<code>--check</code> or <code>--lower</code> with a file that is no ratchet); 1 for a world with problems; else 0.</li></ul>
 <p>Here <code>Second</code> repeats <code>First</code>, and <code>badge</code> builds markup in a string:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Two counters, one repeating the other, and a badge built in a string.
-package dup;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Two counters, one repeating the other, and a badge built in a string.</span>
+<span class="tok-keyword">package</span> dup;
 
-/// The counters' domain.
-domain dup;
+<span class="tok-doc">/// The counters' domain.</span>
+<span class="tok-keyword">domain</span> dup;
 
-/// A badge: a name in two HTML elements.
-fn badge(name: String) -&gt; String {
-    &quot;&lt;span class=\&quot;badge\&quot;&gt;&lt;b&gt;&quot; + name + &quot;&lt;/b&gt;&lt;/span&gt;&quot;
+<span class="tok-doc">/// A badge: a name in two HTML elements.</span>
+<span class="tok-keyword">fn</span> badge(name: <span class="tok-type">String</span>) -&gt; <span class="tok-type">String</span> {
+    <span class="tok-string">"&lt;span class=\"badge\"&gt;&lt;b&gt;"</span> + name + <span class="tok-string">"&lt;/b&gt;&lt;/span&gt;"</span>
 }
 
-examples badge {
-    case(&quot;new&quot;) =&gt; &quot;&lt;span class=\&quot;badge\&quot;&gt;&lt;b&gt;new&lt;/b&gt;&lt;/span&gt;&quot;;
+<span class="tok-keyword">examples</span> badge {
+    <span class="tok-keyword">case</span>(<span class="tok-string">"new"</span>) =&gt; <span class="tok-string">"&lt;span class=\"badge\"&gt;&lt;b&gt;new&lt;/b&gt;&lt;/span&gt;"</span>;
 }
 
-/// A counter.
-#[domain(dup)]
-system First {
-    state {
-        /// The count.
-        n: Int = 0;
+<span class="tok-doc">/// A counter.</span>
+<span class="tok-attr">#[domain(dup)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">First</span> {
+    <span class="tok-keyword">state</span> {
+        <span class="tok-doc">/// The count.</span>
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    /// Add one.
-    operation add() {
-        update {
-            n: state.n + 1,
+    <span class="tok-doc">/// Add one.</span>
+    <span class="tok-keyword">operation</span> add() {
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
     }
 
-    /// One add.
-    scenario one {
-        step add();
-        expect {
-            state.n == 1;
+    <span class="tok-doc">/// One add.</span>
+    <span class="tok-keyword">scenario</span> one {
+        <span class="tok-keyword">step</span> add();
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.n == <span class="tok-number">1</span>;
         }
     }
 }
 
-/// The same counter again.
-#[domain(dup)]
-system Second {
-    state {
-        /// The count.
-        n: Int = 0;
+<span class="tok-doc">/// The same counter again.</span>
+<span class="tok-attr">#[domain(dup)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Second</span> {
+    <span class="tok-keyword">state</span> {
+        <span class="tok-doc">/// The count.</span>
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    /// Add one.
-    operation add() {
-        update {
-            n: state.n + 1,
+    <span class="tok-doc">/// Add one.</span>
+    <span class="tok-keyword">operation</span> add() {
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems boilerplate --sites --repeats '*'
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems boilerplate --sites --repeats '*'</span>
 1 package(s): duplicated declarations 2, repeated inherited keys 0, near-duplicate systems 0 of 2 (0.0), embedded markup 1 site(s) 1 line(s) in 1 package(s), 18.0 line(s) per behaviour unit, prose 5 field(s) 40 word(s)
   html: 1 site(s), 1 line(s)
   dup: duplicated 2, repeated inherited keys 0, near-duplicates 0, markup 1 site(s) 1 line(s) [html], 18.0 line(s) per unit
@@ -942,12 +942,12 @@ system Second {
   repeat dup/Second: state n (first in dup/First)
   repeat dup/Second: operations add (first in dup/First)
 boilerplate: 0 ms
-$ entaxis-systems boilerplate --lower --top 0
+<span class="tok-command">$ entaxis-systems boilerplate --lower --top 0</span>
 1 package(s): duplicated declarations 2, repeated inherited keys 0, near-duplicate systems 0 of 2 (0.0), embedded markup 1 site(s) 1 line(s) in 1 package(s), 18.0 line(s) per behaviour unit, prose 5 field(s) 40 word(s)
   html: 1 site(s), 1 line(s)
 boilerplate: 0 ms
 boilerplate: ratchet ratchets/boilerplate.json written
-$ entaxis-systems boilerplate --check --top 0
+<span class="tok-command">$ entaxis-systems boilerplate --check --top 0</span>
 1 package(s): duplicated declarations 2, repeated inherited keys 0, near-duplicate systems 0 of 2 (0.0), embedded markup 1 site(s) 1 line(s) in 1 package(s), 18.0 line(s) per behaviour unit, prose 5 field(s) 40 word(s)
   html: 1 site(s), 1 line(s)
 boilerplate: 0 ms
@@ -980,58 +980,58 @@ boilerplate: held to ratchets/boilerplate.json</code></pre></figure>
 <ul><li><code>name</code>, and <code>mix</code>: the scenarios, each <code>{scenario, weight, with}</code>. An iteration runs one, picked by weight (default 1); <code>with</code> sets inputs of its steps from <code>vu</code>, <code>iteration</code> and <code>n</code>.</li><li><code>executor</code>: <code>closed</code> (default), <code>vus</code> users run iteration after iteration, <code>think</code> seconds apart; or <code>open</code>, iterations start at <code>rate</code> per second on at most <code>max_vus</code> users, and one that finds no free user is dropped.</li><li><code>duration</code> (seconds), <code>stages</code> (<code>{duration, target}</code> each, ramping the users or the rate) or <code>iterations</code>: when the run ends. A load needs one of them.</li><li><code>thresholds</code>: expressions over the figures, <code>error_rate == 0</code> or <code>latency.p95 &lt; 5</code> (times in ms). With thresholds the run is <code>ok</code> when all are met; without, when no command failed and every answer was the one its step expects.</li><li><code>isolation</code>: <code>shared</code> (default), one instance takes every user's commands, and a step's acceptance is checked but no <code>expect</code>; or <code>iteration</code>, each iteration runs its scenario whole in an instance of its own, every expectation checked.</li><li><code>given</code> (the start), <code>warmup</code> (passes of the mix before the run, default 3), <code>seed</code> (default 1), <code>ratchet</code>.</li></ul>
 <p>In shared isolation a scenario of the mix may only run commands: every step names an operation and has no <code>until</code>, <code>at</code> or <code>as</code>, and the scenario has no <code>given</code>, <code>cases</code> or <code>seeds</code>. <code>check</code> reports a load that cannot run as ES418, and <code>load</code> refuses the world.</p>
 <ul><li>Standard output: the record (<code>entaxis:systems-load/1</code>) as JSON: <code>ok</code>, <code>met</code> (<code>&lt;m&gt; of &lt;n&gt;</code>), the counts, rates and latency quantiles, <code>thresholds</code> (each <code>{threshold, met}</code>), <code>figures</code>, <code>predicted</code> (mean value analysis for a closed executor, M/M/1 per station for an open one) and <code>failures</code>.</li><li>Standard error: a summary line; the prediction line; per threshold <code>met</code>, <code>NOT MET</code> or <code>UNKNOWN</code> and its text; <code>ratchet &lt;verdict&gt; (&lt;file&gt;)</code> when ratcheted.</li><li>Writes <code>.entaxis-run/load/&lt;run&gt;.json</code> (the record) and <code>&lt;run&gt;.table.json</code> (one row per operation, scenario, station and threshold) under the run home, <code>&lt;run&gt;</code> being <code>&lt;SYSTEM with / as .&gt;.&lt;load&gt;.&lt;target&gt;.&lt;ms since 1970&gt;</code>. While the run lasts the record is written every second with <code>running: true</code>.</li><li>The ratchet is the file <code>ratchets/&lt;SYSTEM with / as .&gt;.load.&lt;load&gt;.&lt;target&gt;.json</code> in the working directory: the thresholds met before must stay met. Verdict <code>set</code> (no file yet), <code>held</code>, <code>moved</code> (one more met) or <code>broken</code> (one met before is not met now).</li><li>Another target than <code>simulate</code> is refused after its options are checked: <code>refused: load --target &lt;t&gt; is not built ...</code> on standard error, the refused record under the run home, exit 2.</li><li>Exit: 0 when the run is <code>ok</code>; 1 when it is not (a threshold not met, the ratchet broken) or on an error: <code>Error: no system &lt;q&gt;</code>, <code>Error: &lt;q&gt; declares no load</code>, <code>Error: &lt;q&gt; has no load &lt;name&gt; (it has [&lt;names&gt;])</code>, <code>Error: load: target &lt;t&gt; is none of ...</code>, <code>Error: load --target binary: give --dir, ...</code>, a world with problems; 2 when refused.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A desk for the load examples.
-package desk;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A desk for the load examples.</span>
+<span class="tok-keyword">package</span> desk;
 
-/// Desks.
-domain desks;
+<span class="tok-doc">/// Desks.</span>
+<span class="tok-keyword">domain</span> desks;
 
-/// A desk that takes tickets up to five and hands them back.
-#[domain(desks)]
-system Desk {
-    state {
-        n: Int = 0;
+<span class="tok-doc">/// A desk that takes tickets up to five and hands them back.</span>
+<span class="tok-attr">#[domain(desks)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Desk</span> {
+    <span class="tok-keyword">state</span> {
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    measure held = state.n;
+    <span class="tok-keyword">measure</span> held = <span class="tok-keyword">state</span>.n;
 
-    /// Take a ticket.
-    operation take() {
-        require state.n &lt; 5;
-        update {
-            n: state.n + 1,
+    <span class="tok-doc">/// Take a ticket.</span>
+    <span class="tok-keyword">operation</span> take() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.n &lt; <span class="tok-number">5</span>;
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
     }
 
-    /// Hand one back.
-    operation put() {
-        require state.n &gt; 0;
-        update {
-            n: state.n - 1,
+    <span class="tok-doc">/// Hand one back.</span>
+    <span class="tok-keyword">operation</span> put() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.n &gt; <span class="tok-number">0</span>;
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n - <span class="tok-number">1</span>,
         }
     }
 
-    scenario take-one {
-        step take();
+    <span class="tok-keyword">scenario</span> take-one {
+        <span class="tok-keyword">step</span> take();
     }
 
-    scenario put-one {
-        step put();
+    <span class="tok-keyword">scenario</span> put-one {
+        <span class="tok-keyword">step</span> put();
     }
 
     load [
         {
-            name: &quot;steady&quot;,
-            mix: [{scenario: &quot;take-one&quot;, weight: 3}, {scenario: &quot;put-one&quot;}],
-            vus: 1,
-            iterations: 40,
-            duration: 60,
-            thresholds: [&quot;error_rate == 0&quot;, &quot;commands == 40&quot;],
+            name: <span class="tok-string">"steady"</span>,
+            mix: [{<span class="tok-keyword">scenario</span>: <span class="tok-string">"take-one"</span>, weight: <span class="tok-number">3</span>}, {<span class="tok-keyword">scenario</span>: <span class="tok-string">"put-one"</span>}],
+            vus: <span class="tok-number">1</span>,
+            iterations: <span class="tok-number">40</span>,
+            duration: <span class="tok-number">60</span>,
+            thresholds: [<span class="tok-string">"error_rate == 0"</span>, <span class="tok-string">"commands == 40"</span>],
         },
     ];
 }</code></pre></figure>
 <p>One user takes three tickets for each one handed back, so <code>take</code> is often refused at five: 17 of the 40 commands are refused, each a failed check of a step that expects acceptance. The thresholds do not read refusals, so the run is <code>ok</code>. The times and the rates made of them differ from run to run; with one user, a closed executor and <code>iterations</code>, the counts do not.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w desk.spec load desk/Desk --out steady.json
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w desk.spec load desk/Desk --out steady.json</span>
 desk/Desk steady on simulate: 40 iterations, 40 commands in 0.002 s; 22383.884 it/s, 22383.884 cmd/s; latency p50 0.029 p95 0.034 p99 0.05 ms; errors 0.0, refused 0.425, checks failed 0.425
 predicted 0.03 ms, observed 0.031 ms (closed: mean value analysis, 1 users, think 0 ms per command)
 met     error_rate == 0
@@ -1044,75 +1044,75 @@ met     commands == 40</code></pre></figure>
 <p>A check runs on the interpreted host: every primitive call of its scenario, an HTTP request say, is made for real. <code>check</code> reports a probe that cannot run as ES419.</p>
 <ul><li>Standard error, per check of every run: <code>&lt;run&gt; pass|FAIL &lt;check&gt; (&lt;variant&gt;) &lt;ms&gt; ms</code>; a failure adds <code>: at &lt;step&gt; expected &lt;expected&gt;, observed &lt;observed&gt;</code>, and <code> [alert &lt;raised|firing|resolved|pending&gt;]</code> follows when the check changed its alert. <code>&lt;run&gt;</code> is <code>&lt;SYSTEM with / as _&gt;.&lt;probe&gt;.&lt;n&gt;</code>, <code>&lt;n&gt;</code> counting the runs of this command from 1. An alert the sink did not take: <code>alert &lt;action&gt; of &lt;key&gt; not delivered; sent again next run</code>.</li><li>Standard output: the last run's record (<code>entaxis:systems-probe/1</code>) as JSON: <code>ok</code>, <code>checks</code>, <code>failed</code>, <code>firing</code>, <code>availability</code>, <code>results</code>, <code>actions</code>, <code>figures</code> (availability and latency per check over <code>window</code>), <code>alerts</code>, <code>pending</code>.</li><li>Writes under the run home, in <code>.entaxis-run/probe/</code>: <code>&lt;id&gt;.json</code> (the last record), <code>&lt;id&gt;.table.json</code>, <code>&lt;id&gt;.alerts.json</code> (the firing alerts, the failures in a row, the alerts not delivered), <code>&lt;id&gt;.history.jsonl</code> (a line per check run) and <code>runs/&lt;id&gt;.&lt;check&gt;.json</code> (the run record of each check's last attempt), <code>&lt;id&gt;</code> being <code>&lt;SYSTEM with / as _&gt;.&lt;probe&gt;</code>. It appends one line per command, for its last run, to <code>.entaxis-run/records/verification.jsonl</code>: <code>{t, kind: &quot;verification&quot;, event: &quot;add&quot;, deployment: &quot;&lt;SYSTEM&gt;@&lt;address&gt;&quot;, outcome, checks}</code>.</li><li>Exit: 1 when a check of the last run failed, or on an error (<code>Error: probe: no system &lt;q&gt;</code>, <code>Error: probe: &lt;q&gt; declares no probe</code>, <code>Error: probe: &lt;q&gt; has no probe &lt;name&gt;</code>, <code>Error: probe &lt;name&gt;: no address for endpoint &lt;e&gt; (...)</code>, <code>Error: --endpoint &lt;e&gt;: write &lt;endpoint&gt;=&lt;address&gt;</code>, a world with problems); else 0.</li></ul>
 <p>The client below answers by its own params, so no target needs to run. Its probe expects 200 with the right token and 401 without it or with a wrong one:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A probe whose client needs no network: it answers by its own params.
-package watch;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A probe whose client needs no network: it answers by its own params.</span>
+<span class="tok-keyword">package</span> watch;
 
-/// Watching.
-domain watching;
+<span class="tok-doc">/// Watching.</span>
+<span class="tok-keyword">domain</span> watching;
 
-/// A client whose fetch answers 200 for the right token, 401 otherwise.
-#[domain(watching)]
-system Client {
-    params {
-        target: String = &quot;&quot;;
-        token: String = &quot;&quot;;
+<span class="tok-doc">/// A client whose fetch answers 200 for the right token, 401 otherwise.</span>
+<span class="tok-attr">#[domain(watching)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Client</span> {
+    <span class="tok-keyword">params</span> {
+        target: <span class="tok-type">String</span> = <span class="tok-string">""</span>;
+        token: <span class="tok-type">String</span> = <span class="tok-string">""</span>;
     }
 
-    state {
-        status: Int = 0;
+    <span class="tok-keyword">state</span> {
+        status: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    /// Fetch the target.
-    operation fetch() {
-        update {
-            status: if params.token == &quot;good&quot; { 200 } else { 401 },
+    <span class="tok-doc">/// Fetch the target.</span>
+    <span class="tok-keyword">operation</span> fetch() {
+        <span class="tok-keyword">update</span> {
+            status: <span class="tok-keyword">if</span> <span class="tok-keyword">params</span>.token == <span class="tok-string">"good"</span> { <span class="tok-number">200</span> } <span class="tok-keyword">else</span> { <span class="tok-number">401</span> },
         }
     }
 
-    scenario get {
-        step fetch();
+    <span class="tok-keyword">scenario</span> get {
+        <span class="tok-keyword">step</span> fetch();
     }
 
     probe [
         {
-            name: &quot;health&quot;,
-            target: {address: &quot;http://127.0.0.1:8080/health&quot;},
-            schedule: {interval: 30},
-            credential: {params: {token: &quot;good&quot;}, wrong: {token: &quot;bad&quot;}},
+            name: <span class="tok-string">"health"</span>,
+            target: {address: <span class="tok-string">"http://127.0.0.1:8080/health"</span>},
+            schedule: {interval: <span class="tok-number">30</span>},
+            credential: {<span class="tok-keyword">params</span>: {token: <span class="tok-string">"good"</span>}, wrong: {token: <span class="tok-string">"bad"</span>}},
             checks: [
                 {
-                    name: &quot;with-token&quot;,
-                    scenario: &quot;get&quot;,
-                    variant: &quot;authenticated&quot;,
-                    expect: [&quot;state.status == 200&quot;],
-                    observe: {status: &quot;state.status&quot;},
+                    name: <span class="tok-string">"with-token"</span>,
+                    <span class="tok-keyword">scenario</span>: <span class="tok-string">"get"</span>,
+                    <span class="tok-keyword">variant</span>: <span class="tok-string">"authenticated"</span>,
+                    <span class="tok-keyword">expect</span>: [<span class="tok-string">"state.status == 200"</span>],
+                    <span class="tok-keyword">observe</span>: {status: <span class="tok-string">"state.status"</span>},
                 },
                 {
-                    name: &quot;without-token&quot;,
-                    scenario: &quot;get&quot;,
-                    variant: &quot;unauthenticated&quot;,
-                    expect: [&quot;state.status == 401&quot;],
+                    name: <span class="tok-string">"without-token"</span>,
+                    <span class="tok-keyword">scenario</span>: <span class="tok-string">"get"</span>,
+                    <span class="tok-keyword">variant</span>: <span class="tok-string">"unauthenticated"</span>,
+                    <span class="tok-keyword">expect</span>: [<span class="tok-string">"state.status == 401"</span>],
                 },
                 {
-                    name: &quot;wrong-token&quot;,
-                    scenario: &quot;get&quot;,
-                    variant: &quot;wrong&quot;,
-                    expect: [&quot;state.status == 401&quot;],
+                    name: <span class="tok-string">"wrong-token"</span>,
+                    <span class="tok-keyword">scenario</span>: <span class="tok-string">"get"</span>,
+                    <span class="tok-keyword">variant</span>: <span class="tok-string">"wrong"</span>,
+                    <span class="tok-keyword">expect</span>: [<span class="tok-string">"state.status == 401"</span>],
                 },
             ],
         },
     ];
 }</code></pre></figure>
 <p><code>-p token=bad</code> gives every check the wrong token: <code>with-token</code> fails and raises its alert. The next run, without it, passes and resolves the alert:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w watch.spec probe watch/Client --out health.json
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w watch.spec probe watch/Client --out health.json</span>
 watch_Client.health.1 pass with-token (authenticated) 0.453 ms
 watch_Client.health.1 pass without-token (unauthenticated) 0.147 ms
 watch_Client.health.1 pass wrong-token (wrong) 0.126 ms
-$ entaxis-systems -w watch.spec probe watch/Client -p token=bad --out health.json
+<span class="tok-command">$ entaxis-systems -w watch.spec probe watch/Client -p token=bad --out health.json</span>
 watch_Client.health.1 FAIL with-token (authenticated) 0.552 ms: at expect expected state.status == 200, observed {&quot;status&quot;:401} [alert raised]
 watch_Client.health.1 pass without-token (unauthenticated) 0.169 ms
 watch_Client.health.1 pass wrong-token (wrong) 0.147 ms
-$ entaxis-systems -w watch.spec probe watch/Client --out health.json
+<span class="tok-command">$ entaxis-systems -w watch.spec probe watch/Client --out health.json</span>
 watch_Client.health.1 pass with-token (authenticated) 0.357 ms [alert resolved]
 watch_Client.health.1 pass without-token (unauthenticated) 0.131 ms
 watch_Client.health.1 pass wrong-token (wrong) 0.104 ms</code></pre></figure>
@@ -1121,9 +1121,9 @@ watch_Client.health.1 pass wrong-token (wrong) 0.104 ms</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--kubeconfig &lt;file&gt;</code> <span class='anchor' id='opt.kube.kubeconfig'></span></td><td>required</td><td>The kubeconfig: the context's server, its certificate authority (the only one trusted), and a client certificate and key or a token.</td></tr><tr><td><code>--context &lt;c&gt;</code> <span class='anchor' id='opt.kube.context'></span></td><td>name</td><td>The context to use; default the file's <code>current-context</code>.</td></tr><tr><td><code>-n</code>, <code>--namespace &lt;ns&gt;</code> <span class='anchor' id='opt.kube.namespace'></span><span class='anchor' id='opt.kube.apply.namespace'></span><span class='anchor' id='opt.kube.wait.namespace'></span><span class='anchor' id='opt.kube.delete.namespace'></span><span class='anchor' id='opt.kube.pods.namespace'></span><span class='anchor' id='opt.kube.logs.namespace'></span><span class='anchor' id='opt.kube.proxy.namespace'></span><span class='anchor' id='opt.kube.deploy.namespace'></span></td><td>name</td><td>The namespace; default the context's, else <code>default</code>. It may stand before the subcommand or among its arguments. An object that names its own namespace keeps it.</td></tr></tbody></table></div>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Subcommand</th><th>Options</th><th>Does</th></tr></thead><tbody><tr><td><code>apply &lt;MANIFESTS&gt;</code> <span class='anchor' id='cmd.kube.apply'></span></td><td><code>--create-namespace</code> <span class='anchor' id='opt.kube.apply.create-namespace'></span></td><td>Server-side apply of every object of a multi-document YAML file, in order (field manager <code>entaxis</code>); with <code>--create-namespace</code> the namespace first. Prints <code>applied &lt;n&gt; object(s) in namespace &lt;ns&gt;</code>.</td></tr><tr><td><code>wait &lt;MANIFESTS&gt;</code> <span class='anchor' id='cmd.kube.wait'></span></td><td><code>--timeout &lt;s&gt;</code> (default 180) <span class='anchor' id='opt.kube.wait.timeout'></span></td><td>Reads each object until it is ready (a Deployment rolled out, a Pod ready, a Job complete, a claim bound, any other kind once it exists). Prints <code>ready: &lt;n&gt; object(s)</code>, else <code>Error: not ready after &lt;t&gt; s: &lt;Kind&gt;/&lt;name&gt;, ...</code>, exit 1.</td></tr><tr><td><code>delete &lt;MANIFESTS&gt;</code> <span class='anchor' id='cmd.kube.delete'></span></td><td><code>--namespace-too</code> <span class='anchor' id='opt.kube.delete.namespace-too'></span></td><td>Deletes every object, the last first (one already gone counts); with <code>--namespace-too</code> the namespace too, waited for until it is gone. Prints <code>deleted &lt;n&gt; object(s)</code>.</td></tr><tr><td><code>pods</code> <span class='anchor' id='cmd.kube.pods'></span></td><td><code>-l</code>, <code>--selector &lt;selector&gt;</code> (required) <span class='anchor' id='opt.kube.pods.selector'></span></td><td>The pods matching a label selector as JSON: <code>{&quot;pods&quot;:[{name, phase, ready, imageID, image, pull_secrets}]}</code>.</td></tr><tr><td><code>logs &lt;POD&gt;</code> <span class='anchor' id='cmd.kube.logs'></span></td><td></td><td>The log of a pod.</td></tr><tr><td><code>proxy &lt;POD&gt; &lt;PORT&gt;</code> <span class='anchor' id='cmd.kube.proxy'></span></td><td><code>--listen &lt;ip&gt;:&lt;port&gt;</code> (default <code>127.0.0.1:0</code>) <span class='anchor' id='opt.kube.proxy.listen'></span></td><td>Serves HTTP locally and sends each request to the pod's port through the API server; prints <code>listening on &lt;ip&gt;:&lt;port&gt;</code>, serves until stopped.</td></tr><tr><td><code>deploy &lt;SYSTEM&gt;</code> <span class='anchor' id='cmd.kube.deploy'></span></td><td><code>--registry &lt;host&gt;[/&lt;path&gt;]</code> (required) <span class='anchor' id='opt.kube.deploy.registry'></span>, <code>--out &lt;dir&gt;</code> (required) <span class='anchor' id='opt.kube.deploy.out'></span>, <code>--timeout &lt;s&gt;</code> (default 180) <span class='anchor' id='opt.kube.deploy.timeout'></span>, <code>--tag &lt;tag&gt;</code> <span class='anchor' id='opt.kube.deploy.tag'></span></td><td>Builds the image of every unit of a placed system, pushes each to <code>&lt;registry&gt;/&lt;system&gt;-&lt;unit&gt;</code>, writes the manifests (a Deployment and a Service per unit, a claim for a unit that keeps a store, a disruption budget when the placement asks for one) to <code>&lt;out&gt;/kube.yaml</code>, applies them with the units' credential (from <code>ENTAXIS_UNIT_CREDENTIAL</code>, never written to a file) and waits until they are ready.</td></tr></tbody></table></div>
 <ul><li>The connection trusts the kubeconfig's certificate authority alone. A client certificate may have an RSA, EC (P-256, P-384) or Ed25519 key; the server is spoken to over TLS 1.3 then. Credentials a program gives (<code>exec</code>, <code>auth-provider</code>) are not read: give a certificate and key or a token.</li><li><code>deploy</code> needs a registry the cluster pulls from, a kubeconfig that may create the namespace, a default storage class for a unit that keeps a store, and <code>ENTAXIS_UNIT_CREDENTIAL</code> (<code>ENTAXIS_PG_PASSWORD</code> too for a PostgreSQL store). Every unit but a browser one gets an image, whatever its <code>deliver</code>; the images are written under <code>&lt;out&gt;/synth</code> and pushed as <code>oci push</code> pushes a layout. The build comes with the realization's synthesis (the <code>entaxis-systems</code> of the realization); a binary without it refuses <code>deploy</code>.</li><li>A failure prints <code>Error: &lt;message&gt;</code> on standard error, exit 1: the kubeconfig's (<code>&lt;file&gt;: no context &lt;c&gt;</code>), the connection's (<code>connect 127.0.0.1:6443: Connection refused (os error 111)</code>), or the server's refusal (<code>apply Deployment web: 422 &lt;message&gt;</code>).</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems kube --kubeconfig $HOME/.kube/config -n shop apply shop.yaml --create-namespace
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems kube --kubeconfig $HOME/.kube/config -n shop apply shop.yaml --create-namespace</span>
 applied 3 object(s) in namespace shop
-$ entaxis-systems kube --kubeconfig $HOME/.kube/config -n shop wait shop.yaml --timeout 120
+<span class="tok-command">$ entaxis-systems kube --kubeconfig $HOME/.kube/config -n shop wait shop.yaml --timeout 120</span>
 ready: 3 object(s)</code></pre></figure>
 <h2 id='s10.6'><a href='#s10.6'>10.6 Process and repository</a></h2><p>These commands keep the records around a world: the gap log, revisions, gates, operational records and rule books, and read git repositories. <code>store</code> reads and writes world files with a check of what changed, and <code>overlay</code> and <code>integrate</code> bring new and changed packages into the world. <code>oci</code> writes container images.</p>
 <h3 id='s10.6.1'><span class='anchor' id='cmd.gaps'></span><a href='#s10.6.1'>10.6.1 gaps</a></h3><p>Reads the gap log (<code>entaxis:systems-gaps/1</code>): checks it, counts it, ranks it, renders it. No subcommand loads the world, except <code>check</code> when an entry names declarations it blocks.</p>
@@ -1155,29 +1155,29 @@ ready: 3 object(s)</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Subcommand</th><th>Options</th><th>Does</th></tr></thead><tbody><tr><td><code>admit</code> <span class='anchor' id='cmd.rules.admit'></span></td><td></td><td>Judge a tool call: its record on standard input. Each broken <code>call</code> rule prints <code>refused by rule &lt;id&gt;: &lt;says&gt;</code> on standard error, exit 2. A book that does not load, or no input, lets the call through (exit 0); a book whose rules cannot be read refuses it (ES355 lines, exit 2).</td></tr><tr><td><code>check</code> <span class='anchor' id='cmd.rules.check'></span><span class='anchor' id='opt.rules.check.on'></span><span class='anchor' id='opt.rules.check.dir'></span><span class='anchor' id='opt.rules.check.message'></span><span class='anchor' id='opt.rules.check.in'></span><span class='anchor' id='opt.rules.check.rule'></span><span class='anchor' id='opt.rules.check.json'></span><span class='anchor' id='opt.rules.check.expect'></span></td><td><code>--on &lt;on&gt;</code> (required), <code>--dir &lt;dir&gt;</code> (default <code>.</code>), <code>--message &lt;text&gt;</code>, <code>--in &lt;file&gt;</code>..., <code>--rule &lt;id&gt;</code>..., <code>--expect &lt;code&gt;</code>..., <code>--json</code></td><td><code>--on diff</code>: check the staged change of a checkout and its <code>--message</code>. <code>--on world</code>, <code>repository</code> or <code>text</code>: the rule-book pass over every book of the world; <code>--in</code> names the files the text rules read instead of the repository's, each rule reading those its <code>files</code> patterns match (none: warning ES356); <code>--rule</code> keeps only these rules (an id, <code>&lt;book&gt;#&lt;id&gt;</code>, or <code>&lt;book&gt;</code>; one that names no rule judged on the place is an error); <code>--json</code> prints the tallies as one JSON list of <code>{rule, on, records, broken, limit}</code>; <code>--expect</code> makes the pass a gate that passes only when a finding has each of these codes and no error has another code. Exit 1 with each broken rule; with <code>--expect</code>, exit 1 when the gate fails.</td></tr><tr><td><code>audit</code> <span class='anchor' id='cmd.rules.audit'></span><span class='anchor' id='opt.rules.audit.dir'></span><span class='anchor' id='opt.rules.audit.rev'></span><span class='anchor' id='opt.rules.audit.n'></span><span class='anchor' id='opt.rules.audit.since'></span><span class='anchor' id='opt.rules.audit.json'></span></td><td><code>--dir &lt;dir&gt;</code> (default <code>.</code>), <code>--rev &lt;rev&gt;</code> (default <code>HEAD</code>), <code>--n &lt;N&gt;</code> (default 50), <code>--since &lt;seconds&gt;</code> (default 0), <code>--json</code></td><td>Every <code>diff</code> and <code>history</code> rule over the first-parent history: violations per rule. Exit 1 when any.</td></tr><tr><td><code>render</code> <span class='anchor' id='cmd.rules.render'></span><span class='anchor' id='opt.rules.render.out'></span><span class='anchor' id='opt.rules.render.check'></span></td><td><code>--out &lt;dir&gt;</code>, <code>--check</code></td><td>Write every file realized from the book (instructions file, pointer files, hook specification, harness settings), relative to the repository root or <code>--out</code>. <code>--check</code> writes nothing and exits 1 when a file differs.</td></tr></tbody></table></div>
 <ul><li>The rule-book pass prints each finding on standard error, <code>[warning ]&lt;code&gt; rule &lt;book&gt;#&lt;id&gt;: &lt;place&gt;: &lt;message&gt;</code>, then one tally per judged rule on standard output, <code>&lt;book&gt;#&lt;id&gt;: &lt;b&gt; of &lt;n&gt; record(s) break it</code>, with <code> (limit &lt;L&gt;)</code> when the rule has a limit.</li><li>A world with problems is judged over the packages that check clean: the others are set aside as <code>test</code> sets them aside (their diagnostics and <code>set aside (problems): &lt;files&gt;</code> on standard error first) and the exit is 1.</li><li>A book's params are evaluated as a run evaluates them, so <code>rules = other::rules();</code> gives the book its rules.</li><li>A book whose rules cannot be read is never skipped: a param's expression that fails or gives unknown, a <code>rules</code> that is no list, an element that is no mapping, each is <code>ES355 rule &lt;book&gt;: &lt;book&gt;: &lt;problem&gt;</code>. The pass reports it with its findings; <code>admit</code> refuses the call (exit 2), and <code>check --on diff</code>, <code>audit</code> and <code>render</code> stop (exit 1).</li><li>A <code>repository</code> record is <code>{path, ext, mode, executable, first_line, lines}</code>: the index entry's mode (<code>100755</code>), whether it is executable, and the file's first line and count of lines (null when it is no UTF-8 text).</li><li>With <code>--expect</code>, standard error then gets <code>Error: no finding has the expected code &lt;c&gt;, ..</code> when an expected code has no finding, and <code>Error: finding(s) of &lt;c&gt;, .. not expected</code> when a finding that is an error has a code not expected.</li></ul>
 <p>A rule book with one <code>text</code> rule that refuses a line holding <code>BAD</code> in the files under <code>upstream/</code>:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A rule book over texts.
-package tx-rules;
-use agent-rules;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A rule book over texts.</span>
+<span class="tok-keyword">package</span> tx-rules;
+<span class="tok-keyword">use</span> agent-rules;
 
-/// No line of the upstream notes says BAD.
-#[extends(agent-rules::RuleBook), domain(agent-rules::agent-rules)]
-system Book {
-    params {
+<span class="tok-doc">/// No line of the upstream notes says BAD.</span>
+<span class="tok-attr">#[extends(agent-rules::RuleBook), domain(agent-rules::agent-rules)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Book</span> {
+    <span class="tok-keyword">params</span> {
         rules = [
             {
-                id: &quot;no-bad&quot;,
-                section: &quot;Texts&quot;,
-                says: &quot;No line of the upstream notes says BAD.&quot;,
-                source: &quot;&quot;,
-                scope: &quot;&quot;,
-                on: &quot;text&quot;,
-                check: &quot;!contains(r.text, 'BAD')&quot;,
-                advice: &quot;&quot;,
-                files: [&quot;upstream/**&quot;],
-                provenance: {who: &quot;the team&quot;, at: &quot;2026-12-08&quot;, said: &quot;no BAD in upstream&quot;},
-                examples: {
-                    pass: [{file: &quot;upstream/a.md&quot;, line: 1, text: &quot;fine&quot;}],
-                    fail: [{file: &quot;upstream/a.md&quot;, line: 1, text: &quot;BAD here&quot;}],
+                id: <span class="tok-string">"no-bad"</span>,
+                section: <span class="tok-string">"Texts"</span>,
+                says: <span class="tok-string">"No line of the upstream notes says BAD."</span>,
+                <span class="tok-keyword">source</span>: <span class="tok-string">""</span>,
+                scope: <span class="tok-string">""</span>,
+                on: <span class="tok-string">"text"</span>,
+                check: <span class="tok-string">"!contains(r.text, 'BAD')"</span>,
+                advice: <span class="tok-string">""</span>,
+                files: [<span class="tok-string">"upstream/**"</span>],
+                provenance: {who: <span class="tok-string">"the team"</span>, <span class="tok-keyword">at</span>: <span class="tok-string">"2026-12-08"</span>, said: <span class="tok-string">"no BAD in upstream"</span>},
+                <span class="tok-keyword">examples</span>: {
+                    pass: [{file: <span class="tok-string">"upstream/a.md"</span>, line: <span class="tok-number">1</span>, text: <span class="tok-string">"fine"</span>}],
+                    fail: [{file: <span class="tok-string">"upstream/a.md"</span>, line: <span class="tok-number">1</span>, text: <span class="tok-string">"BAD here"</span>}],
                 },
             },
         ];
@@ -1186,10 +1186,10 @@ system Book {
 <figure class='sample'><figcaption>text</figcaption><pre tabindex='0'><code>fine
 BAD here</code></pre></figure>
 <figure class='sample'><figcaption>text</figcaption><pre tabindex='0'><code>a BAD line</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems rules check --on text --in other.txt --in upstream/a.md --expect ES350
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems rules check --on text --in other.txt --in upstream/a.md --expect ES350</span>
 tx-rules/Book#no-bad: 1 of 2 record(s) break it
 ES350 rule tx-rules/Book#no-bad: upstream/a.md:2: the record breaks the rule
-$ entaxis-systems rules check --on text --in other.txt --in upstream/a.md --expect ES351
+<span class="tok-command">$ entaxis-systems rules check --on text --in other.txt --in upstream/a.md --expect ES351</span>
 tx-rules/Book#no-bad: 1 of 2 record(s) break it
 ES350 rule tx-rules/Book#no-bad: upstream/a.md:2: the record breaks the rule
 Error: no finding has the expected code ES351
@@ -1200,7 +1200,7 @@ Error: finding(s) of ES350 not expected</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>-C</code>, <code>--dir &lt;dir&gt;</code> <span class='anchor' id='opt.repo.dir'></span><span class='anchor' id='opt.repo.rev-parse.dir'></span><span class='anchor' id='opt.repo.show.dir'></span><span class='anchor' id='opt.repo.rev-list.dir'></span><span class='anchor' id='opt.repo.archive.dir'></span><span class='anchor' id='opt.repo.log.dir'></span><span class='anchor' id='opt.repo.reflog.dir'></span><span class='anchor' id='opt.repo.status.dir'></span><span class='anchor' id='opt.repo.clone.dir'></span><span class='anchor' id='opt.repo.fetch.dir'></span></td><td>directory, default <code>.</code></td><td>The repository: a directory of its working tree, or its git directory. It may stand before the subcommand or among its arguments.</td></tr></tbody></table></div>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Subcommand</th><th>Options</th><th>Does</th></tr></thead><tbody><tr><td><code>rev-parse &lt;REV&gt;</code> <span class='anchor' id='cmd.repo.rev-parse'></span></td><td><code>-q</code>/<code>--quiet</code>, <code>--verify</code>, <code>--short[=&lt;n&gt;]</code> (default 7), <code>--show-toplevel</code></td><td>The object name of a revision: a reference, a full or abbreviated name, <code>~n</code>, <code>^n</code>. With <code>--show-toplevel</code> and no <code>&lt;REV&gt;</code>: the top directory of the working tree, links resolved; a git directory without a working tree is <code>Error: &lt;dir&gt;: not in a working tree</code>.</td></tr><tr><td><code>show &lt;rev&gt;:&lt;path&gt;</code> <span class='anchor' id='cmd.repo.show'></span></td><td></td><td>The content of a file at a revision; the path from the root of the tree.</td></tr><tr><td><code>rev-list &lt;REV&gt;</code> <span class='anchor' id='cmd.repo.rev-list'></span></td><td><code>--first-parent</code></td><td>Every commit reachable from a revision, newest first.</td></tr><tr><td><code>archive &lt;REV&gt; &lt;OUT&gt; [PATHS]...</code> <span class='anchor' id='cmd.repo.archive'></span></td><td></td><td>Write the files of a revision, or of the given paths in it, under a directory.</td></tr><tr><td><code>log &lt;RANGE&gt;</code> <span class='anchor' id='cmd.repo.log'></span></td><td><code>--format &lt;f&gt;</code> (default <code>%H %s</code>)</td><td>The commits of <code>&lt;rev&gt;</code> or <code>&lt;from&gt;..&lt;to&gt;</code>, newest first, one line each. The format takes <code>%H</code>, <code>%h</code>, <code>%P</code>, <code>%at</code>, <code>%s</code>, <code>%n</code>, <code>%%</code>.</td></tr><tr><td><code>reflog &lt;NAME&gt;</code> <span class='anchor' id='cmd.repo.reflog'></span></td><td></td><td>The reflog of a reference, newest first: name, <code>&lt;ref&gt;</code> and message, tab-separated.</td></tr><tr><td><code>status [PATH]</code> <span class='anchor' id='cmd.repo.status'></span></td><td></td><td>The files under a path that differ from HEAD (<code> M</code>, <code> D</code>, <code>??</code>), as <code>git status --porcelain</code> prints them.</td></tr><tr><td><code>clone &lt;URL&gt; &lt;OUT&gt;</code> <span class='anchor' id='cmd.repo.clone'></span></td><td></td><td>Clone a repository served over smart HTTP into a new bare repository, branches and tags.</td></tr><tr><td><code>fetch &lt;URL&gt;</code> <span class='anchor' id='cmd.repo.fetch'></span></td><td></td><td>Fetch every branch and tag of a repository served over smart HTTP into this one.</td></tr></tbody></table></div>
 <ul><li>A failure prints <code>Error: &lt;message&gt;</code> on standard error, exit 1.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems repo rev-parse --short HEAD
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems repo rev-parse --short HEAD</span>
 adb105f</code></pre></figure>
 <h3 id='s10.6.8'><span class='anchor' id='cmd.store'></span><a href='#s10.6.8'>10.6.8 store</a></h3><p>Reads and writes the files under the store's root, the working directory. A write or a removal names the digest of the text its author read, and is refused when the file changed since. Every write is kept in a journal. No subcommand loads the world.</p>
 <p>Usage: <code>entaxis-systems store &lt;COMMAND&gt;</code></p>
@@ -1210,7 +1210,7 @@ adb105f</code></pre></figure>
 <ul><li>A base that does not hold refuses the change: <code>refused: stale: &lt;path&gt; ...</code> on standard error, with the digest the file has now and how to read it again; exit 3. A base of another form: <code>Error: &lt;path&gt;: base &quot;&lt;b&gt;&quot; is no digest: ...</code>, exit 1. No <code>--base</code>: <code>Error: store write needs --base: ...</code>, exit 1.</li><li>The journal is <code>.entaxis-run/store/journal.jsonl</code> of the run home given by <code>--run-home</code> or <code>ENTAXIS_RUN_HOME</code>, else of the root. An entry is <code>{path, digest, before, job, t}</code>: the digest of the new text (<code>null</code> for a removal), the digest before (<code>null</code> when there was no file), the queue job that made the change or <code>direct:&lt;process id&gt;</code>, and the time in milliseconds since</li></ul>
 <ol><li>The check and the change are made under the lock <code>.entaxis-run/store/.lock</code>. When the journal cannot be opened, nothing changes and the command fails with the system's message.</li></ol>
 <ul><li><code>overlay</code> and <code>integrate</code> write their files through the store too, each with a journal entry.</li><li><code>check</code> names the files <code>outside</code> lists on one line, <code>store: &lt;n&gt; world file(s) changed outside the queue: &lt;files&gt;</code>, and does not count them as problems.</li><li>The queue-only policy is on when <code>.entaxis-run/store/policy</code> of the root holds <code>queue-only</code>, or <code>ENTAXIS_WRITES</code> is <code>queue-only</code>. Then a command that writes world data (§10.1.9) and runs without <code>--via</code>, outside a job of the queue, is refused before it runs: <code>Error: &lt;arguments&gt; writes world data: writes go through the server's queue (...)</code>, exit 1.</li><li>With <code>--via</code> (§10.1.9), <code>read</code> and <code>digest</code> read the file through the server; <code>write</code> and <code>remove</code> post the change to the server's queue and print its journal entry once it is accepted, or <code>refused: &lt;reason&gt;</code> (exit 3 when stale, else 1); <code>list</code>, <code>history</code> and <code>outside</code> run as jobs.</li><li>Exit: 0; 1 on an error; 3 when the base of a write or removal does not hold. <code>store</code> alone prints its help on standard error and exits 2.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems store write docs/note.txt --from note.txt --base none
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems store write docs/note.txt --from note.txt --base none</span>
 {
   &quot;path&quot;: &quot;docs/note.txt&quot;,
   &quot;digest&quot;: &quot;5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03&quot;,
@@ -1218,9 +1218,9 @@ adb105f</code></pre></figure>
   &quot;job&quot;: &quot;direct:572680&quot;,
   &quot;t&quot;: 1796757472580
 }
-$ entaxis-systems store write ./docs//note.txt --from note2.txt --base none
+<span class="tok-command">$ entaxis-systems store write ./docs//note.txt --from note2.txt --base none</span>
 refused: stale: docs/note.txt exists now (digest 5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03); read it (`store read docs/note.txt --out &lt;file&gt;`), redo the edit on its text and post again with --base 5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03
-$ entaxis-systems store write docs/note.txt --from note2.txt --base 5891B5B5
+<span class="tok-command">$ entaxis-systems store write docs/note.txt --from note2.txt --base 5891B5B5</span>
 {
   &quot;path&quot;: &quot;docs/note.txt&quot;,
   &quot;digest&quot;: &quot;d9a4c6676a62cb3b8ca0b8459ab341837cdba8543316c8574b454ccc24d4c690&quot;,
@@ -1228,10 +1228,10 @@ $ entaxis-systems store write docs/note.txt --from note2.txt --base 5891B5B5
   &quot;job&quot;: &quot;direct:572711&quot;,
   &quot;t&quot;: 1796757472648
 }
-$ entaxis-systems store history docs/note.txt
+<span class="tok-command">$ entaxis-systems store history docs/note.txt</span>
 {&quot;path&quot;:&quot;docs/note.txt&quot;,&quot;digest&quot;:&quot;5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03&quot;,&quot;before&quot;:null,&quot;job&quot;:&quot;direct:572680&quot;,&quot;t&quot;:1796757472580}
 {&quot;path&quot;:&quot;docs/note.txt&quot;,&quot;digest&quot;:&quot;d9a4c6676a62cb3b8ca0b8459ab341837cdba8543316c8574b454ccc24d4c690&quot;,&quot;before&quot;:&quot;5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03&quot;,&quot;job&quot;:&quot;direct:572711&quot;,&quot;t&quot;:1796757472648}
-$ entaxis-systems store remove docs/gone.txt --base 12345678
+<span class="tok-command">$ entaxis-systems store remove docs/gone.txt --base 12345678</span>
 refused: stale: docs/gone.txt was removed since base 12345678; post with --base none to write it anew</code></pre></figure>
 <p>The second and the last command exit 3.</p>
 <h3 id='s10.6.9'><span class='anchor' id='cmd.overlay'></span><a href='#s10.6.9'>10.6.9 overlay</a></h3><p>An overlay is a pack of new and changed packages that waits outside the world until <code>integrate</code> takes it in (§10.6.10). It is the directory <code>incubator/&lt;id&gt;/</code> under the working directory: the manifest <code>overlay.yaml</code> (<code>entaxis:systems-overlay/1</code>), the package texts <code>packages/&lt;name&gt;.spec</code> and, for a changed package, the world's text it started from, <code>base/&lt;name&gt;.spec</code>. The loader never reads a directory named <code>incubator</code>. Every file of an overlay is written through the store (§10.6.8).</p>
@@ -1239,7 +1239,7 @@ refused: stale: docs/gone.txt was removed since base 12345678; post with --base 
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Subcommand</th><th>Options</th><th>Does</th></tr></thead><tbody><tr><td><code>new &lt;ID&gt;</code> <span class='anchor' id='cmd.overlay.new'></span><span class='anchor' id='opt.overlay.new.summary'></span><span class='anchor' id='opt.overlay.new.cause'></span><span class='anchor' id='opt.overlay.new.anchor'></span></td><td><code>--summary &lt;text&gt;</code>, <code>--cause &lt;text&gt;</code>, <code>--anchor &lt;package&gt;</code></td><td>Make an overlay, status <code>draft</code>, and print its manifest as JSON. An id is letters, digits, <code>-</code> and <code>_</code>. The cause defaults to <code>request: overlay &lt;id&gt;</code>; the base is the newest revision of the run home (§10.6.2), else null.</td></tr><tr><td><code>add &lt;ID&gt; &lt;FILE&gt;</code> <span class='anchor' id='cmd.overlay.add'></span><span class='anchor' id='opt.overlay.add.target'></span></td><td><code>--target &lt;path&gt;</code></td><td>Add the package of a <code>.spec</code> root file. A package the world has is a change of it: its file, read now, is the base. Any other is a new package. The target, the store path the package goes to: <code>--target</code>, else the world package's file, else <code>specs/domains/&lt;name&gt;.spec</code> when the root holds <code>specs/</code>, else <code>domains/&lt;name&gt;.spec</code>. The status goes back to <code>draft</code>. Prints the manifest as JSON.</td></tr><tr><td><code>anchor &lt;ID&gt;</code> <span class='anchor' id='cmd.overlay.anchor'></span><span class='anchor' id='opt.overlay.anchor.set'></span><span class='anchor' id='opt.overlay.anchor.limit'></span></td><td><code>--set</code>, <code>--limit &lt;n&gt;</code> (default 8)</td><td>Rank the world packages the overlay attaches to, best first, one line each, then <code>anchor: &lt;anchor&gt;</code>. The best becomes the anchor when the overlay has none, or with <code>--set</code>.</td></tr><tr><td><code>check &lt;ID&gt;</code> <span class='anchor' id='cmd.overlay.check'></span><span class='anchor' id='opt.overlay.check.compare'></span></td><td><code>--compare</code></td><td>Check the overlay's slice of the world.</td></tr><tr><td><code>test &lt;ID&gt;</code> <span class='anchor' id='cmd.overlay.test'></span><span class='anchor' id='opt.overlay.test.compare'></span></td><td><code>--compare</code></td><td>Check the slice and run its scenarios, function examples and properties. The status becomes <code>locally-sound</code> when nothing fails, else <code>draft</code>.</td></tr><tr><td><code>list</code> <span class='anchor' id='cmd.overlay.list'></span></td><td></td><td>One line per overlay: <code>&lt;id&gt; &lt;status&gt; anchor &lt;anchor&gt; base &lt;base&gt; packages &lt;names&gt;</code>, and <code>; refused: &lt;reason&gt;</code> for a refused one.</td></tr><tr><td><code>show &lt;ID&gt;</code> <span class='anchor' id='cmd.overlay.show'></span></td><td></td><td>Print the manifest as YAML.</td></tr></tbody></table></div>
 <ul><li>An overlay's status is <code>draft</code>, <code>locally-sound</code>, <code>integrated</code> or <code>refused</code>. The manifest keeps a history of them, and <code>test</code> keeps its last counts in <code>local</code>.</li><li><code>anchor</code> ranks a package higher when it shares words of names and summaries with the overlay's packages, when their <code>use</code> names it, when they name its declarations, and the more packages it uses and is used by. A line: <code>&lt;rank&gt; &lt;package&gt; (&lt;layer&gt;): fit &lt;f&gt;, connectivity &lt;c&gt;; uses &lt;true|false&gt;, references &lt;n&gt;, concepts &lt;shared words&gt;</code>.</li><li>The slice is the kernel, the overlay's packages, each in place of the world's package of its name, the anchor, and every package they reach through <code>use</code>. <code>check</code> and <code>test</code> print each problem, then <code>slice: &lt;n&gt; of &lt;m&gt; package(s), load and check &lt;ms&gt; ms; &lt;p&gt; problem(s)</code>; <code>test</code> adds a line <code>FAIL &lt;system&gt; / &lt;scenario&gt;: &lt;failures&gt;</code> per failed row before it, <code>slice tests: &lt;r&gt; row(s), &lt;f&gt; failed; ...</code> and <code>status: &lt;status&gt;</code> after it.</li><li>A package of the slice that changed since the overlay's base revision is named: <code>moved since the base revision: &lt;names&gt;</code>.</li><li><code>--compare</code> also loads and checks the whole world (and runs its tests with <code>test</code>): <code>whole world: &lt;n&gt; package(s), load and check &lt;ms&gt; ms; tests &lt;r&gt; row(s) &lt;ms&gt; ms</code>.</li><li>Refused, exit 1: an overlay that does not exist (<code>Error: no overlay &lt;id&gt;</code>, with the cause), an id taken (<code>Error: overlay &lt;id&gt; exists</code>), a file that is a part, not a package, a change of the kernel, a change of a package held in more than one file.</li><li>Exit: <code>check</code> and <code>test</code> 1 when there is a problem or a failed row; else 0. <code>overlay</code> alone prints its help on standard error and exits 2.</li></ul>
 <p>Here <code>specs/</code> holds the package <code>demo</code>, the counter above, and <code>other</code>, whose scenario steps a <code>demo::Counter</code> once. <code>in/extra.spec</code> is a new package <code>extra</code> that uses <code>demo</code>; the overlay <code>o3</code> was made the same way from <code>in/extra3.spec</code>, whose scenario expects a wrong count:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w specs overlay new o1 --summary 'A tally' --cause 'gap: tally'
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w specs overlay new o1 --summary 'A tally' --cause 'gap: tally'</span>
 {
   &quot;format&quot;: &quot;entaxis:systems-overlay/1&quot;,
   &quot;id&quot;: &quot;o1&quot;,
@@ -1259,7 +1259,7 @@ refused: stale: docs/gone.txt was removed since base 12345678; post with --base 
     }
   ]
 }
-$ entaxis-systems -w specs overlay add o1 in/extra.spec
+<span class="tok-command">$ entaxis-systems -w specs overlay add o1 in/extra.spec</span>
 {
 ...
   &quot;packages&quot;: {
@@ -1270,22 +1270,22 @@ $ entaxis-systems -w specs overlay add o1 in/extra.spec
   },
 ...
 }
-$ entaxis-systems -w specs overlay anchor o1
+<span class="tok-command">$ entaxis-systems -w specs overlay anchor o1</span>
 10.759 demo (domain): fit 9.17, connectivity 1; uses true, references 1, concepts [&quot;counting&quot;,&quot;counts&quot;,&quot;demo&quot;]
 4.284 other (domain): fit 3.651, connectivity 1; uses false, references 0, concepts [&quot;counting&quot;,&quot;demo&quot;]
 anchor: &quot;demo&quot;
-$ entaxis-systems -w specs overlay test o1
+<span class="tok-command">$ entaxis-systems -w specs overlay test o1</span>
 slice: 3 of 3 package(s), load and check 182 ms; 0 problem(s)
 slice tests: 2 row(s), 0 failed; 2 package(s) ran, 0 kept their rows; 1 ms
 status: locally-sound
 metrics: 2 job(s), 0.0 s in jobs, 0 evals
-$ entaxis-systems -w specs overlay test o3
+<span class="tok-command">$ entaxis-systems -w specs overlay test o3</span>
 FAIL extra3/Tally / marks: end: expected state.n == 3 (left 2, right 3)
 slice: 3 of 3 package(s), load and check 176 ms; 0 problem(s)
 slice tests: 2 row(s), 1 failed; 2 package(s) ran, 0 kept their rows; 1 ms
 status: draft
 metrics: 2 job(s), 0.0 s in jobs, 0 evals
-$ entaxis-systems -w specs overlay list
+<span class="tok-command">$ entaxis-systems -w specs overlay list</span>
 o1 locally-sound anchor &quot;demo&quot; base  packages [&quot;extra&quot;]
 o3 draft anchor null base  packages [&quot;extra3&quot;]</code></pre></figure>
 <h3 id='s10.6.10'><span class='anchor' id='cmd.integrate'></span><a href='#s10.6.10'>10.6.10 integrate</a></h3><p>Takes every overlay whose status is <code>locally-sound</code> into the world, in the order <code>overlay test</code> found them sound. Each is judged against the world as its files are at its turn, with the overlays taken before it:</p>
@@ -1294,17 +1294,17 @@ o3 draft anchor null base  packages [&quot;extra3&quot;]</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Option</th><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td><code>--only &lt;id&gt;</code> <span class='anchor' id='opt.integrate.only'></span></td><td>overlay id</td><td>Take only this overlay. An id that names no locally sound overlay takes none.</td></tr><tr><td><code>--dry-run</code> <span class='anchor' id='opt.integrate.dry-run'></span></td><td>flag</td><td>Judge every overlay and write nothing.</td></tr></tbody></table></div>
 <ul><li>Prints one line per overlay, <code>&lt;id&gt; integrated: affected &lt;a&gt; package(s) of &lt;n&gt;, &lt;r&gt; row(s), &lt;ms&gt; ms, revision &lt;first 12 hex digits&gt;</code> or <code>&lt;id&gt; refused: &lt;reason&gt;</code>; with <code>--dry-run</code>, <code>&lt;id&gt; would be accepted: ...</code> or <code>&lt;id&gt; would be refused: &lt;reason&gt;</code>. Then <code>&lt;n&gt; overlay(s) taken</code>.</li><li>It holds the lock <code>incubator/.lock</code> while it runs.</li><li>Exit: 1 when an overlay was refused, except with <code>--dry-run</code>; else 0.</li></ul>
 <p>After the examples of §10.6.9, two more overlays change <code>demo</code>, each from the same text: <code>o2</code> raises its limit, <code>o5</code> has <code>inc</code> add 2, which breaks the scenario of <code>other</code>. Both were tested locally sound:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w specs integrate --dry-run
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w specs integrate --dry-run</span>
 o1 would be accepted: affected 1 package(s) of 3, 1 row(s), 322 ms
 o2 would be accepted: affected 2 package(s) of 3, 2 row(s), 246 ms
 o5 would be refused: 1 scenario(s) fail now (affected: 2 package(s), reverse dependents other): other/Meter / reads: end: expected parts.c.n == 1 (left 2, right 1)
 3 overlay(s) taken
-$ entaxis-systems -w specs integrate
+<span class="tok-command">$ entaxis-systems -w specs integrate</span>
 o1 integrated: affected 1 package(s) of 3, 1 row(s), 342 ms, revision 102c65d27984
 o2 integrated: affected 3 package(s) of 4, 3 row(s), 252 ms, revision f1f134d3c983
 o5 refused: specs/demo.spec moved since the overlay's base: rebase it with overlay add
 3 overlay(s) taken
-$ entaxis-systems -w specs overlay list
+<span class="tok-command">$ entaxis-systems -w specs overlay list</span>
 o1 integrated anchor &quot;demo&quot; base  packages [&quot;extra&quot;]
 o2 integrated anchor null base  packages [&quot;demo&quot;]
 o3 draft anchor null base  packages [&quot;extra3&quot;]
@@ -1315,7 +1315,7 @@ o5 refused anchor null base  packages [&quot;demo&quot;]; refused: specs/demo.sp
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Subcommand</th><th>Options</th><th>Does</th></tr></thead><tbody><tr><td><code>build &lt;CONTEXT&gt;</code> <span class='anchor' id='cmd.oci.build'></span><span class='anchor' id='opt.oci.build.file'></span><span class='anchor' id='opt.oci.build.out'></span><span class='anchor' id='opt.oci.build.tag'></span></td><td><code>-f</code>/<code>--file &lt;file&gt;</code> (default <code>Containerfile</code>), <code>--out &lt;dir&gt;</code> (required), <code>--tag &lt;tag&gt;</code> (default <code>latest</code>)</td><td>Write the image of the build context as an OCI image layout under <code>&lt;dir&gt;</code> and print the manifest's digest. The same context gives the same digest on every machine.</td></tr><tr><td><code>push &lt;CONTEXT&gt; &lt;REFERENCE&gt;</code> <span class='anchor' id='cmd.oci.push'></span><span class='anchor' id='opt.oci.push.file'></span></td><td><code>-f</code>/<code>--file &lt;file&gt;</code></td><td>Build the image and push it to <code>&lt;host&gt;/&lt;name&gt;:&lt;tag&gt;</code>; print the digest the registry answered. A <code>&lt;CONTEXT&gt;</code> that holds <code>oci-layout</code> (and no <code>-f</code>) is an OCI image layout, pushed as it stands: the manifest <code>index.json</code> names with <code>&lt;tag&gt;</code>, else its only one.</td></tr><tr><td><code>pull &lt;REFERENCE&gt;</code> <span class='anchor' id='cmd.oci.pull'></span><span class='anchor' id='opt.oci.pull.out'></span></td><td><code>--out &lt;dir&gt;</code> (required)</td><td>Pull <code>&lt;host&gt;/&lt;name&gt;:&lt;tag&gt;</code> or <code>&lt;host&gt;/&lt;name&gt;@sha256:&lt;hex&gt;</code>, every blob checked against its digest, into an OCI image layout; print the manifest's digest.</td></tr></tbody></table></div>
 <ul><li>The build file takes <code>FROM scratch</code> (required), <code>COPY [--chown=&lt;uid&gt;:&lt;gid&gt;] &lt;path&gt; &lt;dest&gt;</code> (a file or a directory of the context), <code>ENV</code>, <code>USER</code>, <code>WORKDIR</code>, <code>ENTRYPOINT</code> and <code>CMD</code> (a JSON list); nothing that runs a program. Each <code>COPY</code> line is one layer.</li><li>Every entry of a layer has modification time 0 and no owner names; owner and group are 0 but for a <code>COPY --chown</code> line; a directory has mode <code>0755</code> (<code>0700</code> under <code>--chown</code>), a file <code>0755</code> when its owner may execute it in the context, else <code>0644</code>.</li><li>A registry on <code>localhost</code>, <code>127.0.0.1</code> or <code>[::1]</code> is reached over <code>http://</code>, every other over <code>https://</code>. A blob the registry already holds is not sent; one over 8 MiB goes in chunks. The credentials go to a token service over <code>https://</code> or on loopback only, and are never printed.</li><li>A registry's refusal names its errors: <code>Error: PUT https://reg.example/v2/o/app/manifests/v1 answered 400: MANIFEST_INVALID: manifest invalid</code>.</li><li>A failure prints <code>Error: &lt;message&gt;</code> on standard error, exit 1: <code>Error: Containerfile:2: RUN: not taken (no instruction that runs a program)</code>.</li></ul>
 <p>A context <code>ctx</code> of an executable <code>bin/app</code> holding <code>hello</code> and a line feed, and a <code>Containerfile</code> of <code>FROM scratch</code>, <code>COPY bin/app /bin/app</code>, <code>ENV B=2</code>, <code>ENV A=1</code>, <code>USER 65534:65534</code>, <code>WORKDIR /</code>, <code>CMD [&quot;serve&quot;]</code> and <code>ENTRYPOINT [&quot;/bin/app&quot;, &quot;x&quot;]</code>:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems oci build ctx --out image --tag app
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems oci build ctx --out image --tag app</span>
 sha256:6e662b93395b131e120c2386bcfc953238440051d4b7c9791bbb99c388ddb661</code></pre></figure>
 <h3 id='s10.6.12'><span class='anchor' id='cmd.bin-store'></span><a href='#s10.6.12'>10.6.12 bin-store</a></h3><p>Keeps builds of the language's binaries on this machine by commit, so a project can pin the build it runs. No world is loaded and nothing goes over the network.</p>
 <p>Usage: <code>entaxis-systems bin-store [options] &lt;ACTION&gt; [SHA]</code></p>

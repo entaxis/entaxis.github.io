@@ -10,3 +10,4 @@
             measures.residual_share <= 0.05;
             measures.resting_po >= 2.0 && measures.resting_po <= 2.7;
         }
+    }

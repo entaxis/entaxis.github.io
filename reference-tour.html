@@ -7,122 +7,122 @@
 <p role="status" id="status"></p><ol id="matches" hidden></ol></form><div class='reading'><aside><nav aria-label='Chapters'><details open><summary><span>01</span>A tour of entaxis</summary><a href="#a-first-package">A first package</a><a href="#a-system">A system</a><a href="#the-canonical-form">The canonical form</a><a href="#a-scenario">A scenario</a><a href="#simulate">Simulate</a><a href="#composition">Composition</a><a href="#where-to-go-next">Where to go next</a></details><a href='reference-files-and-worlds.html'><span>02</span>Files, packages and worlds</a><a href='reference-syntax.html'><span>03</span>Syntax</a><a href='reference-systems.html'><span>04</span>Systems</a><a href='reference-composition.html'><span>05</span>Composition</a><a href='reference-expressions-and-types.html'><span>06</span>Expressions and types</a><a href='reference-functions.html'><span>07</span>Functions</a><a href='reference-checking.html'><span>08</span>Checking</a><a href='reference-running.html'><span>09</span>Running</a><a href='reference-commands.html'><span>10</span>Commands</a><a href='reference-kernel.html'><span>11</span>Kernel</a></nav></aside><article><h1 id='a-tour-of-entaxis'><a href='#a-tour-of-entaxis'>A tour of entaxis</a></h1><p>This chapter builds one package from an empty directory: a system with state and operations, checked, put in canonical form, tested with a scenario and run with <code>simulate</code>. The last section joins two systems into a composition. Each section ends with the chapter that covers it in full.</p>
 <p>You need the command <code>entaxis-systems</code> on your path and an empty directory, here <code>gate/</code>. Every command below runs in that directory.</p>
 <h2 id='a-first-package'><a href='#a-first-package'>A first package</a></h2><p>A package is a <code>.spec</code> file that starts with <code>package &lt;name&gt;;</code>. The <code>///</code> lines before it are the package's summary. Write this into <code>gate.spec</code>:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A turnstile that lets people into a room up to its capacity.
-package gate;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A turnstile that lets people into a room up to its capacity.</span>
+<span class="tok-keyword">package</span> gate;</code></pre></figure>
 <p><code>check</code> reads every <code>.spec</code> file of the directory and checks it:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 2 package(s), 233 declaration(s), 0 problem(s)</code></pre></figure>
 <p>The count includes the built-in package <code>kernel</code>, which every world holds. Exit code 0 means no problem.</p>
 <p>Every package needs a summary. Without the <code>///</code> line, <code>check</code> reports a problem and exits 1:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>package gate;</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">package</span> gate;</code></pre></figure>
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES101 ./gate.spec: /: package needs summary
   --&gt; ./gate.spec:1:9
 2 package(s), 0 declaration(s), 1 problem(s)</code></pre></figure>
 <p>A problem line holds a code (<code>ES101</code>), the file, the place in the package (<code>/</code>, the package itself) and the message. The <code>--&gt;</code> line gives the line and column in the file. <a href="reference-checking.html">08-checking.md</a> lists every code.</p>
 <p>Files, packages and worlds: <a href="reference-files-and-worlds.html">02-files-and-worlds.md</a>.</p>
 <h2 id='a-system'><a href='#a-system'>A system</a></h2><p>A system has params (values fixed for a run), state (values that change) and operations (the commands that change the state). Add a turnstile:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A turnstile that lets people into a room up to its capacity.
-package gate;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A turnstile that lets people into a room up to its capacity.</span>
+<span class="tok-keyword">package</span> gate;
 
-/// A turnstile in front of a room.
-system Turnstile {
-    params {
-        capacity: Int = 2;
+<span class="tok-doc">/// A turnstile in front of a room.</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Turnstile</span> {
+    <span class="tok-keyword">params</span> {
+        capacity: <span class="tok-type">Int</span> = <span class="tok-number">2</span>;
     }
 
-    state {
-        inside: Int = 0;
-        passed: Int = 0;
+    <span class="tok-keyword">state</span> {
+        inside: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
+        passed: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    operation enter() {
-        require state.inside &lt; params.capacity;
-        update {
-            inside: state.inside + 1,
-            passed: state.passed + 1,
+    <span class="tok-keyword">operation</span> enter() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.inside &lt; <span class="tok-keyword">params</span>.capacity;
+        <span class="tok-keyword">update</span> {
+            inside: <span class="tok-keyword">state</span>.inside + <span class="tok-number">1</span>,
+            passed: <span class="tok-keyword">state</span>.passed + <span class="tok-number">1</span>,
         }
     }
 
-    operation leave() {
-        require state.inside &gt; 0;
-        update {
-            inside: state.inside - 1,
+    <span class="tok-keyword">operation</span> leave() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.inside &gt; <span class="tok-number">0</span>;
+        <span class="tok-keyword">update</span> {
+            inside: <span class="tok-keyword">state</span>.inside - <span class="tok-number">1</span>,
         }
     }
 }</code></pre></figure>
 <ul><li><code>capacity: Int = 2;</code> declares a field, its type and its start value.</li><li><code>require &lt;condition&gt;;</code> is a guard. When it is false, the operation is refused and the state stays as it was.</li><li><code>update { .. }</code> gives the new values of the state fields it names. Each expression reads the state as it was before the operation.</li></ul>
 <p><code>check</code> finds one problem:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES101 ./gate.spec: /systems/0: system needs domain
   --&gt; ./gate.spec:5:8
 2 package(s), 0 declaration(s), 1 problem(s)</code></pre></figure>
 <p>Every system belongs to a domain, a family of systems. Declare one with <code>domain &lt;name&gt;;</code> and give it to the system with the attribute <code>#[domain(..)]</code>:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A turnstile that lets people into a room up to its capacity.
-package gate;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A turnstile that lets people into a room up to its capacity.</span>
+<span class="tok-keyword">package</span> gate;
 
-/// Rooms and the ways into them.
-domain access;
+<span class="tok-doc">/// Rooms and the ways into them.</span>
+<span class="tok-keyword">domain</span> access;
 
-/// A turnstile in front of a room.
-#[domain(access)]
-system Turnstile {
-    params {
-        capacity: Int = 2;
+<span class="tok-doc">/// A turnstile in front of a room.</span>
+<span class="tok-attr">#[domain(access)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Turnstile</span> {
+    <span class="tok-keyword">params</span> {
+        capacity: <span class="tok-type">Int</span> = <span class="tok-number">2</span>;
     }
 
-    state {
-        inside: Int = 0;
-        passed: Int = 0;
+    <span class="tok-keyword">state</span> {
+        inside: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
+        passed: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    operation enter() {
-        require state.inside &lt; params.capacity;
-        update {
-            inside: state.inside + 1,
-            passed: state.passed + 1,
+    <span class="tok-keyword">operation</span> enter() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.inside &lt; <span class="tok-keyword">params</span>.capacity;
+        <span class="tok-keyword">update</span> {
+            inside: <span class="tok-keyword">state</span>.inside + <span class="tok-number">1</span>,
+            passed: <span class="tok-keyword">state</span>.passed + <span class="tok-number">1</span>,
         }
     }
 
-    operation leave() {
-        require state.inside &gt; 0;
-        update {
-            inside: state.inside - 1,
+    <span class="tok-keyword">operation</span> leave() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.inside &gt; <span class="tok-number">0</span>;
+        <span class="tok-keyword">update</span> {
+            inside: <span class="tok-keyword">state</span>.inside - <span class="tok-number">1</span>,
         }
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 2 package(s), 235 declaration(s), 0 problem(s)</code></pre></figure>
 <p>Systems, their members and operations: <a href="reference-systems.html">04-systems.md</a>. Attributes: <a href="reference-syntax.html">03-syntax.md</a>.</p>
 <h2 id='the-canonical-form'><a href='#the-canonical-form'>The canonical form</a></h2><p>Every package has one canonical text. <code>fmt</code> rewrites a file into it, and <code>fmt --check</code> only compares. Written on fewer lines, the same system is not canonical:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>system Turnstile {
-    params { capacity: Int = 2; }
-    state { inside: Int = 0; passed: Int = 0; }
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">system</span> <span class="tok-type">Turnstile</span> {
+    <span class="tok-keyword">params</span> { capacity: <span class="tok-type">Int</span> = <span class="tok-number">2</span>; }
+    <span class="tok-keyword">state</span> { inside: <span class="tok-type">Int</span> = <span class="tok-number">0</span>; passed: <span class="tok-type">Int</span> = <span class="tok-number">0</span>; }
     ...
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems fmt --check gate.spec
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems fmt --check gate.spec</span>
 gate.spec:10: written       params { capacity: Int = 2; }
 gate.spec:10: canonical     params {
 1 file(s): 1 not canonical, 0 not formatted
-$ entaxis-systems fmt gate.spec
+<span class="tok-command">$ entaxis-systems fmt gate.spec</span>
 gate.spec: formatted
 1 file(s): 1 formatted, 0 not formatted</code></pre></figure>
 <p><code>fmt --check</code> prints the first line that differs and exits 1. <code>fmt</code> writes the canonical text, the one shown in the section before. Comments stay where they were. <a href="reference-syntax.html">03-syntax.md</a> describes the canonical form.</p>
 <h2 id='a-scenario'><a href='#a-scenario'>A scenario</a></h2><p>A scenario is a run of the system with expectations. Its steps call operations in order, and its <code>expect</code> block holds conditions on the end state. Add it inside the system, after the operations:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>    scenario fills-up {
-        step enter();
-        step enter();
-        step enter() refused;
-        step leave();
-        step enter();
-        expect {
-            state.inside == 2;
-            state.passed == 4;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>    <span class="tok-keyword">scenario</span> fills-up {
+        <span class="tok-keyword">step</span> enter();
+        <span class="tok-keyword">step</span> enter();
+        <span class="tok-keyword">step</span> enter() <span class="tok-keyword">refused</span>;
+        <span class="tok-keyword">step</span> leave();
+        <span class="tok-keyword">step</span> enter();
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.inside == <span class="tok-number">2</span>;
+            <span class="tok-keyword">state</span>.passed == <span class="tok-number">4</span>;
         }
     }</code></pre></figure>
 <ul><li><code>step enter();</code> calls the operation and expects it to be accepted.</li><li><code>step enter() refused;</code> expects the operation to be refused. The third person does not get in: the room holds two.</li></ul>
 <p><code>test</code> runs every scenario of the world:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test</span>
 FAIL gate/Turnstile / fills-up
        end: expected state.passed == 4 (left 3, right 4)
 1 scenario(s), 1 failed
@@ -131,52 +131,52 @@ affected: 1 package(s) ran, 0 kept their rows (0 of them from another build); lo
 coverage: 1 system(s) with behaviour to cover, mean share 1 (operations called, refusals met, mode values held; format § 13.2)
 metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <p>The failure line gives the place of the failure (<code>end</code>, the scenario's last <code>expect</code>), the expectation and the values of its two sides. Three people passed, not four. With the expectation corrected to <code>state.passed == 3</code>, the package is:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A turnstile that lets people into a room up to its capacity.
-package gate;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A turnstile that lets people into a room up to its capacity.</span>
+<span class="tok-keyword">package</span> gate;
 
-/// Rooms and the ways into them.
-domain access;
+<span class="tok-doc">/// Rooms and the ways into them.</span>
+<span class="tok-keyword">domain</span> access;
 
-/// A turnstile in front of a room.
-#[domain(access)]
-system Turnstile {
-    params {
-        capacity: Int = 2;
+<span class="tok-doc">/// A turnstile in front of a room.</span>
+<span class="tok-attr">#[domain(access)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Turnstile</span> {
+    <span class="tok-keyword">params</span> {
+        capacity: <span class="tok-type">Int</span> = <span class="tok-number">2</span>;
     }
 
-    state {
-        inside: Int = 0;
-        passed: Int = 0;
+    <span class="tok-keyword">state</span> {
+        inside: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
+        passed: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    operation enter() {
-        require state.inside &lt; params.capacity;
-        update {
-            inside: state.inside + 1,
-            passed: state.passed + 1,
+    <span class="tok-keyword">operation</span> enter() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.inside &lt; <span class="tok-keyword">params</span>.capacity;
+        <span class="tok-keyword">update</span> {
+            inside: <span class="tok-keyword">state</span>.inside + <span class="tok-number">1</span>,
+            passed: <span class="tok-keyword">state</span>.passed + <span class="tok-number">1</span>,
         }
     }
 
-    operation leave() {
-        require state.inside &gt; 0;
-        update {
-            inside: state.inside - 1,
+    <span class="tok-keyword">operation</span> leave() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.inside &gt; <span class="tok-number">0</span>;
+        <span class="tok-keyword">update</span> {
+            inside: <span class="tok-keyword">state</span>.inside - <span class="tok-number">1</span>,
         }
     }
 
-    scenario fills-up {
-        step enter();
-        step enter();
-        step enter() refused;
-        step leave();
-        step enter();
-        expect {
-            state.inside == 2;
-            state.passed == 3;
+    <span class="tok-keyword">scenario</span> fills-up {
+        <span class="tok-keyword">step</span> enter();
+        <span class="tok-keyword">step</span> enter();
+        <span class="tok-keyword">step</span> enter() <span class="tok-keyword">refused</span>;
+        <span class="tok-keyword">step</span> leave();
+        <span class="tok-keyword">step</span> enter();
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.inside == <span class="tok-number">2</span>;
+            <span class="tok-keyword">state</span>.passed == <span class="tok-number">3</span>;
         }
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test</span>
 ok   gate/Turnstile / fills-up
 1 scenario(s), 0 failed
 inherited: 0 run as obligations, 0 left as examples; 0 redefined, 0 of them no longer needed as overrides
@@ -185,7 +185,7 @@ coverage: 1 system(s) with behaviour to cover, mean share 1 (operations called, 
 metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <p><code>test</code> exits 0 when every scenario passes, else 1. It keeps its results in a directory <code>.entaxis-run/</code>, and a later <code>test</code> of an unchanged package reuses them.</p>
 <p>A scenario runs with the params' start values. <code>test --system</code> with <code>-p</code> runs one scenario for several values of a param, one run per value:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test --system gate/Turnstile --scenario fills-up -p capacity=1,2,3
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test --system gate/Turnstile --scenario fills-up -p capacity=1,2,3</span>
       scenario  params      first failure
 FAIL  fills-up  capacity=1  step 1 enter: refused guard: state.inside &lt; params.capacity, expected accepted
 ok    fills-up  capacity=2
@@ -194,7 +194,7 @@ FAIL  fills-up  capacity=3  step 2 enter: accepted, expected refused
 <p>Steps are counted from 0: <code>step 1</code> is the second step.</p>
 <p>Scenarios and expectations: <a href="reference-systems.html">04-systems.md</a> and <a href="reference-running.html">09-running.md</a>.</p>
 <h2 id='simulate'><a href='#simulate'>Simulate</a></h2><p><code>simulate &lt;system&gt; &lt;scenario&gt;</code> runs one scenario and prints its result as JSON: the end state, the measures, and each step with its answer.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems simulate gate/Turnstile fills-up
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems simulate gate/Turnstile fills-up</span>
 {
   &quot;system&quot;: &quot;gate/Turnstile&quot;,
   &quot;scenario&quot;: &quot;fills-up&quot;,
@@ -264,101 +264,101 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <p><code>simulate</code> and its options: <a href="reference-running.html">09-running.md</a>.</p>
 <h2 id='composition'><a href='#composition'>Composition</a></h2><p>A system may hold other systems as parts and join them with links. A link joins two ports: one that requires a contract and one that offers it. The link's <code>deliver</code> lines say which event of one part calls which operation of the other.</p>
 <p>The package below adds a contract <code>admission</code>, a desk that sells tickets, and an entrance that holds a desk and a turnstile. Each ticket the desk sells calls the turnstile's <code>enter</code>:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A turnstile that lets people into a room up to its capacity.
-package gate;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A turnstile that lets people into a room up to its capacity.</span>
+<span class="tok-keyword">package</span> gate;
 
-/// Rooms and the ways into them.
-domain access;
+<span class="tok-doc">/// Rooms and the ways into them.</span>
+<span class="tok-keyword">domain</span> access;
 
-/// A ticket sold lets one person in.
-contract admission {}
+<span class="tok-doc">/// A ticket sold lets one person in.</span>
+<span class="tok-keyword">contract</span> admission {}
 
-/// A turnstile in front of a room.
-#[domain(access)]
-system Turnstile {
-    params {
-        capacity: Int = 2;
+<span class="tok-doc">/// A turnstile in front of a room.</span>
+<span class="tok-attr">#[domain(access)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Turnstile</span> {
+    <span class="tok-keyword">params</span> {
+        capacity: <span class="tok-type">Int</span> = <span class="tok-number">2</span>;
     }
 
-    state {
-        inside: Int = 0;
-        passed: Int = 0;
+    <span class="tok-keyword">state</span> {
+        inside: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
+        passed: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    port admits: offers admission;
+    <span class="tok-keyword">port</span> admits: <span class="tok-keyword">offers</span> admission;
 
-    operation enter() {
-        require state.inside &lt; params.capacity;
-        update {
-            inside: state.inside + 1,
-            passed: state.passed + 1,
+    <span class="tok-keyword">operation</span> enter() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.inside &lt; <span class="tok-keyword">params</span>.capacity;
+        <span class="tok-keyword">update</span> {
+            inside: <span class="tok-keyword">state</span>.inside + <span class="tok-number">1</span>,
+            passed: <span class="tok-keyword">state</span>.passed + <span class="tok-number">1</span>,
         }
     }
 
-    operation leave() {
-        require state.inside &gt; 0;
-        update {
-            inside: state.inside - 1,
+    <span class="tok-keyword">operation</span> leave() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.inside &gt; <span class="tok-number">0</span>;
+        <span class="tok-keyword">update</span> {
+            inside: <span class="tok-keyword">state</span>.inside - <span class="tok-number">1</span>,
         }
     }
 
-    scenario fills-up {
-        step enter();
-        step enter();
-        step enter() refused;
-        step leave();
-        step enter();
-        expect {
-            state.inside == 2;
-            state.passed == 3;
-        }
-    }
-}
-
-/// A desk that sells tickets.
-#[domain(access)]
-system Desk {
-    state {
-        sold: Int = 0;
-    }
-
-    event ticket {}
-
-    port admits: requires admission;
-
-    operation sell() {
-        emit ticket;
-        update {
-            sold: state.sold + 1,
+    <span class="tok-keyword">scenario</span> fills-up {
+        <span class="tok-keyword">step</span> enter();
+        <span class="tok-keyword">step</span> enter();
+        <span class="tok-keyword">step</span> enter() <span class="tok-keyword">refused</span>;
+        <span class="tok-keyword">step</span> leave();
+        <span class="tok-keyword">step</span> enter();
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.inside == <span class="tok-number">2</span>;
+            <span class="tok-keyword">state</span>.passed == <span class="tok-number">3</span>;
         }
     }
 }
 
-/// A desk and the turnstile behind it.
-#[domain(access)]
-system Entrance {
-    part desk: Desk;
+<span class="tok-doc">/// A desk that sells tickets.</span>
+<span class="tok-attr">#[domain(access)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Desk</span> {
+    <span class="tok-keyword">state</span> {
+        sold: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
+    }
 
-    part turnstile: Turnstile;
+    <span class="tok-keyword">event</span> ticket {}
 
-    measure inside = parts.turnstile.inside;
+    <span class="tok-keyword">port</span> admits: <span class="tok-keyword">requires</span> admission;
 
-    link desk.admits -&gt; turnstile.admits {
-        deliver desk.ticket =&gt; turnstile.enter;
+    <span class="tok-keyword">operation</span> sell() {
+        <span class="tok-keyword">emit</span> ticket;
+        <span class="tok-keyword">update</span> {
+            sold: <span class="tok-keyword">state</span>.sold + <span class="tok-number">1</span>,
+        }
+    }
+}
+
+<span class="tok-doc">/// A desk and the turnstile behind it.</span>
+<span class="tok-attr">#[domain(access)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Entrance</span> {
+    <span class="tok-keyword">part</span> desk: <span class="tok-type">Desk</span>;
+
+    <span class="tok-keyword">part</span> turnstile: <span class="tok-type">Turnstile</span>;
+
+    <span class="tok-keyword">measure</span> inside = parts.turnstile.inside;
+
+    <span class="tok-keyword">link</span> desk.admits -&gt; turnstile.admits {
+        <span class="tok-keyword">deliver</span> desk.ticket =&gt; turnstile.enter;
     };
 
-    scenario sells-and-admits {
-        step desk.sell();
-        step desk.sell();
-        step desk.sell();
-        expect {
-            parts.desk.sold == 3;
-            measures.inside == 2;
+    <span class="tok-keyword">scenario</span> sells-and-admits {
+        <span class="tok-keyword">step</span> desk.sell();
+        <span class="tok-keyword">step</span> desk.sell();
+        <span class="tok-keyword">step</span> desk.sell();
+        <span class="tok-keyword">expect</span> {
+            parts.desk.sold == <span class="tok-number">3</span>;
+            measures.inside == <span class="tok-number">2</span>;
         }
     }
 }</code></pre></figure>
 <ul><li><code>event ticket {}</code> declares an event, and <code>emit ticket;</code> in <code>sell</code> emits it.</li><li><code>part desk: Desk;</code> makes a desk a part of the entrance. A step calls a part's operation by its path, <code>desk.sell()</code>, and an expression reads a part's state as <code>parts.desk.sold</code>.</li><li><code>measure inside = ..;</code> names a value of the run, and <code>measures.inside</code> reads it.</li><li>The third ticket is sold, but the turnstile refuses the third person. A refused delivery does not refuse the sale.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test</span>
 ok   gate/Entrance / sells-and-admits
 ok   gate/Turnstile / fills-up
 2 scenario(s), 0 failed

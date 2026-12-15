@@ -6,199 +6,199 @@
 <input id="lookup" autocomplete="off" type="search" name="q" placeholder="Search functions, commands, errors…" aria-controls="matches"><kbd>/</kbd></div>
 <p role="status" id="status"></p><ol id="matches" hidden></ol></form><div class='reading'><aside><nav aria-label='Chapters'><a href='reference-tour.html'><span>01</span>A tour of entaxis</a><a href='reference-files-and-worlds.html'><span>02</span>Files, packages and worlds</a><a href='reference-syntax.html'><span>03</span>Syntax</a><a href='reference-systems.html'><span>04</span>Systems</a><a href='reference-composition.html'><span>05</span>Composition</a><a href='reference-expressions-and-types.html'><span>06</span>Expressions and types</a><a href='reference-functions.html'><span>07</span>Functions</a><a href='reference-checking.html'><span>08</span>Checking</a><details open><summary><span>09</span>Running</summary><a href="#s9.1">9.1 The example packages</a><a href="#s9.2">9.2 A scenario run</a><a href="#s9.3">9.3 test</a><a href="#s9.4">9.4 simulate and accept</a><a href="#s9.5">9.5 Measures</a><a href="#s9.6">9.6 The state space</a><a href="#s9.7">9.7 optimize</a></details><a href='reference-commands.html'><span>10</span>Commands</a><a href='reference-kernel.html'><span>11</span>Kernel</a></nav></aside><article><h1 id='9-running'><a href='#9-running'>Running</a></h1><p>This chapter says what happens when a model runs: how a scenario starts, steps and is judged, how time passes, how measures are aggregated, and what the commands <code>test</code>, <code>simulate</code>, <code>accept</code>, <code>explore</code>, <code>check-model</code>, <code>equivalent</code> and <code>optimize</code> print. How to write scenarios, measures, properties and objectives is in <a href="reference-systems.html#s4.12">04-systems.md § Scenarios</a> and the sections after it, the options of every command in <a href="reference-commands.html">10-commands.md</a>.</p>
 <h2 id='s9.1'><a href='#s9.1'>9.1 The example packages</a></h2><p>The examples of this chapter run over three packages. The first is a counter with two scenarios and two properties.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A counter that counts up to a limit.
-package counter;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A counter that counts up to a limit.</span>
+<span class="tok-keyword">package</span> counter;
 
-/// Counting things.
-domain counting;
+<span class="tok-doc">/// Counting things.</span>
+<span class="tok-keyword">domain</span> counting;
 
-/// Counts up to a limit.
-#[domain(counting)]
-system Counter {
-    params {
-        limit: Int = 3;
+<span class="tok-doc">/// Counts up to a limit.</span>
+<span class="tok-attr">#[domain(counting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Counter</span> {
+    <span class="tok-keyword">params</span> {
+        limit: <span class="tok-type">Int</span> = <span class="tok-number">3</span>;
     }
 
-    state {
-        n: Int = 0;
+    <span class="tok-keyword">state</span> {
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    invariant state.n &lt;= params.limit;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.n &lt;= <span class="tok-keyword">params</span>.limit;
 
-    #[aggregate(last)]
-    measure count = state.n;
+    <span class="tok-attr">#[aggregate(last)]</span>
+    <span class="tok-keyword">measure</span> count = <span class="tok-keyword">state</span>.n;
 
-    /// Count one up.
-    operation inc() {
-        require state.n &lt; params.limit else full;
-        update {
-            n: state.n + 1,
+    <span class="tok-doc">/// Count one up.</span>
+    <span class="tok-keyword">operation</span> inc() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.n &lt; <span class="tok-keyword">params</span>.limit <span class="tok-keyword">else</span> full;
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
     }
 
-    /// Start again from zero.
-    operation reset() {
-        update {
-            n: 0,
+    <span class="tok-doc">/// Start again from zero.</span>
+    <span class="tok-keyword">operation</span> reset() {
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-number">0</span>,
         }
     }
 
-    scenario two {
-        step inc();
-        step inc();
-        expect {
-            state.n == 2;
+    <span class="tok-keyword">scenario</span> two {
+        <span class="tok-keyword">step</span> inc();
+        <span class="tok-keyword">step</span> inc();
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.n == <span class="tok-number">2</span>;
         }
     }
 
-    scenario stops-at-the-limit {
-        step inc() * 3;
-        step inc() refused(full);
-        expect {
-            state.n == 3;
+    <span class="tok-keyword">scenario</span> stops-at-the-limit {
+        <span class="tok-keyword">step</span> inc() * <span class="tok-number">3</span>;
+        <span class="tok-keyword">step</span> inc() <span class="tok-keyword">refused</span>(full);
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.n == <span class="tok-number">3</span>;
         }
     }
 
-    property never-past-the-limit {
-        formula: &quot;AG {state.n &lt;= params.limit}&quot;;
+    <span class="tok-keyword">property</span> never-past-the-limit {
+        formula: <span class="tok-string">"AG {state.n &lt;= params.limit}"</span>;
     }
 
-    property reaches-the-limit {
-        formula: &quot;EF {state.n == params.limit}&quot;;
+    <span class="tok-keyword">property</span> reaches-the-limit {
+        formula: <span class="tok-string">"EF {state.n == params.limit}"</span>;
     }
 
-    explore {
-        depth: 5;
+    <span class="tok-keyword">explore</span> {
+        depth: <span class="tok-number">5</span>;
     }
 }</code></pre></figure>
 <p>The second is a shelf with a fault: <code>take</code> checks only that the shelf is not empty, so taking more items than it holds makes the stock negative. One scenario expects wrong values.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A stock of items that is taken from and refilled.
-package stock;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A stock of items that is taken from and refilled.</span>
+<span class="tok-keyword">package</span> stock;
 
-/// Keeping stock.
-domain stocking;
+<span class="tok-doc">/// Keeping stock.</span>
+<span class="tok-keyword">domain</span> stocking;
 
-/// Items on a shelf. Taking checks only that the shelf is not empty.
-#[domain(stocking)]
-system Shelf {
-    params {
-        size: Int = 4;
+<span class="tok-doc">/// Items on a shelf. Taking checks only that the shelf is not empty.</span>
+<span class="tok-attr">#[domain(stocking)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Shelf</span> {
+    <span class="tok-keyword">params</span> {
+        size: <span class="tok-type">Int</span> = <span class="tok-number">4</span>;
     }
 
-    state {
-        items: Int = 2;
-        taken: Int = 0;
+    <span class="tok-keyword">state</span> {
+        items: <span class="tok-type">Int</span> = <span class="tok-number">2</span>;
+        taken: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    invariant state.items &gt;= 0;
-    invariant state.items &lt;= params.size;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.items &gt;= <span class="tok-number">0</span>;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.items &lt;= <span class="tok-keyword">params</span>.size;
 
-    #[aggregate(max)]
-    measure most = state.items;
+    <span class="tok-attr">#[aggregate(max)]</span>
+    <span class="tok-keyword">measure</span> most = <span class="tok-keyword">state</span>.items;
 
-    /// Take some items.
-    operation take(k: Int) {
-        require state.items &gt; 0 else empty;
-        update {
-            items: state.items - k,
-            taken: state.taken + k,
+    <span class="tok-doc">/// Take some items.</span>
+    <span class="tok-keyword">operation</span> take(k: <span class="tok-type">Int</span>) {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.items &gt; <span class="tok-number">0</span> <span class="tok-keyword">else</span> empty;
+        <span class="tok-keyword">update</span> {
+            items: <span class="tok-keyword">state</span>.items - k,
+            taken: <span class="tok-keyword">state</span>.taken + k,
         }
     }
 
-    /// Put some items back.
-    operation refill(k: Int) {
-        require state.items + k &lt;= params.size else full;
-        update {
-            items: state.items + k,
+    <span class="tok-doc">/// Put some items back.</span>
+    <span class="tok-keyword">operation</span> refill(k: <span class="tok-type">Int</span>) {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.items + k &lt;= <span class="tok-keyword">params</span>.size <span class="tok-keyword">else</span> full;
+        <span class="tok-keyword">update</span> {
+            items: <span class="tok-keyword">state</span>.items + k,
         }
     }
 
-    scenario take-two {
-        step take(k: 1);
-        step take(k: 1);
-        step take(k: 1) refused(empty);
-        expect {
-            state.taken == 2;
+    <span class="tok-keyword">scenario</span> take-two {
+        <span class="tok-keyword">step</span> take(k: <span class="tok-number">1</span>);
+        <span class="tok-keyword">step</span> take(k: <span class="tok-number">1</span>);
+        <span class="tok-keyword">step</span> take(k: <span class="tok-number">1</span>) <span class="tok-keyword">refused</span>(empty);
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.taken == <span class="tok-number">2</span>;
         }
     }
 
-    scenario counted-wrong {
-        step refill(k: 1) expect { state.items == 4; };
-        expect {
-            state.items == 2;
-            state.taken == 0;
+    <span class="tok-keyword">scenario</span> counted-wrong {
+        <span class="tok-keyword">step</span> refill(k: <span class="tok-number">1</span>) <span class="tok-keyword">expect</span> { <span class="tok-keyword">state</span>.items == <span class="tok-number">4</span>; };
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.items == <span class="tok-number">2</span>;
+            <span class="tok-keyword">state</span>.taken == <span class="tok-number">0</span>;
         }
     }
 
-    property never-negative {
-        formula: &quot;AG {state.items &gt;= 0}&quot;;
+    <span class="tok-keyword">property</span> never-negative {
+        formula: <span class="tok-string">"AG {state.items &gt;= 0}"</span>;
     }
 
-    explore {
-        depth: 4;
-        inputs: {take: {k: [1, 2]}, refill: {k: [1]}};
+    <span class="tok-keyword">explore</span> {
+        depth: <span class="tok-number">4</span>;
+        inputs: {take: {k: [<span class="tok-number">1</span>, <span class="tok-number">2</span>]}, refill: {k: [<span class="tok-number">1</span>]}};
     }
 }</code></pre></figure>
 <p>The third is a tank whose level grows with time, with measures and an objective.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A tank that fills over time.
-package tank;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A tank that fills over time.</span>
+<span class="tok-keyword">package</span> tank;
 
-/// Holding liquids.
-domain holding;
+<span class="tok-doc">/// Holding liquids.</span>
+<span class="tok-keyword">domain</span> holding;
 
-/// A tank that fills at a constant rate and is emptied by a command.
-#[domain(holding)]
-system Tank {
-    params {
-        inflow: Number = 2.0;
-        cap: Number = 7.0;
+<span class="tok-doc">/// A tank that fills at a constant rate and is emptied by a command.</span>
+<span class="tok-attr">#[domain(holding)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Tank</span> {
+    <span class="tok-keyword">params</span> {
+        inflow: <span class="tok-type">Number</span> = <span class="tok-number">2.0</span>;
+        cap: <span class="tok-type">Number</span> = <span class="tok-number">7.0</span>;
     }
 
-    state {
-        level: Number = 0.0;
+    <span class="tok-keyword">state</span> {
+        level: <span class="tok-type">Number</span> = <span class="tok-number">0.0</span>;
     }
 
-    flow level = params.inflow;
+    <span class="tok-keyword">flow</span> level = <span class="tok-keyword">params</span>.inflow;
 
-    invariant state.level &lt;= params.cap;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.level &lt;= <span class="tok-keyword">params</span>.cap;
 
-    #[aggregate(max)]
-    measure peak = state.level;
+    <span class="tok-attr">#[aggregate(max)]</span>
+    <span class="tok-keyword">measure</span> peak = <span class="tok-keyword">state</span>.level;
 
-    #[aggregate(mean)]
-    measure average = state.level;
+    <span class="tok-attr">#[aggregate(mean)]</span>
+    <span class="tok-keyword">measure</span> average = <span class="tok-keyword">state</span>.level;
 
-    #[aggregate(first_above), threshold(5)]
-    measure half_full_at = state.level;
+    <span class="tok-attr">#[aggregate(first_above), threshold(5)]</span>
+    <span class="tok-keyword">measure</span> half_full_at = <span class="tok-keyword">state</span>.level;
 
-    /// Empty the tank.
-    operation drain() {
-        update {
-            level: 0.0,
+    <span class="tok-doc">/// Empty the tank.</span>
+    <span class="tok-keyword">operation</span> drain() {
+        <span class="tok-keyword">update</span> {
+            level: <span class="tok-number">0.0</span>,
         }
     }
 
-    #[until(4)]
-    scenario fills {
-        step drain() at 2;
-        expect {
-            measures.peak &gt;= 2;
+    <span class="tok-attr">#[until(4)]</span>
+    <span class="tok-keyword">scenario</span> fills {
+        <span class="tok-keyword">step</span> drain() <span class="tok-keyword">at</span> <span class="tok-number">2</span>;
+        <span class="tok-keyword">expect</span> {
+            measures.peak &gt;= <span class="tok-number">2</span>;
         }
     }
 
-    objective fill-fast {
+    <span class="tok-keyword">objective</span> fill-fast {
         minimize: measures.half_full_at;
-        scenario: &quot;fills&quot;;
-        vary: {inflow: {min: 1, max: 4, step: 1}};
-        subject_to: measures.average &lt;= 3;
+        <span class="tok-keyword">scenario</span>: <span class="tok-string">"fills"</span>;
+        <span class="tok-keyword">vary</span>: {inflow: {min: <span class="tok-number">1</span>, max: <span class="tok-number">4</span>, <span class="tok-keyword">step</span>: <span class="tok-number">1</span>}};
+        subject_to: measures.average &lt;= <span class="tok-number">3</span>;
     }
 }</code></pre></figure>
 <h2 id='s9.2'><a href='#s9.2'>9.2 A scenario run</a></h2><p>A scenario is one run of a system: from a start, through its steps, to an end. The run is judged by the scenario's expectations, and at every sample by the system's invariants and the guarantees it offers.</p>
 <p>For one arranged command, declare a parameter such as <code>answer: Answer = &quot;normal&quot;;</code> on the receiver. Put the following attribute on the scenario.</p>
-<figure class='sample'><figcaption>spec</figcaption><pre tabindex='0'><code>#[host({&quot;rows.create&quot;: [{params: {answer: &quot;reject&quot;}}]})]
-scenario retry {
-    step rows.create(id: &quot;first&quot;) as writer reason(rejected);
-    step rows.create(id: &quot;second&quot;) as writer;
+<figure class='sample'><figcaption>spec</figcaption><pre tabindex='0'><code><span class="tok-attr">#[host({"rows.create": [{params: {answer: "reject"}}]</span>})]
+<span class="tok-keyword">scenario</span> retry {
+    <span class="tok-keyword">step</span> rows.create(id: <span class="tok-string">"first"</span>) <span class="tok-keyword">as</span> writer <span class="tok-keyword">reason</span>(rejected);
+    <span class="tok-keyword">step</span> rows.create(id: <span class="tok-string">"second"</span>) <span class="tok-keyword">as</span> writer;
 }</code></pre></figure>
 <p>The first admitted call reads <code>params.answer</code> as <code>&quot;reject&quot;</code>. A refusal consumes the entry even if an earlier guard wins or the new row disappears. A failed grant or caller check leaves it available. All keys share one list for the operation. When the list ends the ordinary parameter value applies. Use simulation or an isolated local drive.</p>
 <h3 id='s9.2.1'><a href='#s9.2.1'>9.2.1 The start</a></h3><p>The start values of params and state come from these sources. A later source wins over an earlier one for the same field.</p>
@@ -210,37 +210,37 @@ scenario retry {
 <ol><li><code>at t</code>: the clock advances to <code>t</code>. A clock already at or past <code>t</code> does not move.</li><li><code>when c</code>: any value but <code>true</code> skips the step, and nothing more of it is read.</li><li>The command: the operation runs once, or <code>* n</code> times, or until <code>until c</code> holds, checked before every run, at most 10,000 runs without <code>* n</code>. <code>#[after(&lt;expr&gt;)]</code> lets model time pass before every run.</li><li>After each run: what the run made due fires, then a sample is taken (§9.2.5). The run is judged: accepted when the step expects acceptance, refused when it says <code>refused</code>, <code>refused(r)</code> or <code>reason(r)</code>.</li><li><code>bind { k: e }</code>: each value is bound as <code>bound.k</code> for the later steps and the end. An unknown value leaves an earlier binding of the name in place.</li><li><code>expect { c; .. }</code>: each condition must be <code>true</code>.</li></ol>
 <p>A step without an operation sends no command: its <code>at</code> lets time pass, then its <code>bind</code> and <code>expect</code> are read.</p>
 <p>A failure does not stop the run: the next step runs. An error of the run stops it, and the run fails with the error's message. An evaluation error in a step's <code>when</code>, <code>until</code>, <code>bind</code> or <code>expect</code> or in the end <code>expect</code> is such an error, and so is a param the system does not have.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Step forms.
-package steps;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Step forms.</span>
+<span class="tok-keyword">package</span> steps;
 
-/// Counting.
-domain counting;
+<span class="tok-doc">/// Counting.</span>
+<span class="tok-keyword">domain</span> counting;
 
-/// Counts.
-#[domain(counting)]
-system C {
-    state {
-        n: Int = 0;
+<span class="tok-doc">/// Counts.</span>
+<span class="tok-attr">#[domain(counting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">C</span> {
+    <span class="tok-keyword">state</span> {
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    /// Up.
-    operation inc() {
-        update {
-            n: state.n + 1,
+    <span class="tok-doc">/// Up.</span>
+    <span class="tok-keyword">operation</span> inc() {
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
     }
 
-    #[until(5)]
-    scenario forms {
-        #[after(1.5)]
-        step inc();
-        step inc() * 2 bind { was: state.n } expect { bound.was == 3; };
-        step inc() until state.n &gt;= 5;
-        step at 4 expect { t == 4; };
-        step inc() when state.n &gt; 100;
-        expect {
-            state.n == 5;
-            t == 5;
+    <span class="tok-attr">#[until(5)]</span>
+    <span class="tok-keyword">scenario</span> forms {
+        <span class="tok-attr">#[after(1.5)]</span>
+        <span class="tok-keyword">step</span> inc();
+        <span class="tok-keyword">step</span> inc() * <span class="tok-number">2</span> <span class="tok-keyword">bind</span> { was: <span class="tok-keyword">state</span>.n } <span class="tok-keyword">expect</span> { bound.was == <span class="tok-number">3</span>; };
+        <span class="tok-keyword">step</span> inc() <span class="tok-keyword">until</span> <span class="tok-keyword">state</span>.n &gt;= <span class="tok-number">5</span>;
+        <span class="tok-keyword">step</span> <span class="tok-keyword">at</span> <span class="tok-number">4</span> <span class="tok-keyword">expect</span> { t == <span class="tok-number">4</span>; };
+        <span class="tok-keyword">step</span> inc() <span class="tok-keyword">when</span> <span class="tok-keyword">state</span>.n &gt; <span class="tok-number">100</span>;
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.n == <span class="tok-number">5</span>;
+            t == <span class="tok-number">5</span>;
         }
     }
 }</code></pre></figure>
@@ -254,7 +254,7 @@ system C {
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Scenario attribute</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>until(t)</code></td><td>none</td><td>the time the run passes to after its last step</td></tr><tr><td><code>dt(d)</code></td><td><code>0.1</code></td><td>the largest integration step</td></tr><tr><td><code>warmup(w)</code></td><td><code>0</code></td><td>model time run before 0; its samples are dropped</td></tr><tr><td><code>sample(s)</code></td><td><code>0</code></td><td>a sample every <code>s</code> of model time; 0: after every step of time passing</td></tr><tr><td><code>integrator(rk4)</code>, <code>integrator(implicit)</code></td><td><code>rk4</code></td><td>how flows are integrated</td></tr><tr><td><code>max_firings(n)</code></td><td><code>1000</code></td><td>the most firings of automatic operations within one <code>dt</code></td></tr><tr><td><code>faults([{at, to, fault, nth, after, delivered}])</code></td><td>none</td><td>channel faults at a placed system's crossings: the <code>nth</code> message (default 1) of the event <code>at</code> (to the part <code>to</code>) is dropped, duplicated, reordered, delayed (<code>after</code> commands, default 1), or its session broken (<code>delivered: true</code>: after the receiver took it)</td></tr></tbody></table></div>
 <ul><li>While time passes, every <code>flow</code> integrates its state field, in steps of at most <code>dt</code>, and every automatic operation that is due fires.</li><li>A sample is taken at the start, after every run of a command, and while time passes: at each integration step, or every <code>sample</code> of time. At a sample the measures are read and the invariants and offered guarantees are checked.</li><li>More than <code>max_firings</code> firings within one <code>dt</code> is a Zeno point. The run stops there and fails, unless the scenario says <code>#[zeno(true)]</code>.</li><li>A <code>dt</code> that is not above 0, or a <code>warmup</code> below 0, is an error of the run.</li><li>More than 200,000 samples in one run is an error of the run: <code>more than 200000 samples; raise dt</code>.</li></ul>
 <p>In the tank's scenario <code>fills</code>, the level grows by 2 per unit of time. The step drains it at time 2, and the run then passes to 4. <code>simulate</code> prints the result:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems simulate -w tank.spec tank/Tank fills
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems simulate -w tank.spec tank/Tank fills</span>
 {
   &quot;system&quot;: &quot;tank/Tank&quot;,
   &quot;scenario&quot;: &quot;fills&quot;,
@@ -295,48 +295,48 @@ system C {
 ok   tank/Tank / fills
 metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <h3 id='s9.2.6'><a href='#s9.2.6'>9.2.6 Cases and seeds</a></h3><ul><li><code>#[cases([&lt;record&gt;, ..])]</code> runs the scenario once per record. A record's <code>params</code> and <code>given</code> are laid over the scenario's, its <code>variant</code> replaces the scenario's, and every key is read as <code>case.&lt;key&gt;</code>. A record's label is its <code>name</code>, else its index from 0. The scenario passes when every case passes. <code>simulate</code> adds <code>cases</code>, one entry per case.</li><li><code>#[seeds(n)]</code> runs the scenario <code>n</code> times with <code>params.seed</code> 1, 2, .., <code>n</code>. The system must declare the param <code>seed</code>, and <code>n</code> is at most 10,000. Each measure is aggregated over the runs (§9.5.2), and the scenario's <code>expect</code> reads those values. <code>simulate</code> adds <code>spread</code>, <code>per_seed</code> and <code>seeds</code>.</li><li>A command-line param <code>seed</code> (<code>-p seed=3</code>) makes it one plain run.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Throws of a die.
-package dice;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Throws of a die.</span>
+<span class="tok-keyword">package</span> dice;
 
-/// Games of chance.
-domain chance;
+<span class="tok-doc">/// Games of chance.</span>
+<span class="tok-keyword">domain</span> chance;
 
-/// A die thrown a number of times; each throw draws from the seed.
-#[domain(chance)]
-system Die {
-    params {
-        seed: Int = 1;
+<span class="tok-doc">/// A die thrown a number of times; each throw draws from the seed.</span>
+<span class="tok-attr">#[domain(chance)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Die</span> {
+    <span class="tok-keyword">params</span> {
+        seed: <span class="tok-type">Int</span> = <span class="tok-number">1</span>;
     }
 
-    state {
-        throws: Int = 0;
-        total: Int = 0;
+    <span class="tok-keyword">state</span> {
+        throws: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
+        total: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    measure total = state.total;
+    <span class="tok-keyword">measure</span> total = <span class="tok-keyword">state</span>.total;
 
-    /// Throw once.
-    operation throw() {
-        update {
-            throws: state.throws + 1,
-            total: state.total + floor(uniform(params.seed, state.throws) * 6) + 1,
+    <span class="tok-doc">/// Throw once.</span>
+    <span class="tok-keyword">operation</span> throw() {
+        <span class="tok-keyword">update</span> {
+            throws: <span class="tok-keyword">state</span>.throws + <span class="tok-number">1</span>,
+            total: <span class="tok-keyword">state</span>.total + floor(uniform(<span class="tok-keyword">params</span>.seed, <span class="tok-keyword">state</span>.throws) * <span class="tok-number">6</span>) + <span class="tok-number">1</span>,
         }
     }
 
-    #[seeds(20)]
-    scenario ten-throws {
-        step throw() * 10;
-        expect {
-            measures.total &gt;= 10;
-            measures.total &lt;= 60;
+    <span class="tok-attr">#[seeds(20)]</span>
+    <span class="tok-keyword">scenario</span> ten-throws {
+        <span class="tok-keyword">step</span> throw() * <span class="tok-number">10</span>;
+        <span class="tok-keyword">expect</span> {
+            measures.total &gt;= <span class="tok-number">10</span>;
+            measures.total &lt;= <span class="tok-number">60</span>;
         }
     }
 
-    #[cases([{name: &quot;one&quot;, params: {seed: 1}}, {name: &quot;two&quot;, params: {seed: 2}}])]
-    scenario two-dice {
-        step throw() * 2;
-        expect {
-            state.throws == 2;
+    <span class="tok-attr">#[cases([{name: "one", params: {seed: 1}}, {name: "two", params: {seed: 2}}]</span>)]
+    <span class="tok-keyword">scenario</span> two-dice {
+        <span class="tok-keyword">step</span> throw() * <span class="tok-number">2</span>;
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.throws == <span class="tok-number">2</span>;
         }
     }
 }</code></pre></figure>
@@ -346,71 +346,71 @@ system Die {
 <h3 id='s9.2.8'><span class='anchor' id='grammar.stepcaller'></span><span class='anchor' id='kernel.step.caller'></span><span class='anchor' id='kernel.step.flaw'></span><a href='#s9.2.8'>9.2.8 A step's caller</a></h3><p>In a system with a caller binding (<code>caller: token {..}</code>), every operation that is neither <code>#[public]</code> nor <code>#[internal]</code> runs only for a judged caller. A step says what its command presents with <code>caller &lt;expr&gt;</code>, read before every run after <code>with</code>:</p>
 <ul><li>a mapping: the claims, taken as verified; only the claims record judges them;</li><li>a mapping with <code>flaw(&lt;check&gt;)</code> (<code>token</code>, <code>signature</code>, <code>expiry</code>, <code>audience</code>): a token of those claims with that one flaw, which the binding refuses;</li><li>a text: a token, judged as a served unit judges one (RFC 7519 §7.2): its form and <code>alg</code>, its signature with the binding's <code>key</code>, <code>exp</code> against the run's time <code>t</code> in seconds, <code>aud</code> against the binding's <code>audience</code>, then the claims record;</li><li><code>null</code>, or no clause: no token.</li></ul>
 <p>A refusal of the caller comes before any guard: the answer is <code>{&quot;refused&quot;: &quot;unauthenticated&quot;, &quot;guard&quot;: &quot;caller: &lt;check&gt;&quot;}</code>, the run is not counted, and <code>reason(unauthenticated)</code> expects it. A step without <code>caller</code> on such an operation is refused <code>caller: token</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A step's caller.
-package callers;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A step's caller.</span>
+<span class="tok-keyword">package</span> callers;
 
-/// Notes.
-domain notes;
+<span class="tok-doc">/// Notes.</span>
+<span class="tok-keyword">domain</span> notes;
 
-/// A caller's claims.
-struct Who {
-    sub: String,
-    aud: String,
+<span class="tok-doc">/// A caller's claims.</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">Who</span> {
+    sub: <span class="tok-type">String</span>,
+    aud: <span class="tok-type">String</span>,
 }
 
-/// Notes of a caller.
-#[domain(notes)]
-system Notes {
-    params {
-        k: Any = {};
-        aud: String = &quot;cloud&quot;;
+<span class="tok-doc">/// Notes of a caller.</span>
+<span class="tok-attr">#[domain(notes)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Notes</span> {
+    <span class="tok-keyword">params</span> {
+        k: <span class="tok-type">Any</span> = {};
+        aud: <span class="tok-type">String</span> = <span class="tok-string">"cloud"</span>;
     }
 
-    state {
-        n: Int = 0;
+    <span class="tok-keyword">state</span> {
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    /// The notes' callers.
+    <span class="tok-doc">/// The notes' callers.</span>
     caller: token {
-        alg: &quot;ES256&quot;,
-        key: params.k,
-        issuer: &quot;https://issuer.test&quot;,
-        audience: params.aud,
-        claims: Who,
+        alg: <span class="tok-string">"ES256"</span>,
+        key: <span class="tok-keyword">params</span>.k,
+        issuer: <span class="tok-string">"https://issuer.test"</span>,
+        audience: <span class="tok-keyword">params</span>.aud,
+        claims: <span class="tok-type">Who</span>,
     }
 
-    /// Write a note.
-    operation note() {
-        require caller.sub != &quot;&quot; else nobody;
-        update {
-            n: state.n + 1,
+    <span class="tok-doc">/// Write a note.</span>
+    <span class="tok-keyword">operation</span> note() {
+        <span class="tok-keyword">require</span> caller.sub != <span class="tok-string">""</span> <span class="tok-keyword">else</span> nobody;
+        <span class="tok-keyword">update</span> {
+            n: <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>,
         }
     }
 
-    scenario writes {
-        step note() caller {sub: &quot;ann&quot;, aud: &quot;cloud&quot;};
-        step note() caller {sub: &quot;ann&quot;, aud: &quot;cloud&quot;} flaw(expiry) reason(unauthenticated);
-        step note() reason(unauthenticated);
-        expect {
-            state.n == 1;
+    <span class="tok-keyword">scenario</span> writes {
+        <span class="tok-keyword">step</span> note() caller {sub: <span class="tok-string">"ann"</span>, aud: <span class="tok-string">"cloud"</span>};
+        <span class="tok-keyword">step</span> note() caller {sub: <span class="tok-string">"ann"</span>, aud: <span class="tok-string">"cloud"</span>} flaw(expiry) <span class="tok-keyword">reason</span>(unauthenticated);
+        <span class="tok-keyword">step</span> note() <span class="tok-keyword">reason</span>(unauthenticated);
+        <span class="tok-keyword">expect</span> {
+            <span class="tok-keyword">state</span>.n == <span class="tok-number">1</span>;
         }
     }
 }</code></pre></figure>
 <p>The first step is accepted, the second refused <code>caller: expiry</code>, the third <code>caller: token</code>. Without its <code>reason</code>, the third step would fail <code>step 2 note: refused unauthenticated: caller: token, expected accepted</code>.</p>
 <p><code>derive-suite</code> wants, per such operation that is no query, <code>&lt;op&gt; refused unauthenticated by caller: &lt;check&gt;</code> for the four checks, and writes <code>caller</code> (and <code>flaw</code>) in their steps. <code>mutants</code> adds three mutants of the judgement, <code>drop-signature</code>, <code>drop-expiry</code> and <code>drop-audience</code>, operation <code>(caller)</code>. The scenario above kills <code>drop-expiry</code> with its flawed step; the derived scenarios kill the other two (<code>nobody</code> is no claim a search chooses, so its refusal stays unreached and its mutant survives):</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems -w callers mutants callers/Notes
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems -w callers mutants callers/Notes</span>
 survived: note drop-refusal nobody
 survived: (caller) drop-signature token
 survived: (caller) drop-audience token
 callers/Notes: 6 mutant(s), 3 killed, 3 survived, over 1 passing scenario(s)
-$ entaxis-systems -w callers mutants callers/Notes --derived
+<span class="tok-command">$ entaxis-systems -w callers mutants callers/Notes --derived</span>
 survived: note drop-refusal nobody
 callers/Notes: 6 mutant(s), 5 killed, 1 survived, over 1 passing scenario(s) and 5 derived</code></pre></figure>
 <p>A search (<code>explore</code>, <code>check-model</code>, <code>derive-suite</code>, <code>equivalent</code>) gives such an action one more choice, crossed in last: the claims record's choices (or <code>explore.inputs.&lt;op&gt;.caller</code>), then four flawed presentations; ES922 counts them, <code>caller &lt;n&gt;</code>.</p>
 <h2 id='s9.3'><a href='#s9.3'>9.3 test</a></h2><p><code>test</code> runs every job of the world and prints one row per result, then a trailer:</p>
 <ul><li>every scenario of every system (an abstract system's obligations are left to its concrete extensions);</li><li>every example of every declared function and function component;</li><li>every property of a system that declares or offers one;</li><li>every goal of a declared world or intent, as a row <code>worlds[&lt;q&gt;] / goal &lt;name&gt;</code>.</li></ul>
 <h3 id='s9.3.1'><a href='#s9.3.1'>9.3.1 Rows</a></h3><p>A row is <code>&lt;mark&gt; &lt;system&gt; / &lt;name&gt;</code>. The mark is <code>ok  </code>, <code>FAIL</code> or <code>skip</code>. The failure lines of a failed row follow it, indented by seven spaces. A property row adds its verdict and figures.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test -w counter.spec
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test -w counter.spec</span>
 ok   counter/Counter / two
 ok   counter/Counter / stops-at-the-limit
 ok   counter/Counter / property never-past-the-limit: holds, 4 states, 11 transitions
@@ -421,7 +421,7 @@ affected: 1 package(s) ran, 0 kept their rows (0 of them from another build); lo
 coverage: 1 system(s) with behaviour to cover, mean share 0.666667 (operations called, refusals met, mode values held; format § 13.2)
 metrics: 4 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <p>The shelf fails one scenario and its property:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test -w stock.spec
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test -w stock.spec</span>
 ok   stock/Shelf / take-two
 FAIL stock/Shelf / counted-wrong
        step 0: expected state.items == 4
@@ -435,19 +435,19 @@ coverage: 1 system(s) with behaviour to cover, mean share 0.75 (operations calle
 metrics: 3 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <p>A view example's row is <code>&lt;System&gt; / view &lt;view&gt;: &lt;example&gt;</code>, after the system's scenarios (<a href="reference-systems.html#s4.10.2">04-systems.md § Examples</a>).</p>
 <p>A function example's row is <code>&lt;package&gt;/&lt;function&gt; / example &lt;n&gt;</code>, with its summary in parentheses when it has one. A failed example shows <code>&lt;call&gt; = &lt;value&gt;, expected &lt;want&gt;</code>, or the call and its error. A number passes when it is within the example's <code>tolerance</code>, else within a relative 1e-9.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Shares of a whole.
-package shares;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Shares of a whole.</span>
+<span class="tok-keyword">package</span> shares;
 
-/// The share of a part in a whole, from 0 to 1; 0 for an empty whole.
-#[examples([
-    {args: [1, 4], returns: 0.25},
-    {args: [3, 0], returns: 0},
-    {args: [1, 3], returns: 0.33, tolerance: 0.01, summary: &quot;a third, rounded&quot;},
+<span class="tok-doc">/// The share of a part in a whole, from 0 to 1; 0 for an empty whole.</span>
+#[<span class="tok-keyword">examples</span>([
+    {args: [<span class="tok-number">1</span>, <span class="tok-number">4</span>], <span class="tok-keyword">returns</span>: <span class="tok-number">0.25</span>},
+    {args: [<span class="tok-number">3</span>, <span class="tok-number">0</span>], <span class="tok-keyword">returns</span>: <span class="tok-number">0</span>},
+    {args: [<span class="tok-number">1</span>, <span class="tok-number">3</span>], <span class="tok-keyword">returns</span>: <span class="tok-number">0.33</span>, tolerance: <span class="tok-number">0.01</span>, summary: <span class="tok-string">"a third, rounded"</span>},
 ])]
-fn share(part: Number, whole: Number) -&gt; Number {
-    if whole == 0 { 0 } else { part / whole }
+<span class="tok-keyword">fn</span> share(<span class="tok-keyword">part</span>: <span class="tok-type">Number</span>, whole: <span class="tok-type">Number</span>) -&gt; <span class="tok-type">Number</span> {
+    <span class="tok-keyword">if</span> whole == <span class="tok-number">0</span> { <span class="tok-number">0</span> } <span class="tok-keyword">else</span> { <span class="tok-keyword">part</span> / whole }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test -w shares.spec
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test -w shares.spec</span>
 ok   shares/share / example 1
 ok   shares/share / example 2
 ok   shares/share / example 3 (a third, rounded)
@@ -461,7 +461,7 @@ metrics: 3 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <p>Standard error carries:</p>
 <ul><li>the diagnostics of files set aside, and <code>set aside (problems): &lt;files&gt;</code>. A file whose package, or a package it uses, has problems is set aside: its scenarios do not run, and <code>test</code> exits 1;</li><li><code>affected: ...</code>: the packages that ran and those that kept their rows from an earlier run;</li><li><code>coverage: ...</code>: the mean share of operations called, refusals met and mode values held;</li><li><code>slowest: ...</code>: the longest jobs (<code>--slowest &lt;n&gt;</code>, default 5);</li><li><code>metrics: ...</code>: jobs, time and evaluations. Timing figures differ from run to run.</li></ul>
 <h3 id='s9.3.3'><a href='#s9.3.3'>9.3.3 One system, a matrix</a></h3><ul><li><code>--system &lt;System&gt;</code> runs only that system's scenarios and properties, or a function's examples.</li><li>With <code>--system</code>, <code>--scenario a,b</code> and <code>-p k=v1,v2</code> run a matrix: each scenario with each combination of the given param values. The matrix prints a table instead of rows.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test -w counter.spec --system counter/Counter --scenario two,stops-at-the-limit -p limit=1,3
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test -w counter.spec --system counter/Counter --scenario two,stops-at-the-limit -p limit=1,3</span>
       scenario            params   first failure
 FAIL  two                 limit=1  step 1 inc: refused full: state.n &lt; params.limit, expected accepted
 ok    two                 limit=3
@@ -473,7 +473,7 @@ ok    stops-at-the-limit  limit=3
 <h3 id='s9.4.1'><a href='#s9.4.1'>9.4.1 simulate</a></h3><p><code>simulate &lt;System&gt; &lt;scenario&gt;</code> runs one scenario and prints its result as a JSON document on standard output. The verdict line <code>ok   &lt;System&gt; / &lt;scenario&gt;</code> or <code>FAIL &lt;System&gt; / &lt;scenario&gt;</code>, the failure lines and the <code>metrics:</code> line go to standard error. It exits 0 when the result's <code>ok</code> is <code>true</code>, else 1.</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Key</th><th>Value</th></tr></thead><tbody><tr><td><code>system</code>, <code>scenario</code></td><td>the names</td></tr><tr><td><code>ok</code></td><td><code>true</code> when <code>failures</code> is empty</td></tr><tr><td><code>failures</code></td><td>the failure lines (§9.2.4)</td></tr><tr><td><code>t</code></td><td>the time at the end</td></tr><tr><td><code>params</code>, <code>state</code></td><td>the root's params and state at the end</td></tr><tr><td><code>measures</code></td><td>each measure's aggregate (§9.5)</td></tr><tr><td><code>events</code></td><td>the number of events emitted</td></tr><tr><td><code>steps</code></td><td>the log: one entry per command, delivery, reaction, firing and skipped step, in order</td></tr><tr><td><code>samples</code></td><td>the number of samples taken</td></tr><tr><td><code>references</code></td><td>each measure reference checked (§9.5.3)</td></tr><tr><td><code>covered</code></td><td>the operations called, refusals met and mode values held</td></tr></tbody></table></div>
 <p>Further keys appear when they apply: <code>parts</code> (the parts' state), <code>unknown</code> (measures that were unknown), <code>targets</code> (contract targets), <code>zeno</code>, <code>outside</code>, <code>cases</code>, <code>spread</code>, <code>per_seed</code>, <code>seeds</code>, <code>ratchet</code>.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems simulate -w counter.spec counter/Counter stops-at-the-limit
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems simulate -w counter.spec counter/Counter stops-at-the-limit</span>
 {
   &quot;system&quot;: &quot;counter/Counter&quot;,
   &quot;scenario&quot;: &quot;stops-at-the-limit&quot;,
@@ -535,7 +535,7 @@ ok   counter/Counter / stops-at-the-limit
 metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <ul><li><code>-p k=v</code> sets a param for the run, <code>-p &lt;part&gt;.&lt;param&gt;=v</code> a part's param.</li><li><code>--trace</code> runs the scenario once as declared, without seeds, and adds <code>given</code>, <code>calls</code>, <code>trace</code> and <code>expects</code>. <code>trace</code> is the state after each command, <code>expects</code> each <code>X == &lt;constant&gt;</code> expectation with its measured left side. A value given to a param, field or input typed <code>Secret</code>, or to a member so typed at any depth (a struct's, a list's), shows as <code>&lt;secret&gt;</code> in <code>given</code> and <code>calls</code>. It takes no <code>-p</code>.</li><li><code>--out &lt;file&gt;</code> writes the result to the file instead.</li><li><code>--record</code> appends a record of the run to the run home.</li><li><code>--reuse</code> answers the recorded run of the same world, system, scenario and params without running it.</li><li><code>--events &lt;file&gt;</code> streams every event to the file, one JSON line each.</li></ul>
 <p>The end of <code>--trace</code> for the shelf's failing scenario:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems simulate -w stock.spec stock/Shelf counted-wrong --trace
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems simulate -w stock.spec stock/Shelf counted-wrong --trace</span>
 ...
   &quot;expects&quot;: [
     {
@@ -563,7 +563,7 @@ FAIL stock/Shelf / counted-wrong
        end: expected state.items == 2 (left 3, right 2)
 metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <h3 id='s9.4.2'><a href='#s9.4.2'>9.4.2 accept</a></h3><p><code>accept &lt;System&gt; &lt;scenario&gt;</code> runs the scenario as <code>simulate --trace</code> does and writes the measured value of each failing <code>X == &lt;constant&gt;</code> expectation into the package file. It prints one line per expectation it changed, <code>&lt;at&gt;: &lt;old&gt; -&gt; &lt;new&gt;</code>, and exits 0.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems accept -w stock.spec stock/Shelf counted-wrong
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems accept -w stock.spec stock/Shelf counted-wrong</span>
 step 0: state.items == 4 -&gt; state.items == 3
 end: state.items == 2 -&gt; state.items == 3
 metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
@@ -574,30 +574,30 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <ul><li><code>#[window([a, b])]</code> keeps only the samples from time <code>a</code> to <code>b</code>, and a missing bound is open. Times of <code>first_above</code> and the like are counted from <code>a</code>.</li><li><code>#[threshold(θ)]</code> is the threshold of <code>first_above</code> and <code>first_below</code> (default 0).</li><li>A value of every aggregate but <code>last</code> and <code>first</code> is a float, also when whole.</li><li>With no number among the samples, every aggregate but <code>first</code> gives what <code>last</code> gives. <code>first_above</code> with no sample above its threshold gives null.</li></ul>
 <h3 id='s9.5.2'><a href='#s9.5.2'>9.5.2 Measures over seeds</a></h3><p>Over a scenario with <code>#[seeds(n)]</code>, each measure is the mean of its values over the runs. A measure's <code>#[seeds(sd)]</code>, <code>#[seeds(min)]</code> or <code>#[seeds(max)]</code> chooses the sample standard deviation, the least or the greatest value instead. <code>#[digits(d)]</code> rounds it to <code>d</code> significant digits.</p>
 <h3 id='s9.5.3'><a href='#s9.5.3'>9.5.3 References</a></h3><p>A measure may name values it must reproduce:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>#[aggregate(last)]
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-attr">#[aggregate(last)]</span>
 #[reference([
     {
-        value: 11.186,
-        tolerance: 0.001,
-        source: &quot;nasa-earth&quot;,
-        scenario: &quot;constants&quot;,
-        summary: &quot;Escape velocity at the mean radius.&quot;,
+        <span class="tok-keyword">value</span>: <span class="tok-number">11.186</span>,
+        tolerance: <span class="tok-number">0.001</span>,
+        <span class="tok-keyword">source</span>: <span class="tok-string">"nasa-earth"</span>,
+        <span class="tok-keyword">scenario</span>: <span class="tok-string">"constants"</span>,
+        summary: <span class="tok-string">"Escape velocity at the mean radius."</span>,
     },
 ])]
-measure escape_speed: &quot;km/s&quot; = let.escape_speed / 1000;</code></pre></figure>
+<span class="tok-keyword">measure</span> escape_speed: <span class="tok-string">"km/s"</span> = <span class="tok-keyword">let</span>.escape_speed / <span class="tok-number">1000</span>;</code></pre></figure>
 <ul><li>At the end of a run of the named scenario, or of every scenario without <code>scenario</code>, the measure's value must be within <code>tolerance</code> of <code>value</code>: <code>abs(value - reference) &lt;= tolerance + 1e-9</code>.</li><li>A miss is a failure line <code>reference: ...</code> (§9.2.4). Every reference checked is in the result's <code>references</code>.</li><li>References are checked only for the model as declared: not with <code>-p</code>, a variant from the caller, or a case that sets params, <code>given</code> or a variant.</li></ul>
 <h2 id='s9.6'><a href='#s9.6'>9.6 The state space</a></h2><p><code>explore</code> and <code>check-model</code> build the graph of the states a system can reach by sequences of its commands, from its start. <code>equivalent</code> compares two such graphs.</p>
 <h3 id='s9.6.1'><a href='#s9.6.1'>9.6.1 The graph</a></h3><ul><li>A state is the whole instance tree: the root's state and its parts'.</li><li>The start is the system's start state, with the params given by <code>--set k=v</code>.</li><li>The <code>linked</code> entry of <code>explore.start</code> gives the replies through required ports, as a scenario's <code>given.linked</code> does (§9.2.1), in every state of the graph. When <code>start</code> is a list of maps, every map's <code>linked</code> must be the first's, else <code>Error: &lt;System&gt;: the starts of explore.start give other linked replies; a state graph has one</code>.</li><li>The <code>params</code> entry of <code>explore.start</code> gives the start's params, read as <code>--set</code> keys (a dotted key a part's param), under <code>--set</code> and a property's own <code>params</code>: <code>explore { start: {params: {key: &quot;k&quot;}}; }</code> explores, model-checks and derives a system whose <code>Secret</code> param has no default with the key <code>k</code>, and each scenario <code>derive-suite</code> or <code>check-model --write-scenario</code> writes starts with it (<code>given: {params: {key: k}}</code>). When <code>start</code> is a list of maps, every map's <code>params</code> must be the first's, else <code>Error: &lt;System&gt;: the starts of explore.start give other params; a state graph has one</code>. A start from <code>--scenario</code> takes none.</li><li><code>check-model</code> starts from each map of <code>explore.start</code> too: every key but <code>params</code>, <code>linked</code> and <code>parts</code> is a state field of the system, else the property rows fail with <code>&lt;System&gt; has no state field &lt;k&gt;</code>. The <code>parts</code> entry starts the parts as a scenario's <code>given.parts</code> does, a part's part by a dotted path or nested: <code>start: {parts: {team: {parts: {facts: {cwd: &quot;/w&quot;}}}}}</code> or <code>start: {parts: {&quot;team.facts&quot;: {cwd: &quot;/w&quot;}}}</code>.</li><li>An action is one command with one input. The actions are the system's operations that are not queries in declaration order, or the names <code>explore.actions</code> lists, each once per input combination. <code>explore.actions</code> writes a part's operation as <code>&lt;part&gt;.&lt;op&gt;</code>. With a clock, time passing is an action too, <code>(time)</code>.</li><li>The input choices come from <code>explore { inputs: {&lt;op&gt;: {&lt;input&gt;: [&lt;choice&gt;, ..]}} }</code>, or a list of input records <code>{&lt;op&gt;: [{&lt;input&gt;: &lt;value&gt;, ..}, ..]}</code>. An operation with inputs and no choices is left out and listed as <code>skipped</code>.</li><li>A transition is an accepted command. A refused command is no transition.</li><li>With <code>--scenario &lt;s&gt;</code> (<code>explore</code>, <code>check-model</code>, <code>derive-suite</code>), the start is where scenario <code>&lt;s&gt;</code> of the system ends: its state and, with a clock, its time. A scenario that fails, or has cases or seeds, gives no start.</li></ul>
 <p><strong>Host answers.</strong> A search can try several replies to an operation that takes a host answer. For example, if the part <code>broker</code> has an operation <code>invoke</code> with a Boolean answer <code>ok</code>, declare the two possible replies in the enclosing system.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>explore {
-    host: {&quot;broker.invoke&quot;: [{ok: true}, {ok: false}]};
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">explore</span> {
+    host: {<span class="tok-string">"broker.invoke"</span>: [{ok: <span class="tok-keyword">true</span>}, {ok: <span class="tok-keyword">false</span>}]};
 }</code></pre></figure>
 <p>Each entry needs a nonempty list of mappings. The checker resolves the operation path and checks the answer names and types. An ordinary input belongs in <code>inputs</code>. The search tries each answer, or each combination when a transition makes several calls. The step in the resulting path shows the answers as <code>host</code>. A scenario derived from that path carries the answers with it. These choices do not perform a live call.</p>
 <p>Use <code>--host 'broker.invoke=[{&quot;ok&quot;:false}]'</code> to search just the failure case. Command-line answers replace the list for that path and leave other paths unchanged. <code>--host-file &lt;file&gt;</code> reads a JSON mapping of paths to lists before <code>--host</code>.</p>
 <p>The <code>explore</code> block of a system (<a href="reference-systems.html#s4.15">04-systems.md § Other system fields</a>) holds the search's settings:</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Key</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>depth</code></td><td>4</td><td>the longest command sequence <code>explore</code> searches</td></tr><tr><td><code>inputs</code></td><td>none</td><td>the input choices of each operation</td></tr><tr><td><code>host</code></td><td>none</td><td>lists of host replies keyed by operation path</td></tr><tr><td><code>actions</code></td><td>the root's operations</td><td>the actions to explore</td></tr><tr><td><code>constraint</code></td><td>none</td><td>conditions a state must meet to be kept (<code>check-model</code> only)</td></tr><tr><td><code>outside</code></td><td>none</td><td>state fields kept out of a state's identity, so a history does not make every path a state of its own: the root's by name, a part's as <code>parts.&lt;p&gt;.&lt;field&gt;</code> (one further down <code>parts.&lt;p&gt;.parts.&lt;q&gt;.&lt;field&gt;</code>); nothing that decides the graph may read one (ES777)</td></tr><tr><td><code>abstract</code></td><td>none</td><td><code>{&lt;field&gt;: &lt;expr over value&gt;}</code>: in every state the expression's value replaces the field's; a key names a field as <code>outside</code> does, then member keys inside its value</td></tr><tr><td><code>start</code></td><td>none</td><td>more start states, a map of state values or a list of them (<code>check-model</code> only); its <code>linked</code> entry: the replies through required ports</td></tr><tr><td><code>random</code></td><td>0</td><td>random walks after the exhaustive search</td></tr><tr><td><code>steps</code></td><td>20</td><td>commands per random walk</td></tr><tr><td><code>seed</code></td><td>24301</td><td>the seed of the random walks</td></tr><tr><td><code>max_states</code></td><td>100,000</td><td>stop keeping new states at this many</td></tr><tr><td><code>max_mb</code></td><td>512</td><td>stop keeping new states at this many MiB of states</td></tr><tr><td><code>max_ms</code></td><td>none</td><td>a time budget per property (<code>check-model</code> only)</td></tr><tr><td><code>fairness</code></td><td>none</td><td><code>{weak: [..], strong: [..]}</code>, the default fairness of properties</td></tr><tr><td><code>faults</code></td><td>every kind the transports allow</td><td>the channel faults taken at a placed system's crossings, <code>{kinds, in_flight, max, lose}</code>: the kinds (<code>[]</code> none), how many messages may be held in flight (default 1), how many faults and losses one path may take (default no bound), the names a loss may lose; each a fault action <code>&lt;operation&gt; (&lt;kind&gt; &lt;k&gt;)</code>, a held message's arrival <code>(deliver)</code>, a loss <code>(lose &lt;name&gt;)</code></td></tr></tbody></table></div>
 <h3 id='s9.6.2'><a href='#s9.6.2'>9.6.2 explore</a></h3><p><code>explore &lt;System&gt;</code> searches the graph breadth first, to <code>--depth</code> commands (else <code>explore.depth</code>, else 4), and checks the invariants and offered guarantees in every state. It prints one JSON document.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems explore -w counter.spec counter/Counter
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems explore -w counter.spec counter/Counter</span>
 {
   &quot;system&quot;: &quot;counter/Counter&quot;,
   &quot;params&quot;: {},
@@ -618,7 +618,7 @@ measure escape_speed: &quot;km/s&quot; = let.escape_speed / 1000;</code></pre></
 }
 metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <p>When a state breaks an invariant or a guarantee, the search stops there. The result is the counterexample: the shortest command sequence from the start to that state, the lines that broke and the state.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems explore -w stock.spec stock/Shelf
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems explore -w stock.spec stock/Shelf</span>
 {
   &quot;system&quot;: &quot;stock/Shelf&quot;,
   &quot;params&quot;: {},
@@ -658,7 +658,7 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Form</th><th>Meaning</th></tr></thead><tbody><tr><td><code>{&lt;expr&gt;}</code></td><td>a state atom: the expression is <code>true</code> in the state</td></tr><tr><td><code>invariants</code></td><td>every invariant and offered guarantee holds in the state</td></tr><tr><td><code>deadlock</code></td><td>the state has no transition</td></tr><tr><td><code>[a]</code>, <code>[a {k: v}]</code></td><td>the step into the state was action <code>a</code> (with that input)</td></tr><tr><td><code>&lt;a&gt;</code>, <code>&lt;a {k: v}&gt;</code></td><td>action <code>a</code> is enabled in the state</td></tr><tr><td><code>!</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>-&gt;</code>, <code>&lt;-&gt;</code></td><td>logic</td></tr><tr><td><code>X</code>, <code>F</code>, <code>G</code>, <code>U</code>, <code>R</code>, <code>W</code></td><td>on one path: next, eventually, always, until, release, weak until</td></tr><tr><td><code>AX</code>, <code>EX</code>, <code>AF</code>, <code>EF</code>, <code>AG</code>, <code>EG</code>, <code>A[f U g]</code>, <code>E[f U g]</code></td><td>on all paths, on some path</td></tr><tr><td><code>A f</code>, <code>E f</code></td><td>a path quantifier over a path formula</td></tr><tr><td><code>forall x in {&lt;set&gt;}: f</code>, <code>exists x in {&lt;set&gt;}: f</code></td><td>a formula for each value of a list, or each key of a mapping</td></tr></tbody></table></div>
 <ul><li>A formula with path operators only is LTL, one with path-quantified operators only CTL, and one with both CTL\*.</li><li>A property's class is <code>safety</code> when a finite path can refute it, <code>guarantee</code> when a finite path can confirm it, else <code>liveness</code>. A declared <code>class</code> the formula does not have fails the property.</li><li>A system with no property is checked by <code>check-model</code> for <code>AG invariants</code>.</li><li>A property's verdict is <code>holds</code>, <code>violated</code>, <code>unknown</code>, <code>undefined</code>, <code>inapplicable</code> or <code>error</code>. It is <code>unknown</code> when a bound cut the search before a decision, <code>undefined</code> when an atom decided nothing or actions failed in reachable states, and <code>inapplicable</code> when the system's <code>inapplicable</code> lists the property.</li><li>With <code>expect: violated</code>, the property passes when it is violated. <code>length: n</code> asks the counterexample to have <code>n</code> commands.</li></ul>
 <h3 id='s9.6.4'><a href='#s9.6.4'>9.6.4 check-model</a></h3><p><code>check-model &lt;System&gt;</code> builds the graph to every reachable state within the bounds and decides each property. It prints one JSON document: <code>system</code>, <code>ok</code>, <code>not_checked</code>, <code>inapplicable</code>, one row per property under <code>properties</code>, <code>figures</code> and <code>builds</code>. The build lines and <code>metrics:</code> go to standard error.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check-model -w stock.spec stock/Shelf
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check-model -w stock.spec stock/Shelf</span>
 {
   &quot;system&quot;: &quot;stock/Shelf&quot;,
   &quot;ok&quot;: false,
@@ -712,7 +712,7 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 ...</code></pre></figure>
 <ul><li>A row's <code>ok</code> is <code>true</code> when the verdict is the one expected, <code>false</code> when not, <code>null</code> when a bound left it unknown (<code>checked: false</code>). <code>not_checked</code> lists the rows left unknown.</li><li>A row's <code>counterexample</code> is a path of commands to a state that refutes the property, or a lasso: a path and a cycle that repeats.</li><li>Bounds: <code>--max-states</code> (default 100,000), <code>--max-mb</code> (default 512), <code>--max-ms</code> (none), <code>--depth</code> (none), each else the property's own, else <code>explore</code>'s.</li><li><code>--property &lt;name&gt;</code> checks that one property.</li><li><code>--set k=v</code> sets params of the start.</li><li><code>--variants &lt;a,b|all&gt;</code> checks from each declared variant, and <code>--table</code> prints that matrix as Markdown.</li><li><code>--write-scenario &lt;file&gt;</code> writes every counterexample as a scenario of the system.</li><li><code>--graph &lt;file&gt;</code> writes the graph with every verdict and path.</li><li><code>--no-reduce</code> keeps every state field. Without it, the fields that cannot affect what the properties read are dropped from the state, and a row lists them under <code>reduction.dropped</code>. A field an <code>at</code> deadline, an <code>until</code>, an update or a carry reads stays, with or without a clock; so does a field a host's answer or refusal reads when an operation has a <code>then</code> follow-up, and one an effect reads whose field holds a record or an enumeration. A write into a dropped field that reads only kept fields is still evaluated, so its error shows. When the reduced graph takes no command from the start but the full graph does, <code>check-model</code> decides on the full graph and writes a <code>warning:</code> line saying so.</li><li><code>--mutation &lt;file&gt;</code> checks the world a mutation makes, without writing it.</li><li>Exit: 0 when <code>ok</code> is <code>true</code> and nothing is left unknown, 1 when <code>ok</code> is <code>false</code> or on an error, 3 when a property was left unknown by a bound.</li></ul>
 <h3 id='s9.6.5'><a href='#s9.6.5'>9.6.5 equivalent</a></h3><p><code>equivalent &lt;A&gt; &lt;B&gt;</code> steps both systems under the same commands and compares each step's acceptance, answer, refusal and events, up to <code>--depth</code> commands (default 6). With one system it checks that the system refines the one its <code>refines</code> names.</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems equivalent -w counter.spec counter/Counter counter/Counter
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems equivalent -w counter.spec counter/Counter counter/Counter</span>
 {
   &quot;system&quot;: &quot;counter/Counter&quot;,
   &quot;against&quot;: &quot;counter/Counter&quot;,
@@ -743,7 +743,7 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <h3 id='s9.7.1'><a href='#s9.7.1'>9.7.1 Candidates</a></h3><div class='table-scroll' tabindex='0'><table><thead><tr><th>Objective field</th><th>Meaning</th><th>Default</th></tr></thead><tbody><tr><td><code>minimize</code>, <code>maximize</code></td><td>the value of a candidate, an expression over <code>measures</code>, <code>params</code> and <code>references</code></td><td></td></tr><tr><td><code>pareto</code></td><td>a list of measures, in place of <code>minimize</code> or <code>maximize</code></td><td></td></tr><tr><td><code>scenario</code></td><td>the scenario each candidate runs</td><td>required</td></tr><tr><td><code>vary</code></td><td>per param, a list of values or a range <code>{min, max, step}</code></td><td>one candidate</td></tr><tr><td><code>subject_to</code></td><td>conditions a candidate must meet</td><td>none</td></tr><tr><td><code>method</code></td><td><code>random</code> draws <code>samples</code> candidates from the grid; else the full grid</td><td>grid</td></tr><tr><td><code>samples</code></td><td>how many <code>random</code> draws</td><td>32</td></tr><tr><td><code>variants</code>, <code>per_variant</code>, <code>lineage</code></td><td><code>true</code> adds each variant, each variant per candidate, each derived system</td><td>off</td></tr><tr><td><code>explore</code></td><td><code>true</code>: a candidate must also pass <code>explore</code></td><td>off</td></tr><tr><td><code>ratchet</code></td><td>measures the best candidate is held to against a saved baseline</td><td>none</td></tr></tbody></table></div>
 <ul><li>A range <code>{min, max, step}</code> runs from <code>min</code> (default 0) to <code>max</code> (default 1) by <code>step</code> (default a quarter of the span). An <code>Int</code> param takes the values rounded. A range with a step of 0 or less, or <code>min</code> above <code>max</code>, is refused, and so is one of more than 1000 values.</li><li>The grid is every combination of the ranges, the first key changing slowest. More than 5000 candidates is refused: <code>Error: &lt;n&gt; candidates; narrow the ranges or use method: random</code>. The grid is counted, not made, so <code>&lt;n&gt;</code> is exact at any size, and <code>random</code> makes only the candidates it draws; a grid of more than 18446744073709551615 candidates is refused for <code>random</code> too: <code>Error: &lt;n&gt; candidates to draw from; random draws from at most 18446744073709551615: narrow the ranges</code>.</li></ul>
 <h3 id='s9.7.2'><a href='#s9.7.2'>9.7.2 Judging and ranking</a></h3><ul><li>Each candidate runs the scenario with its params laid over the <code>-p</code> params.</li><li>A candidate is feasible when the run broke no invariant or guarantee and every <code>subject_to</code> is <code>true</code>. A failed <code>expect</code> does not rule a candidate out, and <code>scenario_ok</code> shows it.</li><li>Its <code>value</code> is the <code>minimize</code> or <code>maximize</code> expression, as a float, or null when it is not a number.</li><li>The rows are sorted: feasible rows with a value first, then the others. Within each group they go by value, ascending for <code>minimize</code>, with a row without a value last. <code>best</code> is the first feasible row, and <code>ranking</code> the first 10 rows.</li><li>With <code>explore: true</code>, before a candidate runs, the system (when it declares <code>explore</code>) and then each part whose system does are explored with the candidate's params, as <code>explore</code> does; each distinct system and params once. The first whose search finds a broken state or an error (<code>ok: false</code>) rejects the candidate; a search a bound cut passes. A rejected row says which part (<code>&quot;&quot;</code> the system) and the counterexample or errors, and goes to <code>rejected</code> (the first 5), not to <code>ranking</code>; <code>explored</code> counts the explorations.</li></ul>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems optimize -w tank.spec tank/Tank fill-fast
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems optimize -w tank.spec tank/Tank fill-fast</span>
 {
   &quot;per_variant&quot;: null,
   &quot;system&quot;: &quot;tank/Tank&quot;,

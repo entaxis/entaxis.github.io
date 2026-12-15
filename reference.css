@@ -81,3 +81,13 @@
   .reading article { font-size:1rem }
   .manual .ref-crumbs { gap:.45rem }
 }
+.reading .sample code span { font:inherit; letter-spacing:normal; text-transform:none }
+.reading .sample .tok-keyword { color:rgb(255 171 183) }
+.reading .sample .tok-type { color:rgb(140 212 255) }
+.reading .sample .tok-attr { color:rgb(219 185 255) }
+.reading .sample .tok-string { color:rgb(251 215 136) }
+.reading .sample .tok-number { color:rgb(128 238 210) }
+.reading .sample .tok-comment { color:rgb(177 206 192) }
+.reading .sample .tok-doc { color:rgb(177 206 192) }
+.reading .sample .tok-command { color:rgb(128 238 210) }
+.reading .sample code .tok-keyword { font-weight:700 }

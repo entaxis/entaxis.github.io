@@ -9,11 +9,11 @@
 <h3 id='s7.1.1'><a href='#s7.1.1'>7.1.1 Built-in and declared functions</a></h3><p>A call <code>f(a, b)</code> names a built-in function or a function a package declares with <code>fn</code>. The built-in functions are the 208 names this chapter lists, and six more that <code>features</code> does not list: <code>unknown</code>, <code>secret</code>, <code>same_secret</code>, <code>secret_base64</code>, <code>secret_json</code> and <code>secret_within</code>.</p>
 <p><code>true</code>, <code>false</code>, <code>null</code> and <code>pi</code> are literals, not functions.</p>
 <p>A built-in name always means the built-in function; no declaration can hide it. A package function may not take a built-in name. The check refuses it with ES106:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A function named like a built-in.
-package names;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A function named like a built-in.</span>
+<span class="tok-keyword">package</span> names;
 
-/// Not allowed: len is built in.
-fn len(x: Number) -&gt; Number {
+<span class="tok-doc">/// Not allowed: len is built in.</span>
+<span class="tok-keyword">fn</span> len(x: <span class="tok-type">Number</span>) -&gt; <span class="tok-type">Number</span> {
     x
 }</code></pre></figure>
 <p>A name that is not built in names a function declared in the world: a function of the calling package, or of a package it reaches through <code>use</code>. A function of another package can be named with its package, <code>prices::gross(10, 0.19)</code>.</p>
@@ -21,24 +21,24 @@ fn len(x: Number) -&gt; Number {
 <h3 id='s7.1.2'><a href='#s7.1.2'>7.1.2 What the check refuses</a></h3><p>The check reads every call of an expression and refuses with ES105:</p>
 <ul><li>a call of a name that is neither built in nor declared: <code>&quot;&lt;expression&gt;&quot;: unknown function &lt;name&gt;()</code>;</li><li>a call with the wrong number of arguments: <code>&quot;&lt;expression&gt;&quot;: &lt;name&gt;() takes &lt;n&gt; arguments, got &lt;k&gt;</code>;</li><li>a call with no argument of a function that takes one or more (<code>min</code>, <code>max</code>, <code>join</code>, <code>to_json</code>, <code>json_lines</code>): <code>&quot;&lt;expression&gt;&quot;: &lt;name&gt;() takes at least one argument</code>.</li></ul>
 <p>A call of a function of a package the caller does not reach through <code>use</code> is ES202.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Calls the check refuses.
-package calls;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Calls the check refuses.</span>
+<span class="tok-keyword">package</span> calls;
 
-/// A function no package declares.
-fn g(x: Number) -&gt; Number {
+<span class="tok-doc">/// A function no package declares.</span>
+<span class="tok-keyword">fn</span> g(x: <span class="tok-type">Number</span>) -&gt; <span class="tok-type">Number</span> {
     frob(x)
 }
 
-/// Twice x.
-fn twice(x: Number) -&gt; Number {
-    x * 2
+<span class="tok-doc">/// Twice x.</span>
+<span class="tok-keyword">fn</span> twice(x: <span class="tok-type">Number</span>) -&gt; <span class="tok-type">Number</span> {
+    x * <span class="tok-number">2</span>
 }
 
-/// One argument too many.
-fn h(x: Number) -&gt; Number {
-    twice(x, 1)
+<span class="tok-doc">/// One argument too many.</span>
+<span class="tok-keyword">fn</span> h(x: <span class="tok-type">Number</span>) -&gt; <span class="tok-type">Number</span> {
+    twice(x, <span class="tok-number">1</span>)
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check -w calls.spec
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check -w calls.spec</span>
 ES105 calls.spec: /functions/0/expr: &quot;frob(x)&quot;: unknown function frob()
   --&gt; calls.spec:6:5
 ES105 calls.spec: /functions/2/expr: &quot;twice(x, 1)&quot;: twice() takes 1 arguments, got 2
@@ -58,460 +58,460 @@ ES105 calls.spec: /functions/2/expr: &quot;twice(x, 1)&quot;: twice() takes 1 ar
 <h3 id='s7.1.8'><a href='#s7.1.8'>7.1.8 Secrets</a></h3><p>A secret is a handle to a value that a function never reads. A built-in function given a secret as an argument fails: <code>&lt;name&gt;(): a secret is not read, compared, joined or printed; it is only moved (format § 3.2, Secrets)</code>.</p>
 <ul><li><code>put</code> may store a secret in a mapping or a list.</li><li><code>if</code>, <code>default</code> and <code>known</code> take a secret like any other value.</li><li>A list or a mapping that holds a secret is no secret itself: <code>len([secret(&quot;a&quot;)])</code> is <code>1</code>.</li><li>The secret functions and the cryptography functions take secrets (§7.16).</li></ul>
 <h3 id='s7.1.9'><a href='#s7.1.9'>7.1.9 Using functions</a></h3><p>Functions are called in every expression of a package: a <code>let</code>, an operation's guard and update, an expectation, a <code>fn</code> body.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Prices.
-package prices;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Prices.</span>
+<span class="tok-keyword">package</span> prices;
 
-/// The price with tax, rounded to cents.
-fn gross(net: Number, rate: Number) -&gt; Number {
-    round(net * (1 + rate) * 100) / 100
+<span class="tok-doc">/// The price with tax, rounded to cents.</span>
+<span class="tok-keyword">fn</span> gross(net: <span class="tok-type">Number</span>, rate: <span class="tok-type">Number</span>) -&gt; <span class="tok-type">Number</span> {
+    round(net * (<span class="tok-number">1</span> + rate) * <span class="tok-number">100</span>) / <span class="tok-number">100</span>
 }
 
-/// The sum of the items' gross prices.
-fn total(items: List&lt;Number&gt;, rate: Number) -&gt; Number {
+<span class="tok-doc">/// The sum of the items' gross prices.</span>
+<span class="tok-keyword">fn</span> total(items: <span class="tok-type">List</span>&lt;<span class="tok-type">Number</span>&gt;, rate: <span class="tok-type">Number</span>) -&gt; <span class="tok-type">Number</span> {
     sum(map(items, |x| gross(x, rate)))
 }</code></pre></figure>
 <h3 id='s7.1.10'><a href='#s7.1.10'>7.1.10 The examples</a></h3><p>Each entry has one example: an expression as it is written in a <code>.spec</code> file, and after <code>//</code> the value it gives, written as compact JSON. <code>unknown</code> stands for the unknown value. An example that names <code>shop/...</code> reads the package <code>shop</code> of §7.19.</p>
 <h2 id='s7.2'><a href='#s7.2'>7.2 Conditionals and presence</a></h2><p>These functions choose between values and test whether a value is there. A value is absent when it is unknown or <code>null</code>.</p>
 <h3 id='if-c-a-else-b-if-c-a-b'><span class='anchor' id='fn.if'></span><a href='#if-c-a-else-b-if-c-a-b'>if c { a } else { b }, if(c, a, b)</a></h3><p>The value of <code>a</code> when the boolean <code>c</code> is true, else the value of <code>b</code>; only the branch taken is evaluated, and an unknown <code>c</code> gives unknown.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>if 2 &gt; 1 { &quot;yes&quot; } else { &quot;no&quot; }  // &quot;yes&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">if</span> <span class="tok-number">2</span> &gt; <span class="tok-number">1</span> { <span class="tok-string">"yes"</span> } <span class="tok-keyword">else</span> { <span class="tok-string">"no"</span> }  <span class="tok-comment">// "yes"</span></code></pre></figure>
 <h3 id='known-x'><span class='anchor' id='fn.known'></span><a href='#known-x'>known(x)</a></h3><p><code>false</code> when <code>x</code> is unknown or <code>null</code>, else <code>true</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>known(null)  // false</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>known(<span class="tok-keyword">null</span>)  <span class="tok-comment">// false</span></code></pre></figure>
 <h3 id='default-x-d'><span class='anchor' id='fn.default'></span><a href='#default-x-d'>default(x, d)</a></h3><p><code>x</code>, or the value of <code>d</code> when <code>x</code> is unknown or <code>null</code>; <code>d</code> is evaluated only then.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>default(null, 5)  // 5</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>default(<span class="tok-keyword">null</span>, <span class="tok-number">5</span>)  <span class="tok-comment">// 5</span></code></pre></figure>
 <h3 id='complete-v'><span class='anchor' id='fn.complete'></span><a href='#complete-v'>complete(v)</a></h3><p><code>v</code> itself, taken as complete: a member read on it, or inside it, that finds no member gives <code>null</code> instead of unknown.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>complete({a: 1}).b  // null</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>complete({a: <span class="tok-number">1</span>}).b  <span class="tok-comment">// null</span></code></pre></figure>
 <h3 id='unknown'><a href='#unknown'>unknown()</a></h3><p>The unknown value. <code>unknown</code> without parentheses is the same call, and <code>fmt</code> writes it <code>unknown()</code>; with an argument the call fails <code>unknown function unknown()</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>unknown()  // unknown</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>unknown()  <span class="tok-comment">// unknown</span></code></pre></figure>
 <h3 id='has-m-k'><span class='anchor' id='fn.has'></span><a href='#has-m-k'>has(m, k)</a></h3><p>Whether the mapping <code>m</code> holds the key <code>k</code> (a string, or a whole number standing for its text) with a value that is not <code>null</code>; any other <code>m</code> gives <code>false</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>has({a: 1, b: null}, &quot;b&quot;)  // false</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>has({a: <span class="tok-number">1</span>, b: <span class="tok-keyword">null</span>}, <span class="tok-string">"b"</span>)  <span class="tok-comment">// false</span></code></pre></figure>
 <h3 id='exactly-one-m-keys'><span class='anchor' id='fn.exactly_one'></span><a href='#exactly-one-m-keys'>exactly_one(m, keys)</a></h3><p>Whether exactly one string of the list <code>keys</code> names a key of <code>m</code> whose value is not <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>exactly_one({a: 1, b: null}, [&quot;a&quot;, &quot;b&quot;])  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>exactly_one({a: <span class="tok-number">1</span>, b: <span class="tok-keyword">null</span>}, [<span class="tok-string">"a"</span>, <span class="tok-string">"b"</span>])  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='offers-decl-c'><span class='anchor' id='fn.offers'></span><a href='#offers-decl-c'>offers(decl, c)</a></h3><p>Whether the declaration value <code>decl</code> (as <code>decl</code> gives it) has a port that offers the contract named <code>c</code>, or a contract that extends it.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>offers(decl(&quot;shop/Shop&quot;), &quot;shop/Catalogue&quot;)  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">offers</span>(decl(<span class="tok-string">"shop/Shop"</span>), <span class="tok-string">"shop/Catalogue"</span>)  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='requires-decl-c'><span class='anchor' id='fn.requires'></span><a href='#requires-decl-c'>requires(decl, c)</a></h3><p>Whether the declaration value <code>decl</code> has a port that requires the contract named <code>c</code>, or a contract that extends it.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>requires(decl(&quot;shop/Shop&quot;), &quot;shop/Catalogue&quot;)  // false</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">requires</span>(decl(<span class="tok-string">"shop/Shop"</span>), <span class="tok-string">"shop/Catalogue"</span>)  <span class="tok-comment">// false</span></code></pre></figure>
 <h3 id='let-x-v-e-let-in-v-x-e'><span class='anchor' id='fn.let_in'></span><a href='#let-x-v-e-let-in-v-x-e'>{ let x = v; e }, let_in(v, |x| e)</a></h3><p>The value of <code>e</code> with <code>x</code> bound to the value of <code>v</code>: the call a <code>let</code> in a block (a closure's body, an <code>if</code> branch, a <code>match</code> arm) is read as, and <code>fmt</code> writes back as the block. <code>v</code> is computed at most once, when <code>e</code> first reads <code>x</code>, and not at all when it does not.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>{ let x = 2; x * x + x }  // 6</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>{ <span class="tok-keyword">let</span> x = <span class="tok-number">2</span>; x * x + x }  <span class="tok-comment">// 6</span></code></pre></figure>
 <h3 id='t-k-v-record-of-type-m'><span class='anchor' id='fn.record_of'></span><a href='#t-k-v-record-of-type-m'>T { k: v }, record_of(type, m)</a></h3><p>The value of a struct literal: the mapping <code>m</code> with each member of the record <code>type</code> that may be absent and that it leaves out set to <code>null</code>. A struct literal <code>T {..}</code> is read as this call, its type qualified, and <code>fmt</code> writes it back as the literal. A member the record does not declare (<code>record_of(): &lt;type&gt; has no member &lt;k&gt;</code>) and a required member left out (<code>record_of(): &lt;type&gt; lacks &lt;k&gt;</code>) are errors.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>shop::Item {name: &quot;a&quot;, size: &quot;small&quot;}  // {&quot;name&quot;:&quot;a&quot;,&quot;size&quot;:&quot;small&quot;,&quot;price&quot;:null}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>shop::<span class="tok-type">Item</span> {name: <span class="tok-string">"a"</span>, size: <span class="tok-string">"small"</span>}  <span class="tok-comment">// {"name":"a","size":"small","price":null}</span></code></pre></figure>
 <h2 id='s7.3'><a href='#s7.3'>7.3 Numbers and elementary mathematics</a></h2><p>These functions take numbers; the ones other than <code>num</code>, <code>min</code>, <code>max</code>, <code>sum</code>, <code>mean</code> and <code>count_where</code> refuse another value with <code>&lt;name&gt;(): numbers only</code>. Results are normalised (§7.1.6). The trigonometric functions work in radians.</p>
 <h3 id='num-x'><span class='anchor' id='fn.num'></span><a href='#num-x'>num(x)</a></h3><p>The number of a boolean (<code>true</code> 1, <code>false</code> 0) or a number as it is.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>num(true)  // 1</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>num(<span class="tok-keyword">true</span>)  <span class="tok-comment">// 1</span></code></pre></figure>
 <h3 id='abs-x'><span class='anchor' id='fn.abs'></span><a href='#abs-x'>abs(x)</a></h3><p>The absolute value of <code>x</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>abs(-2.5)  // 2.5</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>abs(-<span class="tok-number">2.5</span>)  <span class="tok-comment">// 2.5</span></code></pre></figure>
 <h3 id='exp-x'><span class='anchor' id='fn.exp'></span><a href='#exp-x'>exp(x)</a></h3><p>e raised to <code>x</code>; a result that is not finite is an error.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>exp(1)  // 2.718281828459045</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>exp(<span class="tok-number">1</span>)  <span class="tok-comment">// 2.718281828459045</span></code></pre></figure>
 <h3 id='ln-x'><span class='anchor' id='fn.ln'></span><a href='#ln-x'>ln(x)</a></h3><p>The natural logarithm of <code>x</code>, which must be positive.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>ln(1)  // 0</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>ln(<span class="tok-number">1</span>)  <span class="tok-comment">// 0</span></code></pre></figure>
 <h3 id='pow-x-y'><span class='anchor' id='fn.pow'></span><a href='#pow-x-y'>pow(x, y)</a></h3><p><code>x</code> raised to <code>y</code>; a result that is not finite is an error.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pow(2, 10)  // 1024</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pow(<span class="tok-number">2</span>, <span class="tok-number">10</span>)  <span class="tok-comment">// 1024</span></code></pre></figure>
 <h3 id='sqrt-x'><span class='anchor' id='fn.sqrt'></span><a href='#sqrt-x'>sqrt(x)</a></h3><p>The square root of <code>x</code>, which must not be negative.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sqrt(2)  // 1.4142135623730951</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sqrt(<span class="tok-number">2</span>)  <span class="tok-comment">// 1.4142135623730951</span></code></pre></figure>
 <h3 id='sin-x'><span class='anchor' id='fn.sin'></span><a href='#sin-x'>sin(x)</a></h3><p>The sine of <code>x</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sin(0)  // 0</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sin(<span class="tok-number">0</span>)  <span class="tok-comment">// 0</span></code></pre></figure>
 <h3 id='cos-x'><span class='anchor' id='fn.cos'></span><a href='#cos-x'>cos(x)</a></h3><p>The cosine of <code>x</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>cos(pi)  // -1</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>cos(pi)  <span class="tok-comment">// -1</span></code></pre></figure>
 <h3 id='tan-x'><span class='anchor' id='fn.tan'></span><a href='#tan-x'>tan(x)</a></h3><p>The tangent of <code>x</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>tan(0)  // 0</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>tan(<span class="tok-number">0</span>)  <span class="tok-comment">// 0</span></code></pre></figure>
 <h3 id='asin-x'><span class='anchor' id='fn.asin'></span><a href='#asin-x'>asin(x)</a></h3><p>The arc sine of <code>x</code>, from -1 to 1.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>asin(1)  // 1.5707963267948966</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>asin(<span class="tok-number">1</span>)  <span class="tok-comment">// 1.5707963267948966</span></code></pre></figure>
 <h3 id='acos-x'><span class='anchor' id='fn.acos'></span><a href='#acos-x'>acos(x)</a></h3><p>The arc cosine of <code>x</code>, from -1 to 1.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>acos(1)  // 0</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>acos(<span class="tok-number">1</span>)  <span class="tok-comment">// 0</span></code></pre></figure>
 <h3 id='atan-x'><span class='anchor' id='fn.atan'></span><a href='#atan-x'>atan(x)</a></h3><p>The arc tangent of <code>x</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>atan(1)  // 0.7853981633974483</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>atan(<span class="tok-number">1</span>)  <span class="tok-comment">// 0.7853981633974483</span></code></pre></figure>
 <h3 id='atan2-y-x'><span class='anchor' id='fn.atan2'></span><a href='#atan2-y-x'>atan2(y, x)</a></h3><p>The angle of the point (x, y), from -pi to pi; <code>atan2(0, 0)</code> is 0.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>atan2(1, 1)  // 0.7853981633974483</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>atan2(<span class="tok-number">1</span>, <span class="tok-number">1</span>)  <span class="tok-comment">// 0.7853981633974483</span></code></pre></figure>
 <h3 id='log10-x'><span class='anchor' id='fn.log10'></span><a href='#log10-x'>log10(x)</a></h3><p>The base-10 logarithm of <code>x</code>, which must be positive.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>log10(1000)  // 3</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>log10(<span class="tok-number">1000</span>)  <span class="tok-comment">// 3</span></code></pre></figure>
 <h3 id='erf-x'><span class='anchor' id='fn.erf'></span><a href='#erf-x'>erf(x)</a></h3><p>The error function of <code>x</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>erf(0.5)  // 0.5204998778130465</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>erf(<span class="tok-number">0.5</span>)  <span class="tok-comment">// 0.5204998778130465</span></code></pre></figure>
 <h3 id='erfc-x'><span class='anchor' id='fn.erfc'></span><a href='#erfc-x'>erfc(x)</a></h3><p>The complementary error function, <code>1 - erf(x)</code>, accurate in the tail.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>erfc(3)  // 0.000022090496998585438</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>erfc(<span class="tok-number">3</span>)  <span class="tok-comment">// 0.000022090496998585438</span></code></pre></figure>
 <h3 id='erf-inv-y'><span class='anchor' id='fn.erf_inv'></span><a href='#erf-inv-y'>erf_inv(y)</a></h3><p>The inverse of the error function, for <code>y</code> strictly between -1 and 1.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>erf_inv(0.5)  // 0.4769362762044699</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>erf_inv(<span class="tok-number">0.5</span>)  <span class="tok-comment">// 0.4769362762044699</span></code></pre></figure>
 <h3 id='floor-x'><span class='anchor' id='fn.floor'></span><a href='#floor-x'>floor(x)</a></h3><p>The greatest integer not above <code>x</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>floor(-2.5)  // -3</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>floor(-<span class="tok-number">2.5</span>)  <span class="tok-comment">// -3</span></code></pre></figure>
 <h3 id='ceil-x'><span class='anchor' id='fn.ceil'></span><a href='#ceil-x'>ceil(x)</a></h3><p>The least integer not below <code>x</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>ceil(2.1)  // 3</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>ceil(<span class="tok-number">2.1</span>)  <span class="tok-comment">// 3</span></code></pre></figure>
 <h3 id='round-x'><span class='anchor' id='fn.round'></span><a href='#round-x'>round(x)</a></h3><p><code>x</code> rounded to the nearest integer, halves away from zero.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>round(2.5)  // 3</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>round(<span class="tok-number">2.5</span>)  <span class="tok-comment">// 3</span></code></pre></figure>
 <h3 id='mod-a-b'><span class='anchor' id='fn.mod'></span><a href='#mod-a-b'>mod(a, b)</a></h3><p>The remainder of <code>a</code> divided by <code>b</code>, with the sign of <code>b</code>; exact for two integers. <code>b</code> = 0 is an error.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>mod(-1, 12)  // 11</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>mod(-<span class="tok-number">1</span>, <span class="tok-number">12</span>)  <span class="tok-comment">// 11</span></code></pre></figure>
 <h3 id='min-a'><span class='anchor' id='fn.min'></span><a href='#min-a'>min(a, ...)</a></h3><p>The least of the numbers given, or of the elements of one list given alone; <code>null</code> for an empty list.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>min(3, 1, 2)  // 1</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>min(<span class="tok-number">3</span>, <span class="tok-number">1</span>, <span class="tok-number">2</span>)  <span class="tok-comment">// 1</span></code></pre></figure>
 <h3 id='max-a'><span class='anchor' id='fn.max'></span><a href='#max-a'>max(a, ...)</a></h3><p>The greatest of the numbers given, or of the elements of one list given alone; <code>null</code> for an empty list.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>max([4, 9, 2])  // 9</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>max([<span class="tok-number">4</span>, <span class="tok-number">9</span>, <span class="tok-number">2</span>])  <span class="tok-comment">// 9</span></code></pre></figure>
 <h3 id='sum-list'><span class='anchor' id='fn.sum'></span><a href='#sum-list'>sum(list)</a></h3><p>The sum of a list of numbers; an integer while every element and partial sum is a 64-bit integer, else a float; <code>0</code> for an empty list.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sum([1, 2.5])  // 3.5</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sum([<span class="tok-number">1</span>, <span class="tok-number">2.5</span>])  <span class="tok-comment">// 3.5</span></code></pre></figure>
 <h3 id='mean-list'><span class='anchor' id='fn.mean'></span><a href='#mean-list'>mean(list)</a></h3><p>The arithmetic mean of a list of numbers; <code>0</code> for an empty list.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>mean([1, 2, 4])  // 2.3333333333333335</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>mean([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">4</span>])  <span class="tok-comment">// 2.3333333333333335</span></code></pre></figure>
 <h3 id='ratio-a-b'><span class='anchor' id='fn.ratio'></span><a href='#ratio-a-b'>ratio(a, b)</a></h3><p><code>a / b</code>, and <code>0</code> when <code>b</code> is 0.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>ratio(1, 4)  // 0.25</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>ratio(<span class="tok-number">1</span>, <span class="tok-number">4</span>)  <span class="tok-comment">// 0.25</span></code></pre></figure>
 <h3 id='count-where-list-key-op-value'><span class='anchor' id='fn.count_where'></span><a href='#count-where-list-key-op-value'>count_where(list, key, op, value)</a></h3><p>The number of mappings of <code>list</code> whose member <code>key</code> compares to <code>value</code> by <code>op</code>: <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> or <code>&gt;=</code>. A missing member is <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>count_where([{a: 1}, {a: 2}, {b: 3}], &quot;a&quot;, &quot;!=&quot;, 1)  // 2</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>count_where([{a: <span class="tok-number">1</span>}, {a: <span class="tok-number">2</span>}, {b: <span class="tok-number">3</span>}], <span class="tok-string">"a"</span>, <span class="tok-string">"!="</span>, <span class="tok-number">1</span>)  <span class="tok-comment">// 2</span></code></pre></figure>
 <h2 id='s7.4'><a href='#s7.4'>7.4 Special functions, bits and draws</a></h2><p>The gamma and beta families, bit operations on 64-bit integers, and reproducible random draws. The operators <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt;</code> and <code>&gt;&gt;</code> are the bit functions: <code>a &amp; b</code> is <code>bit_and(a, b)</code>.</p>
 <h3 id='lgamma-x'><span class='anchor' id='fn.lgamma'></span><a href='#lgamma-x'>lgamma(x)</a></h3><p>The natural logarithm of the absolute value of the gamma function; a pole (<code>x</code> a whole number not above 0) is an error.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>lgamma(10)  // 12.80182748008147</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>lgamma(<span class="tok-number">10</span>)  <span class="tok-comment">// 12.80182748008147</span></code></pre></figure>
 <h3 id='gamma-x'><span class='anchor' id='fn.gamma'></span><a href='#gamma-x'>gamma(x)</a></h3><p>The gamma function; a pole, or a result that is not finite, is an error.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>gamma(0.5)  // 1.7724538509055159</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>gamma(<span class="tok-number">0.5</span>)  <span class="tok-comment">// 1.7724538509055159</span></code></pre></figure>
 <h3 id='gamma-p-a-x'><span class='anchor' id='fn.gamma_p'></span><a href='#gamma-p-a-x'>gamma_p(a, x)</a></h3><p>The regularized lower incomplete gamma function P(a, x), for <code>a &gt; 0</code> and <code>x &gt;= 0</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>gamma_p(1, 3)  // 0.950212931632136</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>gamma_p(<span class="tok-number">1</span>, <span class="tok-number">3</span>)  <span class="tok-comment">// 0.950212931632136</span></code></pre></figure>
 <h3 id='gamma-q-a-x'><span class='anchor' id='fn.gamma_q'></span><a href='#gamma-q-a-x'>gamma_q(a, x)</a></h3><p>The regularized upper incomplete gamma function, <code>1 - gamma_p(a, x)</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>gamma_q(1, 3)  // 0.04978706836786395</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>gamma_q(<span class="tok-number">1</span>, <span class="tok-number">3</span>)  <span class="tok-comment">// 0.04978706836786395</span></code></pre></figure>
 <h3 id='beta-inc-a-b-x'><span class='anchor' id='fn.beta_inc'></span><a href='#beta-inc-a-b-x'>beta_inc(a, b, x)</a></h3><p>The regularized incomplete beta function I_x(a, b), for <code>a &gt; 0</code>, <code>b &gt; 0</code> and <code>x</code> from 0 to 1.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>beta_inc(2, 3, 0.4)  // 0.5247999999999999</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>beta_inc(<span class="tok-number">2</span>, <span class="tok-number">3</span>, <span class="tok-number">0.4</span>)  <span class="tok-comment">// 0.5247999999999999</span></code></pre></figure>
 <h3 id='bit-and-a-b'><span class='anchor' id='fn.bit_and'></span><a href='#bit-and-a-b'>bit_and(a, b)</a></h3><p>The bitwise and of two integers; a float is an error.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>bit_and(12, 10)  // 8</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>bit_and(<span class="tok-number">12</span>, <span class="tok-number">10</span>)  <span class="tok-comment">// 8</span></code></pre></figure>
 <h3 id='bit-or-a-b'><span class='anchor' id='fn.bit_or'></span><a href='#bit-or-a-b'>bit_or(a, b)</a></h3><p>The bitwise or of two integers.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>bit_or(12, 10)  // 14</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>bit_or(<span class="tok-number">12</span>, <span class="tok-number">10</span>)  <span class="tok-comment">// 14</span></code></pre></figure>
 <h3 id='bit-xor-a-b'><span class='anchor' id='fn.bit_xor'></span><a href='#bit-xor-a-b'>bit_xor(a, b)</a></h3><p>The bitwise exclusive or of two integers.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>bit_xor(-1, 5)  // -6</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>bit_xor(-<span class="tok-number">1</span>, <span class="tok-number">5</span>)  <span class="tok-comment">// -6</span></code></pre></figure>
 <h3 id='shl-a-n'><span class='anchor' id='fn.shl'></span><a href='#shl-a-n'>shl(a, n)</a></h3><p><code>a</code> shifted left by <code>n</code> bits, <code>n</code> from 0 to 63; bits past 64 are dropped.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>shl(1, 63)  // 9223372036854775808</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>shl(<span class="tok-number">1</span>, <span class="tok-number">63</span>)  <span class="tok-comment">// 9223372036854775808</span></code></pre></figure>
 <h3 id='shr-a-n'><span class='anchor' id='fn.shr'></span><a href='#shr-a-n'>shr(a, n)</a></h3><p><code>a</code> shifted right by <code>n</code> bits, <code>n</code> from 0 to 63; arithmetic for a negative <code>a</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>shr(-16, 2)  // -4</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>shr(-<span class="tok-number">16</span>, <span class="tok-number">2</span>)  <span class="tok-comment">// -4</span></code></pre></figure>
 <h3 id='integers-of-a-fixed-width'><a href='#integers-of-a-fixed-width'>Integers of a fixed width</a></h3><p>These compute exactly on the integers of the value model, never in floating point: integers as a program in C, Rust or Go holds them. <code>bits</code> is an integer from 1 to 64; <code>x</code>, <code>a</code> and <code>b</code> are integers (a float, even a whole one, is an error).</p>
 <h3 id='wrap-x-bits'><span class='anchor' id='fn.wrap'></span><a href='#wrap-x-bits'>wrap(x, bits)</a></h3><p>The integer from 0 to 2^bits − 1 equal to <code>x</code> modulo 2^bits.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>wrap(300, 8)  // 44
-wrap(-1, 8)   // 255</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>wrap(<span class="tok-number">300</span>, <span class="tok-number">8</span>)  <span class="tok-comment">// 44</span>
+wrap(-<span class="tok-number">1</span>, <span class="tok-number">8</span>)   <span class="tok-comment">// 255</span></code></pre></figure>
 <h3 id='wrap-signed-x-bits'><span class='anchor' id='fn.wrap_signed'></span><a href='#wrap-signed-x-bits'>wrap_signed(x, bits)</a></h3><p>The integer from −2^(bits−1) to 2^(bits−1) − 1 equal to <code>x</code> modulo 2^bits.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>wrap_signed(255, 8)  // -1</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>wrap_signed(<span class="tok-number">255</span>, <span class="tok-number">8</span>)  <span class="tok-comment">// -1</span></code></pre></figure>
 <h3 id='add-wrap-a-b-bits'><span class='anchor' id='fn.add_wrap'></span><a href='#add-wrap-a-b-bits'>add_wrap(a, b, bits)</a></h3><p><code>wrap</code> of the exact sum; <code>wrap_signed</code> of the result gives the signed one.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>add_wrap(4294967295, 1, 32)                       // 0
-wrap_signed(add_wrap(2147483647, 1, 32), 32)      // -2147483648</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>add_wrap(<span class="tok-number">4294967295</span>, <span class="tok-number">1</span>, <span class="tok-number">32</span>)                       <span class="tok-comment">// 0</span>
+wrap_signed(add_wrap(<span class="tok-number">2147483647</span>, <span class="tok-number">1</span>, <span class="tok-number">32</span>), <span class="tok-number">32</span>)      <span class="tok-comment">// -2147483648</span></code></pre></figure>
 <h3 id='sub-wrap-a-b-bits'><span class='anchor' id='fn.sub_wrap'></span><a href='#sub-wrap-a-b-bits'>sub_wrap(a, b, bits)</a></h3><p><code>wrap</code> of the exact difference.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sub_wrap(0, 1, 16)  // 65535</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sub_wrap(<span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">16</span>)  <span class="tok-comment">// 65535</span></code></pre></figure>
 <h3 id='mul-wrap-a-b-bits'><span class='anchor' id='fn.mul_wrap'></span><a href='#mul-wrap-a-b-bits'>mul_wrap(a, b, bits)</a></h3><p><code>wrap</code> of the exact product.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>mul_wrap(4294967295, 4294967295, 32)  // 1</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>mul_wrap(<span class="tok-number">4294967295</span>, <span class="tok-number">4294967295</span>, <span class="tok-number">32</span>)  <span class="tok-comment">// 1</span></code></pre></figure>
 <h3 id='checked-add-a-b-bits-signed'><span class='anchor' id='fn.checked_add'></span><a href='#checked-add-a-b-bits-signed'>checked_add(a, b, bits, signed)</a></h3><p>The exact sum when it fits a <code>bits</code>-wide integer (signed or not), else <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>checked_add(2147483647, 1, 32, true)   // null
-checked_add(2147483647, 1, 32, false)  // 2147483648</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>checked_add(<span class="tok-number">2147483647</span>, <span class="tok-number">1</span>, <span class="tok-number">32</span>, <span class="tok-keyword">true</span>)   <span class="tok-comment">// null</span>
+checked_add(<span class="tok-number">2147483647</span>, <span class="tok-number">1</span>, <span class="tok-number">32</span>, <span class="tok-keyword">false</span>)  <span class="tok-comment">// 2147483648</span></code></pre></figure>
 <h3 id='checked-sub-a-b-bits-signed'><span class='anchor' id='fn.checked_sub'></span><a href='#checked-sub-a-b-bits-signed'>checked_sub(a, b, bits, signed)</a></h3><p>The exact difference when it fits, else <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>checked_sub(0, 1, 8, false)  // null</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>checked_sub(<span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">8</span>, <span class="tok-keyword">false</span>)  <span class="tok-comment">// null</span></code></pre></figure>
 <h3 id='checked-mul-a-b-bits-signed'><span class='anchor' id='fn.checked_mul'></span><a href='#checked-mul-a-b-bits-signed'>checked_mul(a, b, bits, signed)</a></h3><p>The exact product when it fits, else <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>checked_mul(65536, 65536, 32, false)  // null</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>checked_mul(<span class="tok-number">65536</span>, <span class="tok-number">65536</span>, <span class="tok-number">32</span>, <span class="tok-keyword">false</span>)  <span class="tok-comment">// null</span></code></pre></figure>
 <h3 id='fits-bits-x-bits-signed'><span class='anchor' id='fn.fits_bits'></span><a href='#fits-bits-x-bits-signed'>fits_bits(x, bits, signed)</a></h3><p>Whether <code>x</code> is an integer in the range of a <code>bits</code>-wide integer; a float is no integer.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>fits_bits(-129, 8, true)  // false
-fits_bits(1.5, 8, false)  // false</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>fits_bits(-<span class="tok-number">129</span>, <span class="tok-number">8</span>, <span class="tok-keyword">true</span>)  <span class="tok-comment">// false</span>
+fits_bits(<span class="tok-number">1.5</span>, <span class="tok-number">8</span>, <span class="tok-keyword">false</span>)  <span class="tok-comment">// false</span></code></pre></figure>
 <h3 id='idiv-a-b'><span class='anchor' id='fn.idiv'></span><a href='#idiv-a-b'>idiv(a, b)</a></h3><p>The quotient truncated toward zero; <code>b</code> = 0 is an error.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>idiv(-7, 2)  // -3</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>idiv(-<span class="tok-number">7</span>, <span class="tok-number">2</span>)  <span class="tok-comment">// -3</span></code></pre></figure>
 <h3 id='irem-a-b'><span class='anchor' id='fn.irem'></span><a href='#irem-a-b'>irem(a, b)</a></h3><p><code>a − b · idiv(a, b)</code>: the remainder, with the sign of <code>a</code> or 0.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>irem(-7, 2)  // -1</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>irem(-<span class="tok-number">7</span>, <span class="tok-number">2</span>)  <span class="tok-comment">// -1</span></code></pre></figure>
 <h3 id='uniform-seed-i'><span class='anchor' id='fn.uniform'></span><a href='#uniform-seed-i'>uniform(seed, i)</a></h3><p>The <code>i</code>-th draw of <code>seed</code> from 0 (included) to 1 (excluded); the same arguments always give the same draw.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>uniform(1, 0)  // 0.3891736425503808</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>uniform(<span class="tok-number">1</span>, <span class="tok-number">0</span>)  <span class="tok-comment">// 0.3891736425503808</span></code></pre></figure>
 <h3 id='gauss-seed-i'><span class='anchor' id='fn.gauss'></span><a href='#gauss-seed-i'>gauss(seed, i)</a></h3><p>The <code>i</code>-th standard normal draw of <code>seed</code>; the same arguments always give the same draw.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>gauss(42, 7)  // 0.92075964259173</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>gauss(<span class="tok-number">42</span>, <span class="tok-number">7</span>)  <span class="tok-comment">// 0.92075964259173</span></code></pre></figure>
 <h2 id='s7.5'><a href='#s7.5'>7.5 Solvers and integration</a></h2><p>These functions take a closure as their last argument and evaluate it at the points they choose. A closure value that is unknown at any point makes the result unknown.</p>
 <h3 id='root-lo-hi-x-f'><span class='anchor' id='fn.root'></span><a href='#root-lo-hi-x-f'>root(lo, hi, |x| f)</a></h3><p>A root of <code>f</code> between <code>lo</code> and <code>hi</code> (Brent's method); <code>f(lo)</code> and <code>f(hi)</code> must have opposite signs.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>root(0, 2, |x| x * x - 2)  // 1.414213562373095</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>root(<span class="tok-number">0</span>, <span class="tok-number">2</span>, |x| x * x - <span class="tok-number">2</span>)  <span class="tok-comment">// 1.414213562373095</span></code></pre></figure>
 <h3 id='newton-x0-x-f'><span class='anchor' id='fn.newton'></span><a href='#newton-x0-x-f'>newton(x0, |x| f)</a></h3><p>A root of <code>f</code> from the start <code>x0</code> (a damped Newton method); with a list <code>x0</code>, the closure takes and gives a list of the same length.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>newton([1, 1], |v| [v[0] + v[1] - 3, v[0] - v[1] - 1])  // [2,1]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>newton([<span class="tok-number">1</span>, <span class="tok-number">1</span>], |v| [v[<span class="tok-number">0</span>] + v[<span class="tok-number">1</span>] - <span class="tok-number">3</span>, v[<span class="tok-number">0</span>] - v[<span class="tok-number">1</span>] - <span class="tok-number">1</span>])  <span class="tok-comment">// [2,1]</span></code></pre></figure>
 <h3 id='integral-a-b-x-f'><span class='anchor' id='fn.integral'></span><a href='#integral-a-b-x-f'>integral(a, b, |x| f)</a></h3><p>The definite integral of <code>f</code> from <code>a</code> to <code>b</code>, a float; <code>b</code> = <code>null</code> integrates to infinity.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>integral(0, 1, |x| x * x)  // 0.3333333333333333</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>integral(<span class="tok-number">0</span>, <span class="tok-number">1</span>, |x| x * x)  <span class="tok-comment">// 0.3333333333333333</span></code></pre></figure>
 <h2 id='s7.6'><a href='#s7.6'>7.6 Resampling and iteration</a></h2><p>Bootstrap statistics and iteration to a tolerance. The draws come from <code>uniform</code> (§7.4), so a seed gives the same result every time. A level is a number strictly between 0 and 1.</p>
 <h3 id='bootstrap-values-resamples-seed-xs-statistic'><span class='anchor' id='fn.bootstrap'></span><a href='#bootstrap-values-resamples-seed-xs-statistic'>bootstrap(values, resamples, seed, |xs| statistic)</a></h3><p>The statistic of <code>resamples</code> resamples of <code>values</code>, each drawn with replacement, in draw order.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>bootstrap([1, 2, 3], 3, 7, |xs| sum(xs))  // [5,7,8]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>bootstrap([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>], <span class="tok-number">3</span>, <span class="tok-number">7</span>, |xs| sum(xs))  <span class="tok-comment">// [5,7,8]</span></code></pre></figure>
 <h3 id='percentile-interval-stats-level'><span class='anchor' id='fn.percentile_interval'></span><a href='#percentile-interval-stats-level'>percentile_interval(stats, level)</a></h3><p>The interval of the sorted statistics that holds the share <code>level</code> of them, cut equally at both ends.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>percentile_interval([1, 2, 3, 4, 5], 0.5)  // [2,4]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>percentile_interval([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>, <span class="tok-number">4</span>, <span class="tok-number">5</span>], <span class="tok-number">0.5</span>)  <span class="tok-comment">// [2,4]</span></code></pre></figure>
 <h3 id='bca-interval-values-stats-level-xs-statistic'><span class='anchor' id='fn.bca_interval'></span><a href='#bca-interval-values-stats-level-xs-statistic'>bca_interval(values, stats, level, |xs| statistic)</a></h3><p>The bias-corrected and accelerated bootstrap interval of <code>stats</code>, the statistic of <code>values</code> and its jackknife giving the corrections.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>bca_interval([1, 2, 3, 4, 5], [2.5, 3, 3.2, 2.8, 3.5, 2.9], 0.9, |xs| mean(xs))
-// [2.6657150651407022,3.4708581265672174]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>bca_interval([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>, <span class="tok-number">4</span>, <span class="tok-number">5</span>], [<span class="tok-number">2.5</span>, <span class="tok-number">3</span>, <span class="tok-number">3.2</span>, <span class="tok-number">2.8</span>, <span class="tok-number">3.5</span>, <span class="tok-number">2.9</span>], <span class="tok-number">0.9</span>, |xs| mean(xs))
+<span class="tok-comment">// [2.6657150651407022,3.4708581265672174]</span></code></pre></figure>
 <h3 id='converge-init-max-steps-tolerance-x-step'><span class='anchor' id='fn.converge'></span><a href='#converge-init-max-steps-tolerance-x-step'>converge(init, max_steps, tolerance, |x| step)</a></h3><p>Applies the step to <code>init</code> until a step moves the value by at most <code>tolerance</code>, and gives that value; an error after <code>max_steps</code> steps.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>converge(1, 100, 0.000001, |x| (x + 2 / x) / 2)  // 1.414213562373095</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>converge(<span class="tok-number">1</span>, <span class="tok-number">100</span>, <span class="tok-number">0.000001</span>, |x| (x + <span class="tok-number">2</span> / x) / <span class="tok-number">2</span>)  <span class="tok-comment">// 1.414213562373095</span></code></pre></figure>
 <h2 id='s7.7'><a href='#s7.7'>7.7 Linear algebra</a></h2><p>A vector is a list of numbers; a matrix a non-empty list of rows of one length; a complex number a mapping <code>{re, im}</code>. Every number of a result is normalised.</p>
 <h3 id='transpose-a'><span class='anchor' id='fn.transpose'></span><a href='#transpose-a'>transpose(A)</a></h3><p>The transpose of the matrix <code>A</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>transpose([[1, 2], [3, 4], [5, 6]])  // [[1,3,5],[2,4,6]]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>transpose([[<span class="tok-number">1</span>, <span class="tok-number">2</span>], [<span class="tok-number">3</span>, <span class="tok-number">4</span>], [<span class="tok-number">5</span>, <span class="tok-number">6</span>]])  <span class="tok-comment">// [[1,3,5],[2,4,6]]</span></code></pre></figure>
 <h3 id='matmul-a-b'><span class='anchor' id='fn.matmul'></span><a href='#matmul-a-b'>matmul(a, b)</a></h3><p>The product of two matrices; a vector stands as a row on the left and as a column on the right, so two vectors give their dot product.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>matmul([[1, 2], [3, 4]], [[5], [6]])  // [[17],[39]]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>matmul([[<span class="tok-number">1</span>, <span class="tok-number">2</span>], [<span class="tok-number">3</span>, <span class="tok-number">4</span>]], [[<span class="tok-number">5</span>], [<span class="tok-number">6</span>]])  <span class="tok-comment">// [[17],[39]]</span></code></pre></figure>
 <h3 id='solve-a-b'><span class='anchor' id='fn.solve'></span><a href='#solve-a-b'>solve(A, b)</a></h3><p>The <code>x</code> with <code>A x = b</code>, for a square matrix <code>A</code> and a vector or matrix <code>b</code>; a singular <code>A</code> is an error.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>solve([[2, 1], [1, 3]], [3, 5])  // [0.8,1.4]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>solve([[<span class="tok-number">2</span>, <span class="tok-number">1</span>], [<span class="tok-number">1</span>, <span class="tok-number">3</span>]], [<span class="tok-number">3</span>, <span class="tok-number">5</span>])  <span class="tok-comment">// [0.8,1.4]</span></code></pre></figure>
 <h3 id='inverse-a'><span class='anchor' id='fn.inverse'></span><a href='#inverse-a'>inverse(A)</a></h3><p>The inverse of the square matrix <code>A</code>; a singular <code>A</code> is an error.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>inverse([[2, 0], [0, 4]])  // [[0.5,0],[0,0.25]]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>inverse([[<span class="tok-number">2</span>, <span class="tok-number">0</span>], [<span class="tok-number">0</span>, <span class="tok-number">4</span>]])  <span class="tok-comment">// [[0.5,0],[0,0.25]]</span></code></pre></figure>
 <h3 id='det-a'><span class='anchor' id='fn.det'></span><a href='#det-a'>det(A)</a></h3><p>The determinant of the square matrix <code>A</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>det([[1, 2], [3, 4]])  // -2</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>det([[<span class="tok-number">1</span>, <span class="tok-number">2</span>], [<span class="tok-number">3</span>, <span class="tok-number">4</span>]])  <span class="tok-comment">// -2</span></code></pre></figure>
 <h3 id='rank-a'><span class='anchor' id='fn.rank'></span><a href='#rank-a'>rank(A)</a></h3><p>The rank of the matrix <code>A</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>rank([[1, 2], [2, 4]])  // 1</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>rank([[<span class="tok-number">1</span>, <span class="tok-number">2</span>], [<span class="tok-number">2</span>, <span class="tok-number">4</span>]])  <span class="tok-comment">// 1</span></code></pre></figure>
 <h3 id='eigenvalues-a'><span class='anchor' id='fn.eigenvalues'></span><a href='#eigenvalues-a'>eigenvalues(A)</a></h3><p>The eigenvalues of the square matrix <code>A</code> as complex numbers, largest real part first.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>eigenvalues([[2, 0], [0, 3]])  // [{&quot;re&quot;:3,&quot;im&quot;:0},{&quot;re&quot;:2,&quot;im&quot;:0}]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>eigenvalues([[<span class="tok-number">2</span>, <span class="tok-number">0</span>], [<span class="tok-number">0</span>, <span class="tok-number">3</span>]])  <span class="tok-comment">// [{"re":3,"im":0},{"re":2,"im":0}]</span></code></pre></figure>
 <h3 id='expm-a'><span class='anchor' id='fn.expm'></span><a href='#expm-a'>expm(A)</a></h3><p>The matrix exponential of the square matrix <code>A</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>expm([[0, 0], [0, 0]])  // [[1,0],[0,1]]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>expm([[<span class="tok-number">0</span>, <span class="tok-number">0</span>], [<span class="tok-number">0</span>, <span class="tok-number">0</span>]])  <span class="tok-comment">// [[1,0],[0,1]]</span></code></pre></figure>
 <h3 id='sdp-c-lmis'><span class='anchor' id='fn.sdp'></span><a href='#sdp-c-lmis'>sdp(c, lmis)</a></h3><p>Minimizes <code>c · x</code> subject to linear matrix inequalities, each <code>[F0, F1, ...]</code> standing for <code>F0 + x1 F1 + ... &gt; 0</code>; gives <code>{status, x, value, margin}</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sdp([1], [[[[1]], [[1]]]])
-// {&quot;status&quot;:&quot;optimal&quot;,&quot;x&quot;:[-0.999999999],&quot;value&quot;:-0.999999999,&quot;margin&quot;:9.999999717180685e-10}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sdp([<span class="tok-number">1</span>], [[[[<span class="tok-number">1</span>]], [[<span class="tok-number">1</span>]]]])
+<span class="tok-comment">// {"status":"optimal","x":[-0.999999999],"value":-0.999999999,"margin":9.999999717180685e-10}</span></code></pre></figure>
 <h2 id='s7.8'><a href='#s7.8'>7.8 Strings and paths</a></h2><p>A string argument that is no string fails <code>&lt;name&gt;(): argument &lt;i&gt; must be a string, got &lt;value&gt;</code>. Positions and lengths count characters, not bytes.</p>
 <h3 id='str-x'><span class='anchor' id='fn.str'></span><a href='#str-x'>str(x)</a></h3><p>A string as it is; any other value as its compact JSON text.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>str([1, &quot;a&quot;])  // &quot;[1,\&quot;a\&quot;]&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>str([<span class="tok-number">1</span>, <span class="tok-string">"a"</span>])  <span class="tok-comment">// "[1,\"a\"]"</span></code></pre></figure>
 <h3 id='startswith-s-p'><span class='anchor' id='fn.startswith'></span><a href='#startswith-s-p'>startswith(s, p)</a></h3><p>Whether the string <code>s</code> starts with <code>p</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>startswith(&quot;abc&quot;, &quot;ab&quot;)  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>startswith(<span class="tok-string">"abc"</span>, <span class="tok-string">"ab"</span>)  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='endswith-s-p'><span class='anchor' id='fn.endswith'></span><a href='#endswith-s-p'>endswith(s, p)</a></h3><p>Whether the string <code>s</code> ends with <code>p</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>endswith(&quot;abc&quot;, &quot;bc&quot;)  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>endswith(<span class="tok-string">"abc"</span>, <span class="tok-string">"bc"</span>)  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='replace-s-from-to'><span class='anchor' id='fn.replace'></span><a href='#replace-s-from-to'>replace(s, from, to)</a></h3><p><code>s</code> with every non-overlapping occurrence of <code>from</code>, from the left, replaced by <code>to</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>replace(&quot;a.b.c&quot;, &quot;.&quot;, &quot;/&quot;)  // &quot;a/b/c&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>replace(<span class="tok-string">"a.b.c"</span>, <span class="tok-string">"."</span>, <span class="tok-string">"/"</span>)  <span class="tok-comment">// "a/b/c"</span></code></pre></figure>
 <h3 id='lines-s'><span class='anchor' id='fn.lines'></span><a href='#lines-s'>lines(s)</a></h3><p>The lines of <code>s</code>, without the lines that are empty or only white space.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>lines(&quot;a\n\n  \nb\r\nc&quot;)  // [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>lines(<span class="tok-string">"a\n\n  \nb\r\nc"</span>)  <span class="tok-comment">// ["a","b","c"]</span></code></pre></figure>
 <h3 id='matches-s-glob'><span class='anchor' id='fn.matches'></span><a href='#matches-s-glob'>matches(s, glob)</a></h3><p>Whether the whole path <code>s</code> matches the glob: <code>*</code> any run without <code>/</code>, <code>**</code> any run, <code>**/</code> any number of whole segments, <code>?</code> one character but <code>/</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>matches(&quot;a/b/c.txt&quot;, &quot;a/*/*.txt&quot;)  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>matches(<span class="tok-string">"a/b/c.txt"</span>, <span class="tok-string">"a/*/*.txt"</span>)  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='any-match-list-glob'><span class='anchor' id='fn.any_match'></span><a href='#any-match-list-glob'>any_match(list, glob)</a></h3><p>Whether a string of <code>list</code> matches the glob, as <code>matches</code> reads it.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>any_match([1, &quot;a/b&quot;], &quot;a/*&quot;)  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>any_match([<span class="tok-number">1</span>, <span class="tok-string">"a/b"</span>], <span class="tok-string">"a/*"</span>)  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='join-part'><span class='anchor' id='fn.join'></span><a href='#join-part'>join(part, ...)</a></h3><p>The parts joined as a path with <code>/</code>: a part that starts with <code>/</code> starts the path again, and a leading <code>./</code> of a part is dropped. A part that is no string is its JSON text.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>join(&quot;a&quot;, &quot;b&quot;, &quot;c.txt&quot;)  // &quot;a/b/c.txt&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>join(<span class="tok-string">"a"</span>, <span class="tok-string">"b"</span>, <span class="tok-string">"c.txt"</span>)  <span class="tok-comment">// "a/b/c.txt"</span></code></pre></figure>
 <h3 id='basename-p'><span class='anchor' id='fn.basename'></span><a href='#basename-p'>basename(p)</a></h3><p>The last segment of the path <code>p</code>, after trailing <code>/</code> are removed.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>basename(&quot;a/b/c.txt&quot;)  // &quot;c.txt&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>basename(<span class="tok-string">"a/b/c.txt"</span>)  <span class="tok-comment">// "c.txt"</span></code></pre></figure>
 <h3 id='dirname-p'><span class='anchor' id='fn.dirname'></span><a href='#dirname-p'>dirname(p)</a></h3><p>The path <code>p</code> without its last segment; <code>.</code> when there is no <code>/</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>dirname(&quot;a/b/c.txt&quot;)  // &quot;a/b&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>dirname(<span class="tok-string">"a/b/c.txt"</span>)  <span class="tok-comment">// "a/b"</span></code></pre></figure>
 <h3 id='json-get-text-path'><span class='anchor' id='fn.json_get'></span><a href='#json-get-text-path'>json_get(text, path)</a></h3><p>The value at <code>path</code> (keys and list indexes separated by <code>.</code>) in the JSON text <code>text</code>; <code>null</code> when there is none.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>json_get(&quot;{\&quot;a\&quot;: {\&quot;b\&quot;: [10, 20]}}&quot;, &quot;a.b.1&quot;)  // 20</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>json_get(<span class="tok-string">"{\"a\": {\"b\": [10, 20]}}"</span>, <span class="tok-string">"a.b.1"</span>)  <span class="tok-comment">// 20</span></code></pre></figure>
 <h2 id='s7.9'><a href='#s7.9'>7.9 Text and patterns</a></h2><p>Splitting, joining, case, numbers in text, and the pattern functions. A pattern is a regular expression of this language: alternatives <code>a|b</code>, groups <code>( )</code> and <code>(?: )</code>, classes <code>[ ]</code> with ranges and <code>[:alpha:]</code> names, <code>.</code>, <code>^</code>, <code>$</code>, <code>\d</code>, <code>\w</code>, <code>\s</code>, and the greedy quantifiers <code>*</code>, <code>+</code>, <code>?</code>, <code>{m}</code>, <code>{m,}</code>, <code>{m,n}</code>. <code>^</code> and <code>$</code> match at the start and end of the text only. A pattern may hold at most 1000 characters.</p>
 <h3 id='split-s-sep'><span class='anchor' id='fn.split'></span><a href='#split-s-sep'>split(s, sep)</a></h3><p>The pieces of <code>s</code> between the occurrences of <code>sep</code>, empty pieces kept; an empty <code>sep</code> gives the characters.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>split(&quot;a,b,,c&quot;, &quot;,&quot;)  // [&quot;a&quot;,&quot;b&quot;,&quot;&quot;,&quot;c&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>split(<span class="tok-string">"a,b,,c"</span>, <span class="tok-string">","</span>)  <span class="tok-comment">// ["a","b","","c"]</span></code></pre></figure>
 <h3 id='join-with-list-sep'><span class='anchor' id='fn.join_with'></span><a href='#join-with-list-sep'>join_with(list, sep)</a></h3><p>The strings, numbers and booleans of <code>list</code> as text, joined with <code>sep</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>join_with([&quot;a&quot;, 1, true], &quot;-&quot;)  // &quot;a-1-true&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>join_with([<span class="tok-string">"a"</span>, <span class="tok-number">1</span>, <span class="tok-keyword">true</span>], <span class="tok-string">"-"</span>)  <span class="tok-comment">// "a-1-true"</span></code></pre></figure>
 <h3 id='lower-s'><span class='anchor' id='fn.lower'></span><a href='#lower-s'>lower(s)</a></h3><p><code>s</code> in lower case, by the Unicode case mappings.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>lower(&quot;Straße&quot;)  // &quot;straße&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>lower(<span class="tok-string">"Straße"</span>)  <span class="tok-comment">// "straße"</span></code></pre></figure>
 <h3 id='upper-s'><span class='anchor' id='fn.upper'></span><a href='#upper-s'>upper(s)</a></h3><p><code>s</code> in upper case, by the Unicode case mappings; one character may become several.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>upper(&quot;straße&quot;)  // &quot;STRASSE&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>upper(<span class="tok-string">"straße"</span>)  <span class="tok-comment">// "STRASSE"</span></code></pre></figure>
 <h3 id='trim-s'><span class='anchor' id='fn.trim'></span><a href='#trim-s'>trim(s)</a></h3><p><code>s</code> without white space at its start and end.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>trim(&quot;  x  &quot;)  // &quot;x&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>trim(<span class="tok-string">"  x  "</span>)  <span class="tok-comment">// "x"</span></code></pre></figure>
 <h3 id='parse-number-s'><span class='anchor' id='fn.parse_number'></span><a href='#parse-number-s'>parse_number(s)</a></h3><p>The number the text <code>s</code> holds (decimal, <code>0x</code> hexadecimal or <code>0b</code> binary, <code>_</code> allowed in the last two), or <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>parse_number(&quot; 42 &quot;)  // 42</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>parse_number(<span class="tok-string">" 42 "</span>)  <span class="tok-comment">// 42</span></code></pre></figure>
 <h3 id='matches-regex-s-re'><span class='anchor' id='fn.matches_regex'></span><a href='#matches-regex-s-re'>matches_regex(s, re)</a></h3><p>Whether the whole of <code>s</code> matches the pattern <code>re</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>matches_regex(&quot;A1_&quot;, &quot;[[:upper:]][0-9]_&quot;)  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>matches_regex(<span class="tok-string">"A1_"</span>, <span class="tok-string">"[[:upper:]][0-9]_"</span>)  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='regex-captures-s-re'><span class='anchor' id='fn.regex_captures'></span><a href='#regex-captures-s-re'>regex_captures(s, re)</a></h3><p>On a whole match of <code>s</code>, the list of the text and each group (<code>null</code> for a group that took no part); else <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>regex_captures(&quot;2026-12-07&quot;, &quot;([0-9]+)-([0-9]+)-([0-9]+)&quot;)  // [&quot;2026-12-07&quot;,&quot;2026&quot;,&quot;12&quot;,&quot;07&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>regex_captures(<span class="tok-string">"2026-12-07"</span>, <span class="tok-string">"([0-9]+)-([0-9]+)-([0-9]+)"</span>)  <span class="tok-comment">// ["2026-12-07","2026","12","07"]</span></code></pre></figure>
 <h3 id='regex-find-s-re'><span class='anchor' id='fn.regex_find'></span><a href='#regex-find-s-re'>regex_find(s, re)</a></h3><p>The first match of <code>re</code> in <code>s</code> as <code>[match, group 1, ...]</code>, or <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>regex_find(&quot;ab12&quot;, &quot;([a-z])([0-9])&quot;)  // [&quot;b1&quot;,&quot;b&quot;,&quot;1&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>regex_find(<span class="tok-string">"ab12"</span>, <span class="tok-string">"([a-z])([0-9])"</span>)  <span class="tok-comment">// ["b1","b","1"]</span></code></pre></figure>
 <h3 id='regex-find-all-s-re'><span class='anchor' id='fn.regex_find_all'></span><a href='#regex-find-all-s-re'>regex_find_all(s, re)</a></h3><p>Every match of <code>re</code> in <code>s</code>, from the left and not overlapping, each as <code>[match, group 1, ...]</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>regex_find_all(&quot;x12y345z&quot;, &quot;[0-9]+&quot;)  // [[&quot;12&quot;],[&quot;345&quot;]]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>regex_find_all(<span class="tok-string">"x12y345z"</span>, <span class="tok-string">"[0-9]+"</span>)  <span class="tok-comment">// [["12"],["345"]]</span></code></pre></figure>
 <h3 id='regex-replace-s-re-with'><span class='anchor' id='fn.regex_replace'></span><a href='#regex-replace-s-re-with'>regex_replace(s, re, with)</a></h3><p><code>s</code> with every match of <code>re</code> replaced by <code>with</code>, in which <code>$0</code> is the match, <code>$1</code> to <code>$9</code> a group and <code>$$</code> a <code>$</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>regex_replace(&quot;2026-12&quot;, &quot;([0-9]+)-([0-9]+)&quot;, &quot;$2/$1&quot;)  // &quot;12/2026&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>regex_replace(<span class="tok-string">"2026-12"</span>, <span class="tok-string">"([0-9]+)-([0-9]+)"</span>, <span class="tok-string">"$2/$1"</span>)  <span class="tok-comment">// "12/2026"</span></code></pre></figure>
 <h2 id='s7.10'><a href='#s7.10'>7.10 Lists</a></h2><p>Equality inside these functions is the equality of <code>==</code>: numbers by value, lists and mappings member by member. <code>slice</code> and <code>index_of</code> take a string too.</p>
 <h3 id='len-x'><span class='anchor' id='fn.len'></span><a href='#len-x'>len(x)</a></h3><p>The number of elements of a list, characters of a string or keys of a mapping.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>len(&quot;héllo&quot;)  // 5</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>len(<span class="tok-string">"héllo"</span>)  <span class="tok-comment">// 5</span></code></pre></figure>
 <h3 id='contains-c-x'><span class='anchor' id='fn.contains'></span><a href='#contains-c-x'>contains(c, x)</a></h3><p>Whether the list <code>c</code> holds an element equal to <code>x</code>, the string <code>c</code> holds the string <code>x</code>, or the mapping <code>c</code> holds the key <code>x</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>contains([1, 2], 2.0)  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>contains([<span class="tok-number">1</span>, <span class="tok-number">2</span>], <span class="tok-number">2.0</span>)  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='append-list-x'><span class='anchor' id='fn.append'></span><a href='#append-list-x'>append(list, x)</a></h3><p>The list with <code>x</code> added at the end.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>append([1], 2)  // [1,2]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>append([<span class="tok-number">1</span>], <span class="tok-number">2</span>)  <span class="tok-comment">// [1,2]</span></code></pre></figure>
 <h3 id='remove-c-x'><span class='anchor' id='fn.remove'></span><a href='#remove-c-x'>remove(c, x)</a></h3><p>The list without every element equal to <code>x</code>, or the mapping without the key <code>x</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>remove([1, 2, 1, 3], 1)  // [2,3]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>remove([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">1</span>, <span class="tok-number">3</span>], <span class="tok-number">1</span>)  <span class="tok-comment">// [2,3]</span></code></pre></figure>
 <h3 id='slice-list-from-to'><span class='anchor' id='fn.slice'></span><a href='#slice-list-from-to'>slice(list, from, to)</a></h3><p>The elements, or characters of a string, from <code>from</code> up to before <code>to</code>, both clamped to the length.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>slice([1, 2, 3, 4], 1, 3)  // [2,3]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>slice([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>, <span class="tok-number">4</span>], <span class="tok-number">1</span>, <span class="tok-number">3</span>)  <span class="tok-comment">// [2,3]</span></code></pre></figure>
 <h3 id='index-of-list-x'><span class='anchor' id='fn.index_of'></span><a href='#index-of-list-x'>index_of(list, x)</a></h3><p>The index of the first element equal to <code>x</code>, or of the first occurrence of the string <code>x</code> in a string; <code>-1</code> when there is none.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>index_of(&quot;héllo&quot;, &quot;l&quot;)  // 2</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>index_of(<span class="tok-string">"héllo"</span>, <span class="tok-string">"l"</span>)  <span class="tok-comment">// 2</span></code></pre></figure>
 <h3 id='range-n'><span class='anchor' id='fn.range'></span><a href='#range-n'>range(n)</a></h3><p>The integers from 0 to <code>n - 1</code>; at most 1 000 000 of them.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>range(3)  // [0,1,2]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>range(<span class="tok-number">3</span>)  <span class="tok-comment">// [0,1,2]</span></code></pre></figure>
 <h3 id='reverse-list'><span class='anchor' id='fn.reverse'></span><a href='#reverse-list'>reverse(list)</a></h3><p>The elements in reverse order.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>reverse([1, 2, 3])  // [3,2,1]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>reverse([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>])  <span class="tok-comment">// [3,2,1]</span></code></pre></figure>
 <h3 id='first-list'><span class='anchor' id='fn.first'></span><a href='#first-list'>first(list)</a></h3><p>The first element, or <code>null</code> for an empty list.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>first([7, 8])  // 7</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>first([<span class="tok-number">7</span>, <span class="tok-number">8</span>])  <span class="tok-comment">// 7</span></code></pre></figure>
 <h3 id='last-list'><span class='anchor' id='fn.last'></span><a href='#last-list'>last(list)</a></h3><p>The last element, or <code>null</code> for an empty list.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>last([7, 8])  // 8</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>last([<span class="tok-number">7</span>, <span class="tok-number">8</span>])  <span class="tok-comment">// 8</span></code></pre></figure>
 <h3 id='flatten-list'><span class='anchor' id='fn.flatten'></span><a href='#flatten-list'>flatten(list)</a></h3><p>The elements of each inner list of a list of lists, one level deep.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>flatten([[1, 2], [], [3, [4]]])  // [1,2,3,[4]]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>flatten([[<span class="tok-number">1</span>, <span class="tok-number">2</span>], [], [<span class="tok-number">3</span>, [<span class="tok-number">4</span>]]])  <span class="tok-comment">// [1,2,3,[4]]</span></code></pre></figure>
 <h3 id='pluck-list-key'><span class='anchor' id='fn.pluck'></span><a href='#pluck-list-key'>pluck(list, key)</a></h3><p>The member <code>key</code> of each mapping of the list, <code>null</code> where it is absent.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pluck([{a: 1}, {b: 2}], &quot;a&quot;)  // [1,null]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pluck([{a: <span class="tok-number">1</span>}, {b: <span class="tok-number">2</span>}], <span class="tok-string">"a"</span>)  <span class="tok-comment">// [1,null]</span></code></pre></figure>
 <h3 id='sorted-list'><span class='anchor' id='fn.sorted'></span><a href='#sorted-list'>sorted(list)</a></h3><p>A list of numbers or a list of strings in ascending order; equal elements keep their order.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sorted([&quot;b&quot;, &quot;a&quot;, &quot;B&quot;])  // [&quot;B&quot;,&quot;a&quot;,&quot;b&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sorted([<span class="tok-string">"b"</span>, <span class="tok-string">"a"</span>, <span class="tok-string">"B"</span>])  <span class="tok-comment">// ["B","a","b"]</span></code></pre></figure>
 <h3 id='set-list'><span class='anchor' id='fn.set'></span><a href='#set-list'>set(list)</a></h3><p>The distinct elements of the list in total order (§7.1.7), each once.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>set([3, 1, 3, &quot;a&quot;, null, true])  // [null,true,1,3,&quot;a&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>set([<span class="tok-number">3</span>, <span class="tok-number">1</span>, <span class="tok-number">3</span>, <span class="tok-string">"a"</span>, <span class="tok-keyword">null</span>, <span class="tok-keyword">true</span>])  <span class="tok-comment">// [null,true,1,3,"a"]</span></code></pre></figure>
 <h2 id='s7.11'><a href='#s7.11'>7.11 Closures over lists and mappings</a></h2><p>These functions take a closure (§7.1.4). With a closure of one parameter the first argument is a list; with a closure of two parameters <code>|k, v|</code> it is a mapping, walked entry by entry, and an entry comes back as <code>{&quot;key&quot;: k, &quot;value&quot;: v}</code>. Where a truth value is wanted, a closure result that is no boolean is an error.</p>
 <h3 id='all-list-x-p'><span class='anchor' id='fn.all'></span><a href='#all-list-x-p'>all(list, |x| p)</a></h3><p>Whether <code>p</code> is true for every element; <code>true</code> for an empty list.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>all([1, 2, 3], |x| x &gt; 0)  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>all([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>], |x| x &gt; <span class="tok-number">0</span>)  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='any-list-x-p'><span class='anchor' id='fn.any'></span><a href='#any-list-x-p'>any(list, |x| p)</a></h3><p>Whether <code>p</code> is true for some element; <code>false</code> for an empty list.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>any([1, 2, 3], |x| x &gt; 2)  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>any([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>], |x| x &gt; <span class="tok-number">2</span>)  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='map-list-x-e'><span class='anchor' id='fn.map'></span><a href='#map-list-x-e'>map(list, |x| e)</a></h3><p>The list of the closure's results, in order.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>map([1, 2], |x| x * 2)  // [2,4]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>map([<span class="tok-number">1</span>, <span class="tok-number">2</span>], |x| x * <span class="tok-number">2</span>)  <span class="tok-comment">// [2,4]</span></code></pre></figure>
 <h3 id='filter-list-x-p'><span class='anchor' id='fn.filter'></span><a href='#filter-list-x-p'>filter(list, |x| p)</a></h3><p>The elements for which <code>p</code> is true, in order.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>filter([1, 2, 3], |x| x != 2)  // [1,3]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>filter([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>], |x| x != <span class="tok-number">2</span>)  <span class="tok-comment">// [1,3]</span></code></pre></figure>
 <h3 id='count-list-x-p'><span class='anchor' id='fn.count'></span><a href='#count-list-x-p'>count(list, |x| p)</a></h3><p>The number of elements for which <code>p</code> is true.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>count([1, 2, 3], |x| x &gt; 1)  // 2</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>count([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>], |x| x &gt; <span class="tok-number">1</span>)  <span class="tok-comment">// 2</span></code></pre></figure>
 <h3 id='find-list-x-p'><span class='anchor' id='fn.find'></span><a href='#find-list-x-p'>find(list, |x| p)</a></h3><p>The first element for which <code>p</code> is true, or <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>find([1, 2, 3], |x| x &gt; 1)  // 2</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>find([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>], |x| x &gt; <span class="tok-number">1</span>)  <span class="tok-comment">// 2</span></code></pre></figure>
 <h3 id='sort-by-list-x-key'><span class='anchor' id='fn.sort_by'></span><a href='#sort-by-list-x-key'>sort_by(list, |x| key)</a></h3><p>The elements sorted by their keys in key order (§7.1.7); equal keys keep their order.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sort_by([{n: &quot;b&quot;, k: 2}, {n: &quot;a&quot;, k: 1}], |x| x.k)  // [{&quot;n&quot;:&quot;a&quot;,&quot;k&quot;:1},{&quot;n&quot;:&quot;b&quot;,&quot;k&quot;:2}]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sort_by([{n: <span class="tok-string">"b"</span>, k: <span class="tok-number">2</span>}, {n: <span class="tok-string">"a"</span>, k: <span class="tok-number">1</span>}], |x| x.k)  <span class="tok-comment">// [{"n":"a","k":1},{"n":"b","k":2}]</span></code></pre></figure>
 <h3 id='group-by-list-x-key'><span class='anchor' id='fn.group_by'></span><a href='#group-by-list-x-key'>group_by(list, |x| key)</a></h3><p>One <code>{key, rows}</code> per distinct key, in the order keys first appear, <code>rows</code> the elements with that key.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>group_by([1, 2, 3, 4], |x| mod(x, 2))  // [{&quot;key&quot;:1,&quot;rows&quot;:[1,3]},{&quot;key&quot;:0,&quot;rows&quot;:[2,4]}]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>group_by([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>, <span class="tok-number">4</span>], |x| mod(x, <span class="tok-number">2</span>))  <span class="tok-comment">// [{"key":1,"rows":[1,3]},{"key":0,"rows":[2,4]}]</span></code></pre></figure>
 <h3 id='max-by-list-x-key'><span class='anchor' id='fn.max_by'></span><a href='#max-by-list-x-key'>max_by(list, |x| key)</a></h3><p>The element with the greatest key, the first of equals; <code>null</code> for an empty list.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>max_by([{n: &quot;a&quot;, k: 1}, {n: &quot;b&quot;, k: 3}], |x| x.k)  // {&quot;n&quot;:&quot;b&quot;,&quot;k&quot;:3}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>max_by([{n: <span class="tok-string">"a"</span>, k: <span class="tok-number">1</span>}, {n: <span class="tok-string">"b"</span>, k: <span class="tok-number">3</span>}], |x| x.k)  <span class="tok-comment">// {"n":"b","k":3}</span></code></pre></figure>
 <h3 id='min-by-list-x-key'><span class='anchor' id='fn.min_by'></span><a href='#min-by-list-x-key'>min_by(list, |x| key)</a></h3><p>The element with the least key, the first of equals; <code>null</code> for an empty list.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>min_by([{n: &quot;a&quot;, k: 1}, {n: &quot;b&quot;, k: 3}], |x| x.k)  // {&quot;n&quot;:&quot;a&quot;,&quot;k&quot;:1}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>min_by([{n: <span class="tok-string">"a"</span>, k: <span class="tok-number">1</span>}, {n: <span class="tok-string">"b"</span>, k: <span class="tok-number">3</span>}], |x| x.k)  <span class="tok-comment">// {"n":"a","k":1}</span></code></pre></figure>
 <h3 id='fold-list-init-acc-x-next'><span class='anchor' id='fn.fold'></span><a href='#fold-list-init-acc-x-next'>fold(list, init, |acc, x| next)</a></h3><p>Starts with <code>init</code> and gives each element in turn to the closure with the value so far; the last value.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>fold([1, 2, 3], 0, |acc, x| acc + x)  // 6</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>fold([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>], <span class="tok-number">0</span>, |acc, x| acc + x)  <span class="tok-comment">// 6</span></code></pre></figure>
 <h3 id='sort-with-list-a-b-before'><span class='anchor' id='fn.sort_with'></span><a href='#sort-with-list-a-b-before'>sort_with(list, |a, b| before)</a></h3><p>The elements sorted by a closure that is true when <code>a</code> goes before <code>b</code> (a stable merge sort).</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sort_with([3, 1, 2], |a, b| a &gt; b)  // [3,2,1]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sort_with([<span class="tok-number">3</span>, <span class="tok-number">1</span>, <span class="tok-number">2</span>], |a, b| a &gt; b)  <span class="tok-comment">// [3,2,1]</span></code></pre></figure>
 <h3 id='walk-v-x-f'><span class='anchor' id='fn.walk'></span><a href='#walk-v-x-f'>walk(v, |x| f)</a></h3><p><code>v</code> with every value inside it replaced by the closure's result, from the leaves up to <code>v</code> itself.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>walk([1, [2, 3]], |x| if type_of(x) == &quot;number&quot; { x * 10 } else { x })  // [10,[20,30]]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>walk([<span class="tok-number">1</span>, [<span class="tok-number">2</span>, <span class="tok-number">3</span>]], |x| <span class="tok-keyword">if</span> type_of(x) == <span class="tok-string">"number"</span> { x * <span class="tok-number">10</span> } <span class="tok-keyword">else</span> { x })  <span class="tok-comment">// [10,[20,30]]</span></code></pre></figure>
 <h3 id='map-values-m-v-e'><span class='anchor' id='fn.map_values'></span><a href='#map-values-m-v-e'>map_values(m, |v| e)</a></h3><p>The mapping with the same keys, each value replaced by the closure's result.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>map_values({a: 1, b: 2}, |v| v * 10)  // {&quot;a&quot;:10,&quot;b&quot;:20}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>map_values({a: <span class="tok-number">1</span>, b: <span class="tok-number">2</span>}, |v| v * <span class="tok-number">10</span>)  <span class="tok-comment">// {"a":10,"b":20}</span></code></pre></figure>
 <h3 id='fixpoint-init-max-steps-x-step'><span class='anchor' id='fn.fixpoint'></span><a href='#fixpoint-init-max-steps-x-step'>fixpoint(init, max_steps, |x| step)</a></h3><p>Applies the step until it gives back its argument, and gives that value; an error when <code>max_steps</code> steps do not reach one.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>fixpoint(1, 10, |x| if x &lt; 5 { x + 1 } else { x })  // 5</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>fixpoint(<span class="tok-number">1</span>, <span class="tok-number">10</span>, |x| <span class="tok-keyword">if</span> x &lt; <span class="tok-number">5</span> { x + <span class="tok-number">1</span> } <span class="tok-keyword">else</span> { x })  <span class="tok-comment">// 5</span></code></pre></figure>
 <h3 id='iterate-init-steps-x-step'><span class='anchor' id='fn.iterate'></span><a href='#iterate-init-steps-x-step'>iterate(init, steps, |x| step)</a></h3><p>The list of <code>init</code> and the <code>steps</code> values after it, each the step of the one before.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>iterate(1, 3, |x| x * 2)  // [1,2,4,8]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>iterate(<span class="tok-number">1</span>, <span class="tok-number">3</span>, |x| x * <span class="tok-number">2</span>)  <span class="tok-comment">// [1,2,4,8]</span></code></pre></figure>
 <h2 id='s7.12'><a href='#s7.12'>7.12 Mappings</a></h2><p>A key is a string, or a whole number standing for its decimal text. A mapping keeps its keys in the order they were added. A map whose declared type is <code>Map&lt;Int, V&gt;</code> has integer keys: <code>keys</code>, <code>entries</code> and a closure of two parameters give them as integers, and <code>put</code> refuses a string key.</p>
 <h3 id='keys-m'><span class='anchor' id='fn.keys'></span><a href='#keys-m'>keys(m)</a></h3><p>The keys of the mapping, in order; integers for a map of integer keys.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>keys({b: 1, a: 2})  // [&quot;b&quot;,&quot;a&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>keys({b: <span class="tok-number">1</span>, a: <span class="tok-number">2</span>})  <span class="tok-comment">// ["b","a"]</span></code></pre></figure>
 <h3 id='values-m'><span class='anchor' id='fn.values'></span><a href='#values-m'>values(m)</a></h3><p>The values of the mapping, in order.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>values({b: 1, a: 2})  // [1,2]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>values({b: <span class="tok-number">1</span>, a: <span class="tok-number">2</span>})  <span class="tok-comment">// [1,2]</span></code></pre></figure>
 <h3 id='entries-m'><span class='anchor' id='fn.entries'></span><a href='#entries-m'>entries(m)</a></h3><p>The entries of the mapping as <code>{key, value}</code>, in order; each <code>key</code> an integer for a map of integer keys.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>entries({b: 1})  // [{&quot;key&quot;:&quot;b&quot;,&quot;value&quot;:1}]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>entries({b: <span class="tok-number">1</span>})  <span class="tok-comment">// [{"key":"b","value":1}]</span></code></pre></figure>
 <h3 id='from-entries-rows'><span class='anchor' id='fn.from_entries'></span><a href='#from-entries-rows'>from_entries(rows)</a></h3><p>The mapping of a list of rows, each <code>{key, value}</code> or <code>[key, value]</code>; a later row of the same key wins.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>from_entries([{key: &quot;a&quot;, value: 1}, [&quot;b&quot;, 2]])  // {&quot;a&quot;:1,&quot;b&quot;:2}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>from_entries([{key: <span class="tok-string">"a"</span>, <span class="tok-keyword">value</span>: <span class="tok-number">1</span>}, [<span class="tok-string">"b"</span>, <span class="tok-number">2</span>]])  <span class="tok-comment">// {"a":1,"b":2}</span></code></pre></figure>
 <h3 id='put-m-k-v'><span class='anchor' id='fn.put'></span><a href='#put-m-k-v'>put(m, k, v)</a></h3><p>The mapping with key <code>k</code> set to <code>v</code> (a list of keys takes a list of values), or the list with the element at index <code>k</code> replaced; <code>v</code> may be a secret. A map of integer keys takes integer keys only.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>put({b: 1, a: 2}, &quot;b&quot;, 3)  // {&quot;b&quot;:3,&quot;a&quot;:2}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>put({b: <span class="tok-number">1</span>, a: <span class="tok-number">2</span>}, <span class="tok-string">"b"</span>, <span class="tok-number">3</span>)  <span class="tok-comment">// {"b":3,"a":2}</span></code></pre></figure>
 <h3 id='merge-base-override'><span class='anchor' id='fn.merge'></span><a href='#merge-base-override'>merge(base, override)</a></h3><p>The entries of <code>base</code>, then each entry of <code>override</code> set over them; shallow, and <code>null</code> counts as an empty mapping. When either side has integer keys, so has the result, and each key of the other side must be an integer's text.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>merge({a: 1, b: 2}, {b: 3, c: 4})  // {&quot;a&quot;:1,&quot;b&quot;:3,&quot;c&quot;:4}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>merge({a: <span class="tok-number">1</span>, b: <span class="tok-number">2</span>}, {b: <span class="tok-number">3</span>, c: <span class="tok-number">4</span>})  <span class="tok-comment">// {"a":1,"b":3,"c":4}</span></code></pre></figure>
 <h3 id='put-by-list-member-key-patch'><span class='anchor' id='fn.put_by'></span><a href='#put-by-list-member-key-patch'>put_by(list, member, key, patch)</a></h3><p>A keyed update of a list of records: every element whose <code>member</code> equals <code>key</code> becomes <code>merge(element, patch)</code>; the others stay. No element with that key is an error, so a wrong key does not pass silently.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>put_by([{id: 1, s: 'a'}, {id: 2, s: 'b'}], 'id', 2, {s: 'c'})  // [{&quot;id&quot;:1,&quot;s&quot;:&quot;a&quot;},{&quot;id&quot;:2,&quot;s&quot;:&quot;c&quot;}]
-put_by([{id: 1}], 'id', 3, {s: 'c'})                            // error: put_by(): no element with id = 3</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>put_by([{id: <span class="tok-number">1</span>, s: 'a'}, {id: <span class="tok-number">2</span>, s: 'b'}], 'id', <span class="tok-number">2</span>, {s: 'c'})  <span class="tok-comment">// [{"id":1,"s":"a"},{"id":2,"s":"c"}]</span>
+put_by([{id: <span class="tok-number">1</span>}], 'id', <span class="tok-number">3</span>, {s: 'c'})                            <span class="tok-comment">// error: put_by(): no element with id = 3</span></code></pre></figure>
 <h2 id='s7.13'><a href='#s7.13'>7.13 Exact decimals and versions</a></h2><p>A decimal is a string of digits with an optional <code>-</code> and an optional fraction, or an integer; the results are decimal strings with the scale the entry names. A version is a text of one to four numbers with an optional pre-release after <code>-</code>; a range is a text of comparators (<code>&gt;=1.2</code>, <code>&lt;2</code>, <code>^1.2</code>, <code>~1.2</code>, <code>1.x</code>) and alternatives separated by <code>||</code>.</p>
 <h3 id='dec-add-a-b'><span class='anchor' id='fn.dec_add'></span><a href='#dec-add-a-b'>dec_add(a, b)</a></h3><p>The exact sum, with the larger scale of the two.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>dec_add(&quot;0.10&quot;, &quot;0.2&quot;)  // &quot;0.30&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>dec_add(<span class="tok-string">"0.10"</span>, <span class="tok-string">"0.2"</span>)  <span class="tok-comment">// "0.30"</span></code></pre></figure>
 <h3 id='dec-sub-a-b'><span class='anchor' id='fn.dec_sub'></span><a href='#dec-sub-a-b'>dec_sub(a, b)</a></h3><p>The exact difference, with the larger scale of the two.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>dec_sub(&quot;1.00&quot;, &quot;1.5&quot;)  // &quot;-0.50&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>dec_sub(<span class="tok-string">"1.00"</span>, <span class="tok-string">"1.5"</span>)  <span class="tok-comment">// "-0.50"</span></code></pre></figure>
 <h3 id='dec-mul-a-b'><span class='anchor' id='fn.dec_mul'></span><a href='#dec-mul-a-b'>dec_mul(a, b)</a></h3><p>The exact product, its scale the sum of the two.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>dec_mul(&quot;19.99&quot;, &quot;3&quot;)  // &quot;59.97&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>dec_mul(<span class="tok-string">"19.99"</span>, <span class="tok-string">"3"</span>)  <span class="tok-comment">// "59.97"</span></code></pre></figure>
 <h3 id='dec-cmp-a-b'><span class='anchor' id='fn.dec_cmp'></span><a href='#dec-cmp-a-b'>dec_cmp(a, b)</a></h3><p>-1, 0 or 1 as <code>a</code> is less than, equal to or greater than <code>b</code> by value.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>dec_cmp(&quot;1.50&quot;, &quot;1.5&quot;)  // 0</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>dec_cmp(<span class="tok-string">"1.50"</span>, <span class="tok-string">"1.5"</span>)  <span class="tok-comment">// 0</span></code></pre></figure>
 <h3 id='dec-round-a-scale-dec-round-a-scale-mode'><span class='anchor' id='fn.dec_round'></span><a href='#dec-round-a-scale-dec-round-a-scale-mode'>dec_round(a, scale), dec_round(a, scale, mode)</a></h3><p><code>a</code> rounded to <code>scale</code> fraction digits, 0 to 38; an exact half goes to the even neighbour (<code>mode</code> <code>&quot;half_even&quot;</code>, the default) or away from zero (<code>mode</code> <code>&quot;half_up&quot;</code>), so a negative value rounds as its magnitude does.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>[dec_round(&quot;0.125&quot;, 2), dec_round(&quot;0.125&quot;, 2, &quot;half_up&quot;), dec_round(&quot;-0.125&quot;, 2, &quot;half_up&quot;)]
-// [&quot;0.12&quot;,&quot;0.13&quot;,&quot;-0.13&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>[dec_round(<span class="tok-string">"0.125"</span>, <span class="tok-number">2</span>), dec_round(<span class="tok-string">"0.125"</span>, <span class="tok-number">2</span>, <span class="tok-string">"half_up"</span>), dec_round(<span class="tok-string">"-0.125"</span>, <span class="tok-number">2</span>, <span class="tok-string">"half_up"</span>)]
+<span class="tok-comment">// ["0.12","0.13","-0.13"]</span></code></pre></figure>
 <h3 id='version-cmp-a-b'><span class='anchor' id='fn.version_cmp'></span><a href='#version-cmp-a-b'>version_cmp(a, b)</a></h3><p>-1, 0 or 1 by version order; <code>null</code> when a text is no version.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>version_cmp(&quot;1.2.3&quot;, &quot;1.10&quot;)  // -1</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>version_cmp(<span class="tok-string">"1.2.3"</span>, <span class="tok-string">"1.10"</span>)  <span class="tok-comment">// -1</span></code></pre></figure>
 <h3 id='version-in-v-range'><span class='anchor' id='fn.version_in'></span><a href='#version-in-v-range'>version_in(v, range)</a></h3><p>Whether the version <code>v</code> is in the range; <code>null</code> when either does not read.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>version_in(&quot;2.3.1&quot;, &quot;&gt;=2 &lt;3&quot;)  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>version_in(<span class="tok-string">"2.3.1"</span>, <span class="tok-string">"&gt;=2 &lt;3"</span>)  <span class="tok-comment">// true</span></code></pre></figure>
 <h2 id='s7.14'><a href='#s7.14'>7.14 Expressions as values</a></h2><p>An expression text is the form a package's expressions take inside the language's documents: a closure is written <code>x =&gt; e</code> and a string in single quotes. These functions read and evaluate such texts.</p>
 <h3 id='parse-expr-s'><span class='anchor' id='fn.parse_expr'></span><a href='#parse-expr-s'>parse_expr(s)</a></h3><p>The parsed form of the expression text <code>s</code> as a value: <code>{lit}</code>, <code>{name}</code>, <code>{field, of}</code>, <code>{index, of}</code>, <code>{list}</code>, <code>{map}</code>, <code>{op, args}</code>, <code>{call, args}</code> or <code>{lambda, body}</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>parse_expr(&quot;a + 1&quot;)  // {&quot;op&quot;:&quot;+&quot;,&quot;args&quot;:[{&quot;name&quot;:&quot;a&quot;},{&quot;lit&quot;:1}]}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>parse_expr(<span class="tok-string">"a + 1"</span>)  <span class="tok-comment">// {"op":"+","args":[{"name":"a"},{"lit":1}]}</span></code></pre></figure>
 <h3 id='eval-expr-e-scope'><span class='anchor' id='fn.eval_expr'></span><a href='#eval-expr-e-scope'>eval_expr(e, scope)</a></h3><p>The value of the expression text or parsed form <code>e</code> over the names of the mapping <code>scope</code>, with at most 100 000 evaluation steps.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>eval_expr(&quot;a + b&quot;, {a: 1, b: 2})  // 3</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>eval_expr(<span class="tok-string">"a + b"</span>, {a: <span class="tok-number">1</span>, b: <span class="tok-number">2</span>})  <span class="tok-comment">// 3</span></code></pre></figure>
 <h2 id='s7.15'><a href='#s7.15'>7.15 Documents and data formats</a></h2><p>Reading and writing JSON, YAML, XML, HTML and form data.</p>
 <h3 id='parse-document-text'><span class='anchor' id='fn.parse_document'></span><a href='#parse-document-text'>parse_document(text)</a></h3><p>The value of a JSON or YAML text, or <code>null</code> when it is neither; absent members of the value read as <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>parse_document(&quot;a: 1\nb: [x, 2]&quot;)  // {&quot;a&quot;:1,&quot;b&quot;:[&quot;x&quot;,2]}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>parse_document(<span class="tok-string">"a: 1\nb: [x, 2]"</span>)  <span class="tok-comment">// {"a":1,"b":["x",2]}</span></code></pre></figure>
 <h3 id='parse-document-result-text'><span class='anchor' id='fn.parse_document_result'></span><a href='#parse-document-result-text'>parse_document_result(text)</a></h3><p>The same reading as <code>parse_document</code>, as <code>{ok, error, value}</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>parse_document_result(&quot;[1, 2]&quot;)  // {&quot;ok&quot;:true,&quot;error&quot;:&quot;&quot;,&quot;value&quot;:[1,2]}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>parse_document_result(<span class="tok-string">"[1, 2]"</span>)  <span class="tok-comment">// {"ok":true,"error":"","value":[1,2]}</span></code></pre></figure>
 <h3 id='sse-events-text'><span class='anchor' id='fn.sse_events'></span><a href='#sse-events-text'>sse_events(text)</a></h3><p>The events a text in the event stream format (<code>text/event-stream</code>) dispatches, each <code>{data, event, id}</code> (<code>event</code> <code>&quot;message&quot;</code> when the stream names none), as a web browser reads the stream; an event the text's end cuts is dropped.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sse_events(&quot;event: a\ndata: 1\n\ndata: cut&quot;)  // [{&quot;data&quot;:&quot;1&quot;,&quot;event&quot;:&quot;a&quot;,&quot;id&quot;:&quot;&quot;}]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sse_events(<span class="tok-string">"event: a\ndata: 1\n\ndata: cut"</span>)  <span class="tok-comment">// [{"data":"1","event":"a","id":""}]</span></code></pre></figure>
 <h3 id='json-lines-text-json-lines-text-options'><span class='anchor' id='fn.json_lines'></span><a href='#json-lines-text-json-lines-text-options'>json_lines(text), json_lines(text, options)</a></h3><p>The list of the JSON values of the lines of <code>text</code>, blank lines skipped; with <code>{bad_lines: &quot;skip&quot;}</code> a line that is no JSON is skipped and the result is <code>{records, skipped}</code>.</p>
 <p>In a linked Linux x86-64 program (<code>--mode machine-host</code>), use the same two forms. For a file that should contain one receipt, check the skipped lines and require <code>len(rows.records) == 1</code> before reading <code>rows.records[0]</code>. Checking a record's type alone cannot detect a second receipt.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>json_lines(&quot;{\&quot;a\&quot;:1}\n{\&quot;a\&quot;:2}\n&quot;)  // [{&quot;a&quot;:1},{&quot;a&quot;:2}]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>json_lines(<span class="tok-string">"{\"a\":1}\n{\"a\":2}\n"</span>)  <span class="tok-comment">// [{"a":1},{"a":2}]</span></code></pre></figure>
 <h3 id='to-json-v-to-json-v-names'><span class='anchor' id='fn.to_json'></span><a href='#to-json-v-to-json-v-names'>to_json(v), to_json(v, names)</a></h3><p>The compact JSON text of <code>v</code>, keys sorted and <code>null</code> members left out; the members <code>names</code> lists are written even when <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>to_json({b: 1, a: [1, 2.0], c: null})  // &quot;{\&quot;a\&quot;:[1,2],\&quot;b\&quot;:1}&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>to_json({b: <span class="tok-number">1</span>, a: [<span class="tok-number">1</span>, <span class="tok-number">2.0</span>], c: <span class="tok-keyword">null</span>})  <span class="tok-comment">// "{\"a\":[1,2],\"b\":1}"</span></code></pre></figure>
 <h3 id='to-json-lines-list'><span class='anchor' id='fn.to_json_lines'></span><a href='#to-json-lines-list'>to_json_lines(list)</a></h3><p>The <code>to_json</code> text of each element, each followed by a line feed.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>to_json_lines([{a: 1}, 2])  // &quot;{\&quot;a\&quot;:1}\n2\n&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>to_json_lines([{a: <span class="tok-number">1</span>}, <span class="tok-number">2</span>])  <span class="tok-comment">// "{\"a\":1}\n2\n"</span></code></pre></figure>
 <h3 id='to-yaml-v'><span class='anchor' id='fn.to_yaml'></span><a href='#to-yaml-v'>to_yaml(v)</a></h3><p>The YAML text of <code>v</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>to_yaml({b: 1, a: [1, &quot;x y&quot;]})  // &quot;b: 1\na:\n- 1\n- x y\n&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>to_yaml({b: <span class="tok-number">1</span>, a: [<span class="tok-number">1</span>, <span class="tok-string">"x y"</span>]})  <span class="tok-comment">// "b: 1\na:\n- 1\n- x y\n"</span></code></pre></figure>
 <h3 id='to-spec-v'><span class='anchor' id='fn.to_spec'></span><a href='#to-spec-v'>to_spec(v)</a></h3><p>The text of the package document <code>v</code> in the <code>.spec</code> syntax, as <code>fmt</code> prints it; an error when no text gives the document back.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>to_spec({format: &quot;entaxis:systems/1&quot;, package: &quot;p&quot;, summary: &quot;P.&quot;})  // &quot;/// P.\npackage p;\n&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>to_spec({format: <span class="tok-string">"entaxis:systems/1"</span>, <span class="tok-keyword">package</span>: <span class="tok-string">"p"</span>, summary: <span class="tok-string">"P."</span>})  <span class="tok-comment">// "/// P.\npackage p;\n"</span></code></pre></figure>
 <h3 id='to-xml-v'><span class='anchor' id='fn.to_xml'></span><a href='#to-xml-v'>to_xml(v)</a></h3><p>The XML text of a mapping: each key an element, a list a run of elements, a key <code>+@name</code> an attribute and <code>+content</code> the element's text.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>to_xml({root: {&quot;+@id&quot;: &quot;x&quot;, item: [1, 2]}})
-// &quot;&lt;root id=\&quot;x\&quot;&gt;\n  &lt;item&gt;1&lt;/item&gt;\n  &lt;item&gt;2&lt;/item&gt;\n&lt;/root&gt;\n&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>to_xml({root: {<span class="tok-string">"+@id"</span>: <span class="tok-string">"x"</span>, item: [<span class="tok-number">1</span>, <span class="tok-number">2</span>]}})
+<span class="tok-comment">// "&lt;root id=\"x\"&gt;\n  &lt;item&gt;1&lt;/item&gt;\n  &lt;item&gt;2&lt;/item&gt;\n&lt;/root&gt;\n"</span></code></pre></figure>
 <h3 id='form-encode-v'><span class='anchor' id='fn.form_encode'></span><a href='#form-encode-v'>form_encode(v)</a></h3><p>The form encoding of a mapping of strings, numbers and booleans, names sorted and <code>null</code> members left out.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>form_encode({b: &quot;x y&quot;, a: 1})  // &quot;a=1&amp;b=x%20y&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>form_encode({b: <span class="tok-string">"x y"</span>, a: <span class="tok-number">1</span>})  <span class="tok-comment">// "a=1&amp;b=x%20y"</span></code></pre></figure>
 <h3 id='pointer-get-v-ptr'><span class='anchor' id='fn.pointer_get'></span><a href='#pointer-get-v-ptr'>pointer_get(v, ptr)</a></h3><p>The value the JSON pointer <code>ptr</code> selects in <code>v</code>, or <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pointer_get({a: [{b: 2}]}, &quot;/a/0/b&quot;)  // 2</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pointer_get({a: [{b: <span class="tok-number">2</span>}]}, <span class="tok-string">"/a/0/b"</span>)  <span class="tok-comment">// 2</span></code></pre></figure>
 <h3 id='pointer-escape-s'><span class='anchor' id='fn.pointer_escape'></span><a href='#pointer-escape-s'>pointer_escape(s)</a></h3><p><code>s</code> escaped as a JSON pointer segment: <code>~</code> as <code>~0</code>, <code>/</code> as <code>~1</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pointer_escape(&quot;a/b~c&quot;)  // &quot;a~1b~0c&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pointer_escape(<span class="tok-string">"a/b~c"</span>)  <span class="tok-comment">// "a~1b~0c"</span></code></pre></figure>
 <h3 id='sha256-text'><span class='anchor' id='fn.sha256'></span><a href='#sha256-text'>sha256(text)</a></h3><p><code>sha256:</code> and the lower-case hex SHA-256 of the text's UTF-8 bytes.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sha256(&quot;abc&quot;)  // &quot;sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sha256(<span class="tok-string">"abc"</span>)  <span class="tok-comment">// "sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"</span></code></pre></figure>
 <h3 id='type-of-v'><span class='anchor' id='fn.type_of'></span><a href='#type-of-v'>type_of(v)</a></h3><p>The type of a value: <code>null</code>, <code>bool</code>, <code>number</code>, <code>string</code>, <code>list</code> or <code>map</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>type_of(1.5)  // &quot;number&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>type_of(<span class="tok-number">1.5</span>)  <span class="tok-comment">// "number"</span></code></pre></figure>
 <h3 id='html-node'><span class='anchor' id='fn.html'></span><a href='#html-node'>html(node)</a></h3><p>The HTML text of a node: a string (escaped), a number, <code>null</code> (nothing), a list of nodes, or an element <code>{tag, attrs, kids, lines}</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>html({tag: &quot;p&quot;, attrs: {class: &quot;note&quot;}, kids: [&quot;a &lt; b&quot;, {tag: &quot;br&quot;}]})
-// &quot;&lt;p class=\&quot;note\&quot;&gt;a &amp;lt; b&lt;br&gt;&lt;/p&gt;&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>html({tag: <span class="tok-string">"p"</span>, attrs: {class: <span class="tok-string">"note"</span>}, kids: [<span class="tok-string">"a &lt; b"</span>, {tag: <span class="tok-string">"br"</span>}]})
+<span class="tok-comment">// "&lt;p class=\"note\"&gt;a &amp;lt; b&lt;br&gt;&lt;/p&gt;"</span></code></pre></figure>
 <h2 id='s7.16'><a href='#s7.16'>7.16 Octets, cryptography and secrets</a></h2><p>Octets are a string in base64url without padding. A key is a secret. An encoding <code>enc</code> is <code>utf8</code>, <code>hex</code>, <code>base64</code> or <code>base64url</code>. A hash algorithm is <code>MD5</code>, <code>SHA-1</code>, <code>SHA-256</code>, <code>SHA-384</code>, <code>SHA-512</code> or <code>SHA-512/256</code> (<code>digest</code>), the SHA ones for HMAC, PBKDF2 and SCRAM. A secret is printed as a handle, <code>{&quot;$secret&quot;: &lt;n&gt;}</code>; <code>same_secret</code> compares two.</p>
 <h3 id='octets-s-enc'><span class='anchor' id='fn.octets'></span><a href='#octets-s-enc'>octets(s, enc)</a></h3><p>The octets of the text <code>s</code> read in the encoding <code>enc</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>octets(&quot;hi&quot;, &quot;utf8&quot;)  // &quot;aGk&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>octets(<span class="tok-string">"hi"</span>, <span class="tok-string">"utf8"</span>)  <span class="tok-comment">// "aGk"</span></code></pre></figure>
 <h3 id='octets-text-o-enc'><span class='anchor' id='fn.octets_text'></span><a href='#octets-text-o-enc'>octets_text(o, enc)</a></h3><p>The octets <code>o</code> written as text in the encoding <code>enc</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>octets_text(&quot;aGk&quot;, &quot;hex&quot;)  // &quot;6869&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>octets_text(<span class="tok-string">"aGk"</span>, <span class="tok-string">"hex"</span>)  <span class="tok-comment">// "6869"</span></code></pre></figure>
 <h3 id='octets-len-o'><span class='anchor' id='fn.octets_len'></span><a href='#octets-len-o'>octets_len(o)</a></h3><p>The number of octets. <code>o</code> may be a secret: only its count of octets is read, so a protocol can frame a secret it sends (a password's length before the password).</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>octets_len(&quot;aGVsbG8&quot;)  // 5
-octets_len(secret(&quot;été&quot;))  // 5</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>octets_len(<span class="tok-string">"aGVsbG8"</span>)  <span class="tok-comment">// 5</span>
+octets_len(<span class="tok-keyword">secret</span>(<span class="tok-string">"été"</span>))  <span class="tok-comment">// 5</span></code></pre></figure>
 <h3 id='octets-bytes-o'><span class='anchor' id='fn.octets_bytes'></span><a href='#octets-bytes-o'>octets_bytes(o)</a></h3><p>The octets as a list of integers from 0 to 255.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>octets_bytes(&quot;aGk&quot;)  // [104,105]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>octets_bytes(<span class="tok-string">"aGk"</span>)  <span class="tok-comment">// [104,105]</span></code></pre></figure>
 <h3 id='bytes-octets-xs'><span class='anchor' id='fn.bytes_octets'></span><a href='#bytes-octets-xs'>bytes_octets(xs)</a></h3><p>The octets of a list of integers from 0 to 255.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>bytes_octets([104, 105])  // &quot;aGk&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>bytes_octets([<span class="tok-number">104</span>, <span class="tok-number">105</span>])  <span class="tok-comment">// "aGk"</span></code></pre></figure>
 <h3 id='inflate-o'><span class='anchor' id='fn.inflate'></span><a href='#inflate-o'>inflate(o)</a></h3><p>The octets a zlib stream holds, decompressed.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>octets_text(inflate(&quot;eJzLSM3JyQcABiwCFQ&quot;), &quot;utf8&quot;)  // &quot;hello&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>octets_text(inflate(<span class="tok-string">"eJzLSM3JyQcABiwCFQ"</span>), <span class="tok-string">"utf8"</span>)  <span class="tok-comment">// "hello"</span></code></pre></figure>
 <h3 id='same-octets-a-b'><span class='anchor' id='fn.same_octets'></span><a href='#same-octets-a-b'>same_octets(a, b)</a></h3><p>Whether two octets texts hold the same octets, compared in constant time.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_octets(&quot;aGk&quot;, &quot;aGk&quot;)  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_octets(<span class="tok-string">"aGk"</span>, <span class="tok-string">"aGk"</span>)  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='digest-alg-data'><span class='anchor' id='fn.digest'></span><a href='#digest-alg-data'>digest(alg, data)</a></h3><p>The hash of the octets (or a secret's octets) <code>data</code> as octets. <code>alg</code> is one of <code>MD5</code>, <code>SHA-1</code>, <code>SHA-256</code>, <code>SHA-384</code>, <code>SHA-512</code>, <code>SHA-512/256</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>digest(&quot;SHA-256&quot;, octets(&quot;abc&quot;, &quot;utf8&quot;))  // &quot;ungWv48Bz-pBQUDeXa4iI7ADYaOWF3qctBD_YfIAFa0&quot;
-digest(&quot;SHA-1&quot;, octets(&quot;abc&quot;, &quot;utf8&quot;))  // &quot;qZk-NkcGgWq6PiVxeFDCbJzQ2J0&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>digest(<span class="tok-string">"SHA-256"</span>, octets(<span class="tok-string">"abc"</span>, <span class="tok-string">"utf8"</span>))  <span class="tok-comment">// "ungWv48Bz-pBQUDeXa4iI7ADYaOWF3qctBD_YfIAFa0"</span>
+digest(<span class="tok-string">"SHA-1"</span>, octets(<span class="tok-string">"abc"</span>, <span class="tok-string">"utf8"</span>))  <span class="tok-comment">// "qZk-NkcGgWq6PiVxeFDCbJzQ2J0"</span></code></pre></figure>
 <h3 id='hmac-alg-key-data'><span class='anchor' id='fn.hmac'></span><a href='#hmac-alg-key-data'>hmac(alg, key, data)</a></h3><p>The HMAC of <code>data</code> with the secret <code>key</code>, as octets.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>hmac(&quot;SHA-256&quot;, secret(&quot;key&quot;), octets(&quot;data&quot;, &quot;utf8&quot;))
-// &quot;UDH-PZicbRU3oBP6bnOdojRj_a7DtwE32Cjjas4iG9A&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>hmac(<span class="tok-string">"SHA-256"</span>, <span class="tok-keyword">secret</span>(<span class="tok-string">"key"</span>), octets(<span class="tok-string">"data"</span>, <span class="tok-string">"utf8"</span>))
+<span class="tok-comment">// "UDH-PZicbRU3oBP6bnOdojRj_a7DtwE32Cjjas4iG9A"</span></code></pre></figure>
 <h3 id='hmac-verify-alg-key-data-mac'><span class='anchor' id='fn.hmac_verify'></span><a href='#hmac-verify-alg-key-data-mac'>hmac_verify(alg, key, data, mac)</a></h3><p>Whether <code>mac</code> is the HMAC of <code>data</code> with <code>key</code>, compared in constant time.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>hmac_verify(&quot;SHA-256&quot;, secret(&quot;key&quot;), &quot;ZGF0YQ&quot;, hmac(&quot;SHA-256&quot;, secret(&quot;key&quot;), &quot;ZGF0YQ&quot;))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>hmac_verify(<span class="tok-string">"SHA-256"</span>, <span class="tok-keyword">secret</span>(<span class="tok-string">"key"</span>), <span class="tok-string">"ZGF0YQ"</span>, hmac(<span class="tok-string">"SHA-256"</span>, <span class="tok-keyword">secret</span>(<span class="tok-string">"key"</span>), <span class="tok-string">"ZGF0YQ"</span>))  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='sign-alg-key-data'><span class='anchor' id='fn.sign'></span><a href='#sign-alg-key-data'>sign(alg, key, data)</a></h3><p>The JWS signature of <code>data</code>: <code>alg</code> one of <code>HS256</code>, <code>HS384</code>, <code>HS512</code>, <code>RS256</code> to <code>RS512</code>, <code>PS256</code> to <code>PS512</code>, <code>ES256</code>, <code>ES384</code>, <code>EdDSA</code>; the key a secret (its octets for HS, else a private JWK), or a signer's handle (<code>signer</code>), which signs <code>EdDSA</code>, <code>ES256</code> or <code>ES384</code> with the run's signer.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sign(&quot;HS256&quot;, secret(&quot;0123456789abcdef0123456789abcdef&quot;), octets(&quot;m&quot;, &quot;utf8&quot;))
-// &quot;5WGM8CS2ZOJyBocfzKpGPINbMcHu2U2hIaADwwMCEB0&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>sign(<span class="tok-string">"HS256"</span>, <span class="tok-keyword">secret</span>(<span class="tok-string">"0123456789abcdef0123456789abcdef"</span>), octets(<span class="tok-string">"m"</span>, <span class="tok-string">"utf8"</span>))
+<span class="tok-comment">// "5WGM8CS2ZOJyBocfzKpGPINbMcHu2U2hIaADwwMCEB0"</span></code></pre></figure>
 <h3 id='verify-alg-key-data-sig'><span class='anchor' id='fn.verify'></span><a href='#verify-alg-key-data-sig'>verify(alg, key, data, sig)</a></h3><p>Whether <code>sig</code> is a valid signature of <code>data</code>, the key a public JWK or a secret; a signer's handle is refused (verify with <code>jwk_public</code> of it).</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>let k = secret(&quot;0123456789abcdef0123456789abcdef&quot;);
-verify(&quot;HS256&quot;, k, &quot;bQ&quot;, sign(&quot;HS256&quot;, k, &quot;bQ&quot;))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">let</span> k = <span class="tok-keyword">secret</span>(<span class="tok-string">"0123456789abcdef0123456789abcdef"</span>);
+verify(<span class="tok-string">"HS256"</span>, k, <span class="tok-string">"bQ"</span>, sign(<span class="tok-string">"HS256"</span>, k, <span class="tok-string">"bQ"</span>))  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='jwk-generate-alg'><span class='anchor' id='fn.jwk_generate'></span><a href='#jwk-generate-alg'>jwk_generate(alg)</a></h3><p>A new random private key for <code>alg</code> as a secret; RSA keys are not generated.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>keys(jwk_public(jwk_generate(&quot;ES256&quot;)))  // [&quot;kty&quot;,&quot;crv&quot;,&quot;x&quot;,&quot;y&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>keys(jwk_public(jwk_generate(<span class="tok-string">"ES256"</span>)))  <span class="tok-comment">// ["kty","crv","x","y"]</span></code></pre></figure>
 <h3 id='jwk-public-key-jwk-public-signer-alg'><span class='anchor' id='fn.jwk_public'></span><a href='#jwk-public-key-jwk-public-signer-alg'>jwk_public(key), jwk_public(signer, alg)</a></h3><p>The public part of a JWK, or of a secret holding one; of a signer's handle, the public JWK of its key for <code>alg</code> (<code>EdDSA</code> when not given) with its <code>kid</code> and <code>alg</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>let d = &quot;nWGxne_9WmC6hEr0kuwsxERJxWl7MmkZcDusAxyuf2A&quot;;
-let x = &quot;11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo&quot;;
-jwk_public({kty: &quot;OKP&quot;, crv: &quot;Ed25519&quot;, d: d, x: x})
-// {&quot;kty&quot;:&quot;OKP&quot;,&quot;crv&quot;:&quot;Ed25519&quot;,&quot;x&quot;:&quot;11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo&quot;}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">let</span> d = <span class="tok-string">"nWGxne_9WmC6hEr0kuwsxERJxWl7MmkZcDusAxyuf2A"</span>;
+<span class="tok-keyword">let</span> x = <span class="tok-string">"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"</span>;
+jwk_public({kty: <span class="tok-string">"OKP"</span>, crv: <span class="tok-string">"Ed25519"</span>, d: d, x: x})
+<span class="tok-comment">// {"kty":"OKP","crv":"Ed25519","x":"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"}</span></code></pre></figure>
 <h3 id='jwk-import-key'><span class='anchor' id='fn.jwk_import'></span><a href='#jwk-import-key'>jwk_import(key)</a></h3><p>A secret holding the private JWK of a secret holding a private key as JSON or PEM text; a public key in PEM (<code>PUBLIC KEY</code>: RSA, EC P-256 or P-384, Ed25519), a text or a secret, gives the public JWK as a value.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>let d = &quot;nWGxne_9WmC6hEr0kuwsxERJxWl7MmkZcDusAxyuf2A&quot;;
-let x = &quot;11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo&quot;;
-jwk_public(jwk_import(secret(to_json({kty: &quot;OKP&quot;, crv: &quot;Ed25519&quot;, d: d, x: x}))))
-// {&quot;kty&quot;:&quot;OKP&quot;,&quot;crv&quot;:&quot;Ed25519&quot;,&quot;x&quot;:&quot;11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo&quot;}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">let</span> d = <span class="tok-string">"nWGxne_9WmC6hEr0kuwsxERJxWl7MmkZcDusAxyuf2A"</span>;
+<span class="tok-keyword">let</span> x = <span class="tok-string">"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"</span>;
+jwk_public(jwk_import(<span class="tok-keyword">secret</span>(to_json({kty: <span class="tok-string">"OKP"</span>, crv: <span class="tok-string">"Ed25519"</span>, d: d, x: x}))))
+<span class="tok-comment">// {"kty":"OKP","crv":"Ed25519","x":"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"}</span></code></pre></figure>
 <h3 id='signer-name'><span class='anchor' id='fn.signer'></span><a href='#signer-name'>signer(name)</a></h3><p>The handle of the signer <code>name</code> (lower case letters, digits and <code>-</code>), which <code>sign</code> and <code>jwk_public</code> take as a key: a run of the model binds it to the name's test signer, a key derived from the name (EdDSA, and ES256 and ES384 with the nonce of RFC 6979); a served unit binds none yet.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>jwk_public(signer(&quot;signup&quot;), &quot;ES256&quot;).alg  // &quot;ES256&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>jwk_public(signer(<span class="tok-string">"signup"</span>), <span class="tok-string">"ES256"</span>).alg  <span class="tok-comment">// "ES256"</span></code></pre></figure>
 <h3 id='secret-octets-x-enc'><span class='anchor' id='fn.secret_octets'></span><a href='#secret-octets-x-enc'>secret_octets(x, enc)</a></h3><p>A secret of the octets of the text or secret <code>x</code>, read in the encoding <code>enc</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(secret_octets(&quot;616263&quot;, &quot;hex&quot;), secret(&quot;abc&quot;))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(secret_octets(<span class="tok-string">"616263"</span>, <span class="tok-string">"hex"</span>), <span class="tok-keyword">secret</span>(<span class="tok-string">"abc"</span>))  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='secret-text-s-enc'><span class='anchor' id='fn.secret_text'></span><a href='#secret-text-s-enc'>secret_text(s, enc)</a></h3><p>A secret of the text that writes the octets of the secret <code>s</code> in <code>enc</code> (<code>hex</code>, <code>base64</code>, <code>base64url</code> or <code>utf8</code>): <code>secret_octets</code> the other way, the text never a value. A PKCE code_verifier (RFC 7636 §4.1) is the base64url text of drawn octets; its S256 challenge is <code>digest(&quot;SHA-256&quot;, verifier)</code>, a plain value.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(secret_text(secret_octets(&quot;ff&quot;, &quot;hex&quot;), &quot;base64url&quot;), secret(&quot;_w&quot;))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(secret_text(secret_octets(<span class="tok-string">"ff"</span>, <span class="tok-string">"hex"</span>), <span class="tok-string">"base64url"</span>), <span class="tok-keyword">secret</span>(<span class="tok-string">"_w"</span>))  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='secret-slice-s-from-to'><span class='anchor' id='fn.secret_slice'></span><a href='#secret-slice-s-from-to'>secret_slice(s, from, to)</a></h3><p>A secret of the octets of <code>s</code> from <code>from</code> up to before <code>to</code>, clamped as <code>slice</code> clamps; so one drawn secret gives several, none of them read.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(secret_slice(secret(&quot;abcdef&quot;), 1, 3), secret(&quot;bc&quot;))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(secret_slice(<span class="tok-keyword">secret</span>(<span class="tok-string">"abcdef"</span>), <span class="tok-number">1</span>, <span class="tok-number">3</span>), <span class="tok-keyword">secret</span>(<span class="tok-string">"bc"</span>))  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='secret-digest-alg-data-enc'><span class='anchor' id='fn.secret_digest'></span><a href='#secret-digest-alg-data-enc'>secret_digest(alg, data, enc)</a></h3><p>The hash of <code>data</code> kept secret: with <code>enc</code> <code>raw</code> its octets, else its text in <code>enc</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>let hex = &quot;ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad&quot;;
-same_secret(secret_digest(&quot;SHA-256&quot;, octets(&quot;abc&quot;, &quot;utf8&quot;), &quot;hex&quot;), secret(hex))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">let</span> hex = <span class="tok-string">"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"</span>;
+same_secret(secret_digest(<span class="tok-string">"SHA-256"</span>, octets(<span class="tok-string">"abc"</span>, <span class="tok-string">"utf8"</span>), <span class="tok-string">"hex"</span>), <span class="tok-keyword">secret</span>(hex))  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='secret-hmac-alg-key-data-enc'><span class='anchor' id='fn.secret_hmac'></span><a href='#secret-hmac-alg-key-data-enc'>secret_hmac(alg, key, data, enc)</a></h3><p>The HMAC of <code>data</code> with <code>key</code> kept secret, <code>enc</code> as for <code>secret_digest</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>let key = secret(&quot;key&quot;);
-let mac = secret_hmac(&quot;SHA-256&quot;, key, &quot;ZGF0YQ&quot;, &quot;hex&quot;);
-same_secret(mac, secret(octets_text(hmac(&quot;SHA-256&quot;, key, &quot;ZGF0YQ&quot;), &quot;hex&quot;)))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">let</span> key = <span class="tok-keyword">secret</span>(<span class="tok-string">"key"</span>);
+<span class="tok-keyword">let</span> mac = secret_hmac(<span class="tok-string">"SHA-256"</span>, key, <span class="tok-string">"ZGF0YQ"</span>, <span class="tok-string">"hex"</span>);
+same_secret(mac, <span class="tok-keyword">secret</span>(octets_text(hmac(<span class="tok-string">"SHA-256"</span>, key, <span class="tok-string">"ZGF0YQ"</span>), <span class="tok-string">"hex"</span>)))  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='secret-pbkdf2-alg-password-salt-iterations-length'><span class='anchor' id='fn.secret_pbkdf2'></span><a href='#secret-pbkdf2-alg-password-salt-iterations-length'>secret_pbkdf2(alg, password, salt, iterations, length)</a></h3><p>A secret of the key PBKDF2 derives from the secret <code>password</code>, <code>length</code> octets from 1 to 1024.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>let pw = secret(&quot;pw&quot;);
-let v = pbkdf2_verifier(&quot;SHA-256&quot;, pw, &quot;c2FsdA&quot;, 1000, 16);
-same_secret(secret_pbkdf2(&quot;SHA-256&quot;, pw, &quot;c2FsdA&quot;, 1000, 16), secret_octets(v, &quot;base64url&quot;))
-// true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">let</span> pw = <span class="tok-keyword">secret</span>(<span class="tok-string">"pw"</span>);
+<span class="tok-keyword">let</span> v = pbkdf2_verifier(<span class="tok-string">"SHA-256"</span>, pw, <span class="tok-string">"c2FsdA"</span>, <span class="tok-number">1000</span>, <span class="tok-number">16</span>);
+same_secret(secret_pbkdf2(<span class="tok-string">"SHA-256"</span>, pw, <span class="tok-string">"c2FsdA"</span>, <span class="tok-number">1000</span>, <span class="tok-number">16</span>), secret_octets(v, <span class="tok-string">"base64url"</span>))
+<span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='pbkdf2-verifier-alg-password-salt-iterations-length'><span class='anchor' id='fn.pbkdf2_verifier'></span><a href='#pbkdf2-verifier-alg-password-salt-iterations-length'>pbkdf2_verifier(alg, password, salt, iterations, length)</a></h3><p>The key PBKDF2 derives, as octets to store as a password verifier, <code>length</code> from 16 to 1024.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pbkdf2_verifier(&quot;SHA-256&quot;, secret(&quot;pw&quot;), &quot;c2FsdA&quot;, 1000, 16)  // &quot;CjglNVXON_XHKmtwP5loFA&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pbkdf2_verifier(<span class="tok-string">"SHA-256"</span>, <span class="tok-keyword">secret</span>(<span class="tok-string">"pw"</span>), <span class="tok-string">"c2FsdA"</span>, <span class="tok-number">1000</span>, <span class="tok-number">16</span>)  <span class="tok-comment">// "CjglNVXON_XHKmtwP5loFA"</span></code></pre></figure>
 <h3 id='pbkdf2-verify-alg-password-salt-iterations-verifier'><span class='anchor' id='fn.pbkdf2_verify'></span><a href='#pbkdf2-verify-alg-password-salt-iterations-verifier'>pbkdf2_verify(alg, password, salt, iterations, verifier)</a></h3><p>Whether the secret <code>password</code> derives <code>verifier</code>, compared in constant time.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>let v = pbkdf2_verifier(&quot;SHA-256&quot;, secret(&quot;pw&quot;), &quot;c2FsdA&quot;, 1000, 16);
-pbkdf2_verify(&quot;SHA-256&quot;, secret(&quot;pw&quot;), &quot;c2FsdA&quot;, 1000, v)  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">let</span> v = pbkdf2_verifier(<span class="tok-string">"SHA-256"</span>, <span class="tok-keyword">secret</span>(<span class="tok-string">"pw"</span>), <span class="tok-string">"c2FsdA"</span>, <span class="tok-number">1000</span>, <span class="tok-number">16</span>);
+pbkdf2_verify(<span class="tok-string">"SHA-256"</span>, <span class="tok-keyword">secret</span>(<span class="tok-string">"pw"</span>), <span class="tok-string">"c2FsdA"</span>, <span class="tok-number">1000</span>, v)  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='scram-proof-alg-salted-auth'><span class='anchor' id='fn.scram_proof'></span><a href='#scram-proof-alg-salted-auth'>scram_proof(alg, salted, auth)</a></h3><p>The SCRAM client proof of the secret salted password over the auth message <code>auth</code>, as octets.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>scram_proof(&quot;SHA-256&quot;, secret(&quot;salted&quot;), octets(&quot;auth&quot;, &quot;utf8&quot;))
-// &quot;pt_qcxanzKP-OxvZjdO2k6jYkQYIh9pNvMqMS5aCHVc&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>scram_proof(<span class="tok-string">"SHA-256"</span>, <span class="tok-keyword">secret</span>(<span class="tok-string">"salted"</span>), octets(<span class="tok-string">"auth"</span>, <span class="tok-string">"utf8"</span>))
+<span class="tok-comment">// "pt_qcxanzKP-OxvZjdO2k6jYkQYIh9pNvMqMS5aCHVc"</span></code></pre></figure>
 <h3 id='scram-verify-alg-stored-auth-proof'><span class='anchor' id='fn.scram_verify'></span><a href='#scram-verify-alg-stored-auth-proof'>scram_verify(alg, stored, auth, proof)</a></h3><p>Whether <code>proof</code> is a SCRAM client proof for the secret stored key <code>stored</code> over <code>auth</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>let salted = secret(&quot;salted&quot;);
-let client = secret_hmac(&quot;SHA-256&quot;, salted, octets(&quot;Client Key&quot;, &quot;utf8&quot;), &quot;raw&quot;);
-let stored = secret_digest(&quot;SHA-256&quot;, client, &quot;raw&quot;);
-scram_verify(&quot;SHA-256&quot;, stored, &quot;YXV0aA&quot;, scram_proof(&quot;SHA-256&quot;, salted, &quot;YXV0aA&quot;))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">let</span> salted = <span class="tok-keyword">secret</span>(<span class="tok-string">"salted"</span>);
+<span class="tok-keyword">let</span> client = secret_hmac(<span class="tok-string">"SHA-256"</span>, salted, octets(<span class="tok-string">"Client Key"</span>, <span class="tok-string">"utf8"</span>), <span class="tok-string">"raw"</span>);
+<span class="tok-keyword">let</span> stored = secret_digest(<span class="tok-string">"SHA-256"</span>, client, <span class="tok-string">"raw"</span>);
+scram_verify(<span class="tok-string">"SHA-256"</span>, stored, <span class="tok-string">"YXV0aA"</span>, scram_proof(<span class="tok-string">"SHA-256"</span>, salted, <span class="tok-string">"YXV0aA"</span>))  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='secret-x-secret-a-b'><a href='#secret-x-secret-a-b'>secret(x), secret(a, b, ...)</a></h3><p>A secret holding <code>x</code> (<code>null</code> stays <code>null</code>, a secret stays itself); with no argument or two or more, one secret of the texts, numbers and secrets joined.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(secret(&quot;ab&quot;), secret(&quot;a&quot;, &quot;b&quot;))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(<span class="tok-keyword">secret</span>(<span class="tok-string">"ab"</span>), <span class="tok-keyword">secret</span>(<span class="tok-string">"a"</span>, <span class="tok-string">"b"</span>))  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='same-secret-a-b'><a href='#same-secret-a-b'>same_secret(a, b)</a></h3><p>Whether two secrets hold the same value; <code>false</code> when one is <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(secret(&quot;a&quot;), secret(&quot;a&quot;))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(<span class="tok-keyword">secret</span>(<span class="tok-string">"a"</span>), <span class="tok-keyword">secret</span>(<span class="tok-string">"a"</span>))  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='secret-within-text-s'><a href='#secret-within-text-s'>secret_within(text, s)</a></h3><p>Whether the octets of the secret <code>s</code> occur in the text; <code>false</code> for an empty secret or <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>secret_within(&quot;my token is abc!&quot;, secret(&quot;abc&quot;))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>secret_within(<span class="tok-string">"my token is abc!"</span>, <span class="tok-keyword">secret</span>(<span class="tok-string">"abc"</span>))  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='secret-base64-s'><a href='#secret-base64-s'>secret_base64(s)</a></h3><p>A secret of the base64 text (standard alphabet, padded) of the secret's octets.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(secret_base64(secret(&quot;user:pw&quot;)), secret(&quot;dXNlcjpwdw==&quot;))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(secret_base64(<span class="tok-keyword">secret</span>(<span class="tok-string">"user:pw"</span>)), <span class="tok-keyword">secret</span>(<span class="tok-string">"dXNlcjpwdw=="</span>))  <span class="tok-comment">// true</span></code></pre></figure>
 <h3 id='secret-json-v'><a href='#secret-json-v'>secret_json(v)</a></h3><p>A secret of the JSON text of <code>v</code>, a secret inside <code>v</code> written as the string it holds.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(secret_json({a: 1, b: secret(&quot;x&quot;)}), secret(&quot;{\&quot;a\&quot;:1,\&quot;b\&quot;:\&quot;x\&quot;}&quot;))  // true</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>same_secret(secret_json({a: <span class="tok-number">1</span>, b: <span class="tok-keyword">secret</span>(<span class="tok-string">"x"</span>)}), <span class="tok-keyword">secret</span>(<span class="tok-string">"{\"a\":1,\"b\":\"x\"}"</span>))  <span class="tok-comment">// true</span></code></pre></figure>
 <h2 id='s7.17'><a href='#s7.17'>7.17 Calendar recurrences, instants and time zones</a></h2><p>A recurrence is a cron text of 5 fields (minutes, hours, day of month, month, day of week) or 6 (seconds first). An instant is seconds since 1970-01-01T00:00:00Z, or an ISO 8601 text. A zone is <code>UTC</code>, a fixed offset, a POSIX TZ rule or a name of the time zone database.</p>
 <h3 id='recurrence-text'><span class='anchor' id='fn.recurrence'></span><a href='#recurrence-text'>recurrence(text)</a></h3><p>The fields of a cron text as sorted lists <code>{seconds, minutes, hours, days, months, weekdays}</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>recurrence(&quot;0 9 * * mon-fri&quot;).weekdays  // [1,2,3,4,5]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>recurrence(<span class="tok-string">"0 9 * * mon-fri"</span>).weekdays  <span class="tok-comment">// [1,2,3,4,5]</span></code></pre></figure>
 <h3 id='recurrence-next-text-after-zone'><span class='anchor' id='fn.recurrence_next'></span><a href='#recurrence-next-text-after-zone'>recurrence_next(text, after, zone)</a></h3><p>The first instant after <code>after</code> at which the recurrence is due in <code>zone</code>, or <code>null</code> when there is none within 3660 days.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>recurrence_next(&quot;0 9 * * *&quot;, &quot;2026-12-07T10:00:00Z&quot;, &quot;UTC&quot;)  // 1796720400</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>recurrence_next(<span class="tok-string">"0 9 * * *"</span>, <span class="tok-string">"2026-12-07T10:00:00Z"</span>, <span class="tok-string">"UTC"</span>)  <span class="tok-comment">// 1796720400</span></code></pre></figure>
 <h3 id='recurrence-slots-text-from-to-zone'><span class='anchor' id='fn.recurrence_slots'></span><a href='#recurrence-slots-text-from-to-zone'>recurrence_slots(text, from, to, zone)</a></h3><p>Every instant after <code>from</code> up to <code>to</code> at which the recurrence is due, at most 10 000.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>recurrence_slots(&quot;0 */6 * * *&quot;, &quot;2026-12-07T00:00:00Z&quot;, &quot;2026-12-07T13:00:00Z&quot;, &quot;UTC&quot;)
-// [1796623200,1796644800]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>recurrence_slots(<span class="tok-string">"0 */6 * * *"</span>, <span class="tok-string">"2026-12-07T00:00:00Z"</span>, <span class="tok-string">"2026-12-07T13:00:00Z"</span>, <span class="tok-string">"UTC"</span>)
+<span class="tok-comment">// [1796623200,1796644800]</span></code></pre></figure>
 <h3 id='local-iso-instant-zone'><span class='anchor' id='fn.local_iso'></span><a href='#local-iso-instant-zone'>local_iso(instant, zone)</a></h3><p>The instant as local ISO 8601 text with its offset in <code>zone</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>local_iso(&quot;2026-07-01T12:00:00Z&quot;, &quot;Europe/Berlin&quot;)  // &quot;2026-07-01T14:00:00+02:00&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>local_iso(<span class="tok-string">"2026-07-01T12:00:00Z"</span>, <span class="tok-string">"Europe/Berlin"</span>)  <span class="tok-comment">// "2026-07-01T14:00:00+02:00"</span></code></pre></figure>
 <h2 id='s7.18'><a href='#s7.18'>7.18 Analytic models</a></h2><p>The roll-up and comparison of the fact rows a system's runs give. The functions that read the dimensions, facts, metrics and scorecards a package declares are not supported in this release: each fails <code>no &lt;kind&gt; &lt;name&gt;</code>, and <code>analytic_facts</code> gives <code>{}</code>.</p>
 <h3 id='fact-check-fact-data'><span class='anchor' id='fn.fact_check'></span><a href='#fact-check-fact-data'>fact_check(fact, data)</a></h3><p>The problems and quality checks of the rows <code>data</code> gives for a fact. Not supported in this release.</p>
 <h3 id='fact-rows-fact-data'><span class='anchor' id='fn.fact_rows'></span><a href='#fact-rows-fact-data'>fact_rows(fact, data)</a></h3><p>The rows of a fact a reader may see. Not supported in this release.</p>
@@ -523,134 +523,134 @@ scram_verify(&quot;SHA-256&quot;, stored, &quot;YXV0aA&quot;, scram_proof(&quot;
 <h3 id='analytic-model-system'><span class='anchor' id='fn.analytic_model'></span><a href='#analytic-model-system'>analytic_model(system)</a></h3><p>The fact kinds a system's declaration implies. Not supported in this release.</p>
 <h3 id='analytic-facts-system-run'><span class='anchor' id='fn.analytic_facts'></span><a href='#analytic-facts-system-run'>analytic_facts(system, run)</a></h3><p>The rows of a system's fact kinds a scenario run gives. Not supported in this release.</p>
 <h3 id='snapshot-rollup-model-rows'><span class='anchor' id='fn.snapshot_rollup'></span><a href='#snapshot-rollup-model-rows'>snapshot_rollup(model, rows)</a></h3><p>The measures of the <code>measures-snapshot</code> kind of <code>model</code> rolled up over snapshot rows by their additivity.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>let model = {facts: [{name: &quot;measures-snapshot&quot;, measures: {a: {additivity: &quot;additive&quot;}}}]};
-snapshot_rollup(model, [{a: 2}, {a: 1}])  // {&quot;a&quot;:3.0}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">let</span> model = {facts: [{name: <span class="tok-string">"measures-snapshot"</span>, measures: {a: {additivity: <span class="tok-string">"additive"</span>}}}]};
+snapshot_rollup(model, [{a: <span class="tok-number">2</span>}, {a: <span class="tok-number">1</span>}])  <span class="tok-comment">// {"a":3.0}</span></code></pre></figure>
 <h3 id='analytic-diff-model-a-b'><span class='anchor' id='fn.analytic_diff'></span><a href='#analytic-diff-model-a-b'>analytic_diff(model, a, b)</a></h3><p>The differences between the rows of two runs over the fact kinds of <code>model</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>let model = {facts: [{name: &quot;f&quot;, grain: [&quot;id&quot;], measures: {x: {}}}]};
-analytic_diff(model, {f: [{id: 1, x: 1}]}, {f: [{id: 1, x: 2}]})
-// [{&quot;fact&quot;:&quot;f&quot;,&quot;row&quot;:[1],&quot;field&quot;:&quot;x&quot;,&quot;difference&quot;:&quot;value differs&quot;,&quot;a&quot;:1,&quot;b&quot;:2}]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">let</span> model = {facts: [{name: <span class="tok-string">"f"</span>, grain: [<span class="tok-string">"id"</span>], measures: {x: {}}}]};
+analytic_diff(model, {f: [{id: <span class="tok-number">1</span>, x: <span class="tok-number">1</span>}]}, {f: [{id: <span class="tok-number">1</span>, x: <span class="tok-number">2</span>}]})
+<span class="tok-comment">// [{"fact":"f","row":[1],"field":"x","difference":"value differs","a":1,"b":2}]</span></code></pre></figure>
 <h2 id='s7.19'><a href='#s7.19'>7.19 The world as values</a></h2><p>These functions read the declarations of the world a command loaded and checked, or the text of a <code>.spec</code> file given as a string. Examples that name <code>shop/...</code> read this package:</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A shop for the function examples.
-package shop;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A shop for the function examples.</span>
+<span class="tok-keyword">package</span> shop;
 
-/// Selling things.
-domain selling;
+<span class="tok-doc">/// Selling things.</span>
+<span class="tok-keyword">domain</span> selling;
 
-/// A price of an item.
-struct Price {
-    amount: Number,
-    currency: String,
+<span class="tok-doc">/// A price of an item.</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">Price</span> {
+    amount: <span class="tok-type">Number</span>,
+    currency: <span class="tok-type">String</span>,
 }
 
-/// A size.
-enum Size { small, large }
+<span class="tok-doc">/// A size.</span>
+<span class="tok-keyword">enum</span> <span class="tok-type">Size</span> { small, large }
 
-/// An item of the shop.
-struct Item {
-    name: String,
-    size: Size,
-    price: Price?,
+<span class="tok-doc">/// An item of the shop.</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">Item</span> {
+    name: <span class="tok-type">String</span>,
+    size: <span class="tok-type">Size</span>,
+    price: <span class="tok-type">Price</span>?,
 }
 
-/// Twice x.
-fn twice(x: Number) -&gt; Number {
-    x * 2
+<span class="tok-doc">/// Twice x.</span>
+<span class="tok-keyword">fn</span> twice(x: <span class="tok-type">Number</span>) -&gt; <span class="tok-type">Number</span> {
+    x * <span class="tok-number">2</span>
 }
 
-/// The catalogue contract.
-#[domain(selling)]
-contract Catalogue {
-    guarantee true;
+<span class="tok-doc">/// The catalogue contract.</span>
+<span class="tok-attr">#[domain(selling)]</span>
+<span class="tok-keyword">contract</span> <span class="tok-type">Catalogue</span> {
+    <span class="tok-keyword">guarantee</span> <span class="tok-keyword">true</span>;
 }
 
-/// The shop.
-#[domain(selling)]
-system Shop {
-    port catalogue: offers Catalogue;
+<span class="tok-doc">/// The shop.</span>
+<span class="tok-attr">#[domain(selling)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Shop</span> {
+    <span class="tok-keyword">port</span> catalogue: <span class="tok-keyword">offers</span> <span class="tok-type">Catalogue</span>;
 }
 
-/// The shop as it is built, one level down.
-#[extends(Shop), domain(selling)]
-system Till {
-    state {
-        cash: Number = 0;
+<span class="tok-doc">/// The shop as it is built, one level down.</span>
+<span class="tok-attr">#[extends(Shop), domain(selling)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Till</span> {
+    <span class="tok-keyword">state</span> {
+        cash: <span class="tok-type">Number</span> = <span class="tok-number">0</span>;
     }
 
     refines {
-        system: &quot;Shop&quot;;
-        level: 1;
+        <span class="tok-keyword">system</span>: <span class="tok-string">"Shop"</span>;
+        level: <span class="tok-number">1</span>;
     }
 }
 
-/// A badge.
-component Badge(text: String) {
-    &lt;p class=&quot;badge&quot;&gt;{text}&lt;/p&gt;
+<span class="tok-doc">/// A badge.</span>
+<span class="tok-keyword">component</span> <span class="tok-type">Badge</span>(text: <span class="tok-type">String</span>) {
+    &lt;p class=<span class="tok-string">"badge"</span>&gt;{text}&lt;/p&gt;
 }
 
-/// A paragraph.
+<span class="tok-doc">/// A paragraph.</span>
 element p {
-    attributes: {class: &quot;string&quot;};
+    attributes: {class: <span class="tok-string">"string"</span>};
 }
 
-/// The sources of the shop.
+<span class="tok-doc">/// The sources of the shop.</span>
 file-set sources {
-    paths: [&quot;shop/src/&quot;, &quot;shop/*.md&quot;];
+    paths: [<span class="tok-string">"shop/src/"</span>, <span class="tok-string">"shop/*.md"</span>];
 }</code></pre></figure>
 <h3 id='decl-q'><span class='anchor' id='fn.decl'></span><a href='#decl-q'>decl(q)</a></h3><p>The declaration named <code>q</code> as <code>compile</code> writes it, with <code>kind</code> and <code>qualified</code> added; <code>null</code> when there is none. In a package written in parts it also holds <code>file</code>, the file that declares it: the part's path, or the root file's. <code>package:&lt;name&gt;</code>, <code>world</code> and <code>build</code> name the package, the loaded world and the running binary.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>decl(&quot;shop/twice&quot;)
-// {&quot;name&quot;:&quot;twice&quot;,&quot;summary&quot;:&quot;Twice x.&quot;,&quot;params&quot;:{&quot;x&quot;:&quot;number&quot;},&quot;returns&quot;:&quot;number&quot;,&quot;expr&quot;:&quot;x * 2&quot;,&quot;package&quot;:&quot;shop&quot;,&quot;kind&quot;:&quot;function&quot;,&quot;qualified&quot;:&quot;shop/twice&quot;}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>decl(<span class="tok-string">"shop/twice"</span>)
+<span class="tok-comment">// {"name":"twice","summary":"Twice x.","params":{"x":"number"},"returns":"number","expr":"x * 2","package":"shop","kind":"function","qualified":"shop/twice"}</span></code></pre></figure>
 <h3 id='layering-p'><span class='anchor' id='fn.layering'></span><a href='#layering-p'>layering(p)</a></h3><p>The analysis of the layering package <code>p</code> declares, as <code>check</code> makes it; <code>null</code> for a package that declares none. A mapping of <code>package</code>, <code>layers</code>, <code>members</code> (each member to its layer), <code>allow</code>, <code>cross</code>, <code>levels</code>, <code>about</code>, <code>faults</code>, <code>exempt</code>, <code>reached_by</code>, <code>packages</code> (each package with a layer), <code>code</code> (the files of a code tree, where each is placed, the crossings), <code>decls</code> (per layer the declarations in it, each <code>{q, section}</code>), <code>deps</code> (each dependency between two layers, <code>{from, from_layer, to, to_layer, via, at, allowed}</code>), <code>adapters</code> and <code>problems</code> (each <code>{code, at, message}</code>, the layering's own diagnostics). A query reads a world checked clean, so its <code>problems</code> is empty; a rule of a metaspec, which runs inside <code>check</code>, sees them.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>layering(&quot;shop&quot;)  // null</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">layering</span>(<span class="tok-string">"shop"</span>)  <span class="tok-comment">// null</span></code></pre></figure>
 <h3 id='layer-in-p-q'><span class='anchor' id='fn.layer_in'></span><a href='#layer-in-p-q'>layer_in(p, q)</a></h3><p>The layer the layering of package <code>p</code> puts the declaration <code>q</code> in, else the layer of <code>q</code> as a package; <code>null</code> when it puts <code>q</code> in none or <code>p</code> declares no layering.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>layer_in(&quot;shop&quot;, &quot;shop/Price&quot;)  // null</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>layer_in(<span class="tok-string">"shop"</span>, <span class="tok-string">"shop/Price"</span>)  <span class="tok-comment">// null</span></code></pre></figure>
 <h3 id='file-sets'><span class='anchor' id='fn.file_sets'></span><a href='#file-sets'>file_sets()</a></h3><p>Every file set of the world, by package, each <code>{name, package, paths, owner, written, kind, summary}</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pluck(file_sets(), &quot;name&quot;)  // [&quot;shop/sources&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pluck(file_sets(), <span class="tok-string">"name"</span>)  <span class="tok-comment">// ["shop/sources"]</span></code></pre></figure>
 <h3 id='sets-covering-path'><span class='anchor' id='fn.sets_covering'></span><a href='#sets-covering-path'>sets_covering(path)</a></h3><p>The file sets with a pattern that covers the path.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pluck(sets_covering(&quot;shop/src/main.c&quot;), &quot;name&quot;)  // [&quot;shop/sources&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pluck(sets_covering(<span class="tok-string">"shop/src/main.c"</span>), <span class="tok-string">"name"</span>)  <span class="tok-comment">// ["shop/sources"]</span></code></pre></figure>
 <h3 id='nearest-set-path'><span class='anchor' id='fn.nearest_set'></span><a href='#nearest-set-path'>nearest_set(path)</a></h3><p>The first file set by name that covers the path, else the set whose directory shares the most leading segments with it, or <code>null</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>nearest_set(&quot;shop/docs/a.txt&quot;).name  // &quot;shop/sources&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>nearest_set(<span class="tok-string">"shop/docs/a.txt"</span>).name  <span class="tok-comment">// "shop/sources"</span></code></pre></figure>
 <h3 id='type-problems-v-type'><span class='anchor' id='fn.type_problems'></span><a href='#type-problems-v-type'>type_problems(v, type)</a></h3><p>Checks <code>v</code> against a record, enumeration, scalar alias with rules, <code>uuid</code>, <code>json</code> or a type expression over these. Returns <code>[]</code> on success. For a constrained <code>Label</code> in package <code>shop</code>, use <code>type_problems(v, &quot;shop/Label&quot;)</code>. A field of that type inside a record gets the same check at its own path.</p>
 <p>For <code>--mode machine-host</code>, supply a literal qualified type name. The linked program includes the declarations reachable from that type and their self-contained rules. Rules that need to query a published world require the interpreter.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>type_problems({name: 1, size: &quot;medium&quot;}, &quot;shop/Item&quot;)
-// [&quot;it.name is 1, not string&quot;,&quot;it.size is \&quot;medium\&quot;, not one of shop/Size&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>type_problems({name: <span class="tok-number">1</span>, size: <span class="tok-string">"medium"</span>}, <span class="tok-string">"shop/Item"</span>)
+<span class="tok-comment">// ["it.name is 1, not string","it.size is \"medium\", not one of shop/Size"]</span></code></pre></figure>
 <h3 id='refinement-q'><span class='anchor' id='fn.refinement'></span><a href='#refinement-q'>refinement(q)</a></h3><p>The refinement of the system <code>q</code>, or <code>null</code> if it refines nothing. For a part refinement, <code>refines</code> is the enclosing system and <code>refined</code> is the part's system. The report includes the scenarios kept, quantity budgets and roll-ups, abstractions and the change in fidelity.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>refinement(&quot;shop/Shop&quot;)  // null</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>refinement(<span class="tok-string">"shop/Shop"</span>)  <span class="tok-comment">// null</span></code></pre></figure>
 <h3 id='breakdown-q-to'><span class='anchor' id='fn.breakdown'></span><a href='#breakdown-q-to'>breakdown(q, to)</a></h3><p>What the command <code>breakdown</code> prints for the system <code>q</code> down to a level number or a system, or <code>null</code> when the command would fail.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pluck(breakdown(&quot;shop/Shop&quot;, 1).rows, &quot;system&quot;)  // [&quot;shop/Shop&quot;,&quot;shop/Till&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pluck(breakdown(<span class="tok-string">"shop/Shop"</span>, <span class="tok-number">1</span>).rows, <span class="tok-string">"system"</span>)  <span class="tok-comment">// ["shop/Shop","shop/Till"]</span></code></pre></figure>
 <h3 id='buildup-q-to'><span class='anchor' id='fn.buildup'></span><a href='#buildup-q-to'>buildup(q, to)</a></h3><p>What the command <code>buildup</code> prints for the system <code>q</code> up to a level number or a system, or <code>null</code> when the command would fail.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>buildup(&quot;shop/Till&quot;, 0).chains[0].to  // &quot;shop/Shop&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>buildup(<span class="tok-string">"shop/Till"</span>, <span class="tok-number">0</span>).chains[<span class="tok-number">0</span>].to  <span class="tok-comment">// "shop/Shop"</span></code></pre></figure>
 <h3 id='knowledge-sources'><span class='anchor' id='fn.knowledge_sources'></span><a href='#knowledge-sources'>knowledge_sources()</a></h3><p>The knowledge sources of the world, grouped by kind, class, issuing body and package. <code>measures</code> counts citations and catalogue coverage. Entries in <code>sources</code> with no reference can have a proposed one. A proposal does not change the original source.</p>
 <h3 id='spec-source-p'><span class='anchor' id='fn.spec_source'></span><a href='#spec-source-p'>spec_source(p)</a></h3><p><code>{package, file, text}</code> of the package <code>p</code>, its file read when called; <code>null</code> for a package not in the world.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>spec_source(&quot;shop&quot;).file  // &quot;world/shop.spec&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>spec_source(<span class="tok-string">"shop"</span>).file  <span class="tok-comment">// "world/shop.spec"</span></code></pre></figure>
 <h3 id='foreign-code-p'><span class='anchor' id='fn.foreign_code'></span><a href='#foreign-code-p'>foreign_code(p)</a></h3><p>The places in the strings of package <code>p</code> that hold program text of another language (HTML, CSS, script, shell, SQL, Python).</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>foreign_code(&quot;shop&quot;)  // []</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>foreign_code(<span class="tok-string">"shop"</span>)  <span class="tok-comment">// []</span></code></pre></figure>
 <h3 id='foreign-kinds-text'><span class='anchor' id='fn.foreign_kinds'></span><a href='#foreign-kinds-text'>foreign_kinds(text)</a></h3><p>The kinds of program text of another language a text holds: <code>html</code>, <code>css</code>, <code>script</code>, <code>shell</code>, <code>sql</code>, <code>python</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>foreign_kinds(&quot;set -e; mkdir -p out &amp;&amp; echo done&quot;)  // [&quot;shell&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>foreign_kinds(<span class="tok-string">"set -e; mkdir -p out &amp;&amp; echo done"</span>)  <span class="tok-comment">// ["shell"]</span></code></pre></figure>
 <h3 id='spec-tokens-text'><span class='anchor' id='fn.spec_tokens'></span><a href='#spec-tokens-text'>spec_tokens(text)</a></h3><p>Every token of a <code>.spec</code> text, each <code>{class, line, col, start, end, depth, text}</code>, or <code>{error}</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>spec_tokens(&quot;a&quot;)  // [{&quot;class&quot;:&quot;ident&quot;,&quot;line&quot;:1,&quot;col&quot;:1,&quot;start&quot;:0,&quot;end&quot;:1,&quot;depth&quot;:0,&quot;text&quot;:&quot;a&quot;}]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>spec_tokens(<span class="tok-string">"a"</span>)  <span class="tok-comment">// [{"class":"ident","line":1,"col":1,"start":0,"end":1,"depth":0,"text":"a"}]</span></code></pre></figure>
 <h3 id='spec-measures-text'><span class='anchor' id='fn.spec_measures'></span><a href='#spec-measures-text'>spec_measures(text)</a></h3><p>Size measures of a <code>.spec</code> text: tokens, statements, literals, nesting, function lines, strings, comment and doc characters, raw blocks and lines.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>spec_measures(&quot;package p;&quot;).tokens  // 3</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>spec_measures(<span class="tok-string">"package p;"</span>).tokens  <span class="tok-comment">// 3</span></code></pre></figure>
 <h3 id='spec-lower-text'><span class='anchor' id='fn.spec_lower'></span><a href='#spec-lower-text'>spec_lower(text)</a></h3><p>The package document a <code>.spec</code> text lowers to, or <code>{error}</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>spec_lower(&quot;/// P.\npackage p;\n&quot;)  // {&quot;format&quot;:&quot;entaxis:systems/1&quot;,&quot;package&quot;:&quot;p&quot;,&quot;summary&quot;:&quot;P.&quot;}</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>spec_lower(<span class="tok-string">"/// P.\npackage p;\n"</span>)  <span class="tok-comment">// {"format":"entaxis:systems/1","package":"p","summary":"P."}</span></code></pre></figure>
 <h3 id='spec-expr-strings-text'><span class='anchor' id='fn.spec_expr_strings'></span><a href='#spec-expr-strings-text'>spec_expr_strings(text)</a></h3><p>The number of attribute values of a <code>.spec</code> text written as a string where an expression is expected and holding one; <code>0</code> when the text does not lower.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>spec_expr_strings(&quot;package p;&quot;)  // 0</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>spec_expr_strings(<span class="tok-string">"package p;"</span>)  <span class="tok-comment">// 0</span></code></pre></figure>
 <h3 id='standard-text-text'><span class='anchor' id='fn.standard_text'></span><a href='#standard-text-text'>standard_text(text)</a></h3><p>The numbered sections and the requirements (sentences with the BCP 14 key words <code>MUST</code>, <code>SHOULD</code>, <code>MAY</code> and the others) of a standard's plain text.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pluck(standard_text(&quot;1.  A\n\n   One MUST x.  Two MAY y.\n&quot;).requirements, &quot;level&quot;)
-// [&quot;MUST&quot;,&quot;MAY&quot;]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>pluck(standard_text(<span class="tok-string">"1.  A\n\n   One MUST x.  Two MAY y.\n"</span>).requirements, <span class="tok-string">"level"</span>)
+<span class="tok-comment">// ["MUST","MAY"]</span></code></pre></figure>
 <h3 id='spec-words'><span class='anchor' id='fn.spec_words'></span><a href='#spec-words'>spec_words()</a></h3><p>The keywords and operator signs of the <code>.spec</code> syntax, <code>{keywords, operators}</code>, each sorted.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>len(spec_words().keywords)  // 83</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>len(spec_words().keywords)  <span class="tok-comment">// 83</span></code></pre></figure>
 <h2 id='s7.20'><a href='#s7.20'>7.20 Components and renderers</a></h2><p>Drawing components and nodes as HTML or as terminal cells. The built renderers are <code>web</code>, <code>tui</code> and <code>native</code>.</p>
 <h3 id='draw-component-name-args'><span class='anchor' id='fn.draw_component'></span><a href='#draw-component-name-args'>draw_component(name, args)</a></h3><p>The drawing of the function component <code>name</code> of the world, its arguments a mapping by name or a list in order.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>draw_component(&quot;Badge&quot;, [&quot;hi&quot;])  // &quot;&lt;p class=\&quot;badge\&quot;&gt;hi&lt;/p&gt;&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>draw_component(<span class="tok-string">"Badge"</span>, [<span class="tok-string">"hi"</span>])  <span class="tok-comment">// "&lt;p class=\"badge\"&gt;hi&lt;/p&gt;"</span></code></pre></figure>
 <h3 id='css-rule-selector-body'><span class='anchor' id='fn.css_rule'></span><a href='#css-rule-selector-body'>css_rule(selector, body)</a></h3><p>A CSS rule: <code>body</code> a list of <code>[property, value]</code> pairs (a <code>null</code> value left out) or a text.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>css_rule(&quot;.a&quot;, [[&quot;color&quot;, &quot;red&quot;], [&quot;margin&quot;, 0]])  // &quot;.a{color:red;margin:0}&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>css_rule(<span class="tok-string">".a"</span>, [[<span class="tok-string">"color"</span>, <span class="tok-string">"red"</span>], [<span class="tok-string">"margin"</span>, <span class="tok-number">0</span>]])  <span class="tok-comment">// ".a{color:red;margin:0}"</span></code></pre></figure>
 <h3 id='drawn-row'><span class='anchor' id='fn.drawn'></span><a href='#drawn-row'>drawn(row)</a></h3><p>The <code>html</code> of an object a renderer drew, <code>{kind, key, renderer, html}</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>drawn({kind: &quot;k&quot;, key: &quot;q&quot;, renderer: &quot;web&quot;, html: &quot;&lt;p&gt;x&lt;/p&gt;&quot;})  // &quot;&lt;p&gt;x&lt;/p&gt;&quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>drawn({kind: <span class="tok-string">"k"</span>, key: <span class="tok-string">"q"</span>, renderer: <span class="tok-string">"web"</span>, html: <span class="tok-string">"&lt;p&gt;x&lt;/p&gt;"</span>})  <span class="tok-comment">// "&lt;p&gt;x&lt;/p&gt;"</span></code></pre></figure>
 <h3 id='ui-draw-renderer-node-rect'><span class='anchor' id='fn.ui_draw'></span><a href='#ui-draw-renderer-node-rect'>ui_draw(renderer, node, rect)</a></h3><p>A node of a ui-kit component drawn by a renderer: HTML text for <code>web</code>, rows of styled segments <code>{t, s}</code> for <code>tui</code> and <code>native</code>, in <code>rect</code> (<code>w</code> and <code>h</code>, default 80 by 24). Timeline, chart, graph, bars and scene nodes are not supported in this release.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>ui_draw(&quot;tui&quot;, {c: &quot;text&quot;, text: &quot;hi&quot;}, {w: 10, h: 2})
-// [[{&quot;t&quot;:&quot;──────────&quot;,&quot;s&quot;:&quot;mute&quot;}],[{&quot;t&quot;:&quot; &quot;,&quot;s&quot;:&quot;plain&quot;},{&quot;t&quot;:&quot;hi&quot;,&quot;s&quot;:&quot;plain&quot;}]]</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>ui_draw(<span class="tok-string">"tui"</span>, {c: <span class="tok-string">"text"</span>, text: <span class="tok-string">"hi"</span>}, {w: <span class="tok-number">10</span>, h: <span class="tok-number">2</span>})
+<span class="tok-comment">// [[{"t":"──────────","s":"mute"}],[{"t":" ","s":"plain"},{"t":"hi","s":"plain"}]]</span></code></pre></figure>
 <h3 id='ui-plain-renderer-out'><span class='anchor' id='fn.ui_plain'></span><a href='#ui-plain-renderer-out'>ui_plain(renderer, out)</a></h3><p>What a reader sees of a renderer's output: the text of HTML without its tags, or the lines of a cell drawing.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>ui_plain(&quot;web&quot;, &quot;&lt;p&gt;a &lt;b&gt;b&lt;/b&gt;&lt;/p&gt;&quot;)  // &quot; a  b  &quot;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>ui_plain(<span class="tok-string">"web"</span>, <span class="tok-string">"&lt;p&gt;a &lt;b&gt;b&lt;/b&gt;&lt;/p&gt;"</span>)  <span class="tok-comment">// " a  b  "</span></code></pre></figure>
 <h3 id='ui-realizes-renderer'><span class='anchor' id='fn.ui_realizes'></span><a href='#ui-realizes-renderer'>ui_realizes(renderer)</a></h3><p>The node kinds a built renderer draws; <code>[]</code> for any other name.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>ui_realizes(&quot;web&quot;)
-// [&quot;text&quot;,&quot;number&quot;,&quot;gauge&quot;,&quot;table&quot;,&quot;list&quot;,&quot;timeline&quot;,&quot;chart&quot;,&quot;log&quot;,&quot;graph&quot;,&quot;bars&quot;,&quot;scene&quot;,&quot;button&quot;,&quot;toggle&quot;,&quot;select&quot;,&quot;core&quot;]</code></pre></figure><nav class='paging' aria-label='Adjacent chapters'><a href="reference-expressions-and-types.html">← Expressions and types</a><a href="reference-checking.html">Checking →</a></nav></article></div></div></main><footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Generated from entaxis specifications</span><a href="features.html">Feature reference</a></div></footer></body></html>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>ui_realizes(<span class="tok-string">"web"</span>)
+<span class="tok-comment">// ["text","number","gauge","table","list","timeline","chart","log","graph","bars","scene","button","toggle","select","core"]</span></code></pre></figure><nav class='paging' aria-label='Adjacent chapters'><a href="reference-expressions-and-types.html">← Expressions and types</a><a href="reference-checking.html">Checking →</a></nav></article></div></div></main><footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Generated from entaxis specifications</span><a href="features.html">Feature reference</a></div></footer></body></html>

@@ -38,7 +38,7 @@
     play.className = "pp";
     const range = document.createElement("input");
     range.type = "range"; range.min = "0"; range.max = String(n); range.step = "1"; range.value = String(n);
-    range.setAttribute("aria-label", "Message");
+    range.setAttribute("aria-label", "Playback position");
     const lab = document.createElement("span");
     lab.className = "wl";
     lab.setAttribute("aria-live", "off");
@@ -62,7 +62,7 @@
       show(k + 1);
       timer = setTimeout(run, (opts && opts.ms) || 420);
     };
-    const go = () => { if (RM) { show(n); return; } playing = true; follow = true; play.textContent = "Pause"; play.setAttribute("aria-pressed", "true"); if (k >= n) show(0); run(); };
+    const go = () => { playing = true; follow = true; play.textContent = "Pause"; play.setAttribute("aria-pressed", "true"); if (k >= n) show(0); run(); };
     const fg = box.querySelector("figure"), hd = fg && fg.querySelector("g.heads");
     if (hd) fg.addEventListener("scroll", () => { const svg = fg.querySelector("svg"), vb = svg.viewBox.baseVal, s = vb && vb.width ? svg.getBoundingClientRect().width / vb.width : 1; hd.setAttribute("transform", "translate(0," + (fg.scrollTop / s) + ")"); }, { passive: true });
     play.addEventListener("click", () => (playing ? stop() : go()));

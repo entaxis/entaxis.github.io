@@ -10,132 +10,132 @@
 <h3 id='s6.1.1'><span class='anchor' id='grammar.type'></span><a href='#s6.1.1'>6.1.1 Type names</a></h3><p>A type is written where a param, a state field, an input, an event field, a struct field or a function parameter is declared.</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Written</th><th>Values</th></tr></thead><tbody><tr><td><code>Int</code></td><td>whole numbers</td></tr><tr><td><code>Number</code>, <code>Float</code></td><td>numbers, whole or fractional</td></tr><tr><td><code>String</code>, <code>Str</code></td><td>texts</td></tr><tr><td><code>Bool</code></td><td><code>true</code>, <code>false</code></td></tr><tr><td><code>Any</code>, <code>Value</code></td><td>any value</td></tr><tr><td><code>Path</code>, <code>Url</code>, <code>Digest</code></td><td>texts of that meaning</td></tr><tr><td><code>Time</code>, <code>Duration</code></td><td>texts or numbers of that meaning</td></tr><tr><td><code>decimal</code></td><td>a decimal number held as its text, so it never rounds; computed with the <code>dec_*</code> functions</td></tr><tr><td><code>Secret</code></td><td>a secret: moved, never read or printed (§6.2.6)</td></tr><tr><td><code>Html</code></td><td>markup</td></tr><tr><td><code>List&lt;T&gt;</code></td><td>lists of <code>T</code></td></tr><tr><td><code>Set&lt;T&gt;</code></td><td>lists that hold each element once</td></tr><tr><td><code>Stream&lt;T&gt;</code></td><td>items emitted one by one</td></tr><tr><td><code>Map&lt;String, T&gt;</code>, <code>Map&lt;T&gt;</code></td><td>mappings from text keys to <code>T</code></td></tr><tr><td><code>Map&lt;Int, T&gt;</code></td><td>mappings from integer keys to <code>T</code></td></tr><tr><td><code>Map&lt;E, T&gt;</code>, <code>E</code> an enum</td><td>mappings from the members of <code>E</code> to <code>T</code></td></tr><tr><td><code>Option&lt;T&gt;</code>, <code>T?</code></td><td><code>T</code> or <code>null</code></td></tr><tr><td>any other name</td><td>a declared struct, enum or type alias; <code>pkg::Name</code> one of another package</td></tr></tbody></table></div>
 <ul><li>The names match exactly: <code>int</code> and <code>option</code> are other names.</li><li>A map names the type of its keys first: <code>String</code>, <code>Int</code> or an enum (§6.1.4). <code>Map&lt;T&gt;</code> is <code>Map&lt;String, T&gt;</code>; <code>fmt</code> writes it so, and <code>check</code> warns on the one-argument form (ES310). Any other key type is refused (<code>a map's keys are String, Int or an enumeration, not Number</code>).</li><li><code>Option&lt;Int&gt;?</code> and <code>Option&lt;Int?&gt;</code> are an option of an option. <code>Int??</code> is a syntax error.</li><li>Any other name with type arguments is refused (<code>&lt;name&gt; takes no type arguments here</code>).</li><li>A field without a value starts at the zero of its type (<a href="reference-systems.html#s4.3.1">04-systems.md § The zero of a type</a>).</li></ul>
-<h3 id='s6.1.2'><span class='anchor' id='grammar.struct'></span><span class='anchor' id='grammar.enum'></span><span class='anchor' id='grammar.alias'></span><span class='anchor' id='kernel.type'></span><span class='anchor' id='kernel.package.types'></span><span class='anchor' id='kernel.type.enum'></span><span class='anchor' id='grammar.ctor'></span><span class='anchor' id='grammar.variantpat'></span><a href='#s6.1.2'>6.1.2 Declared types</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// An item in the basket.
-struct Item {
-    name: String,
-    size: Size,
-    note: String?,
+<h3 id='s6.1.2'><span class='anchor' id='grammar.struct'></span><span class='anchor' id='grammar.enum'></span><span class='anchor' id='grammar.alias'></span><span class='anchor' id='kernel.type'></span><span class='anchor' id='kernel.package.types'></span><span class='anchor' id='kernel.type.enum'></span><span class='anchor' id='grammar.ctor'></span><span class='anchor' id='grammar.variantpat'></span><a href='#s6.1.2'>6.1.2 Declared types</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// An item in the basket.</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">Item</span> {
+    name: <span class="tok-type">String</span>,
+    size: <span class="tok-type">Size</span>,
+    note: <span class="tok-type">String</span>?,
 }
 
-/// The sizes an item comes in.
-enum Size { small, large, &quot;extra large&quot; }
+<span class="tok-doc">/// The sizes an item comes in.</span>
+<span class="tok-keyword">enum</span> <span class="tok-type">Size</span> { small, large, <span class="tok-string">"extra large"</span> }
 
-/// A list of items.
-type Items = List&lt;Item&gt;;</code></pre></figure>
+<span class="tok-doc">/// A list of items.</span>
+<span class="tok-keyword">type</span> <span class="tok-type">Items</span> = <span class="tok-type">List</span>&lt;<span class="tok-type">Item</span>&gt;;</code></pre></figure>
 <ul><li><code>struct &lt;Name&gt; { &lt;field&gt;: &lt;Type&gt;, .. }</code> is a record: a mapping with these members. A member whose type admits <code>null</code> (<code>T?</code>, <code>Any</code>, <code>Secret</code>, <code>Html</code>) may be absent.</li><li><code>enum &lt;Name&gt; { &lt;member&gt;, .. }</code> is a set of texts. A member that is no declaration name is written as a string.</li><li><code>type &lt;Name&gt; = &lt;Type&gt;;</code> names a type. An alias is not followed for a field's zero.</li><li>Separators are <code>,</code> or <code>;</code>. A field named twice keeps the later type.</li><li>Attributes on a struct add rules over its value: <code>#[rules([{expr: &quot;len(name) &gt; 1&quot;, reason: &quot;short&quot;}])]</code>.</li><li>On a scalar alias, bind the value with <code>it</code>. For example, <code>#[rules([{expr: &quot;startswith(it, 'T')&quot;, reason: &quot;prefix&quot;}])] type Label = String;</code> requires every checked <code>Label</code> to start with T. A <code>Label?</code> admits null. Aliases of <code>Label</code> inherit this check and can add their own rules.</li></ul>
 <p>An enum member may carry a value. The payload itself travels on the wire. A unit member still travels as its name. For example, <code>Node.text(&quot;hi&quot;)</code> is the string <code>&quot;hi&quot;</code>. A child can hold another node through a list or record.</p>
-<figure class='sample'><figcaption>spec</figcaption><pre tabindex='0'><code>enum Node { text(String), children(List&lt;Node&gt;) }
-struct Circle { radius: Int }
-struct Square { side: Int }
-#[tag(kind)]
-enum Shape { circle(Circle), square(Square) }
+<figure class='sample'><figcaption>spec</figcaption><pre tabindex='0'><code><span class="tok-keyword">enum</span> <span class="tok-type">Node</span> { text(<span class="tok-type">String</span>), children(<span class="tok-type">List</span>&lt;<span class="tok-type">Node</span>&gt;) }
+<span class="tok-keyword">struct</span> <span class="tok-type">Circle</span> { radius: <span class="tok-type">Int</span> }
+<span class="tok-keyword">struct</span> <span class="tok-type">Square</span> { side: <span class="tok-type">Int</span> }
+<span class="tok-attr">#[tag(kind)]</span>
+<span class="tok-keyword">enum</span> <span class="tok-type">Shape</span> { circle(<span class="tok-type">Circle</span>), square(<span class="tok-type">Square</span>) }
 
-fn size(shape: Shape) -&gt; Int {
-    match shape { Shape.circle(c) =&gt; c.radius, Shape.square(s) =&gt; s.side }
+<span class="tok-keyword">fn</span> size(shape: <span class="tok-type">Shape</span>) -&gt; <span class="tok-type">Int</span> {
+    <span class="tok-keyword">match</span> shape { <span class="tok-type">Shape</span>.circle(c) =&gt; c.radius, <span class="tok-type">Shape</span>.square(s) =&gt; s.side }
 }</code></pre></figure>
 <p><code>Shape.circle(Circle {radius: 2})</code> produces <code>{&quot;radius&quot;:2,&quot;kind&quot;:&quot;circle&quot;}</code>. The discriminator selects a record. Missing or unknown tags and fields outside the selected closed record fail the shape check. Payload matches are exhaustive. Write one arm per member. Adding a member breaks an unchanged converter at <code>check</code>, even when no example calls it. A wildcard is rejected in a payload match. Integer and floating values share one number kind. A string payload cannot coexist with unit members. Only plain enums can serve as map keys.</p>
 <p>For an envelope, put <code>value</code> on a closed wrapper. The enum owns its discriminator. The last dot separates the enum name from the member. A dash in a member name is preserved on the wire.</p>
-<figure class='sample'><figcaption>spec</figcaption><pre tabindex='0'><code>struct Point { x: Int }
-struct PointBox { value: Point }
+<figure class='sample'><figcaption>spec</figcaption><pre tabindex='0'><code><span class="tok-keyword">struct</span> <span class="tok-type">Point</span> { x: <span class="tok-type">Int</span> }
+<span class="tok-keyword">struct</span> <span class="tok-type">PointBox</span> { <span class="tok-keyword">value</span>: <span class="tok-type">Point</span> }
 
-#[tag(&quot;event-type&quot;)]
-enum geo.Event { point-added(PointBox), point-removed(PointBox) }
+<span class="tok-attr">#[tag("event-type")]</span>
+<span class="tok-keyword">enum</span> geo.<span class="tok-type">Event</span> { point-added(<span class="tok-type">PointBox</span>), point-removed(<span class="tok-type">PointBox</span>) }
 
-fn added(n: Int) -&gt; geo.Event {
-    geo.Event.point-added(PointBox { value: Point { x: n } })
+<span class="tok-keyword">fn</span> added(n: <span class="tok-type">Int</span>) -&gt; geo.<span class="tok-type">Event</span> {
+    geo.<span class="tok-type">Event</span>.point-added(<span class="tok-type">PointBox</span> { <span class="tok-keyword">value</span>: <span class="tok-type">Point</span> { x: n } })
 }
 
-fn delta(msg: geo.Event) -&gt; Int {
-    match msg {
-        geo.Event.point-added(p) =&gt; p.value.x,
-        geo.Event.point-removed(p) =&gt; -p.value.x,
+<span class="tok-keyword">fn</span> delta(msg: geo.<span class="tok-type">Event</span>) -&gt; <span class="tok-type">Int</span> {
+    <span class="tok-keyword">match</span> msg {
+        geo.<span class="tok-type">Event</span>.point-added(p) =&gt; p.<span class="tok-keyword">value</span>.x,
+        geo.<span class="tok-type">Event</span>.point-removed(p) =&gt; -p.<span class="tok-keyword">value</span>.x,
     }
 }</code></pre></figure>
 <p><code>added(6)</code> produces <code>{&quot;event-type&quot;:&quot;point-added&quot;,&quot;value&quot;:{&quot;x&quot;:6}}</code>. The payload binder sees <code>PointBox</code>. Another enum nested inside a record may have its own tag field. Each envelope and each payload admits only its declared fields unless its record is explicitly open.</p>
 <h3 id='s6.1.3'><a href='#s6.1.3'>6.1.3 Where types are checked</a></h3><ul><li>An operation's input or state field is checked against a struct, enum, scalar alias with rules, <code>uuid</code> or <code>json</code> when a command runs, if its type reaches the declaration directly, through an alias, or inside <code>List</code>, <code>Set</code>, <code>Map</code>, <code>Stream</code> or <code>?</code>. A value that breaks it refuses the command with the reason <code>shape</code> and the list of <code>problems</code>: <code>input.thing.size is &quot;huge&quot;, not one of shop/Size</code>, <code>input.thing.size is missing (shop/Item)</code>. A broken struct or alias rule refuses with the rule's reason.</li><li><code>type_problems(value, &quot;&lt;package&gt;/&lt;Type&gt;&quot;)</code> gives the same list for any value.</li><li>A map with <code>Int</code> or enum keys is checked the same way: <code>input.m has the key &quot;x&quot;, not an int</code>, <code>state.counts has the key &quot;bronze&quot;, not one of seats/Tier</code>.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Items of declared shapes.
-package shop;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Items of declared shapes.</span>
+<span class="tok-keyword">package</span> shop;
 
-/// Selling things.
-domain selling;
+<span class="tok-doc">/// Selling things.</span>
+<span class="tok-keyword">domain</span> selling;
 
-/// An item in the basket.
-struct Item {
-    name: String,
-    size: Size,
-    note: String?,
+<span class="tok-doc">/// An item in the basket.</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">Item</span> {
+    name: <span class="tok-type">String</span>,
+    size: <span class="tok-type">Size</span>,
+    note: <span class="tok-type">String</span>?,
 }
 
-/// The sizes an item comes in.
-enum Size { small, large, &quot;extra large&quot; }
+<span class="tok-doc">/// The sizes an item comes in.</span>
+<span class="tok-keyword">enum</span> <span class="tok-type">Size</span> { small, large, <span class="tok-string">"extra large"</span> }
 
-/// A list of items.
-type Items = List&lt;Item&gt;;
+<span class="tok-doc">/// A list of items.</span>
+<span class="tok-keyword">type</span> <span class="tok-type">Items</span> = <span class="tok-type">List</span>&lt;<span class="tok-type">Item</span>&gt;;
 
-/// A basket that takes items of the declared shape only.
-#[domain(selling)]
-system Basket {
-    state {
-        /// The items so far.
-        items: Items = [];
+<span class="tok-doc">/// A basket that takes items of the declared shape only.</span>
+<span class="tok-attr">#[domain(selling)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Basket</span> {
+    <span class="tok-keyword">state</span> {
+        <span class="tok-doc">/// The items so far.</span>
+        items: <span class="tok-type">Items</span> = [];
     }
 
-    /// Puts an item in the basket.
-    operation add(thing: Item) {
-        update {
-            items: state.items + [thing],
+    <span class="tok-doc">/// Puts an item in the basket.</span>
+    <span class="tok-keyword">operation</span> add(thing: <span class="tok-type">Item</span>) {
+        <span class="tok-keyword">update</span> {
+            items: <span class="tok-keyword">state</span>.items + [thing],
         }
     }
 
-    /// An item of an unknown size, or without a size, is refused before the operation runs.
-    scenario shapes {
-        step add(thing: {name: &quot;cup&quot;, size: &quot;small&quot;});
-        step add(thing: {name: &quot;mug&quot;, size: &quot;huge&quot;}) reason(shape) expect {
-            result.problems == [&quot;input.thing.size is \&quot;huge\&quot;, not one of shop/Size&quot;];
+    <span class="tok-doc">/// An item of an unknown size, or without a size, is refused before the operation runs.</span>
+    <span class="tok-keyword">scenario</span> shapes {
+        <span class="tok-keyword">step</span> add(thing: {name: <span class="tok-string">"cup"</span>, size: <span class="tok-string">"small"</span>});
+        <span class="tok-keyword">step</span> add(thing: {name: <span class="tok-string">"mug"</span>, size: <span class="tok-string">"huge"</span>}) <span class="tok-keyword">reason</span>(shape) <span class="tok-keyword">expect</span> {
+            result.problems == [<span class="tok-string">"input.thing.size is \"huge\", not one of shop/Size"</span>];
         };
-        step add(thing: {name: &quot;bowl&quot;}) reason(shape);
-        expect {
-            len(state.items) == 1;
+        <span class="tok-keyword">step</span> add(thing: {name: <span class="tok-string">"bowl"</span>}) <span class="tok-keyword">reason</span>(shape);
+        <span class="tok-keyword">expect</span> {
+            len(<span class="tok-keyword">state</span>.items) == <span class="tok-number">1</span>;
         }
     }
 }</code></pre></figure>
 <h3 id='s6.1.4'><a href='#s6.1.4'>6.1.4 Map keys</a></h3><p><code>Map&lt;K, V&gt;</code> names its key type <code>K</code>: <code>String</code> (text keys; <code>Map&lt;V&gt;</code> is the same type), <code>Int</code> (integer keys) or a declared enum (its members are the keys).</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Seats by number, counts by tier.
-package seats;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Seats by number, counts by tier.</span>
+<span class="tok-keyword">package</span> seats;
 
-/// Seating.
-domain seating;
+<span class="tok-doc">/// Seating.</span>
+<span class="tok-keyword">domain</span> seating;
 
-/// The tier of a seat.
-enum Tier { gold, silver }
+<span class="tok-doc">/// The tier of a seat.</span>
+<span class="tok-keyword">enum</span> <span class="tok-type">Tier</span> { gold, silver }
 
-/// Books seats.
-#[domain(seating)]
-system Hall {
-    state {
-        /// Who sits at each seat number.
-        seats: Map&lt;Int, String&gt; = {};
-        /// The seats booked per tier.
-        counts: Map&lt;Tier, Int&gt; = {};
+<span class="tok-doc">/// Books seats.</span>
+<span class="tok-attr">#[domain(seating)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Hall</span> {
+    <span class="tok-keyword">state</span> {
+        <span class="tok-doc">/// Who sits at each seat number.</span>
+        seats: <span class="tok-type">Map</span>&lt;<span class="tok-type">Int</span>, <span class="tok-type">String</span>&gt; = {};
+        <span class="tok-doc">/// The seats booked per tier.</span>
+        counts: <span class="tok-type">Map</span>&lt;<span class="tok-type">Tier</span>, <span class="tok-type">Int</span>&gt; = {};
     }
 
-    /// Books seat `n` for `who` in tier `t`.
-    operation book(n: Int, who: String, t: Tier) {
-        require !has(state.seats, n) else taken;
-        update {
-            seats: put(state.seats, n, who),
-            counts: put(state.counts, t, default(state.counts[t], 0) + 1),
+    <span class="tok-doc">/// Books seat `n` for `who` in tier `t`.</span>
+    <span class="tok-keyword">operation</span> book(n: <span class="tok-type">Int</span>, who: <span class="tok-type">String</span>, t: <span class="tok-type">Tier</span>) {
+        <span class="tok-keyword">require</span> !has(<span class="tok-keyword">state</span>.seats, n) <span class="tok-keyword">else</span> taken;
+        <span class="tok-keyword">update</span> {
+            seats: put(<span class="tok-keyword">state</span>.seats, n, who),
+            counts: put(<span class="tok-keyword">state</span>.counts, t, default(<span class="tok-keyword">state</span>.counts[t], <span class="tok-number">0</span>) + <span class="tok-number">1</span>),
         }
     }
 
-    /// The keys come back as integers.
-    scenario two-seats {
-        step book(n: 7, who: &quot;ada&quot;, t: &quot;gold&quot;);
-        step book(n: 3, who: &quot;bob&quot;, t: &quot;gold&quot;);
-        expect {
-            keys(state.seats) == [7, 3];
-            keys(state.seats)[0] + 1 == 8;
-            state.counts[Tier.gold] == 2;
+    <span class="tok-doc">/// The keys come back as integers.</span>
+    <span class="tok-keyword">scenario</span> two-seats {
+        <span class="tok-keyword">step</span> book(n: <span class="tok-number">7</span>, who: <span class="tok-string">"ada"</span>, t: <span class="tok-string">"gold"</span>);
+        <span class="tok-keyword">step</span> book(n: <span class="tok-number">3</span>, who: <span class="tok-string">"bob"</span>, t: <span class="tok-string">"gold"</span>);
+        <span class="tok-keyword">expect</span> {
+            keys(<span class="tok-keyword">state</span>.seats) == [<span class="tok-number">7</span>, <span class="tok-number">3</span>];
+            keys(<span class="tok-keyword">state</span>.seats)[<span class="tok-number">0</span>] + <span class="tok-number">1</span> == <span class="tok-number">8</span>;
+            <span class="tok-keyword">state</span>.counts[<span class="tok-type">Tier</span>.gold] == <span class="tok-number">2</span>;
         }
     }
 }</code></pre></figure>
@@ -143,13 +143,13 @@ system Hall {
 <h2 id='s6.2'><span class='anchor' id='grammar.bool'></span><span class='anchor' id='grammar.null'></span><a href='#s6.2'>6.2 Values</a></h2><p>A value is <code>null</code>, a boolean, a number, a string, a list or a mapping. While a run goes, an expression may also give unknown (§6.5).</p>
 <h3 id='s6.2.1'><a href='#s6.2.1'>6.2.1 Numbers</a></h3><ul><li>A number is an integer or a float. Integers are signed 64-bit, and unsigned up to 2^64 − 1 above that. Floats are finite 64-bit binary floating point.</li><li><code>12</code>, <code>1_000</code> (the <code>_</code> is dropped), <code>0x1F</code> and <code>0b1010</code> are integers. <code>1.5</code>, <code>2.0</code>, <code>1e3</code> and <code>2.5e-3</code> are floats: a literal with a fraction or an exponent stays a float (<code>1e3</code> is <code>1000.0</code>).</li><li>A run of digits too large for an integer is a float.</li><li><code>-</code> before a number literal gives the negative number: <code>-3</code>, <code>-1.5</code>. <code>-0</code> is the float <code>-0.0</code>.</li><li><code>1 == 1.0</code> is true (§6.4.3), but the two are still different values where a value is kept: <code>1</code> and <code>1.0</code> print differently.</li></ul>
 <h3 id='s6.2.2'><a href='#s6.2.2'>6.2.2 Strings</a></h3><ul><li><code>&quot;text&quot;</code> with the escapes of <a href="reference-syntax.html">03-syntax.md</a>. Strings compare by their characters (Unicode scalar values).</li><li>A string is joined to another string, a number or a boolean with <code>+</code> (§6.4.2).</li></ul>
-<h3 id='s6.2.3'><span class='anchor' id='grammar.list'></span><span class='anchor' id='grammar.mapping'></span><span class='anchor' id='grammar.structlit'></span><span class='anchor' id='grammar.valuemac'></span><a href='#s6.2.3'>6.2.3 Lists, mappings and struct literals</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>[1, 2, 3]
-{a: 1, &quot;b c&quot;: 2, 3: &quot;x&quot;}
-Point { x: 1, y: 2 }
-{base: 0, [key]: v}
-value!([0x1F, 0b101])</code></pre></figure>
+<h3 id='s6.2.3'><span class='anchor' id='grammar.list'></span><span class='anchor' id='grammar.mapping'></span><span class='anchor' id='grammar.structlit'></span><span class='anchor' id='grammar.valuemac'></span><a href='#s6.2.3'>6.2.3 Lists, mappings and struct literals</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>[<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>]
+{a: <span class="tok-number">1</span>, <span class="tok-string">"b c"</span>: <span class="tok-number">2</span>, <span class="tok-number">3</span>: <span class="tok-string">"x"</span>}
+<span class="tok-type">Point</span> { x: <span class="tok-number">1</span>, y: <span class="tok-number">2</span> }
+{base: <span class="tok-number">0</span>, [key]: v}
+<span class="tok-keyword">value</span>!([<span class="tok-number">0</span>x1F, <span class="tok-number">0</span>b101])</code></pre></figure>
 <ul><li>A list is its items in order. A trailing comma is allowed.</li><li>A mapping keeps its keys in the order written. A key is a name, a string or a number's text as written (<code>1.50: y</code> has the key <code>1.50</code>).</li><li>A key written twice is refused (<code>the key &lt;k&gt; is given twice</code>).</li><li><code>[e]</code> is a computed key: <code>{a: 1, [k]: 2, c: 3}</code> is <code>put(put({a: 1}, k, 2), &quot;c&quot;, 3)</code>. <code>put</code> takes a string, or a whole number as its decimal text. <code>fmt</code> writes the <code>put</code> form.</li><li><code>Name { k: v }</code> is a struct literal, the mapping <code>{k: v}</code>. The type name is dropped and <code>fmt</code> writes the mapping.</li><li><code>value!(e)</code> is <code>e</code>.</li><li>A mapping with exactly one key <code>$secret</code> is a secret (§6.2.6).</li></ul>
-<h3 id='s6.2.4'><span class='anchor' id='grammar.raw'></span><a href='#s6.2.4'>6.2.4 Text blocks</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>let note = md! {*Read* this first.};</code></pre></figure>
+<h3 id='s6.2.4'><span class='anchor' id='grammar.raw'></span><a href='#s6.2.4'>6.2.4 Text blocks</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">let</span> note = md! {*<span class="tok-type">Read</span>* this first.};</code></pre></figure>
 <p><code>text! {..}</code>, <code>md! {..}</code>, <code>css! {..}</code> and <code>js! {..}</code> give the string of their body, its shared indentation removed. <code>fmt</code> writes the string. <code>yaml! {..}</code> and <code>json! {..}</code> are not read: write their value in the text syntax (<code>ES001 ... yaml! is not read: write its value in the text syntax</code>).</p>
 <h3 id='s6.2.5'><a href='#s6.2.5'>6.2.5 Equality of values</a></h3><p><code>==</code> and <code>!=</code> compare any two values and never fail:</p>
 <ul><li>numbers by value: <code>1 == 1.0</code>;</li><li>lists element by element;</li><li>mappings by their keys and values, in any order: <code>{a: 1, b: 2} == {b: 2, a: 1}</code>;</li><li>values of different kinds are never equal: <code>&quot;1&quot; != 1</code>, <code>true != 1</code>, <code>null != false</code>, <code>[] != {}</code>;</li><li>a missing key is not a <code>null</code> member: <code>{a: 1} == {a: 1, b: null}</code> is false.</li></ul>
@@ -161,23 +161,23 @@ value!([0x1F, 0b101])</code></pre></figure>
 <h2 id='s6.3'><a href='#s6.3'>6.3 Names</a></h2><p>An expression reads its values through names. The first name of a read is its root:</p>
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Root</th><th>Value</th><th>Where</th></tr></thead><tbody><tr><td><code>state.&lt;f&gt;</code></td><td>a state field</td><td>systems, contracts</td></tr><tr><td><code>params.&lt;p&gt;</code></td><td>a param</td><td>systems, contracts, objectives</td></tr><tr><td><code>let.&lt;x&gt;</code></td><td>a system let; inside an operation, its own lets too</td><td>systems</td></tr><tr><td><code>t</code></td><td>the model time of the run</td><td>systems</td></tr><tr><td><code>parts.&lt;p&gt;</code></td><td>a part: its state fields, <code>params</code>, <code>let</code>, <code>parts</code></td><td>compositions</td></tr><tr><td><code>input.&lt;x&gt;</code>, or the bare <code>&lt;x&gt;</code></td><td>an input of the operation</td><td>operations, queries</td></tr><tr><td><code>answer.&lt;a&gt;</code></td><td>an answer of the environment (<a href="reference-systems.html#s4.8.10">04-systems.md § Answers from outside</a>)</td><td>operation bodies</td></tr><tr><td><code>linked.&lt;port&gt;</code></td><td>the part the link from this part's port ends at; for a system run alone, the reply its start gives (<a href="reference-systems.html#s4.12.1">04-systems.md § The start: given</a>)</td><td>systems in a composition, or run alone</td></tr><tr><td><code>call</code></td><td>the call: <code>actor</code>, <code>on_behalf_of</code>, <code>reason</code>, <code>corr</code></td><td>operations</td></tr><tr><td><code>args.&lt;x&gt;</code>, or the bare <code>&lt;x&gt;</code></td><td>an arg of a view</td><td>views</td></tr><tr><td><code>event</code>, <code>target</code></td><td>the delivered data; the target part's name</td><td>a link's <code>route</code></td></tr><tr><td><code>result</code>, <code>bound</code>, <code>emitted</code>, <code>events</code>, <code>deliveries</code>, <code>measures</code>, <code>n</code></td><td>what a step reads (<a href="reference-systems.html#s4.12.4">04-systems.md § What a step reads</a>)</td><td>scenarios</td></tr><tr><td><code>prev</code></td><td>the state as the previous instant left it</td><td>a state field's <code>update</code></td></tr><tr><td><code>refusal</code></td><td>the reason of the refusal</td><td><code>on_refuse</code></td></tr><tr><td>a parameter of the function, or a <code>let</code> of its body</td><td>its value</td><td>functions</td></tr></tbody></table></div>
 <ul><li>A bare name reads a let of the system, an input of the operation or a parameter of the function or closure around it, the innermost first. Every other value is read through its root.</li><li><code>check</code> reports a root that may not be read there, and a member a root does not declare, with the names nearest to it (ES301):</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A counter.
-package counter;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A counter.</span>
+<span class="tok-keyword">package</span> counter;
 
-/// Counting things.
-domain counting;
+<span class="tok-doc">/// Counting things.</span>
+<span class="tok-keyword">domain</span> counting;
 
-/// Counts.
-#[domain(counting)]
-system Counter {
-    state {
-        count: Int = 0;
+<span class="tok-doc">/// Counts.</span>
+<span class="tok-attr">#[domain(counting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Counter</span> {
+    <span class="tok-keyword">state</span> {
+        count: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    invariant state.cuont &gt;= 0;
-    invariant total &gt;= 0;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.cuont &gt;= <span class="tok-number">0</span>;
+    <span class="tok-keyword">invariant</span> total &gt;= <span class="tok-number">0</span>;
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES301 ./counter.spec: /systems/0/invariants/0: &quot;state.cuont &gt;= 0&quot; reads state.cuont, which is not declared; did you mean count?
   --&gt; ./counter.spec:14:15
 ES301 ./counter.spec: /systems/0/invariants/1: &quot;total &gt;= 0&quot; reads 'total'; here it may read state, params, t, parts, composition, let
@@ -198,108 +198,108 @@ ES301 ./counter.spec: /systems/0/invariants/1: &quot;total &gt;= 0&quot; reads '
 <div class='table-scroll' tabindex='0'><table><thead><tr><th>Expression</th><th>Value</th></tr></thead><tbody><tr><td><code>false &amp;&amp; unknown</code></td><td><code>false</code></td></tr><tr><td><code>true &amp;&amp; unknown</code></td><td>unknown</td></tr><tr><td><code>unknown || true</code></td><td><code>true</code></td></tr><tr><td><code>unknown + 1</code></td><td>unknown</td></tr><tr><td><code>unknown == null</code></td><td>unknown</td></tr><tr><td><code>[1, unknown]</code></td><td>unknown</td></tr><tr><td><code>known(unknown + 1)</code></td><td><code>false</code></td></tr><tr><td><code>default(null, &quot;d&quot;)</code></td><td><code>&quot;d&quot;</code></td></tr><tr><td><code>if unknown { 1 } else { 2 }</code></td><td>unknown</td></tr></tbody></table></div>
 <ul><li>An operator with an unknown operand gives unknown, except <code>&amp;&amp;</code> and <code>||</code> as above.</li><li><code>known(x)</code> is <code>false</code> when <code>x</code> is unknown or <code>null</code>.</li><li><code>default(x, d)</code> is <code>x</code> unless it is unknown or <code>null</code>, else <code>d</code>.</li><li><code>if</code> reads only the branch it takes.</li><li>A condition such as a guard, an invariant or an expectation holds only when it is <code>true</code>. Unknown, <code>false</code> and any other value do not hold. A failure over an unknown value shows the operand that made it unknown: <code>(unknown: state.m.k)</code>.</li></ul>
 <h2 id='s6.6'><a href='#s6.6'>6.6 Calls and closures</a></h2>
-<h3 id='s6.6.1'><span class='anchor' id='grammar.call'></span><span class='anchor' id='grammar.spread'></span><a href='#s6.6.1'>6.6.1 Calls</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>len(state.items)
-max(1, params.cap, state.n)
-other-kit::f(1)</code></pre></figure>
+<h3 id='s6.6.1'><span class='anchor' id='grammar.call'></span><span class='anchor' id='grammar.spread'></span><a href='#s6.6.1'>6.6.1 Calls</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>len(<span class="tok-keyword">state</span>.items)
+max(<span class="tok-number">1</span>, <span class="tok-keyword">params</span>.cap, <span class="tok-keyword">state</span>.n)
+other-kit::f(<span class="tok-number">1</span>)</code></pre></figure>
 <ul><li><code>f(a, ..)</code> calls a built-in function (<a href="reference-functions.html">07-functions.md</a>) or a function a package declares (§6.8).</li><li>A built-in called with the wrong number of arguments is refused when the text is read: <code>len() takes 1 arguments, got 2</code>.</li><li>A function of another package is called by its path, <code>&lt;package&gt;::&lt;f&gt;(..)</code>, and the package must be used (<code>ES202 ... package &lt;P&gt; does not reach &lt;p&gt; through uses</code>). A name no function declares is ES105 <code>unknown function &lt;f&gt;()</code>. A call by path names the call as written, then why: <code>unknown function kit::twox(); package kit declares no function twox</code>, or <code>; no package kit in the world</code>.</li><li>The arguments are evaluated left to right. At the first unknown argument the call gives unknown, unless the function decides over unknown itself (<code>known</code>, <code>default</code>, <code>if</code>).</li><li>An error inside a declared function is prefixed with its name: <code>outer(): inner(): let.q: division by zero</code>.</li><li><code>...params</code> as an argument passes the parameters of the enclosing function or view, in order.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// An app.
-package app;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// An app.</span>
+<span class="tok-keyword">package</span> app;
 
-/// Twice, by a package not in the world.
-fn twice(x: Int) -&gt; Int {
-    kit::twox(x) * 2
+<span class="tok-doc">/// Twice, by a package not in the world.</span>
+<span class="tok-keyword">fn</span> twice(x: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Int</span> {
+    kit::twox(x) * <span class="tok-number">2</span>
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES105 ./app.spec: /functions/0/expr: &quot;kit::twox(x) * 2&quot;: unknown function kit::twox(); no package kit in the world
   --&gt; ./app.spec:6:5
 2 package(s), 234 declaration(s), 1 problem(s)</code></pre></figure>
-<h3 id='s6.6.2'><span class='anchor' id='grammar.lambda'></span><a href='#s6.6.2'>6.6.2 Closures</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>map(xs, |x| x * 2)
-filter(state.items, |x| x &gt;= min)
-fold(xs, 0, |acc, x| acc + x)
-sort_by(rows, |r: Any| r.name)</code></pre></figure>
+<h3 id='s6.6.2'><span class='anchor' id='grammar.lambda'></span><a href='#s6.6.2'>6.6.2 Closures</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>map(xs, |x| x * <span class="tok-number">2</span>)
+filter(<span class="tok-keyword">state</span>.items, |x| x &gt;= min)
+fold(xs, <span class="tok-number">0</span>, |acc, x| acc + x)
+sort_by(rows, |r: <span class="tok-type">Any</span>| r.name)</code></pre></figure>
 <ul><li><code>|x| e</code> is a closure of one parameter, <code>|a, b| e</code> one of two. A parameter's <code>: Type</code> is dropped.</li><li>A closure stands only as an argument of a function that takes one (<code>map</code>, <code>filter</code>, <code>all</code>, <code>any</code>, <code>count</code>, <code>find</code>, <code>sort_by</code>, <code>group_by</code>, <code>fold</code>, <code>sort_with</code>, ..). Anywhere else it is refused (ES105).</li><li>Its body reads the names around it: the closures it stands in, the function's parameters and lets, and the scope.</li><li>A parameter may not be named <code>true</code>, <code>false</code>, <code>null</code>, <code>pi</code> or <code>unknown</code>.</li></ul>
 <h2 id='s6.7'><a href='#s6.7'>6.7 Conditionals and blocks</a></h2>
-<h3 id='s6.7.1'><span class='anchor' id='grammar.ifexpr'></span><a href='#s6.7.1'>6.7.1 if</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>if score &gt;= 90 { &quot;A&quot; } else if score &gt;= 75 { &quot;B&quot; } else { &quot;C&quot; }</code></pre></figure>
+<h3 id='s6.7.1'><span class='anchor' id='grammar.ifexpr'></span><a href='#s6.7.1'>6.7.1 if</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">if</span> score &gt;= <span class="tok-number">90</span> { <span class="tok-string">"A"</span> } <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> score &gt;= <span class="tok-number">75</span> { <span class="tok-string">"B"</span> } <span class="tok-keyword">else</span> { <span class="tok-string">"C"</span> }</code></pre></figure>
 <ul><li><code>if c { a } else { b }</code>: an expression needs its <code>else</code>. <code>else if</code> chains.</li><li><code>c</code> must be a boolean or unknown, and an unknown <code>c</code> gives unknown.</li><li>As an operand of an operator, <code>fmt</code> puts an <code>if</code> in parentheses: <code>name + (if plural { &quot; items&quot; } else { &quot; item&quot; })</code>.</li><li>An <code>if</code> statement in an operation's body is not this expression: <a href="reference-systems.html#s4.8.5">04-systems.md § Conditional paths</a>.</li></ul>
-<h3 id='s6.7.2'><span class='anchor' id='grammar.match'></span><a href='#s6.7.2'>6.7.2 match</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>match n { 6 | 7 =&gt; &quot;weekend&quot;, _ =&gt; &quot;workday&quot; }</code></pre></figure>
+<h3 id='s6.7.2'><span class='anchor' id='grammar.match'></span><a href='#s6.7.2'>6.7.2 match</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">match</span> n { <span class="tok-number">6</span> | <span class="tok-number">7</span> =&gt; <span class="tok-string">"weekend"</span>, <span class="tok-keyword">_</span> =&gt; <span class="tok-string">"workday"</span> }</code></pre></figure>
 <ul><li><code>match s { p1 | p2 =&gt; v, .., _ =&gt; d }</code> gives the value of the first arm one of whose patterns equals <code>s</code>. A pattern is an expression.</li><li>The last arm must be <code>_</code> (<code>a match ends with a `_ =&gt; ..` arm</code>), and no arm may follow it (<code>no arm after `_`</code>).</li><li><code>fmt</code> writes the match as an <code>if</code> chain: <code>if n == 6 || n == 7 { &quot;weekend&quot; } else { &quot;workday&quot; }</code>.</li></ul>
-<h3 id='s6.7.3'><span class='anchor' id='grammar.block'></span><a href='#s6.7.3'>6.7.3 Blocks</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>{ let m = state.n + 1; m * m }</code></pre></figure>
+<h3 id='s6.7.3'><span class='anchor' id='grammar.block'></span><a href='#s6.7.3'>6.7.3 Blocks</a></h3><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>{ <span class="tok-keyword">let</span> m = <span class="tok-keyword">state</span>.n + <span class="tok-number">1</span>; m * m }</code></pre></figure>
 <p>A block names values for its last expression. Each <code>let</code> is computed once, when the expression first reads its name, and not at all when it does not; the document holds the block as calls of <code>let_in</code> (§7.2), and <code>fmt</code> writes it back as the block. A <code>let</code> holds no closure (<code>a let does not hold a closure</code>): declare a <code>fn</code> and call it. A let in a block may not be named <code>pi</code> or <code>unknown</code>.</p>
-<h2 id='s6.8'><span class='anchor' id='grammar.fn'></span><span class='anchor' id='grammar.view'></span><span class='anchor' id='grammar.examples'></span><span class='anchor' id='kernel.function'></span><span class='anchor' id='kernel.package.functions'></span><span class='anchor' id='kernel.function-example'></span><span class='anchor' id='kernel.function.examples'></span><a href='#s6.8'>6.8 Functions</a></h2><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// The words that start with a prefix, joined; none when no word does.
-fn starting(words: List&lt;String&gt;, p: String) -&gt; String {
-    let hits = filter(words, |w| startswith(w, p));
-    if len(hits) == 0 { &quot;none&quot; } else { join_with(hits, &quot;,&quot;) }
+<h2 id='s6.8'><span class='anchor' id='grammar.fn'></span><span class='anchor' id='grammar.view'></span><span class='anchor' id='grammar.examples'></span><span class='anchor' id='kernel.function'></span><span class='anchor' id='kernel.package.functions'></span><span class='anchor' id='kernel.function-example'></span><span class='anchor' id='kernel.function.examples'></span><a href='#s6.8'>6.8 Functions</a></h2><figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// The words that start with a prefix, joined; none when no word does.</span>
+<span class="tok-keyword">fn</span> starting(words: <span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt;, p: <span class="tok-type">String</span>) -&gt; <span class="tok-type">String</span> {
+    <span class="tok-keyword">let</span> hits = filter(words, |w| startswith(w, p));
+    <span class="tok-keyword">if</span> len(hits) == <span class="tok-number">0</span> { <span class="tok-string">"none"</span> } <span class="tok-keyword">else</span> { join_with(hits, <span class="tok-string">","</span>) }
 }
 
-examples starting {
-    case([&quot;ab&quot;, &quot;b&quot;, &quot;ac&quot;], &quot;a&quot;) =&gt; &quot;ab,ac&quot;;
-    case([], &quot;a&quot;) =&gt; &quot;none&quot;;
+<span class="tok-keyword">examples</span> starting {
+    <span class="tok-keyword">case</span>([<span class="tok-string">"ab"</span>, <span class="tok-string">"b"</span>, <span class="tok-string">"ac"</span>], <span class="tok-string">"a"</span>) =&gt; <span class="tok-string">"ab,ac"</span>;
+    <span class="tok-keyword">case</span>([], <span class="tok-string">"a"</span>) =&gt; <span class="tok-string">"none"</span>;
 }</code></pre></figure>
 <ul><li><code>fn &lt;name&gt;(&lt;param&gt;: &lt;Type&gt;, ..) [-&gt; &lt;Type&gt;] { [let &lt;x&gt; = &lt;e&gt;;].. &lt;expr&gt; }</code>. The last expression is the value, and <code>return &lt;expr&gt;;</code> says the same.</li><li>Lets are evaluated in the order of their dependencies, once per call. A let that gives unknown is left out. A cycle of lets is refused (ES203).</li><li>The body reads only its parameters and lets: nothing of the caller's scope.</li><li><code>examples &lt;name&gt; { case(&lt;args&gt;) =&gt; &lt;value&gt;; .. }</code> gives examples of the function. The arguments and the value are literals. <code>test</code> runs each as a row of its own (<code>ok   exprs/half / example 1</code>). <code>fmt</code> prints a function's examples right after it.</li><li>A function a package declares is callable from every package that uses it.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Expressions at work.
-package exprs;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Expressions at work.</span>
+<span class="tok-keyword">package</span> exprs;
 
-/// Half of a number: `/` gives a fraction when the division is not whole.
-fn half(x: Int) -&gt; Number {
-    x / 2
+<span class="tok-doc">/// Half of a number: `/` gives a fraction when the division is not whole.</span>
+<span class="tok-keyword">fn</span> half(x: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Number</span> {
+    x / <span class="tok-number">2</span>
 }
 
-examples half {
-    case(7) =&gt; 3.5;
-    case(6) =&gt; 3;
+<span class="tok-keyword">examples</span> half {
+    <span class="tok-keyword">case</span>(<span class="tok-number">7</span>) =&gt; <span class="tok-number">3.5</span>;
+    <span class="tok-keyword">case</span>(<span class="tok-number">6</span>) =&gt; <span class="tok-number">3</span>;
 }
 
-/// The grade of a score.
-fn grade(score: Int) -&gt; String {
-    if score &gt;= 90 { &quot;A&quot; } else if score &gt;= 75 { &quot;B&quot; } else { &quot;C&quot; }
+<span class="tok-doc">/// The grade of a score.</span>
+<span class="tok-keyword">fn</span> grade(score: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">String</span> {
+    <span class="tok-keyword">if</span> score &gt;= <span class="tok-number">90</span> { <span class="tok-string">"A"</span> } <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> score &gt;= <span class="tok-number">75</span> { <span class="tok-string">"B"</span> } <span class="tok-keyword">else</span> { <span class="tok-string">"C"</span> }
 }
 
-examples grade {
-    case(95) =&gt; &quot;A&quot;;
-    case(80) =&gt; &quot;B&quot;;
-    case(10) =&gt; &quot;C&quot;;
+<span class="tok-keyword">examples</span> grade {
+    <span class="tok-keyword">case</span>(<span class="tok-number">95</span>) =&gt; <span class="tok-string">"A"</span>;
+    <span class="tok-keyword">case</span>(<span class="tok-number">80</span>) =&gt; <span class="tok-string">"B"</span>;
+    <span class="tok-keyword">case</span>(<span class="tok-number">10</span>) =&gt; <span class="tok-string">"C"</span>;
 }
 
-/// The squares of the even numbers, in order.
-fn even_squares(xs: List&lt;Int&gt;) -&gt; List&lt;Int&gt; {
-    map(filter(xs, |x| mod(x, 2) == 0), |x| x * x)
+<span class="tok-doc">/// The squares of the even numbers, in order.</span>
+<span class="tok-keyword">fn</span> even_squares(xs: <span class="tok-type">List</span>&lt;<span class="tok-type">Int</span>&gt;) -&gt; <span class="tok-type">List</span>&lt;<span class="tok-type">Int</span>&gt; {
+    map(filter(xs, |x| mod(x, <span class="tok-number">2</span>) == <span class="tok-number">0</span>), |x| x * x)
 }
 
-examples even_squares {
-    case([1, 2, 3, 4]) =&gt; [4, 16];
-    case([]) =&gt; [];
+<span class="tok-keyword">examples</span> even_squares {
+    <span class="tok-keyword">case</span>([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>, <span class="tok-number">4</span>]) =&gt; [<span class="tok-number">4</span>, <span class="tok-number">16</span>];
+    <span class="tok-keyword">case</span>([]) =&gt; [];
 }
 
-/// The sum of a list, by a fold over it.
-fn total(xs: List&lt;Int&gt;) -&gt; Int {
-    fold(xs, 0, |acc, x| acc + x)
+<span class="tok-doc">/// The sum of a list, by a fold over it.</span>
+<span class="tok-keyword">fn</span> total(xs: <span class="tok-type">List</span>&lt;<span class="tok-type">Int</span>&gt;) -&gt; <span class="tok-type">Int</span> {
+    fold(xs, <span class="tok-number">0</span>, |acc, x| acc + x)
 }
 
-examples total {
-    case([1, 2, 3]) =&gt; 6;
+<span class="tok-keyword">examples</span> total {
+    <span class="tok-keyword">case</span>([<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>]) =&gt; <span class="tok-number">6</span>;
 }
 
-/// A label and a count joined into one text.
-fn label(name: String, n: Int) -&gt; String {
-    let plural = n != 1;
-    name + &quot;: &quot; + n + (if plural { &quot; items&quot; } else { &quot; item&quot; })
+<span class="tok-doc">/// A label and a count joined into one text.</span>
+<span class="tok-keyword">fn</span> label(name: <span class="tok-type">String</span>, n: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">String</span> {
+    <span class="tok-keyword">let</span> plural = n != <span class="tok-number">1</span>;
+    name + <span class="tok-string">": "</span> + n + (<span class="tok-keyword">if</span> plural { <span class="tok-string">" items"</span> } <span class="tok-keyword">else</span> { <span class="tok-string">" item"</span> })
 }
 
-examples label {
-    case(&quot;box&quot;, 1) =&gt; &quot;box: 1 item&quot;;
-    case(&quot;box&quot;, 3) =&gt; &quot;box: 3 items&quot;;
+<span class="tok-keyword">examples</span> label {
+    <span class="tok-keyword">case</span>(<span class="tok-string">"box"</span>, <span class="tok-number">1</span>) =&gt; <span class="tok-string">"box: 1 item"</span>;
+    <span class="tok-keyword">case</span>(<span class="tok-string">"box"</span>, <span class="tok-number">3</span>) =&gt; <span class="tok-string">"box: 3 items"</span>;
 }
 
-/// The value at a key, or a default where the key is missing or null.
-fn lookup(m: Map&lt;String, Int&gt;, k: String) -&gt; Int {
-    default(m[k], -1)
+<span class="tok-doc">/// The value at a key, or a default where the key is missing or null.</span>
+<span class="tok-keyword">fn</span> lookup(m: <span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Int</span>&gt;, k: <span class="tok-type">String</span>) -&gt; <span class="tok-type">Int</span> {
+    default(m[k], -<span class="tok-number">1</span>)
 }
 
-examples lookup {
-    case({a: 1}, &quot;a&quot;) =&gt; 1;
-    case({a: 1}, &quot;b&quot;) =&gt; -1;
+<span class="tok-keyword">examples</span> lookup {
+    <span class="tok-keyword">case</span>({a: <span class="tok-number">1</span>}, <span class="tok-string">"a"</span>) =&gt; <span class="tok-number">1</span>;
+    <span class="tok-keyword">case</span>({a: <span class="tok-number">1</span>}, <span class="tok-string">"b"</span>) =&gt; -<span class="tok-number">1</span>;
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems test
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test</span>
 ok   exprs/even_squares / example 1
 ok   exprs/even_squares / example 2
 ok   exprs/grade / example 1
@@ -317,28 +317,28 @@ inherited: 0 run as obligations, 0 left as examples; 0 redefined, 0 of them no l
 affected: 1 package(s) ran, 0 kept their rows (0 of them from another build); load 16 ms, tests 0 ms
 metrics: 12 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <h2 id='s6.9'><span class='anchor' id='grammar.element'></span><span class='anchor' id='grammar.component'></span><span class='anchor' id='kernel.component'></span><span class='anchor' id='kernel.element'></span><span class='anchor' id='kernel.package.components'></span><span class='anchor' id='kernel.component.view'></span><a href='#s6.9'>6.9 Elements</a></h2><p>An element is an expression that builds a node of a page, in the form of HTML.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// A gauge of a number.
-view gauge(n: Int, title: String) {
-    &lt;gauge label=&quot;Slots&quot; value={n} wide max=10 title={title}/&gt;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A gauge of a number.</span>
+<span class="tok-keyword">view</span> gauge(n: <span class="tok-type">Int</span>, title: <span class="tok-type">String</span>) {
+    &lt;gauge label=<span class="tok-string">"Slots"</span> <span class="tok-keyword">value</span>={n} wide max=<span class="tok-number">10</span> title={title}/&gt;
 }
 
-/// A card that holds a gauge.
-view card(n: Int) {
-    &lt;div class=&quot;card&quot;&gt;&lt;b&gt;&quot;Load&quot;&lt;/b&gt;{gauge(n, &quot;load&quot;)}&lt;/div&gt;
+<span class="tok-doc">/// A card that holds a gauge.</span>
+<span class="tok-keyword">view</span> card(n: <span class="tok-type">Int</span>) {
+    &lt;div class=<span class="tok-string">"card"</span>&gt;&lt;b&gt;<span class="tok-string">"Load"</span>&lt;/b&gt;{gauge(n, <span class="tok-string">"load"</span>)}&lt;/div&gt;
 }</code></pre></figure>
 <ul><li><code>&lt;tag attr=&quot;text&quot; n=12 e={expr} flag&gt;children&lt;/tag&gt;</code> or <code>&lt;tag .. /&gt;</code>. An attribute alone is <code>true</code>. <code>{...params}</code> passes the parameters of the enclosing view as attributes.</li><li>A child is an element, a string, <code>{expr}</code>, or <code>{...list}</code>, the elements of a list.</li><li>A tag whose last name does not start with an ASCII capital letter is a node: the mapping <code>{c: &quot;&lt;tag&gt;&quot;, &lt;attributes&gt;.., children: [..]}</code>.</li><li>A tag whose last name starts with a capital letter is a component: the call of the function or component of that name, with the attributes as its arguments by name (<code>children</code> the children), or with one mapping of them.</li><li>A closing tag must name the opening tag (<code>&lt;/b&gt; closes &lt;i&gt;</code>).</li><li>A <code>view</code> at the top of a file is a function whose result type defaults to <code>Any</code>. <code>fmt</code> writes it as that function, its elements as mappings:</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>fn gauge(n: Int, title: String) -&gt; Any {
-    {c: &quot;gauge&quot;, label: &quot;Slots&quot;, value: n, wide: true, max: 10, title: title}
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-keyword">fn</span> gauge(n: <span class="tok-type">Int</span>, title: <span class="tok-type">String</span>) -&gt; <span class="tok-type">Any</span> {
+    {c: <span class="tok-string">"gauge"</span>, label: <span class="tok-string">"Slots"</span>, <span class="tok-keyword">value</span>: n, wide: <span class="tok-keyword">true</span>, max: <span class="tok-number">10</span>, title: title}
 }
 
-fn card(n: Int) -&gt; Any {
-    {c: &quot;div&quot;, class: &quot;card&quot;, children: [{c: &quot;b&quot;, children: [&quot;Load&quot;]}, gauge(n, &quot;load&quot;)]}
+<span class="tok-keyword">fn</span> card(n: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Any</span> {
+    {c: <span class="tok-string">"div"</span>, class: <span class="tok-string">"card"</span>, children: [{c: <span class="tok-string">"b"</span>, children: [<span class="tok-string">"Load"</span>]}, gauge(n, <span class="tok-string">"load"</span>)]}
 }</code></pre></figure>
 <h2 id='s6.10'><span class='anchor' id='kernel.property.formula'></span><a href='#s6.10'>6.10 Formulas of properties</a></h2><p>A property's <code>formula</code> (<a href="reference-systems.html#s4.13">04-systems.md § Properties</a>) is a temporal formula over the states <code>check-model</code> reaches. Expressions stand inside it in braces.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>formula: &quot;AG {state.level &gt;= 0 &amp;&amp; state.level &lt;= params.capacity}&quot;;
-formula: &quot;EF {state.level == params.capacity}&quot;;
-formula: &quot;AG ([drain] -&gt; {state.open})&quot;;
-formula: &quot;forall x in {[3, 9]}: &lt;fill {litres: x}&gt;&quot;;</code></pre></figure>
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>formula: <span class="tok-string">"AG {state.level &gt;= 0 &amp;&amp; state.level &lt;= params.capacity}"</span>;
+formula: <span class="tok-string">"EF {state.level == params.capacity}"</span>;
+formula: <span class="tok-string">"AG ([drain] -&gt; {state.open})"</span>;
+formula: <span class="tok-string">"forall x in {[3, 9]}: &lt;fill {litres: x}&gt;"</span>;</code></pre></figure>
 <h3 id='s6.10.1'><a href='#s6.10.1'>6.10.1 Atoms</a></h3><div class='table-scroll' tabindex='0'><table><thead><tr><th>Atom</th><th>Holds in a state where</th></tr></thead><tbody><tr><td><code>{&lt;expr&gt;}</code></td><td>the expression is <code>true</code>, read in the system's scope</td></tr><tr><td><code>true</code>, <code>false</code></td><td>always, never</td></tr><tr><td><code>invariants</code></td><td>every invariant and offered guarantee holds</td></tr><tr><td><code>deadlock</code></td><td>no action leads on</td></tr><tr><td><code>[&lt;action&gt;]</code>, <code>[&lt;action&gt; {k: v}]</code></td><td>the step into the state was that action (with that input)</td></tr><tr><td><code>&lt;&lt;action&gt;&gt;</code>, <code>&lt;&lt;action&gt; {k: v}&gt;</code></td><td>that action is enabled</td></tr></tbody></table></div>
 <ul><li>A state atom is an expression of the package that declares the property: a contract's property in the contract's package, an inherited one in the ancestor's. It may hold a closure, <code>{all(state.grants, |g| g &gt;= 0)}</code>, and a call by path, <code>{tools::fits(state.n)}</code>, and its calls name functions as in an operation of that package.</li><li>An action is an operation of the system, <code>&lt;op&gt;</code>, or of a part, <code>&lt;part&gt;.&lt;op&gt;</code>, as <code>explore</code> takes them. An atom naming no explored action is an error.</li><li>An atom that is unknown in a state makes the verdict <code>undefined</code>, unless the unknowns cannot change it.</li></ul>
 <h3 id='s6.10.2'><a href='#s6.10.2'>6.10.2 Operators</a></h3><div class='table-scroll' tabindex='0'><table><thead><tr><th>Operator</th><th>Meaning</th></tr></thead><tbody><tr><td><code>!f</code>, <code>f &amp;&amp; g</code>, <code>f || g</code>, <code>f -&gt; g</code>, <code>f &lt;-&gt; g</code></td><td>not, and, or, implies, if and only if</td></tr><tr><td><code>X f</code></td><td>in the next state</td></tr><tr><td><code>F f</code></td><td>in some later state of the path</td></tr><tr><td><code>G f</code></td><td>in every state of the path</td></tr><tr><td><code>f U g</code></td><td><code>f</code> holds until <code>g</code> holds, and <code>g</code> holds</td></tr><tr><td><code>f W g</code></td><td><code>f</code> holds until <code>g</code> holds, or forever</td></tr><tr><td><code>f R g</code></td><td><code>g</code> holds until and including when <code>f</code> holds, or forever</td></tr><tr><td><code>AX f</code>, <code>EX f</code></td><td>in every, in some next state</td></tr><tr><td><code>AF f</code>, <code>EF f</code></td><td>on every path, on some path, eventually</td></tr><tr><td><code>AG f</code>, <code>EG f</code></td><td>on every path, on some path, always</td></tr><tr><td><code>A[f U g]</code>, <code>E[f U g]</code></td><td>on every, on some path, <code>f</code> until <code>g</code></td></tr><tr><td><code>A f</code>, <code>E f</code></td><td>on every, on some path, the path formula <code>f</code></td></tr></tbody></table></div>
@@ -348,35 +348,35 @@ formula: &quot;forall x in {[3, 9]}: &lt;fill {litres: x}&gt;&quot;;</code></pre
 <p>Each is prefixed <code>property &lt;name&gt;: </code> in the property's row of <code>check-model</code> and <code>test</code>.</p>
 <p><code>check</code> reads the formula of every property of a system and of a contract:</p>
 <ul><li>A formula that does not read is ES305 <code>&lt;formula quoted&gt;: &lt;error&gt;</code>, the error without its prefix. It does not stop the check.</li><li>In a formula that reads, each state atom is checked as any expression (ES301, ES105). A contract's atoms may read the roots its guarantees read: <code>state</code>, <code>params</code>, <code>t</code>, <code>probe</code>, <code>let</code>, <code>parts</code>.</li><li>A formula with <code>forall</code> or <code>exists</code> is not read here.</li></ul>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Formulas.
-package fm;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Formulas.</span>
+<span class="tok-keyword">package</span> fm;
 
-/// Counting.
-domain counting;
+<span class="tok-doc">/// Counting.</span>
+<span class="tok-keyword">domain</span> counting;
 
-/// A count that is never negative.
-#[domain(counting)]
+<span class="tok-doc">/// A count that is never negative.</span>
+<span class="tok-attr">#[domain(counting)]</span>
 #[properties([
-    {name: &quot;positive&quot;, formula: &quot;AG {all(state.xs, |x| x &gt;= 0)}&quot;},
-    {name: &quot;rooted&quot;, formula: &quot;AG {foo &gt; 0}&quot;},
+    {name: <span class="tok-string">"positive"</span>, formula: <span class="tok-string">"AG {all(state.xs, |x| x &gt;= 0)}"</span>},
+    {name: <span class="tok-string">"rooted"</span>, formula: <span class="tok-string">"AG {foo &gt; 0}"</span>},
 ])]
-contract counted {
-    guarantee state.n &gt;= 0;
+<span class="tok-keyword">contract</span> counted {
+    <span class="tok-keyword">guarantee</span> <span class="tok-keyword">state</span>.n &gt;= <span class="tok-number">0</span>;
 }
 
-/// A counter.
-#[domain(counting)]
-system S {
-    state {
-        n: Int = 0;
+<span class="tok-doc">/// A counter.</span>
+<span class="tok-attr">#[domain(counting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">S</span> {
+    <span class="tok-keyword">state</span> {
+        n: <span class="tok-type">Int</span> = <span class="tok-number">0</span>;
     }
 
-    /// One parenthesis too few.
-    property open {
-        formula: &quot;AG ({state.n &gt;= 0}&quot;;
+    <span class="tok-doc">/// One parenthesis too few.</span>
+    <span class="tok-keyword">property</span> open {
+        formula: <span class="tok-string">"AG ({state.n &gt;= 0}"</span>;
     }
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES301 ./fm.spec: /contracts/0/properties/1/formula: &quot;foo &gt; 0&quot; reads 'foo'; here it may read state, params, t, probe, let, parts
   --&gt; ./fm.spec:13:10
 ES305 ./fm.spec: /systems/0/properties/0/formula: &quot;AG ({state.n &gt;= 0}&quot;: missing )
@@ -384,7 +384,7 @@ ES305 ./fm.spec: /systems/0/properties/0/formula: &quot;AG ({state.n &gt;= 0}&qu
 2 package(s), 236 declaration(s), 2 problem(s)</code></pre></figure>
 <p>The place of a problem in a formula is the name of its property or contract.</p>
 <p>A counterexample of a property that does not hold, here <code>never-full</code> with <code>formula: &quot;AG {state.level &lt; params.capacity}&quot;</code> and <code>expect: &quot;violated&quot;</code> on the tank of <a href="reference-systems.html">04-systems.md</a>, cut to its counterexample:</p>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems check-model tank/Tank --property never-full
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check-model tank/Tank --property never-full</span>
 ..
       &quot;counterexample&quot;: {
         &quot;kind&quot;: &quot;path&quot;,
@@ -411,64 +411,64 @@ ES305 ./fm.spec: /systems/0/properties/0/formula: &quot;AG ({state.n &gt;= 0}&qu
       }
 ..</code></pre></figure>
 <h2 id='s6.11'><a href='#s6.11'>6.11 Queries</a></h2><p>A query reads the world as a graph and runs a pipeline of stages over it. It is written in a <code>.spec</code> file as a query view, or given to the command <code>query</code>.</p>
-<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code>/// Lamps and a query over them.
-package lamps;
+<figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// Lamps and a query over them.</span>
+<span class="tok-keyword">package</span> lamps;
 
-/// Lighting.
-domain lighting;
+<span class="tok-doc">/// Lighting.</span>
+<span class="tok-keyword">domain</span> lighting;
 
-/// A lamp that is on or off.
-#[domain(lighting)]
-system Lamp {
-    state {
-        /// Whether it is lit.
-        on: Bool;
+<span class="tok-doc">/// A lamp that is on or off.</span>
+<span class="tok-attr">#[domain(lighting)]</span>
+<span class="tok-keyword">system</span> <span class="tok-type">Lamp</span> {
+    <span class="tok-keyword">state</span> {
+        <span class="tok-doc">/// Whether it is lit.</span>
+        on: <span class="tok-type">Bool</span>;
     }
 
-    /// Switches it on.
-    operation switch_on() {
-        update {
-            on: true,
+    <span class="tok-doc">/// Switches it on.</span>
+    <span class="tok-keyword">operation</span> switch_on() {
+        <span class="tok-keyword">update</span> {
+            on: <span class="tok-keyword">true</span>,
         }
     }
 
-    /// Switches it off.
-    operation switch_off() {
-        update {
-            on: false,
+    <span class="tok-doc">/// Switches it off.</span>
+    <span class="tok-keyword">operation</span> switch_off() {
+        <span class="tok-keyword">update</span> {
+            on: <span class="tok-keyword">false</span>,
         }
     }
 }
 
-/// The operations of every system of this package, by name.
-query commands {
-    systems lamps/* -&gt; operation
+<span class="tok-doc">/// The operations of every system of this package, by name.</span>
+<span class="tok-keyword">query</span> commands {
+    systems lamps/* -&gt; <span class="tok-keyword">operation</span>
     | sort name
     | select name
 }
 
-/// The systems of a package that declare more than a number of operations.
-#[command(busy-systems)]
-query busy(
-    /// The package.
+<span class="tok-doc">/// The systems of a package that declare more than a number of operations.</span>
+<span class="tok-attr">#[command(busy-systems)]</span>
+<span class="tok-keyword">query</span> busy(
+    <span class="tok-doc">/// The package.</span>
     pkg,
-    /// The fewest operations.
+    <span class="tok-doc">/// The fewest operations.</span>
     n,
 ) {
     systems
-    | where package == args.pkg &amp;&amp; len(operations) &gt; args.n
+    | where <span class="tok-keyword">package</span> == args.pkg &amp;&amp; len(operations) &gt; args.n
     | select name
 }</code></pre></figure>
-<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code>$ entaxis-systems query '@lamps/commands'
+<figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems query '@lamps/commands'</span>
 value
 switch_off
 switch_on
 2 row(s)
-$ entaxis-systems busy-systems --pkg lamps --n 1
+<span class="tok-command">$ entaxis-systems busy-systems --pkg lamps --n 1</span>
 value
 Lamp
 1 row(s)
-$ entaxis-systems query 'systems lamps/Lamp -&gt; operation | select {name: name, owner: owner}' --json
+<span class="tok-command">$ entaxis-systems query 'systems lamps/Lamp -&gt; operation | select {name: name, owner: owner}' --json</span>
 [
   {
     &quot;name&quot;: &quot;switch_on&quot;,
