@@ -320,6 +320,8 @@ main > .flist { max-width: 67.5rem; margin-inline: auto; padding: 0 1.5rem 3rem;
   .hero .claim.static, .hero .claim.open { font-size: min(1rem, 4.1vw); }
 }
 .flist .hold { font-size: .875rem; }
+.experiment-heading { padding-bottom: 1.75rem; }
+main > .crumb { max-width: 67.5rem; margin: 2rem auto 0; padding-inline: 1.5rem; }
 .lab-readings { margin-block: 1.5rem; width: 100%; }
 .lab-readings th, .lab-readings td { padding: .875rem; white-space: normal; overflow-wrap: anywhere; }
 .lab-readings th { background: var(--guide-tint); color: var(--teal-text); }

@@ -30,6 +30,7 @@
   const wire = (box, opts) => {
     const ms = Array.from(box.querySelectorAll("g.m"));
     const n = ms.length;
+    const frameMs = Number(box.dataset.ms);
     if (!n) return null;
     const bar = document.createElement("div");
     bar.className = "wctl";
@@ -58,11 +59,12 @@
     const stop = () => { playing = false; clearTimeout(timer); play.textContent = "Play"; play.setAttribute("aria-pressed", "false"); };
     const run = () => {
       if (!playing) return;
-      if (k >= n) { if (opts && opts.once) { stop(); return; } timer = setTimeout(() => { show(0); timer = setTimeout(run, 300); }, 2200); return; }
+      if (k >= n) { if (opts && opts.once) { stop(); return; } timer = setTimeout(() => { show(0); timer = setTimeout(run, frameMs || 300); }, 2200); return; }
       show(k + 1);
-      timer = setTimeout(run, (opts && opts.ms) || 420);
+      timer = setTimeout(run, frameMs || (opts && opts.ms) || 420);
     };
-    const go = () => { playing = true; follow = true; play.textContent = "Pause"; play.setAttribute("aria-pressed", "true"); if (k >= n) show(0); run(); };
+    const go = () => { playing = true; follow = true; play.textContent = "Pause"; play.setAttribute("aria-pressed", "true"); if (k >= n) show(0);
+      if (k === 0 && frameMs) timer = setTimeout(run, frameMs); else run(); };
     const fg = box.querySelector("figure"), hd = fg && fg.querySelector("g.heads");
     if (hd) fg.addEventListener("scroll", () => { const svg = fg.querySelector("svg"), vb = svg.viewBox.baseVal, s = vb && vb.width ? svg.getBoundingClientRect().width / vb.width : 1; hd.setAttribute("transform", "translate(0," + (fg.scrollTop / s) + ")"); }, { passive: true });
     play.addEventListener("click", () => (playing ? stop() : go()));
@@ -72,7 +74,7 @@
     return { start: go, stop, show, n };
   };
   window.entaxisWire = wire;
-  document.querySelectorAll(".wire[data-wire]").forEach((b) => { const w = wire(b, {}); if (w) { b._wire = w; if (RM) w.show(w.n); else seen.observe(b); } });
+  document.querySelectorAll(".wire[data-wire]").forEach((b) => { const w = wire(b); if (w) { b._wire = w; if (RM) w.show(w.n); else seen.observe(b); } });
   /* the realization conversation: stages of a frame are the architect line, the agent typing, the answer */
   document.querySelectorAll(".talk[data-talk]").forEach((t) => {
     const F = Number(t.dataset.frames || 0);

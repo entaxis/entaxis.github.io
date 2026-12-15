@@ -1087,12 +1087,15 @@ svg.example-preview {
   fill: none;
 }
 .example-preview .edge { stroke: none; fill: currentColor; }
-.example-preview .top { fill: var(--surface); }
+.example-preview .cap { fill: var(--surface); }
 .example-preview .face { fill: color-mix(in srgb,var(--teal) 18%,var(--surface)); }
 .example-preview .side { fill: color-mix(in srgb,var(--teal) 45%,var(--surface)); }
 .example-preview .lit { fill: var(--book2); }
 .example-preview .wire { stroke-dasharray: 4 5; }
+.example-preview .traffic { stroke-width: 4; stroke-dasharray: 1 17; }
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes example-flow { to { stroke-dashoffset: -36 } }
+  .showcase:is(:hover, :focus-within) .traffic { animation: example-flow 1.5s linear infinite; }
   .showcase, .showcase h3::after { transition: transform .18s, border-color .18s, box-shadow .18s; }
   .showcase:is(:hover,:focus-within) h3::after { transform: translateX(3px); }
   .showcase:hover { transform: translateY(-2px); }
