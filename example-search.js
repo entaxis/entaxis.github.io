@@ -14,7 +14,7 @@ for (const group of groups.querySelectorAll("details")) {
     const link = card.querySelector("a");
     const href = link.getAttribute("href");
     const entry = entries.get(href) || {href, aliases: [], phase: section};
-    entry.aliases.push(section, link.textContent, card.querySelector("p").textContent);
+    entry.aliases.push(section, link.textContent, card.querySelector("p").textContent, card.dataset.keywords || "");
     if (group.id !== "group-held") {
       entry.title = link.textContent;
       entry.detail = card.querySelector("p").textContent;
@@ -40,7 +40,7 @@ function resultCard(entry) {
   heading.append(link);
   const detail = document.createElement("p");
   detail.textContent = entry.detail;
-  if (entry.preview) card.append(entry.preview.cloneNode(false));
+  if (entry.preview) card.append(entry.preview.cloneNode(true));
   card.append(heading, detail);
   if (entry.hold) {
     const status = document.createElement("p");
@@ -87,6 +87,21 @@ function restore() {
   }
   filter();
 }
+// One native details group can close and open two panels in the same click.
+// Remember the resulting group, including an explicit "all closed" state.
+groups.addEventListener("toggle", event => {
+  const panel = event.target;
+  if (!panel.matches(".collection")) return;
+  const collection = groups.querySelector(".collection[open]")?.id || "";
+  if (collection !== history.state?.collection) {
+    history.replaceState({...history.state, collection}, "");
+  }
+  if (panel.open && !groups.hidden) {
+    const summary = panel.querySelector("summary");
+    const box = summary.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > innerHeight) summary.scrollIntoView({block:"start"});
+  }
+}, true);
 query.addEventListener("input", update);
 document.querySelector(".gallery-jump").addEventListener("click", event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -111,6 +126,9 @@ phaseMenu.addEventListener("keydown", event => {
     phaseMenu.open = false;
     phaseMenu.querySelector("summary").focus();
   }
+});
+phaseMenu.addEventListener("focusout", event => {
+  if (event.relatedTarget && !phaseMenu.contains(event.relatedTarget)) phaseMenu.open = false;
 });
 document.addEventListener("click", event => {
   if (phaseMenu.open && !phaseMenu.contains(event.target)) phaseMenu.open = false;

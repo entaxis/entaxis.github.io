@@ -449,7 +449,9 @@
         plot.fill();
       }
     }
-    const mono = "11px ui-monospace, SFMono-Regular, Consolas, monospace";
+    const compact = W < 500;
+    const axisLabels = [];
+    const mono = "12px ui-monospace, SFMono-Regular, Consolas, monospace";
     plot.font = mono;
     const cols = getComputedStyle(stage);
     const ink = cols.getPropertyValue("--panel-ink").trim(),
@@ -463,12 +465,8 @@
       const start = project(a),
         end = project(b);
       segment(start, end, "#80998b82");
-      plot.fillStyle = muted;
-      plot.fillText(
-        "PC" + (i + 1) + " " + (data.explained[i] * 100).toFixed(1) + "%",
-        end.x + 4,
-        end.y,
-      );
+      const name = "PC" + (i + 1) + " " + (data.explained[i] * 100).toFixed(1) + "%";
+      axisLabels.push({name, end});
     }
     const neighbors = selected == null ? [] : data.points[selected].nn.map((n) => n[0]);
     const special = new Set(selected == null ? [] : [selected, ...neighbors, ...(pair || [])]);
@@ -536,23 +534,48 @@
       plot.fillStyle = ink;
       plot.fillText(name, o.x + 10, o.y - 6);
     }
+    // Reserve room for the axes and visible points before placing region names.
+    const occupied = [];
+    for (const {name, end} of axisLabels) {
+      const w = plot.measureText(name).width;
+      const x = clamp(end.x + 4, 6, W - w - 6);
+      const y = clamp(end.y, 14, H - 6);
+      if (end.z <= .01 || Math.abs(x-end.x) > w || Math.abs(y-end.y) > 16) continue;
+      const box = [x-3, y-13, x+w+3, y+5];
+      if (occupied.some(b => intersects(box,b))) continue;
+      occupied.push(box);
+      plot.lineWidth = 3;
+      plot.strokeStyle = bg;
+      plot.strokeText(name,x,y);
+      plot.fillStyle = muted;
+      plot.fillText(name,x,y);
+    }
+    function intersects(a,b) {
+      return a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+    }
     if (!activePackage || data.regions) {
-      const boxes = [];
+      plot.font = "14px ui-monospace, SFMono-Regular, Consolas, monospace";
+      const points = drawn.map(o => [o.x-o.r, o.y-o.r, o.x+o.r, o.y+o.r]);
+      let remaining = compact ? 4 : 12;
       for (const o of [...drawn]
-        .sort((a, b) => (b.model.count ?? b.model.members.length) - (a.model.count ?? a.model.members.length))
-        .slice(0, 30)) {
-        const name = o.model.package,
-          w = plot.measureText(name).width,
-          box = [o.x + 8, o.y - 15, o.x + 12 + w, o.y];
-        if (boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]))
-          continue;
-        boxes.push(box);
-        label(name, o);
+        .sort((a, b) => (b.model.count ?? b.model.members.length) - (a.model.count ?? a.model.members.length))) {
+        if (!remaining) break;
+        const name = o.model.package, w = plot.measureText(name).width;
+        const y = o.y + 5;
+        for (const x of [o.x+o.r+6, o.x-o.r-w-6]) {
+          const box = [x-4, y-15, x+w+4, y+6];
+          if (box[0]<0 || box[1]<0 || box[2]>W || box[3]>H ||
+              occupied.some(b => intersects(box,b)) || points.some(b => intersects(box,b))) continue;
+          occupied.push(box);
+          label(name, {x:x-10, y:y+6});
+          remaining--;
+          break;
+        }
       }
     } else {
       // Nearby systems can project onto the same pixels. Keep their labels separate
       // while leaving each system and all distance measurements at its real position.
-      const boxes = [];
+      const boxes = occupied;
       for (const i of special) {
         const o = systems.get(i);
         if (!o) continue;

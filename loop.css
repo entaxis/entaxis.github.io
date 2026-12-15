@@ -1,7 +1,7 @@
 /* Generated from the specification of the loop (entaxis.loop.System). Change the specification, not this file. */
 .idea{display:grid;gap:2.5rem}
 .idea .wide{margin:0}
-.cycle-wrap{--T:57.4s;--t0:0s;--s:min(440px,calc(100vw - 3rem));display:grid;gap:2rem;justify-items:center;align-items:center}
+.cycle-wrap{--T:57.4s;--t0:0s;--s:min(440px,calc(100vw - 6rem));display:grid;gap:2rem;justify-items:center;align-items:center}
 @media (min-width: 900px){.cycle-wrap{grid-template-columns:auto minmax(0,1fr);gap:3.5rem;justify-items:start}}
 .cycle-wrap .anim,.sp-names li::before,.sp-names li::after{animation-duration:var(--T);animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.45,0,.55,1);animation-fill-mode:both;animation-delay:calc(var(--t0) * -1)}
 .spiral{position:relative;width:var(--s);height:var(--s)}

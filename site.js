@@ -20,7 +20,7 @@
       button.title = label;
     });
     document.querySelectorAll("[data-theme-set]").forEach(button => {
-      button.setAttribute("aria-pressed", String(button.dataset.themeSet === choice));
+      button.hidden = button.dataset.themeSet === choice;
     });
     document.dispatchEvent(new CustomEvent(key));
   }

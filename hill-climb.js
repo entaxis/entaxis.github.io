@@ -112,21 +112,21 @@ function playback(run) {
     get('climb-leader').textContent = describe(current);
     const exhaustive = samples.length === count;
     get('leader-title').textContent = exhaustive ? 'Best shift for this workload'
-      : done() ? 'Best shift at the stopping point' : 'Best shift so far';
+      : done() ? 'Local best shift' : 'Best shift so far';
     get('climb-delta').textContent = delta ? '+' + delta + ' vs. the reference shift' : 'Reference score';
     const limit = full ? count : shortCount;
-    get('climb-count').textContent = format(samples.length) + ' of ' + format(limit) + ' configurations in this replay';
+    get('climb-count').textContent = format(samples.length) + ' of ' + format(limit) + ' configurations';
     get('climb-progress').max = limit;
     get('climb-progress').value = samples.length;
     get('climb-stopping').textContent = exhaustive
       ? 'Full sweep complete. ' + (high === current.score ? 'It confirmed the same best score.' : 'It found a higher score.')
-      : 'Rounds without a higher score · ' + (round ? rounds[round - 1].quiet : 0) + ' / ' + patience;
+      : done() ? 'Stopped after ' + patience + ' rounds without improvement.' : 'Rounds without improvement · ' + (round ? rounds[round - 1].quiet : 0) + ' / ' + patience;
     plot(samples, limit);
     get('climb-comparison').tBodies[0].replaceChildren(...kpis.map(([label,key]) =>
       tableRow(leader,[label,base[key],current[key]])));
     get('climb-parent').textContent = round ? 'Mutations from ' + describe(rows[probe.parent]) : 'Reference shift';
     get('climb-verdict').textContent = exhaustive ? 'All configurations tested. The best score matches the native objective sweep.'
-      : done() ? 'The search stopped after ' + patience + ' rounds without improvement. Check all ' + format(count) + ' configurations to see whether a better shift exists.'
+      : done() ? 'Check all ' + format(count) + ' configurations to see whether a better shift exists.'
       : round ? 'Round ' + format(round) + ' · ' + probe.tested.length + ' new configurations.'
       : 'Baseline measurements before the first mutation.';
     get('climb-mutations').tBodies[0].replaceChildren(...probe.tested.map(i => {
@@ -147,7 +147,7 @@ function playback(run) {
     get('winner-curve').style.display = showTrace ? '' : 'none';
     get('winner-key').hidden = !showTrace;
     get('climb-play').textContent = timer !== null ? 'Pause' : done() ? 'Replay' : round ? 'Resume' : 'Play';
-    get('climb-play').toggleAttribute('data-playing', timer !== null);
+    get('climb-play').dataset.playing = String(timer !== null);
     get('climb-finish').textContent = done() && !exhaustive ? 'Check all ' + format(count) : 'Finish search';
     get('climb-finish').disabled = exhaustive;
     get('climb-reset').disabled = round === 0;

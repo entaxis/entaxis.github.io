@@ -35,12 +35,13 @@ function setupGraph(agents) {
     const angle = -Math.PI / 2 + i * Math.PI * 2 / agents;
     const x = 200 + 137 * Math.cos(angle), y = 129 + 99 * Math.sin(angle);
     const node = svg('g', {class: 'sw-node', transform: 'translate(' + x + ' ' + y + ')'});
-    node.append(svg('circle', {r: 19}));
+    const gauge = svg('circle', {class:'sw-gauge', r: 21, pathLength: 100, transform:'rotate(-90)'});
+    node.append(svg('circle', {r: 21}), gauge);
     textAt(node, 'text', {y: -1}, agentName(i));
     const count = svg('text', {y: 11, class: 'sw-known'});
     node.append(count);
     graph.append(node);
-    return {x, y, node, count};
+    return {x, y, node, count, gauge};
   });
   return (frame, tiles) => {
     paths.replaceChildren();
@@ -51,8 +52,8 @@ function setupGraph(agents) {
       if (!length) continue;
       const ux = dx / length, uy = dy / length;
       // Separate opposite directions and leave a gap between arrowheads and nodes.
-      const x1 = a.x + ux * 21 - uy * 4, y1 = a.y + uy * 21 + ux * 4;
-      const x2 = b.x - ux * 23 - uy * 4, y2 = b.y - uy * 23 + ux * 4;
+      const x1 = a.x + ux * 24 - uy * 4, y1 = a.y + uy * 24 + ux * 4;
+      const x2 = b.x - ux * 26 - uy * 4, y2 = b.y - uy * 26 + ux * 4;
       const kind = !link.delivered ? 'drop' : link.fresh ? 'fresh' : 'stale';
       paths.append(svg('line', {x1, y1, x2, y2, class: 'sw-edge sw-' + kind,
         'marker-end': 'url(#sw-arrow-' + kind + ')'}));
@@ -60,6 +61,7 @@ function setupGraph(agents) {
     frame.known.forEach((value, i) => {
       const agent = agentsAt[i];
       agent.count.textContent = value + '/' + tiles;
+      agent.gauge.setAttribute('stroke-dasharray', 100 * value / tiles + ' 100');
       agent.node.classList.toggle('sw-complete', value === tiles);
     });
     byId('graph-desc').textContent = 'Tiles known by agent: ' + frame.known.map((n,i) => agentName(i) + ' ' + n).join(', ')
@@ -150,7 +152,7 @@ function replay(run) {
   function controls() {
     byId('play').textContent = timer !== null ? 'Pause' : finished ? 'Replay' : 'Play';
     byId('play').dataset.playing = String(timer !== null);
-    byId('finish').disabled = finished;
+    byId('finish').textContent = finished ? 'Compare scores' : 'Finish search';
   }
   function stop() {
     if (timer !== null) window.clearTimeout(timer);
@@ -168,7 +170,7 @@ function replay(run) {
     trial = winner();
     frame = Math.max(0, trials[trial].frames.findLastIndex(f => f.links.length));
     stop(); displayTrial(); showSweep();
-    byId('status').textContent = trials.length + ' policies measured. The local search reached ' + fmt(trials[trial].score) + ' with candidate ' + (trial + 1) + '.';
+    byId('status').textContent = 'Complete · Best score ' + fmt(trials[trial].score) + ' at candidate ' + (trial + 1) + ' of ' + trials.length + '.';
   }
   function advance() {
     if (frame + 1 < trials[trial].frames.length) {
@@ -184,10 +186,16 @@ function replay(run) {
       finished = false; trial = 0; horizon = 0; frame = 0;
       byId('sweep').open = false; byId('sweep').hidden = true; displayTrial();
     }
-    byId('status').textContent = 'Playing the measured policies and their message rounds.';
+    byId('status').textContent = 'Playing ' + trials.length + ' policies · ' + run.ticks + ' rounds each.';
     timer = window.setTimeout(advance, 170); controls();
   };
-  byId('finish').onclick = finish;
+  byId('finish').disabled = false;
+  byId('finish').onclick = () => {
+    if (!finished) return finish();
+    byId('sweep').open = true;
+    byId('sweep-title').focus({ preventScroll: true });
+    byId('sweep').scrollIntoView({ block: 'center' });
+  };
   byId('trial').oninput = event => {
     pause(); trial = Number(event.target.value) - 1; horizon = Math.max(horizon,trial);
     frame = Math.min(frame, trials[trial].frames.length - 1); displayTrial();
@@ -198,9 +206,11 @@ function replay(run) {
   }
   byId('baseline').onclick = () => inspect(0);
   byId('best').onclick = () => inspect(winner());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  window.addEventListener('pagehide', pause);
   byId('trial').max = trials.length;
   for (const key of ['play','trial','tick']) byId(key).disabled = false;
-  byId('status').textContent = 'Play ' + trials.length + ' measured policies from a space of ' + fmt(run.domain_size) + '.';
+  byId('status').textContent = trials.length + ' trials · ' + fmt(run.domain_size) + ' possible policies.';
   displayTrial(); controls();
 }
 

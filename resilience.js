@@ -100,6 +100,7 @@ function drill(run) {
     const count = cursor + 1, total = rows.length;
     for (const [b,button] of buttons) button.setAttribute('aria-pressed',String(b === budget));
     node('play').textContent = timer !== null ? 'Pause' : cursor === end ? 'Replay' : cursor === 0 ? 'Play' : 'Resume';
+    node('play').dataset.playing = String(timer !== null);
     node('next').disabled = !path.milestones.some(i => i > cursor);
     node('finish').disabled = cursor === end;
     node('progress').max = total;
@@ -107,10 +108,14 @@ function drill(run) {
     node('position').textContent = format(count) + ' / ' + format(total) + ' deployments measured';
     node('eligible').textContent = format(path.eligible[count]) + ' within budget · ' + format(count - path.eligible[count]) + ' over budget';
     node('result-title').textContent = cursor === end ? 'Best deployment within budget' : 'Best deployment so far';
+    node('reference-bar').style.width = 100 * base.downtime / minutes + '%';
+    node('best-bar').style.width = 100 * winner.downtime / minutes + '%';
+    node('reference-minutes').textContent = base.downtime + ' min';
+    node('best-minutes').textContent = winner.downtime + ' min';
     node('downtime').textContent = winner.downtime;
     const saved = base.downtime - winner.downtime;
-    node('delta').textContent = saved > 0 ? saved + ' fewer minutes below 95% than the reference deployment.'
-      : 'The reference deployment spends ' + base.downtime + ' of ' + minutes + ' minutes below 95%.';
+    node('delta').textContent = saved > 0 ? saved + ' fewer minutes below 95% availability.'
+      : 'Minutes with fewer than 95% of requests served.';
     node('lost').textContent = format(winner.lost);
     node('cost').textContent = winner.cost + ' / ' + budget + ' credits';
     node('cache').textContent = c.cache + (c.cache === 1 ? ' cache unit' : ' cache units');

@@ -453,7 +453,7 @@
       const fig = el("figure", { class: "ptext" + (ok ? "" : " refused") }, [el("figcaption", {}, [el("b", { text: w.title }), el("span", { class: "lang", text: w.name }), el("span", { class: "sz", text: ok ? ms + " ms" : "refused" })])]);
       if (ok) {
         const txt = JSON.stringify(doc, null, 2);
-        fig.append(el("pre", { text: firstLines(txt, 40) }));
+        fig.append(el("pre", { tabindex: "0", text: firstLines(txt, 40) }));
         if (w.ref) {
           const same = canon(await ref(d, w.ref)) === canon(doc);
           fig.append(el("div", { class: "eq " + (same ? "ok" : "no"), text: same ? "✓ the same document as the command line wrote on build " + d.sha : "✕ differs from what the command line wrote on build " + d.sha }));
@@ -493,8 +493,7 @@
       out.append(swatches());
       document.addEventListener("entaxis-theme", () => { out.textContent = ""; out.append(swatches()); });
       btn.addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        const b = document.querySelector("[data-theme-set=" + JSON.stringify(cur === "dark" ? "light" : "dark") + "]");
+        const b = document.querySelector("[data-theme-toggle]");
         if (b) b.click();
       });
       status.textContent = "Runs in your browser: the page switches its own tokens.";
