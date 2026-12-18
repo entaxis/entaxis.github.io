@@ -4,6 +4,7 @@
 "use strict";
 let frames = null, period = 0, index = 0, loop = 0, batch = 30;
 const counters = [];
+let retime = (frame) => frame;
 const scale = (list, s) => list.map((v) => v / s);
 const pairs = (list, s) => { const out = []; for (let i = 0; i < list.length; i += 2) out.push({ x: list[i] / s, z: list[i + 1] / s }); return out; };
 
@@ -32,7 +33,7 @@ function next(count) {
       const key = path[path.length - 1];
       holder[key] = holder[key] + loop * step;
     }
-    out.push(shifted);
+    out.push(retime(shifted, loop * period));
     index += 1;
     if (index === frames.length) { index = 1; loop += 1; }
   }

@@ -1252,6 +1252,3 @@ svg.example-preview {
 .related-examples h2 { margin: 0 0 .5rem; font-size: 1rem; font-weight: 600; color: var(--muted); }
 .related-examples ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; list-style: none; }
 .related-examples a { display: inline-flex; align-items: center; min-height: 44px; }
-@media (min-width: 45rem) {
-  .habitats .cards { grid-template-columns: repeat(2, 1fr); }
-}
