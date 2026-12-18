@@ -1,0 +1,4 @@
+@media (max-width: 40rem) {
+  .hero-copy { display: none; }
+  .legend { grid-row: 2; }
+}
