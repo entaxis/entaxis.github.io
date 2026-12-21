@@ -51,13 +51,13 @@ ES101 ./gate.spec: /: package needs summary
         }
     }
 }</code></pre></figure>
-<ul><li><code>capacity: Int = 2;</code> declares a field, its type and its start value.</li><li><code>require &lt;condition&gt;;</code> is a guard. When it is false, the operation is refused and the state stays as it was.</li><li><code>update { .. }</code> gives the new values of the state fields it names. Each expression reads the state as it was before the operation.</li></ul>
+<ul><li><code>capacity: Int = 2;</code> declares a field, its type and its start value.</li><li><code>require &lt;condition&gt;;</code> is a guard. When it is false, the operation is refused and the state stays as it was.</li><li><code>update { … }</code> gives the new values of the state fields it names. Each expression reads the state as it was before the operation.</li></ul>
 <p><code>check</code> finds one problem:</p>
 <figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems check</span>
 ES101 ./gate.spec: /systems/0: system needs domain
   --&gt; ./gate.spec:5:8
 2 package(s), 0 declaration(s), 1 problem(s)</code></pre></figure>
-<p>Every system belongs to a domain, a family of systems. Declare one with <code>domain &lt;name&gt;;</code> and give it to the system with the attribute <code>#[domain(..)]</code>:</p>
+<p>Every system belongs to a domain, a family of systems. Declare one with <code>domain &lt;name&gt;;</code> and give it to the system with the attribute <code>#[domain(…)]</code>:</p>
 <figure class='sample'><figcaption>entaxis</figcaption><pre tabindex='0'><code><span class="tok-doc">/// A turnstile that lets people into a room up to its capacity.</span>
 <span class="tok-keyword">package</span> gate;
 
@@ -357,7 +357,7 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
         }
     }
 }</code></pre></figure>
-<ul><li><code>event ticket {}</code> declares an event, and <code>emit ticket;</code> in <code>sell</code> emits it.</li><li><code>part desk: Desk;</code> makes a desk a part of the entrance. A step calls a part's operation by its path, <code>desk.sell()</code>, and an expression reads a part's state as <code>parts.desk.sold</code>.</li><li><code>measure inside = ..;</code> names a value of the run, and <code>measures.inside</code> reads it.</li><li>The third ticket is sold, but the turnstile refuses the third person. A refused delivery does not refuse the sale.</li></ul>
+<ul><li><code>event ticket {}</code> declares an event, and <code>emit ticket;</code> in <code>sell</code> emits it.</li><li><code>part desk: Desk;</code> makes a desk a part of the entrance. A step calls a part's operation by its path, <code>desk.sell()</code>, and an expression reads a part's state as <code>parts.desk.sold</code>.</li><li><code>measure inside = …;</code> names a value of the run, and <code>measures.inside</code> reads it.</li><li>The third ticket is sold, but the turnstile refuses the third person. A refused delivery does not refuse the sale.</li></ul>
 <figure class='sample'><figcaption>console</figcaption><pre tabindex='0'><code><span class="tok-command">$ entaxis-systems test</span>
 ok   gate/Entrance / sells-and-admits
 ok   gate/Turnstile / fills-up
