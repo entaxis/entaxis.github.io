@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="Entaxis 2.0.0-rc.7">
+<meta name="generator" content="Entaxis 2.0.0-rc.8">
 <title>Expressions and types · Language reference · entaxis</title>
 <meta name='description' content="Expressions and types in entaxis 0.7.3">
 <meta property='og:site_name' content='entaxis'>
@@ -510,5 +510,5 @@ Lamp
 <h3 id='s6.11.2'><span class='anchor' id='grammar.qview'></span><a href='#s6.11.2'>6.11.2 Query views</a></h3><ul><li><code>query &lt;name&gt;[(&lt;args&gt;)] { &lt;pipeline&gt; }</code> at the top of a file declares a query view. Each arg has a <code>///</code> line before it that says what it means.</li><li><code>#[command(&lt;name&gt;)]</code> makes the view a command of <code>entaxis-systems</code>: <code>--&lt;arg&gt; &lt;value&gt;</code> gives each arg. A view that declares args needs a command (<code>ES501 ... only a view with a command declares args</code>).</li><li>In a query view, the expressions of <code>where</code>, <code>select</code>, <code>each</code>, <code>answer</code>, <code>group</code> and <code>sort</code> are written in the text syntax of this chapter. <code>fmt</code> prints each stage on a line of its own.</li><li>The command <code>query</code> reads expressions in the spelling the world's documents hold: a closure is <code>x =&gt; e</code>, a conditional <code>if(c, a, b)</code>, and a string takes either quote.</li></ul><nav class='paging' aria-label='Adjacent chapters'><a href="reference-composition.html">← Composition</a><a href="reference-functions.html">Functions →</a></nav></article></div></div>
 
 </main>
-<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.7</span><a href="docs.html">Documentation</a></div></footer>
+<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.8</span><a href="docs.html">Documentation</a></div></footer>
 </body></html>

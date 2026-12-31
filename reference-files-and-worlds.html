@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="Entaxis 2.0.0-rc.7">
+<meta name="generator" content="Entaxis 2.0.0-rc.8">
 <title>Files, packages and worlds · Language reference · entaxis</title>
 <meta name='description' content="Files, packages and worlds in entaxis 0.7.3">
 <meta property='og:site_name' content='entaxis'>
@@ -384,5 +384,5 @@ metrics: 1 job(s), 0.0 s in jobs, 0 evals</code></pre></figure>
 <ul><li>The file is read when the function is first called, once per command.</li><li>Where data is written, a value may read an input: <code>&lt;name&gt;()</code>, then indexes and fields (<code>prices()[&quot;pear&quot;]</code>), alone or inside a list or mapping. So in an example's case (<code>case(prices()[&quot;pear&quot;]) =&gt; 5;</code>, and in <code>#[examples]</code>), in a scenario's <code>given</code> (<code>given { params: {table: prices()} }</code>) and in an explore choice (<code>inputs: {buy: {price: [prices()[&quot;pear&quot;]]}}</code>). The value is read before the example's call, the scenario's start and the search; <code>fmt</code> keeps each read where it is written.</li><li>A file that cannot be read or does not give a value is ES001 (<code>input &lt;name&gt;: cannot read &lt;file&gt;</code>, <code>input &lt;name&gt;: &lt;file&gt; is not JSON: ...</code>).</li><li>A file outside every world path is <code>ES1129</code> unless the package lists the path in <code>reads_outside</code>, a list of exact file paths relative to the package file. Place the attribute before <code>package</code>. An entry that nothing reads from outside is <code>ES1133</code>.</li></ul><nav class='paging' aria-label='Adjacent chapters'><a href="reference-tour.html">← A tour of entaxis</a><a href="reference-syntax.html">Syntax →</a></nav></article></div></div>
 
 </main>
-<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.7</span><a href="docs.html">Documentation</a></div></footer>
+<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.8</span><a href="docs.html">Documentation</a></div></footer>
 </body></html>
