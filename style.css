@@ -369,7 +369,7 @@ body .brand {
 body :is(.top,.bar.wrap) {
   display:flex; align-items:center; justify-content:space-between;
   min-height:72px; gap: 1.25rem; width:auto; margin:0;
-  padding:0 .75rem 0 max(1.25rem,calc((100% - 76rem)/2));
+  padding:0 max(1.25rem,calc((100% - 76rem)/2));
 }
 body :is(.top,.bar.wrap) nav {
   display:flex; align-items:center; gap:clamp(.3rem,1vw,1.25rem);
@@ -571,6 +571,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
 .talk .opens li i{font-style:normal;font-weight:700}.talk .opens code,.talk .reqs code,.talk .arts code,.talk .rcl code{font:.66rem var(--mono);color:var(--warn)}
 .talk .typing{display:none;align-self:flex-start;background:var(--bg);border:1px solid var(--line);gap:.25rem}
 .talk .typing span{width:.4rem;height:.4rem;border-radius:50%;background:var(--muted);animation:tdot 1s infinite}
+.talk:has([data-tplay][aria-pressed=false]) .typing span{animation-play-state:paused}
 .talk .typing span:nth-child(2){animation-delay:.15s}.talk .typing span:nth-child(3){animation-delay:.3s}
 @keyframes tdot{50%{opacity:.25}}
 .talk.js .typing.on{display:flex}
@@ -815,3 +816,12 @@ table.pairs td.refused{color:var(--bad)}
 .related-examples h2 { margin: 0 0 .5rem; font-size: 1rem; font-weight: 600; color: var(--muted); }
 .related-examples ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; list-style: none; }
 .related-examples a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.archive-note {
+  margin-block: .9rem;
+  padding: .65rem .95rem;
+  font-size: .9rem;
+  color: var(--muted);
+  background: var(--card);
+  border-left: 3px solid var(--teal-text);
+}

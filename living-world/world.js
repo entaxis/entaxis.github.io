@@ -1,8 +1,4 @@
-// Living world: the WebGL2 renderer, the walking and the page for living-world/World.
-// The world runs in the Entaxis interpreter inside world-worker.js; this file only draws what
-// its frames and events say. Every position, heading, kind, trait, energy, birth, death and
-// tuning decision comes from a frame. The renderer adds the look: a body built from each
-// genome, interpolation between ticks, walk cycles, light, the camera and the visitor's steps.
+// Draw the local recorded frames sent by the playback worker.
 (() => {
   "use strict";
 
@@ -2305,7 +2301,7 @@ void main() {
     let level = pinnedQuality >= 0 ? pinnedQuality : 0;
 
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: "high-performance" });
-    if (!gl) { root.classList.add("no-webgl"); say("This browser has no WebGL2, so the world is not drawn. The page below still explains it."); return null; }
+    if (!gl) { root.classList.add("no-webgl"); say("WebGL2 is unavailable. Showing a recorded frame."); return null; }
     let renderer;
     try { renderer = createRenderer(gl); } catch (error) {
       console.error(error);
@@ -2373,12 +2369,12 @@ void main() {
       const visitor = visitorModel();
       sentVisitor = visitor;
       const message = { kind, visitor, planted: planted.splice(0) };
-      if (kind === "start") Object.assign(message, { wasm: "entaxis_systems.wasm.gz", world: "world.json", dt: 0.1, batch: 10 });
+      if (kind === "start") Object.assign(message, { dt: 0.1, batch: 10 });
       worker.postMessage(message);
     }
     worker.onmessage = ({ data }) => {
       if (data.kind === "ready") {
-        say(`${data.files.length} spec files running in the Entaxis interpreter`);
+        say("Playing the recorded run");
         if (ui.files) ui.files.replaceChildren(...data.files.map((name) => { const li = document.createElement("li"); const code = document.createElement("code"); code.textContent = name.replace(/^.*\//, ""); li.append(code); return li; }));
         return;
       }

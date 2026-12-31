@@ -1,9 +1,4 @@
-// Living cycle: the WebGL2 renderer and page glue for living-cycle/Habitat.
-// The habitat runs in the Entaxis interpreter inside cycle-worker.js; this file
-// only draws the states and events it answers. Every position, mode, mass,
-// amount and phase comes from a frame. The renderer adds the look:
-// interpolation between ticks, heights, colours, light, and the motion of the
-// particles that show a transfer a frame reported.
+// Draw the local recorded frames sent by the playback worker.
 (() => {
   "use strict";
 
@@ -1170,7 +1165,7 @@ void main() {
     };
 
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: "default" });
-    if (!gl) { document.documentElement.classList.add("no-webgl"); say("This browser has no WebGL2, so the habitat is not drawn. The page still explains it below."); return null; }
+    if (!gl) { document.documentElement.classList.add("no-webgl"); say("WebGL2 is unavailable. Showing a recorded frame."); return null; }
     let renderer;
     try { renderer = createRenderer(gl); } catch (error) {
       console.error(error);
@@ -1183,10 +1178,10 @@ void main() {
     const frames = [];
     let clock = null, pending = false, failed = false, ticks = 0, lastMs = 0, delivered = -Infinity;
     const worker = new Worker(opts.worker || "cycle-worker.js");
-    const ask = (kind) => { pending = true; worker.postMessage({ kind, wasm: opts.wasm || "entaxis_systems.wasm.gz", world: opts.world || "world.json", dt: 0.1, batch: 30 }); };
+    const ask = (kind) => { pending = true; worker.postMessage({ kind, dt: 0.1, batch: 30 }); };
     worker.onmessage = ({ data }) => {
       if (data.kind === "ready") {
-        say(`${data.files.length} spec files running in the Entaxis interpreter ·`);
+        say("Playing the recorded run");
         if (opts.onFiles) opts.onFiles(data.files);
         return;
       }

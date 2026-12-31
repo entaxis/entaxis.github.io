@@ -1,8 +1,4 @@
-// Living hero: a WebGL2 renderer for living-hero/Habitat. The habitat runs in
-// the Entaxis interpreter inside hero-worker.js; this file only draws the
-// states it answers. Positions, grass, modes, sight, aim and phases all come
-// from the spec's state. The renderer adds only look: heights, colours,
-// trails, the camera and the interpolation between two ticks.
+// Draw the local recorded frames sent by the playback worker.
 (() => {
   "use strict";
 
@@ -222,14 +218,15 @@ void main() {
 
   function mount(canvas, options = {}) {
     const opts = Object.assign({
-      wasm: "entaxis_systems.wasm.gz", world: "world.json", worker: "hero-worker.js",
+      worker: "hero-worker.js",
       dt: 0.1, batch: 30, speed: 1, shift: "auto", shiftY: "auto", status: null, legend: null,
     }, options);
     const params = new URLSearchParams(location.search);
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches && params.get("motion") !== "1";
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let still = motion.matches && params.get("motion") !== "1";
     const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, premultipliedAlpha: false });
     const say = (text) => { if (opts.status) opts.status.textContent = text; };
-    if (!gl) { canvas.classList.add("hero-fallback"); say("This browser has no WebGL2; the habitat is not drawn."); return; }
+    if (!gl) { canvas.classList.add("hero-fallback"); say("WebGL2 is unavailable. Showing a recorded frame."); return; }
 
     const sky = compile(gl, SKY_VS, SKY_FS), ground = compile(gl, GROUND_VS, GROUND_FS);
     const agent = compile(gl, AGENT_VS, AGENT_FS), line = compile(gl, LINE_VS, LINE_FS), fly = compile(gl, FLY_VS, FLY_FS);
@@ -323,24 +320,31 @@ void main() {
     let shownA = -1, shownB = -1, lastStrikes = null, trailClock = 0;
     const waves = [], trails = [];
     const worker = new Worker(opts.worker);
-    const ask = (kind) => { pending = true; worker.postMessage({ kind, wasm: opts.wasm, world: opts.world, dt: opts.dt, batch: opts.batch }); };
+    const controls = playbackControls(canvas, motion, still, draw, paused => { still = paused; });
+    worker.onerror = () => {
+      controls.stop();
+      canvas.classList.add("hero-fallback");
+      say("The recording could not load.");
+    };
+    const ask = (kind) => { pending = true; worker.postMessage({ kind, dt: opts.dt, batch: opts.batch }); };
     worker.onmessage = ({ data }) => {
-      if (data.kind === "ready") { say("Running " + data.files.length + " spec files of living-hero in the Entaxis interpreter"); return; }
-      if (data.kind === "error") { failed = true; pending = false; canvas.classList.add("hero-fallback"); say("The habitat stopped: " + data.message); return; }
+      if (data.kind === "ready") { say("Playing the recorded run"); return; }
+      if (data.kind === "error") { controls.stop(); failed = true; pending = false; canvas.classList.add("hero-fallback"); say("The habitat stopped: " + data.message); return; }
       pending = false;
       lastMs = data.ms;
       for (const f of data.frames) frames.push(f);
       ticks += data.frames.length;
       if (clock === null && frames.length) {
         clock = still ? frames[Math.min(frames.length - 1, 24)].t : frames[0].t;
-        if (still) requestAnimationFrame(draw);
+        controls.ready();
       }
     };
     ask("start");
 
     // ---------- camera and pointer ----------
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    if (!still) addEventListener("pointermove", (e) => {
+    addEventListener("pointermove", (e) => {
+      if (still) return;
       pointer.tx = (e.clientX / innerWidth) * 2 - 1;
       pointer.ty = (e.clientY / innerHeight) * 2 - 1;
     }, { passive: true });
@@ -353,7 +357,7 @@ void main() {
       width = Math.max(1, Math.round(w * dpr));
       height = Math.max(1, Math.round(h * dpr));
       if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
-      if (still && clock !== null) requestAnimationFrame(draw);
+      controls.resize();
     }
     new ResizeObserver(resize).observe(canvas);
     resize();
@@ -378,10 +382,9 @@ void main() {
     // ---------- one picture ----------
     let last = performance.now(), wall = 0;
     function draw(now) {
-      if (!still) requestAnimationFrame(draw);
       const real = Math.min((now - last) / 1000, 0.1);
       last = now;
-      wall += real;
+      if (!still) wall += real;
       if (clock === null || frames.length < 2) return;
       if (!still) clock = Math.min(clock + real * opts.speed, frames[frames.length - 1].t);
       while (frames.length > 2 && frames[1].t <= clock - 1) frames.shift();
@@ -410,11 +413,11 @@ void main() {
       const cellsAt = (x, z) => lerp(grassAt(A.cells, side, x, z), grassAt(B.cells, side, x, z), k);
 
       // Camera: a slow orbit, nudged by the pointer, the habitat set to the right on wide screens.
-      pointer.x += (pointer.tx - pointer.x) * 0.03;
-      pointer.y += (pointer.ty - pointer.y) * 0.03;
+      if (!still) pointer.x += (pointer.tx - pointer.x) * 0.03;
+      if (!still) pointer.y += (pointer.ty - pointer.y) * 0.03;
       const aspect = width / height;
       const shift = opts.shift === "auto" ? (aspect > 1.3 ? Math.min(0.36, (aspect - 1.3) * 0.4 + 0.18) : 0) : opts.shift;
-      const az = 0.7 + (still ? 0 : wall * 0.028) + pointer.x * 0.22;
+      const az = 0.7 + wall * 0.028 + pointer.x * 0.22;
       const el = 0.6 - pointer.y * 0.07;
       const radius = (shift > 0 ? 4.3 : 4.4) * Math.max(1, 1.2 / aspect);
       const lift = opts.shiftY === "auto" ? (aspect < 0.8 ? 0.5 : 0) : opts.shiftY;
@@ -552,9 +555,66 @@ void main() {
         writeLegend(B, waves.some((w) => w.age < 0.6));
       }
     }
-    if (!still) requestAnimationFrame(draw);
     return { frames: () => frames.length, ticks: () => ticks };
   }
 
   window.LivingHero = { mount };
 })();
+
+// The recording supplies frames asynchronously. Render a paused frame only
+// when it becomes visible, arrives or needs repainting after a resize.
+function playbackControls(canvas, motion, paused, draw, onPause) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'button playback-control';
+  canvas.parentElement.querySelector('.hero-copy').append(button);
+  let frame = null, ready = false, visible = false, dirty = true;
+
+  function schedule() {
+    if (!ready || !visible || document.hidden || frame !== null || (paused && !dirty)) return;
+    frame = requestAnimationFrame(now => {
+      frame = null;
+      draw(now);
+      dirty = false;
+      if (!paused) schedule();
+    });
+  }
+  function cancel() {
+    cancelAnimationFrame(frame);
+    frame = null;
+  }
+  function sync() {
+    cancel();
+    if (visible && !document.hidden) schedule();
+  }
+  function change(value) {
+    paused = value;
+    onPause(paused);
+    button.textContent = paused ? 'Play' : 'Pause';
+    button.setAttribute('aria-label', button.textContent + ' recording');
+    sync();
+  }
+  button.addEventListener('click', () => change(!paused));
+  const reduce = () => { if (motion.matches) change(true); };
+  motion.addEventListener('change', reduce);
+  document.addEventListener('visibilitychange', sync);
+  const observer = new IntersectionObserver(entries => {
+    visible = entries.at(-1).isIntersecting;
+    sync();
+  });
+  observer.observe(canvas);
+  change(paused);
+
+  return {
+    ready() { ready = true; schedule(); },
+    resize() { dirty = true; schedule(); },
+    stop() {
+      ready = false;
+      cancel();
+      observer.disconnect();
+      motion.removeEventListener('change', reduce);
+      document.removeEventListener('visibilitychange', sync);
+      button.remove();
+    },
+  };
+}

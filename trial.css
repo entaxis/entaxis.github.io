@@ -1,0 +1,130 @@
+.trial {
+  margin: 0 0 var(--s6);
+  padding: 0 var(--s4);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--s3);
+  overflow-wrap: anywhere;
+}
+.trial summary {
+  padding: var(--s4) 0;
+  color: var(--teal);
+  font-weight: 620;
+  cursor: pointer;
+}
+.trial summary span {
+  display: inline-block;
+  margin-left: var(--s3);
+  color: var(--muted);
+  font-weight: 450;
+}
+.trial summary small {
+  display: block;
+  margin: .35rem 0 0 1.15rem;
+  font-size: .9rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.trial form { margin-block: var(--s4); }
+.trial .trial-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--s4);
+}
+.trial label { display: flex; flex-direction: column; justify-content: end; gap: var(--s2); }
+.trial select {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: 44px;
+  padding-inline: var(--s3);
+  background: var(--page);
+}
+.trial-progress { margin-inline-start: .6rem; color: var(--muted); font-size: .9rem; }
+.trial-results {
+  padding: var(--s4);
+  margin: var(--s4) 0 var(--s3);
+  background: var(--panel);
+  border-radius: var(--s2);
+}
+.trial-results dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--s4);
+}
+.trial-results dt, .trial-results p { color: var(--panel-muted); font: .9rem/1.35 var(--mono); }
+.trial-results p:empty { display: none; }
+.trial-results dd { margin: 0; color: var(--panel-ink); font: 560 1.6rem/1.4 var(--mono); }
+.trial-file {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s4);
+  align-items: baseline;
+  padding-block: var(--s4);
+  border-top: 1px solid var(--line);
+}
+.trial-file a { color: var(--teal); }
+.trial-file code { font: .91rem/1.45 var(--mono); overflow-wrap: anywhere; }
+
+/* Match the spacing, colors and controls of the field guide. */
+.lesson {
+  --surface: var(--card);
+  --page: var(--bg);
+  --panel: var(--bg);
+  --panel-ink: var(--ink);
+  --panel-muted: var(--muted);
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  width: min(1032px, 100% - 3rem);
+  margin: 0 auto 2.5rem;
+  scroll-margin-top: 1rem;
+}
+.lesson .cards { margin-bottom: var(--s4); }
+.lesson .cards code { display: block; overflow-wrap: anywhere; }
+.lesson summary, .lesson .trial-file a, .lesson a { color: var(--teal-text); }
+.lesson button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  padding: .5em .9em;
+  border-radius: 999px;
+  color: var(--teal-text);
+  background: var(--card);
+  font: inherit;
+  font-weight: 580;
+  cursor: pointer;
+}
+.lesson button:enabled:hover { background: var(--bg); border-color: currentColor; }
+.lesson button:disabled { color: var(--muted); background: var(--bg); cursor: default; }
+.lesson .trial-results dl { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+.lesson .trial-results dd { font-variant-numeric: tabular-nums; }
+.lesson .trial-results[aria-busy=true] dd { opacity: .7; }
+@media (max-width: 480px) {
+  .lesson { width: calc(100% - 2rem); }
+  .lesson summary span { display: block; margin: .25em 0 0 1.15em; }
+  .lesson .trial-results dl { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+  .lesson .trial-results dd { font-size: 1.25rem; }
+}
+
+.dialog h2 { text-transform: none; letter-spacing: -.025em; color: var(--ink); margin: 1.15rem 0 .4rem; font-size: clamp(1.35rem, 3vw, 2rem); }
+.dialog > p { max-width: 70ch; margin-top: 0; }
+.dialog-controls { display: flex; flex-wrap: wrap; gap: .6rem; padding: .3rem 0 1rem; }
+.dialog button.next { background: var(--teal-text); color: var(--card); border-color: var(--teal-text); }
+.dialog button.next:enabled:hover { background: var(--ink); }
+.dialog .trial-results dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.dialog .trial-results dd { font-size: 1.3rem; }
+.dialog [data-result] { margin: .85rem 0 .15rem; line-height: 1.55; }
+.dialog ol { margin: .5rem 0 1rem; padding: 0; list-style: none; font: .9rem/1.6 var(--mono); color: var(--muted); }
+.dialog li:first-child { font-weight: 650; color: var(--ink); }
+.dialog ol:empty { display: none; }
+@media (max-width: 480px) {
+  .dialog-controls { display: grid; grid-template-columns: 1fr 1fr; }
+  .dialog-controls button { font-size: .9rem; line-height: 1.3; }
+  .dialog .trial-results dl { grid-template-columns: 1fr 1fr; gap: 12px 4px; }
+  .dialog .trial-results dd { font-size: clamp(.85rem, 3.8vw, 1.2rem); }
+  .dialog .trial-results dt { font-size: .8rem; }
+}

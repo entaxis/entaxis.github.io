@@ -15,7 +15,13 @@
   const stacked = matchMedia("(max-width: 780px)");
   const format = new Intl.NumberFormat("en");
   const fixed = (n) => Number(n).toFixed(2);
-  const camera = { yaw: 0.7, pitch: 0.35, dist: 3.4 };
+  const recorded = new URLSearchParams(location.search).get("edition") === "2026-12-11";
+  // The SDK packages form several thin bands in the projection. Open the map
+  // across those bands so the separate packages are easier to pick on touch.
+  const opening = recorded
+    ? { yaw: 0.7, pitch: 0.35, dist: 3.4 }
+    : { yaw: 0.1, pitch: -1.2, dist: 3.4 };
+  const camera = { ...opening };
   let data, positions, packages, bySystem, choices, packageMap;
   let activePackage = null,
     selected = null,
@@ -62,7 +68,29 @@
       }
     return best;
   }
+  const dataFile = recorded ? "world-space.json" : "sdk-map.json";
+  get("download").href = dataFile;
+  if (recorded) {
+    get("edition").href = "world.html";
+    get("edition").textContent = "View the Entaxis v2 catalog";
+    get("title").textContent = "World · 11 December 2026";
+    root.querySelector(".world-stage-label").textContent = "Recorded catalog / 3D";
+    get("introduction").textContent = "Explore the earlier catalog. Select a point to see its recorded facts.";
+    field.placeholder = "Search by name…";
+    root.querySelector(".world-method p").textContent =
+      "Larger circles represent more systems. The earlier projection uses structural measures, contracts, domain, lineage, layer and summary words.";
+    root.querySelectorAll(".world-method p")[1].textContent =
+      "These systems share a contract, ancestor, domain or word. Choose a pair to compare their recorded positions.";
+  }
+  for (const option of [...color.options]) {
+    if (recorded ? option.value === "folder" : !["package", "folder"].includes(option.value)) option.remove();
+  }
   function prepare(p) {
+    if (!recorded) {
+      if (p.format !== "entaxis-website-map/1" || p.points.length !== p.n) throw Error("Incomplete SDK map");
+      get("introduction").textContent =
+        "Entaxis " + p.provenance.release + " · " + p.n + " systems. Choose a package or search for a system.";
+    }
     if (p.format === "entaxis:public-projection/1") {
       if (p.dims !== 3 || !p.regions.length || p.regions.reduce((n, r) => n + r.count, 0) !== p.n)
         throw new Error("Incomplete region counts.");
@@ -100,6 +128,7 @@
           package: pt.package,
           members: [],
           layer: pt.layer,
+          folder: pt.folder,
           at: [0, 0, 0],
         });
       packageMap.get(pt.package).members.push(i);
@@ -211,7 +240,8 @@
         : format.format(packages.length) + " packages";
     const count = pkg ? pkg.members.length : data.n;
     get("preview-fact").textContent = system
-      ? [system.layer && system.layer + " layer", data.facts?.[system.q]?.domain].filter(Boolean).join(" · ")
+      ? (recorded ? [system.layer && system.layer + " layer", data.facts?.[system.q]?.domain].filter(Boolean).join(" · ")
+        : data.facts[system.q].operations + " operations")
       : format.format(count) + (count === 1 ? " system" : " systems");
     if (pkg) {
       const back = system
@@ -226,6 +256,7 @@
       out.append(
         facts([
           ["Package", system.package],
+          ["Catalog folder", system.folder],
           ["Layer", system.layer],
           ["Domain", fact.domain],
           ["Extends", fact.extends],
@@ -235,10 +266,35 @@
           ["State fields", fact.state],
           ["Operations", fact.operations],
           ["Scenarios", fact.scenarios],
-          ["Properties", fact.properties],
+          [recorded ? "Properties" : "Invariants", fact.properties],
+          ["Offered ports", fact.offers],
+          ["Required ports", fact.requires],
           ["PC coordinates", system.c.map(fixed).join(", ")],
         ]),
       );
+      if (!recorded) {
+        const source = node("a", fact.file, "world-source");
+        source.href = "catalog.html?q=" + encodeURIComponent(fact.file) + "#files";
+        out.append(source);
+        if (fact.actions.length) {
+          const actions = node("ul");
+          for (const action of fact.actions) {
+            const row = node("li");
+            row.append(node("code", action));
+            actions.append(row);
+          }
+          out.append(node("h3", "Declared operations"), actions);
+        }
+        if (fact.rfcs.length) {
+          const links = node("div", undefined, "world-rfcs");
+          for (const rfc of fact.rfcs) {
+            const link = node("a", "RFC " + rfc);
+            link.href = "rfc.html?q=" + encodeURIComponent("rfc:" + rfc + " " + fact.target) + "#rfc-" + rfc;
+            links.append(link);
+          }
+          out.append(node("h3", "Section citations"), links);
+        }
+      }
       const neighbors = system.nn.map(([i, d]) => [
         data.points[i].q,
         "system",
@@ -254,6 +310,7 @@
         facts([
           ["Systems", format.format(members.length)],
           ["Layer", pkg.layer],
+          ["Catalog folder", pkg.folder],
           ["Most frequent pillar", pkg.pillar],
           ["Most frequent pillar kind", pkg.pillar_kind],
         ]),
@@ -269,7 +326,9 @@
       );
       out.append(
         facts([
+          ["Release", data.provenance?.release],
           ["Systems", format.format(data.n)],
+          ["Operations", data.provenance?.operations],
           ["Packages with systems", format.format(packages.length)],
           ["Catalog packages", data.provenance?.catalog_packages],
           ["Feature dimensions", format.format(data.d)],
@@ -404,6 +463,19 @@
   });
   // Match vtProjection's percentile-normalized PCA coordinates, package centroids,
   // perspective camera, depth cues, neighbor segments and screen-space picking.
+  // Orbit the local group when a declaration is selected. Use one scale for
+  // all three coordinates so a zoom never changes the measured positions.
+  function frameGroup() {
+    if (selected == null) return { center: [0, 0, 0], zoom: 1 };
+    const nearby = [selected, ...data.points[selected].nn.map(([index]) => index), ...(pair || [])];
+    const group = nearby.map(i => positions[i]);
+    const center = [0, 1, 2].map(axis => {
+      const values = group.map(p => p[axis]);
+      return (Math.min(...values) + Math.max(...values)) / 2;
+    });
+    const radius = Math.max(...group.map(p => Math.hypot(...p.map((v, i) => v - center[i]))));
+    return { center, zoom: Math.min(5, 1.36 / Math.max(.001, radius)) };
+  }
   function draw() {
     if (!data || !plot || !hasView) return;
     const W = canvas.clientWidth,
@@ -416,12 +488,17 @@
     }
     plot.setTransform(ratio, 0, 0, ratio, 0, 0);
     plot.clearRect(0, 0, W, H);
+    const { center, zoom: magnification } = frameGroup();
     const cy = Math.cos(camera.yaw),
       sy = Math.sin(camera.yaw),
       cp = Math.cos(camera.pitch),
       sp = Math.sin(camera.pitch),
-      f = Math.min(W, H) * 0.95;
+      overview = !recorded && !activePackage,
+      f = overview ? Math.min(W * 1.17, H * 1.39) : Math.min(W, H) * 0.95 * magnification;
     function project([x, y, z]) {
+      x -= center[0];
+      y -= center[1];
+      z -= center[2];
       const X = x * cy - z * sy,
         Z1 = x * sy + z * cy,
         Y = y * cp - Z1 * sp,
@@ -480,7 +557,8 @@
           kind: data.regions ? "region" : "package",
           id: pkg.package,
           model: pkg,
-          r: ((3 + Math.sqrt(pkg.count ?? pkg.members.length) * 1.4) * 3.4) / camera.dist,
+          r: (overview ? 4.5 + 2 * Math.sqrt(pkg.members.length)
+            : 3 + Math.sqrt(pkg.count ?? pkg.members.length) * 1.4) * 3.4 / camera.dist,
         });
       }
     for (const i of expanded) {
@@ -536,26 +614,34 @@
     }
     // Reserve room for the axes and visible points before placing region names.
     const occupied = [];
+    const points = drawn.map(o => {
+      const r = o.kind === "system" ? Math.max(8, o.r + 4) : o.r;
+      return [o.x - r, o.y - r, o.x + r, o.y + r];
+    });
     for (const {name, end} of axisLabels) {
+      if (end.z <= .01 || end.x < 0 || end.x > W || end.y < 0 || end.y > H) continue;
       const w = plot.measureText(name).width;
-      const x = clamp(end.x + 4, 6, W - w - 6);
-      const y = clamp(end.y, 14, H - 6);
-      if (end.z <= .01 || Math.abs(x-end.x) > w || Math.abs(y-end.y) > 16) continue;
-      const box = [x-3, y-13, x+w+3, y+5];
-      if (occupied.some(b => intersects(box,b))) continue;
-      occupied.push(box);
-      plot.lineWidth = 3;
-      plot.strokeStyle = bg;
-      plot.strokeText(name,x,y);
-      plot.fillStyle = muted;
-      plot.fillText(name,x,y);
+      place: for (const offset of [0, -16, 16, -32, 32]) {
+        const y = clamp(end.y + offset, 14, H - 6);
+        for (const x of [end.x + 4, end.x - w - 4]) {
+          const box = [x - 3, y - 13, x + w + 3, y + 5];
+          if (box[0] < 0 || box[2] > W || occupied.some(b => intersects(box, b))
+              || points.some(b => intersects(box, b))) continue;
+          occupied.push(box);
+          plot.lineWidth = 3;
+          plot.strokeStyle = bg;
+          plot.strokeText(name, x, y);
+          plot.fillStyle = muted;
+          plot.fillText(name, x, y);
+          break place;
+        }
+      }
     }
     function intersects(a,b) {
       return a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
     }
     if (!activePackage || data.regions) {
       plot.font = "14px ui-monospace, SFMono-Regular, Consolas, monospace";
-      const points = drawn.map(o => [o.x-o.r, o.y-o.r, o.x+o.r, o.y+o.r]);
       let remaining = compact ? 4 : 12;
       for (const o of [...drawn]
         .sort((a, b) => (b.model.count ?? b.model.members.length) - (a.model.count ?? a.model.members.length))) {
@@ -573,24 +659,30 @@
         }
       }
     } else {
-      // Nearby systems can project onto the same pixels. Keep their labels separate
-      // while leaving each system and all distance measurements at its real position.
-      const boxes = occupied;
+      // Leave space for the actual markers even when several neighbors have
+      // identical coordinates. Give the selected label the first choice.
+      const markers = [...systems.values()].map(point => {
+        const r = Math.max(8, point.r + 4);
+        return [point.x - r, point.y - r, point.x + r, point.y + r];
+      });
       for (const i of special) {
         const o = systems.get(i);
         if (!o) continue;
-        const name = short(o.id),
-          width = plot.measureText(name).width;
-        const x = clamp(o.x + 10, 3, Math.max(3, W - width - 3));
-        for (const offset of [-6, -21, 10, -36, 25, -51, 40, -66, 55]) {
-          const y = clamp(o.y + offset, 12, H - 4),
-            box = [x - 2, y - 11, x + width + 2, y + 2];
-          if (boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]))
-            continue;
-          if (Math.abs(y - o.y) > 15) segment(o, { x, y: y - 3, z: o.z }, "#829b8f", 0.7);
-          boxes.push(box);
-          label(name, { x: x - 10, y: y + 6 });
-          break;
+        const name = short(o.id);
+        const width = plot.measureText(name).width;
+        const side = o.x > W * .6 ? -1 : 1;
+        locate: for (const dy of [0, -20, 20, -40, 40, -60, 60, -80, 80]) {
+          for (const direction of [side, -side]) {
+            const x = direction === 1 ? o.x + 14 : o.x - width - 14;
+            const y = o.y + 4 + dy;
+            const box = [x - 3, y - 13, x + width + 3, y + 5];
+            if (box[0] < 0 || box[1] < 0 || box[2] > W || box[3] > H ||
+                occupied.some(b => intersects(box, b)) || markers.some(b => intersects(box, b))) continue;
+            if (dy) segment(o, { x: direction === 1 ? x : x + width, y: y - 4, z: o.z }, "#91b6a7");
+            occupied.push(box);
+            label(name, { x: x - 10, y: y + 6 });
+            break locate;
+          }
         }
       }
     }
@@ -619,7 +711,7 @@
     draw();
   }
   function reset() {
-    Object.assign(camera, { yaw: 0.7, pitch: 0.35, dist: 3.4 });
+    Object.assign(camera, opening);
     draw();
   }
   function pick(x, y) {
@@ -671,7 +763,7 @@
         " · " +
         (hover.kind !== "system"
           ? format.format(hover.model.count ?? hover.model.members.length) + " systems"
-          : hover.model.layer);
+          : hover.model.folder ?? hover.model.layer);
       tooltip.style.left =
         clamp(x + 12, 4, Math.max(4, canvas.clientWidth - tooltip.offsetWidth - 5)) + "px";
       tooltip.style.top =
@@ -775,18 +867,19 @@
       pairs.append(li);
     }
   }
-  fetch("world-space.json")
+  fetch(dataFile)
     .then((response) => {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
     })
     .then((p) => {
       prepare(p);
-      get("load").hidden = true;
       for (const el of root.querySelectorAll("button:disabled, input:disabled, select:disabled"))
         el.disabled = false;
+      if (!p.pairs?.length) get("pairs").closest("details").hidden = true;
       projectionFacts();
       sync();
+      get("load").hidden = true;
       setRotation(rotating);
     })
     .catch(() => {

@@ -69,4 +69,3 @@ table.data { margin-top: 4px; border-collapse: collapse; font-size: 12px; } tabl
   .stepcard { top: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-

@@ -1,0 +1,2770 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Entaxis 2.0.0-rc.7">
+<title>Browse the catalog · entaxis</title>
+<meta name='description' content="Open a file to see its functions, systems and operations. Follow a system into the 3D catalog or inspect the file with the Entaxis CLI.">
+<meta property='og:site_name' content='entaxis'>
+<meta property='og:type' content='website'>
+<meta property='og:title' content="Browse the catalog">
+<meta property='og:description' content="Open a file to see its functions, systems and operations. Follow a system into the 3D catalog or inspect the file with the Entaxis CLI.">
+<meta property='og:image' content='https://entaxis.github.io/previews/share.png'>
+<meta property='og:image:width' content='1200'>
+<meta property='og:image:height' content='630'>
+<meta name='twitter:card' content='summary_large_image'>
+<link rel="icon" href="mark.svg"><script src="site.js"></script>
+<link rel="stylesheet" href="front.css">
+<script type="module" src="filter.mjs"></script>
+<link rel="stylesheet" href="v2.css">
+</head>
+<body><a class='skip' href='#main'>Skip to content</a>
+<header><div class='bar wrap'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a>
+<nav aria-label="Main navigation"><a href="examples.html">Examples</a><a href="world.html">World</a><a href="catalog.html" aria-current="page">Catalog</a><a href="learn.html">Learn</a><a href="core.html">Install</a><a href="docs.html">Docs</a><a href="cli.html">CLI</a></nav>
+<button type="button" class="theme-control" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M20.5 14.3A8.8 8.8 0 019.7 3.5a8.8 8.8 0 1010.8 10.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></g></svg></button></div></header>
+<main id="main" class="wrap">
+<div class="detail-head">
+    <a class="back" href="docs.html">← Documentation</a>
+    <p class="eyebrow rule">Entaxis 2.0.0-rc.7 · SDK catalog</p>
+    <h1>Browse the catalog</h1><p class="intro">Open a file to see its functions, systems and operations. Follow a system into the 3D catalog or inspect the file with the Entaxis CLI.</p>
+    <div class="release"><a href="#rfc3261">Inspect RFC 3261</a>
+      <a href="rfc.html">Search RFCs</a><a href="world.html">Explore in 3D</a><a href="core.html">Download the SDK</a><a href="cli.html#catalog">Catalog command</a></div>
+  </div>
+  <div id="files" class="reader command-index catalog-index">
+    <div id="command-search" hidden>
+    <label for="filter">Filter files, systems and functions</label>
+    <div class="filter-field">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="filter" type="search" data-kind="file" placeholder="Try SipCaller, RFC 3261 or audio" autocomplete="off" aria-keyshortcuts="/">
+      <kbd aria-hidden="true">/</kbd>
+      <button type="button" aria-label="Clear search" hidden>Clear</button>
+    </div>
+    <p role="status" id="matches">201 files</p>
+  </div>
+    <aside><details class="jump-list" open><summary>Jump to a folder</summary>
+      <nav aria-label="Catalog folders">
+      <a href="#files-agents">agents</a>
+<a href="#files-audio">audio</a>
+<a href="#files-codecs">codecs</a>
+<a href="#files-contracts">contracts</a>
+<a href="#files-core">core</a>
+<a href="#files-dsp">dsp</a>
+<a href="#files-protocols">protocols</a>
+<a href="#files-standards">standards</a>
+<a href="#files-targets">targets</a>
+<a href="#files-ui">ui</a>
+<a href="#files-vendors">vendors</a>
+      <a href="#rfc3261">RFC 3261 example</a>
+      </nav>
+    </details></aside>
+    <div class="chapters">
+      <section id="files-agents" data-folder>
+        <h2>catalog/agents</h2><ul><li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/agent_session.spec</code><span>1 system · 6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_session</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/agent_session%2FAgentSession">AgentSession ↗</a>
+    <div><code>open</code> <code>attach</code> <code>workspace</code> <code>confirm_menu</code> <code>reserve</code> <code>release</code> <code>send</code> <code>missing_charge</code> <code>cancel</code> <code>confirm_usage</code> <code>settle</code> <code>confirm_permission</code> <code>connect_tool</code> <code>accept_open</code> <code>list_tools</code> <code>accept_list</code> <code>revoke_peer</code> <code>call_tool</code> <code>receive_tool</code> <code>request_cancel</code> <code>cancel_tool</code> <code>observe</code> <code>confirm_mcp</code> <code>withdraw</code> <code>prepare_delegation</code> <code>delegate</code> <code>verify_dispatch</code> <code>verify_stop</code> <code>resume</code> <code>observe_workers</code> <code>withdraw_workers</code> <code>confirm_parent</code> <code>finish</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>model_dispatch</code> <code>next_dispatch</code> <code>run_phase</code> <code>uncertain_bill</code> <code>parent_status</code> <code>session_usage</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/agent_session.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/agent_tools.spec</code><span>1 function</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_tools</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>read_only</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/agent_tools.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/answers.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_answers</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_answer</code> <code>raise_share</code> <code>answer_parts</code> <code>answer_bytes</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/answers.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/batch.spec</code><span>1 system · 14 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_batch</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/agent_batch%2FWorkerBatch">WorkerBatch ↗</a>
+    <div><code>begin</code> <code>launch</code> <code>expire</code> <code>cancel</code> <code>settle</code> <code>reconcile</code> <code>confirm_next</code> <code>confirm_summary</code> <code>confirm_grade</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>empty_worker</code> <code>empty_ticket</code> <code>worker_name</code> <code>covers</code> <code>owned_paths</code> <code>disjoint</code> <code>inside</code> <code>elapsed</code> <code>grade_worker</code> <code>receipt_key</code> <code>accounted</code> <code>retry_ticket</code> <code>next_ticket</code> <code>summary</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/batch.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/confinement.spec</code><span>7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_confinement</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>bounded</code> <code>held</code> <code>check_env_allowed</code> <code>copy_key</code> <code>skip_copy</code> <code>confined</code> <code>bounded_copy</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/confinement.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/conversation.spec</code><span>1 system · 10 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_conversation</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/agent_conversation%2FConversationSession">ConversationSession ↗</a>
+    <div><code>start</code> <code>requestLookup</code> <code>requestIssue</code> <code>reportLookup</code> <code>reportIssue</code> <code>requestPatch</code> <code>reportPatch</code> <code>requestChecks</code> <code>reportChecks</code> <code>confirm_receipt</code> <code>requestWorkspace</code> <code>reportWorkspace</code> <code>finish</code> <code>fail</code> <code>cancel</code> <code>confirm_dispatch</code> <code>confirm_measurements</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>active</code> <code>includes_tool</code> <code>supported</code> <code>numbered_call</code> <code>pending_call</code> <code>check_call</code> <code>checked_exchange</code> <code>session_profile</code> <code>dispatch</code> <code>measurements</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/conversation.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/delegation.spec</code><span>1 system · 17 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_delegation</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/agent_delegation%2FDelegation">Delegation ↗</a>
+    <div><code>authorize</code> <code>assign_member</code> <code>begin</code> <code>start</code> <code>reserve</code> <code>settle</code> <code>act</code> <code>acted</code> <code>finish</code> <code>fail</code> <code>cancel</code> <code>expire</code> <code>confirm_view</code> <code>confirm_changes</code> <code>confirm_report</code> <code>confirm_limits</code> <code>confirm_part</code> <code>confirm_group</code> <code>confirm_member</code> <code>confirm_allocation</code> <code>confirm_answer_bytes</code> <code>stop_assignment</code> <code>verify_return</code> <code>return_budget</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>delegation_limits</code> <code>guaranteed_share</code> <code>next_member</code> <code>unfinished</code> <code>history</code> <code>recorded</code> <code>acknowledged</code> <code>end_phase</code> <code>queued</code> <code>dequeue</code> <code>group_view</code> <code>member_view</code> <code>append_actions</code> <code>member_actions</code> <code>changes</code> <code>view</code> <code>report</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/delegation.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/model_exchange.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package model_exchange</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_reservation</code> <code>turn_history</code> <code>text_turn</code> <code>generation_charge</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/model_exchange.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/model_gateway.spec</code><span>7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package model_gateway</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>reservation_for</code> <code>model_usage</code> <code>reserve_model</code> <code>may_dispatch</code> <code>matches_attempt</code> <code>valid_charge</code> <code>valid_usage</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/model_gateway.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/model_request.spec</code><span>2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package model_request</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_binding</code> <code>valid_model_request</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/model_request.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/model_route.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package model_route</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>route_eligible</code> <code>offers_agree</code> <code>tried_tier</code> <code>select_route</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/model_route.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/model_stream.spec</code><span>1 system · 6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package model_stream</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/model_stream%2FCompletionStream">CompletionStream ↗</a>
+    <div><code>begin</code> <code>receive</code> <code>done</code> <code>close</code> <code>interrupt</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>active_stream</code> <code>failed_stream</code> <code>absent_target</code> <code>first_chunk</code> <code>append_choice</code> <code>advance</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/model_stream.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/patches.spec</code><span>2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_patches</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_patch</code> <code>valid_patch_ref</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/patches.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/reports.spec</code><span>9 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_reports</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>place</code> <code>shown</code> <code>places</code> <code>state_word</code> <code>state_note</code> <code>worker_row</code> <code>count_text</code> <code>listed</code> <code>reported</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/reports.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/retry_checks.spec</code><span>6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_checks</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>digest_envelope</code> <code>authorized_check</code> <code>retry_decision</code> <code>retry_results</code> <code>grade</code> <code>receipt</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/retry_checks.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/supervisor.spec</code><span>1 system · 4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_supervisor</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/agent_supervisor%2FSessionSupervisor">SessionSupervisor ↗</a>
+    <div><code>command</code> <code>dispatch</code> <code>receive</code> <code>apply</code> <code>confirm_recovery</code> <code>confirm_receipt</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>recovery</code> <code>first_work</code> <code>valid_evidence</code> <code>evidence_index</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/supervisor.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/text.spec</code><span>15 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_text</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>whitespace</code> <code>format_marks</code> <code>lower_tags</code> <code>upper_tags</code> <code>extra_format</code> <code>hidden_label</code> <code>next_symbol</code> <code>has_content</code> <code>has_text</code> <code>clean_label</code> <code>scan_suffix</code> <code>ascii_suffix</code> <code>call_id</code> <code>native_call_id</code> <code>agent_id</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/text.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/workspace.spec</code><span>6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_workspace</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>grant_if</code> <code>no_workspace</code> <code>permissions</code> <code>permits_action</code> <code>workspace_grants</code> <code>workspace_menu</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/workspace.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/workspace_calls.spec</code><span>8 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_workspace_calls</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>recorded_action</code> <code>metadata_directory</code> <code>workspace_key</code> <code>valid_workspace_path</code> <code>valid_inner_path</code> <code>valid_move</code> <code>matching_action</code> <code>valid_workspace_call</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/workspace_calls.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/workspace_paths.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_workspace_paths</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>allowed_root</code> <code>folded_name</code> <code>allowed_name</code> <code>allowed_path</code> <code>paths_allowed</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/workspace_paths.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/agents/workspace_policy.spec</code><span>1 system · 3 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package agent_workspace_policy</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/agent_workspace_policy%2FWorkspacePolicy">WorkspacePolicy ↗</a>
+    <div><code>open</code> <code>propose</code> <code>review</code> <code>admit</code> <code>cancel</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>changes_workspace</code> <code>valid_inspection</code> <code>check_ready</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/agents/workspace_policy.spec</code>
+      </div>
+    </details>
+  </li></ul></section>
+<section id="files-audio" data-folder>
+        <h2>catalog/audio</h2><ul><li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/audio/analog.spec</code><span>10 systems</span></summary>
+      <div class="catalog-detail">
+        <p><code>package audio_analog</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/audio_analog%2FVoltageInput">VoltageInput ↗</a>
+    <div><code>process</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/audio_analog%2FSampleHold">SampleHold ↗</a>
+    <div><code>process</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/audio_analog%2FSlewLimiter">SlewLimiter ↗</a>
+    <div><code>process</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/audio_analog%2FVCO">VCO ↗</a>
+    <div><code>sync</code> <code>process</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/audio_analog%2FLFO">LFO ↗</a>
+    <div><code>process</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/audio_analog%2FNoise">Noise ↗</a>
+    <div><code>reseed</code> <code>process</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/audio_analog%2FADSR">ADSR ↗</a>
+    <div><code>configure</code> <code>trigger</code> <code>release</code> <code>process</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/audio_analog%2FVCF">VCF ↗</a>
+    <div><code>process</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/audio_analog%2FVCA">VCA ↗</a>
+    <div><code>process</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/audio_analog%2FMixer">Mixer ↗</a>
+    <div><code>set_levels</code> <code>process</code></div>
+  </div>
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/audio/analog.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/audio/devices.spec</code><span>2 systems · 1 function</span></summary>
+      <div class="catalog-detail">
+        <p><code>package audio_devices</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/audio_devices%2FDeviceManager">DeviceManager ↗</a>
+    <div><code>reset</code> <code>discover</code> <code>discover_input</code> <code>list</code> <code>get</code> <code>default_output</code> <code>list_inputs</code> <code>get_input</code> <code>default_input</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/audio_devices%2FAudioDevice">AudioDevice ↗</a>
+    <div><code>open</code> <code>open_input</code> <code>write</code> <code>read</code> <code>close</code> <code>abort</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_descriptor</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/audio/devices.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/audio/groovebox.spec</code><span>1 system · 3 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package audio_groovebox</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/audio_groovebox%2FGrooveBox">GrooveBox ↗</a>
+    <div><code>clear</code> <code>program</code> <code>toggle</code> <code>controls</code> <code>preview</code> <code>start</code> <code>render</code> <code>stop</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>wave_header</code> <code>append_float</code> <code>append_frame</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/audio/groovebox.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/audio/patches.spec</code><span>13 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package audio_patches</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>decay</code> <code>drive</code> <code>hit</code> <code>clap_contour</code> <code>new_kit</code> <code>strike</code> <code>drum_frame</code> <code>new_voice</code> <code>play_note</code> <code>saw</code> <code>voice_frame</code> <code>master_gain</code> <code>mix</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/audio/patches.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/audio/patterns.spec</code><span>9 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package audio_patterns</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>bar</code> <code>techno</code> <code>dub</code> <code>known_patch</code> <code>pattern_steps</code> <code>pattern_at</code> <code>flip</code> <code>toggle_pad</code> <code>change_row</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/audio/patterns.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/audio/rack.spec</code><span>2 systems</span></summary>
+      <div class="catalog-detail">
+        <p><code>package audio_rack</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/audio_rack%2FDrumMachine">DrumMachine ↗</a>
+    <div><code>hit_kit</code> <code>process</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/audio_rack%2FSynthVoice">SynthVoice ↗</a>
+    <div><code>play</code> <code>process</code></div>
+  </div>
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/audio/rack.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/audio/sampler.spec</code><span>1 system · 8 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package audio_sampler</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/audio_sampler%2FSampler">Sampler ↗</a>
+    <div><code>on_input</code> <code>load</code> <code>append</code> <code>trigger</code> <code>start</code> <code>process</code> <code>render</code> <code>stop</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_pcm_block</code> <code>append_words</code> <code>valid_bytes</code> <code>decode_words</code> <code>block_length</code> <code>next_position</code> <code>read_words</code> <code>encode_words</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/audio/sampler.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/audio/transport.spec</code><span>2 systems · 5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package audio_transport</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/audio_transport%2FClock">Clock ↗</a>
+    <div><code>start</code> <code>tick</code> <code>stop</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/audio_transport%2FSequencer">Sequencer ↗</a>
+    <div><code>clear</code> <code>program</code> <code>rewind</code> <code>advance</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>tick_frames</code> <code>tick_carry</code> <code>velocity_ok</code> <code>note_ok</code> <code>sequence_at</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/audio/transport.spec</code>
+      </div>
+    </details>
+  </li></ul></section>
+<section id="files-codecs" data-folder>
+        <h2>catalog/codecs</h2><ul><li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/codecs/opus.spec</code><span>1 system · 7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package codecs_opus</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/codecs_opus%2FOpusCodec">OpusCodec ↗</a>
+    <div><code>configure</code> <code>encode</code> <code>decode</code> <code>reset</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>opus_reset</code> <code>opus_memory_valid</code> <code>opus_nb_packet</code> <code>decode_opus_frame</code> <code>decode_opus</code> <code>encode_opus_frame</code> <code>encode_opus</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/codecs/opus.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/codecs/opus_analysis.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package codecs_opus_analysis</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>opus_pcm_kind</code> <code>silk_choose_shape</code> <code>silk_target_gain</code> <code>silk_choose_delta</code> <code>silk_analyze</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/codecs/opus_analysis.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/codecs/opus_lpc.spec</code><span>25 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package codecs_opus_lpc</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>lpc_floor</code> <code>lpc_limit</code> <code>lpc_ilog</code> <code>lpc_scale</code> <code>nb_columns</code> <code>nb_codebook</code> <code>nb_weight_q9</code> <code>nb_minimum_gaps</code> <code>nb_violated_gap</code> <code>nb_adjust</code> <code>nb_fallback</code> <code>nb_reverse</code> <code>nb_stabilize</code> <code>nb_nlsf</code> <code>nb_cos_q12</code> <code>nb_cosines</code> <code>nb_polynomial</code> <code>nb_predictor_q17</code> <code>nb_expand</code> <code>nb_limit_range</code> <code>nb_predictor_q12</code> <code>nb_reciprocal</code> <code>nb_gain_row</code> <code>nb_inverse_gain</code> <code>nb_lpc</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/codecs/opus_lpc.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/codecs/opus_pcm.spec</code><span>14 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package codecs_opus_pcm</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>silk_clip</code> <code>silk_internal</code> <code>gain_scale</code> <code>gain_ratio</code> <code>inverse_gain</code> <code>silk_history</code> <code>silk_interpolate</code> <code>silk_whiten</code> <code>silk_rewhiten</code> <code>silk_long_term</code> <code>silk_short_term</code> <code>silk_quantize</code> <code>silk_render</code> <code>silk_delay</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/codecs/opus_pcm.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/codecs/opus_pitch.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package codecs_opus_pitch</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>nb_contour</code> <code>filter_pdf</code> <code>ltp_filter</code> <code>read_pitch</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/codecs/opus_pitch.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/codecs/opus_pulses.spec</code><span>10 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package codecs_opus_pulses</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>count_pdf</code> <code>split_pdf</code> <code>negative_pdf</code> <code>shell_sum</code> <code>split_shell</code> <code>shell_counts</code> <code>silk_pulses</code> <code>silk_random</code> <code>silk_next_seed</code> <code>silk_excitation</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/codecs/opus_pulses.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/codecs/opus_range.spec</code><span>6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package codecs_opus_range</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>silk_writer</code> <code>silk_reader</code> <code>silk_digit</code> <code>silk_symbol</code> <code>silk_bits</code> <code>silk_finish</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/codecs/opus_range.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/codecs/opus_silk.spec</code><span>10 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package codecs_opus_silk</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>gain_pdf</code> <code>silk_first_gain</code> <code>silk_delta_gain</code> <code>silk_gain</code> <code>stage_one_pdf</code> <code>stage_two_pdf</code> <code>stage_two_rows</code> <code>silk_header</code> <code>silk_spectrum</code> <code>silk_frame</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/codecs/opus_silk.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/codecs/pcma.spec</code><span>1 system · 7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package codecs_pcma</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/codecs_pcma%2FPcmaCodec">PcmaCodec ↗</a>
+    <div><code>encode_sample</code> <code>decode_sample</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>clamp_alaw_pcm</code> <code>alaw_exponent</code> <code>alaw_divisor</code> <code>xor_u8_85</code> <code>encode_alaw_sample</code> <code>decode_alaw_sample</code> <code>alaw_silence</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/codecs/pcma.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/codecs/pcmu.spec</code><span>1 system · 6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package codecs_pcmu</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/codecs_pcmu%2FPcmuCodec">PcmuCodec ↗</a>
+    <div><code>encode_sample</code> <code>decode_sample</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>clamp_pcm</code> <code>ulaw_exponent</code> <code>ulaw_divisor</code> <code>encode_ulaw_sample</code> <code>decode_ulaw_sample</code> <code>ulaw_silence</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/codecs/pcmu.spec</code>
+      </div>
+    </details>
+  </li></ul></section>
+<section id="files-contracts" data-folder>
+        <h2>catalog/contracts</h2><ul><li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/audio.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_audio</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/audio.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/budget.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_budget</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/budget.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/cli.spec</code><span>1 system · 1 function</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_cli</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/contracts_cli%2FTerminalApp">TerminalApp ↗</a>
+    <div><code>set_json_mode</code> <code>dispatch</code> <code>finish</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_exit_code</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/cli.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/communication.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_comm</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/communication.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/consensus.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_consensus</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/consensus.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/delegation.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_delegation</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_task</code> <code>valid_tasks</code> <code>meter_total</code> <code>valid_request</code> <code>valid_member</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/delegation.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/developer_tools.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_developer_tools</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/developer_tools.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/files.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_files</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/files.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/lifecycle.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_lifecycle</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/lifecycle.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/media.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_media</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/media.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/media_transport.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_media_transport</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/media_transport.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/observability.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_observability</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/observability.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/orchestrator.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_orchestrator</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/orchestrator.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/process.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_process</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/process.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/contracts/sip.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_sip</code> <a href="#rfc3261">RFC 3261</a></p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/sip.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/contracts/storage.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package contracts_storage</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/contracts/storage.spec</code>
+      </div>
+    </details>
+  </li></ul></section>
+<section id="files-core" data-folder>
+        <h2>catalog/core</h2><ul><li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/files/base_directory.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package files_base_directory</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>below_home</code> <code>absolute</code> <code>join</code> <code>base_directory</code> <code>program_directory</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/files/base_directory.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/number/currency_data.spec</code><span>3 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package number_currency_data</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>published</code> <code>listed</code> <code>minor_digits</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/number/currency_data.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/number/decimal.spec</code><span>13 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package number_decimal</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>alphabet</code> <code>run_of_digits</code> <code>exponent_at</code> <code>digits_of</code> <code>joined</code> <code>tail_of</code> <code>units_of</code> <code>read</code> <code>read_json</code> <code>digits_text</code> <code>power_of_ten</code> <code>write</code> <code>write_short</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/number/decimal.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/number/money.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package number_money</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>read_money</code> <code>add_money</code> <code>to_payable</code> <code>part_of</code> <code>write_money</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/number/money.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/number/rounding.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package number_rounding</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>magnitude</code> <code>divide</code> <code>add_checked</code> <code>add_saturating</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/number/rounding.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/reliability/retry.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package reliability_retry</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>may_retry</code> <code>backoff_ms</code> <code>spread_ms</code> <code>next_wait_ms</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/reliability/retry.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/text/display.spec</code><span>8 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package text_display</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>joined</code> <code>control_marks</code> <code>upper_control_marks</code> <code>direction_marks</code> <code>invisible_marks</code> <code>holds_any</code> <code>safe_block</code> <code>safe_line</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/text/display.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/text/signs.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package text_signs</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>next_code</code> <code>codes_of</code> <code>digits_at</code> <code>has_code</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/text/signs.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/time/civil.spec</code><span>9 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package time_civil</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>floor_div</code> <code>is_leap_year</code> <code>days_in_month</code> <code>is_date</code> <code>days_of</code> <code>date_of</code> <code>weekday</code> <code>week_date</code> <code>add_months</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/time/civil.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/time/leap_seconds.spec</code><span>2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package time_leap_seconds</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>days_after_leap_second</code> <code>starts_after_leap_second</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/time/leap_seconds.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/time/rfc3339.spec</code><span>11 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package time_rfc3339</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>alphabet</code> <code>date_at</code> <code>read_date</code> <code>offset_at</code> <code>fraction_length</code> <code>fraction_ms</code> <code>read</code> <code>two</code> <code>write_date</code> <code>write</code> <code>write_ms</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/time/rfc3339.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/time/utc.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package time_utc</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>day_number</code> <code>utc_of</code> <code>instant_of</code> <code>start_of</code> <code>follows_leap_second</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/time/utc.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/time/zone.spec</code><span>6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package time_zone</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>yearly_day</code> <code>yearly_second</code> <code>rule_offset</code> <code>offset_at</code> <code>wall_of</code> <code>instants_of</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/time/zone.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/time/zone_data.spec</code><span>16 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package time_zone_data</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>release</code> <code>joined</code> <code>zone_utc</code> <code>zone_europe_berlin</code> <code>zone_europe_dublin</code> <code>zone_america_new_york</code> <code>zone_america_sao_paulo</code> <code>zone_america_nuuk</code> <code>zone_asia_kolkata</code> <code>zone_asia_kathmandu</code> <code>zone_australia_sydney</code> <code>zone_australia_lord_howe</code> <code>zone_pacific_chatham</code> <code>zone_pacific_apia</code> <code>zone_africa_casablanca</code> <code>zone</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/time/zone_data.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/usage/ledger.spec</code><span>1 system</span></summary>
+      <div class="catalog-detail">
+        <p><code>package usage_ledger</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/usage_ledger%2FBudgetLedger">BudgetLedger ↗</a>
+    <div><code>reserve</code> <code>send</code> <code>release</code> <code>settle</code></div>
+  </div>
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/usage/ledger.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/core/usage/price.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package usage_price</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>token_cap</code> <code>rate_cap</code> <code>amount_cap</code> <code>token_price</code> <code>micros_of_json</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/core/usage/price.spec</code>
+      </div>
+    </details>
+  </li></ul></section>
+<section id="files-dsp" data-folder>
+        <h2>catalog/dsp</h2><ul><li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/dsp/audio_chain.spec</code><span>2 systems · 4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package dsp_audio_chain</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/dsp_audio_chain%2FGainStage">GainStage ↗</a>
+    <div><code>set_gain</code> <code>process</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/dsp_audio_chain%2FSoftClipStage">SoftClipStage ↗</a>
+    <div><code>process</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>clip_sample</code> <code>apply_gain_q8</code> <code>voice_normalize_sample</code> <code>vad_active</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/dsp/audio_chain.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/dsp/pcm.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package dsp_pcm</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>saturate</code> <code>pcm16_low</code> <code>pcm16_high</code> <code>pcm16_signed</code> <code>pcm_f32_magnitude</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/dsp/pcm.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/dsp/synthesis.spec</code><span>14 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package dsp_synthesis</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>next_phase</code> <code>phase_q16</code> <code>scaled_pitch</code> <code>pitch_millihz</code> <code>transpose_millihz</code> <code>folded_phase</code> <code>sine_q16</code> <code>wave_q16</code> <code>step_correction</code> <code>wave_bandlimited</code> <code>noise_next</code> <code>noise_pcm</code> <code>vca</code> <code>lowpass</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/dsp/synthesis.spec</code>
+      </div>
+    </details>
+  </li></ul></section>
+<section id="files-protocols" data-folder>
+        <h2>catalog/protocols</h2><ul><li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/chat_completions/messages.spec</code><span>1 function</span></summary>
+      <div class="catalog-detail">
+        <p><code>package chat_completions</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>consistent_tokens</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/chat_completions/messages.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/chat_completions/stream.spec</code><span>3 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package chat_completion_stream</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>reported_usage</code> <code>assistant_delta</code> <code>finish_echo</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/chat_completions/stream.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/cli/posix_session.spec</code><span>1 system · 2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocol_cli_posix</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocol_cli_posix%2FPosixCliSession">PosixCliSession ↗</a>
+    <div><code>receive_invocation</code> <code>write_stdout</code> <code>record_stdout_closed</code> <code>write_stderr</code> <code>begin_effect</code> <code>accept_reply</code> <code>receive_signal</code> <code>exit_process</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_posix_status</code> <code>is_signal_exit</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/cli/posix_session.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/files/atomic_publish.spec</code><span>2 systems · 1 function</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocol_files_atomic</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocol_files_atomic%2FAdvisoryFileLockProtocol">AdvisoryFileLockProtocol ↗</a>
+    <div><code>try_acquire_exclusive</code> <code>try_acquire_shared</code> <code>record_try_contention</code> <code>enqueue_blocking_waiter</code> <code>grant_blocking_exclusive</code> <code>release_exclusive</code> <code>release_shared</code> <code>release_on_process_death</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocol_files_atomic%2FAtomicFilePublisher">AtomicFilePublisher ↗</a>
+    <div><code>bind_lock</code> <code>observe_newer_epoch</code> <code>prepare_temp</code> <code>write_temp</code> <code>sync_temp</code> <code>atomic_rename</code> <code>sync_parent_dir</code> <code>fail_before_rename</code> <code>fail_dir_sync_after_rename</code> <code>crash_and_restart</code> <code>clean_orphan_temp</code> <code>complete_recovery_dir_sync</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>epoch_is_current</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/files/atomic_publish.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/http/http.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_http</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>is_get</code> <code>is_post</code> <code>is_delete</code> <code>http_response</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/http/http.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/http/server.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_http_server</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>head_limit</code> <code>token</code> <code>host_value</code> <code>request_head</code> <code>get_response</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/http/server.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/ice/checklist.spec</code><span>1 system · 6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_ice_checklist</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_ice_checklist%2FIceAgent">IceAgent ↗</a>
+    <div><code>begin</code> <code>add_pair</code> <code>end_candidates</code> <code>incoming</code> <code>check_pair</code> <code>finish_check</code> <code>role_conflict</code> <code>grant</code> <code>answer_selected</code> <code>conclude_failure</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>ice_type_preference</code> <code>ice_priority</code> <code>pair_priority</code> <code>ice_word</code> <code>ice_local_wins</code> <code>next_ice_pair</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/ice/checklist.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/ice/consent.spec</code><span>1 system · 2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_ice_consent</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_ice_consent%2FConsentFreshness">ConsentFreshness ↗</a>
+    <div><code>establish</code> <code>probe</code> <code>response</code> <code>terminate</code> <code>authorize</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>consent_live</code> <code>consent_slot</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/ice/consent.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/ice/trickle.spec</code><span>1 system · 5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_ice_trickle</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_ice_trickle%2FTrickleIce">TrickleIce ↗</a>
+    <div><code>describe</code> <code>info</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>ice_credential_lengths</code> <code>ice_candidate_id</code> <code>unique_candidates</code> <code>ordered_snapshot</code> <code>new_candidates</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/ice/trickle.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/jsonrpc/jsonrpc.spec</code><span>1 system · 4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_jsonrpc</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_jsonrpc%2FPendingRequest">PendingRequest ↗</a>
+    <div><code>receive</code> <code>cancel</code> <code>answer_result</code> <code>answer_fault</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>message_kind</code> <code>fault_code</code> <code>refusal_fault</code> <code>refusal_text</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/jsonrpc/jsonrpc.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/lsp/frame.spec</code><span>1 system · 7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_lsp_frame</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_lsp_frame%2FFrameHead">FrameHead ↗</a>
+    <div><code>byte</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>lower</code> <code>name_byte</code> <code>is_blank</code> <code>names_length</code> <code>next_place</code> <code>max_body</code> <code>head_text</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/lsp/frame.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/lsp/lsp.spec</code><span>2 systems · 2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_lsp</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_lsp%2FLanguageServer">LanguageServer ↗</a>
+    <div><code>request</code> <code>done</code> <code>notify</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_lsp%2FOpenDocument">OpenDocument ↗</a>
+    <div><code>open</code> <code>change</code> <code>recheck</code> <code>publish</code> <code>close</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>lsp_method</code> <code>is_notification</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/lsp/lsp.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/mcp/discovery.spec</code><span>2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package mcp_discovery</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>tool_allowed</code> <code>advertised</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/mcp/discovery.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/mcp/mcp.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package mcp</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_mcp_tool</code> <code>grant_active</code> <code>permits_call</code> <code>matches_result</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/mcp/mcp.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/mcp/messages.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package mcp_messages</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>opening_frame</code> <code>initialized_frame</code> <code>listing_frame</code> <code>call_frame</code> <code>cancellation_frame</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/mcp/messages.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/mcp/negotiation.spec</code><span>7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package mcp_negotiation</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>initializes</code> <code>supported_peer</code> <code>binding_matches</code> <code>bound_peer</code> <code>tool_deadline</code> <code>awaiting_catalog</code> <code>closing_stage</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/mcp/negotiation.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/mcp/results.spec</code><span>2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package mcp_results</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>applicable</code> <code>observation</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/mcp/results.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/mcp/server.spec</code><span>1 system · 23 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_mcp</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_mcp%2FToolServer">ToolServer ↗</a>
+    <div><code>request</code> <code>notify</code> <code>begin_call</code> <code>end_call</code> <code>close</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>mcp_method</code> <code>is_mcp_notification</code> <code>agreed_version</code> <code>all_tools</code> <code>tool_name</code> <code>tool_of</code> <code>tool_text</code> <code>tool_writes</code> <code>paths_arg</code> <code>files_arg</code> <code>system_arg</code> <code>apply_arg</code> <code>name_arg</code> <code>file_arg</code> <code>text_arg</code> <code>limit_args</code> <code>depth_arg</code> <code>states_arg</code> <code>tool_args</code> <code>arg_problem</code> <code>json_type</code> <code>may_read</code> <code>may_write</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/mcp/server.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/ollama/chat.spec</code><span>3 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ollama_chat</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>chat_request</code> <code>complete_reply</code> <code>local_charge</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/ollama/chat.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/openrouter/chat.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package openrouter_chat</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>chat_request</code> <code>first_choice</code> <code>complete_reply</code> <code>reply_text</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/openrouter/chat.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/openrouter/turn.spec</code><span>1 function</span></summary>
+      <div class="catalog-detail">
+        <p><code>package openrouter_turn</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>checked_request</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/openrouter/turn.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/process/manager.spec</code><span>6 systems · 2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocol_process_manager</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocol_process_manager%2FProcessLifecycle">ProcessLifecycle ↗</a>
+    <div><code>spawn</code> <code>mark_ready</code> <code>ingest_line</code> <code>drain_line</code> <code>send_signal</code> <code>request_stop</code> <code>tick</code> <code>escalate_kill</code> <code>reap_ok</code> <code>reap_failed</code> <code>quarantine</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocol_process_manager%2FOutputWatchMachine">OutputWatchMachine ↗</a>
+    <div><code>start_watch</code> <code>feed_chunk_no_match</code> <code>match_expected</code> <code>match_fail_fast</code> <code>tick</code> <code>expire_timeout</code> <code>child_exited</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocol_process_manager%2FProcessSupervisor">ProcessSupervisor ↗</a>
+    <div><code>admit_spawn</code> <code>begin_stop_child</code> <code>running_child_exited</code> <code>stopping_child_exited</code> <code>reap_child</code> <code>record_restart_or_quarantine</code> <code>reset_restart_window</code> <code>begin_shutdown</code> <code>complete_shutdown</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocol_process_manager%2FRemoteLeaseWorker">RemoteLeaseWorker ↗</a>
+    <div><code>acquire_epoch</code> <code>renew_lease</code> <code>remote_spawn</code> <code>send_output_frame</code> <code>ack_output_frame</code> <code>reap_remote_child</code> <code>tick</code> <code>finalize_lease_fence</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocol_process_manager%2FExpectHandshakeMachine">ExpectHandshakeMachine ↗</a>
+    <div><code>resize_pty</code> <code>advance_step</code> <code>complete_session</code> <code>tick</code> <code>expire_step</code> <code>fail_session</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocol_process_manager%2FActorPipeRelay">ActorPipeRelay ↗</a>
+    <div><code>pull_from_upstream</code> <code>push_to_downstream</code> <code>mark_upstream_eof</code> <code>propagate_eof_close</code> <code>handle_downstream_closed</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>confinement_admitted</code> <code>next_backoff_ms</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/process/manager.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/raft/node.spec</code><span>1 system · 6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_raft_node</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_raft_node%2FRaftNode">RaftNode ↗</a>
+    <div><code>on_tick</code> <code>on_receive</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>message</code> <code>same_term</code> <code>higher_term</code> <code>is_vote_request</code> <code>is_vote</code> <code>is_heartbeat</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/raft/node.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/raft/safety.spec</code><span>2 systems</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_raft_safety</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_raft_safety%2FElectionSafety">ElectionSafety ↗</a>
+    <div><code>start_election</code> <code>adopt_term</code> <code>grant_vote</code> <code>receive_vote</code> <code>become_leader</code> <code>crash</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_raft_safety%2FCommitSafety">CommitSafety ↗</a>
+    <div><code>elect</code> <code>append</code> <code>replicate</code> <code>commit</code> <code>crash</code></div>
+  </div>
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/raft/safety.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/breaker.spec</code><span>1 system · 6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_breaker</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_breaker%2FRtpCircuitBreaker">RtpCircuitBreaker ↗</a>
+    <div><code>start</code> <code>feedback</code> <code>report</code> <code>check</code> <code>stop</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>estimate_rtt</code> <code>media_timeout</code> <code>cb_interval</code> <code>append_interval</code> <code>congestion</code> <code>reported_intervals</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/breaker.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/extensions.spec</code><span>1 system · 8 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_extensions</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_extensions%2FHeaderExtensionMap">HeaderExtensionMap ↗</a>
+    <div><code>configure</code> <code>bind</code> <code>locate</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>extension_form</code> <code>extension_offset</code> <code>extension_length</code> <code>audio_level</code> <code>audio_voice</code> <code>csrc_levels</code> <code>extension_supported</code> <code>extension_index</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/extensions.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/opus.spec</code><span>1 system · 4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_opus</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_opus%2FOpusPlayout">OpusPlayout ↗</a>
+    <div><code>configure</code> <code>deliver</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>opus_frame_ticks</code> <code>opus_packet_ticks</code> <code>opus_ptime</code> <code>opus_bitrate_hint</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/opus.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/payloads.spec</code><span>1 system · 8 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_payloads</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_payloads%2FAudioPayloadMap">AudioPayloadMap ↗</a>
+    <div><code>bind</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>static_audio_payload</code> <code>rtcp_mux_payload</code> <code>dynamic_payload</code> <code>audio_format</code> <code>comfort_noise_layout</code> <code>webrtc_audio_baseline</code> <code>audio_format_at</code> <code>same_encoding</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/payloads.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/quality.spec</code><span>1 system · 5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_quality</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_quality%2FPlayoutMetrics">PlayoutMetrics ↗</a>
+    <div><code>start</code> <code>adjust</code> <code>account</code> <code>report</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>measurement_for</code> <code>playout_block</code> <code>reported_count</code> <code>reported_delay</code> <code>voip_rate</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/quality.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/redundancy.spec</code><span>1 system · 7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_redundancy</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_redundancy%2FParityFec">ParityFec ↗</a>
+    <div><code>start</code> <code>include</code> <code>recover</code> <code>discard</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>block_octets</code> <code>red_packet</code> <code>red_blocks</code> <code>fec_bit</code> <code>missing_sequence</code> <code>parity_word</code> <code>protected_suffix</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/redundancy.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/relay.spec</code><span>2 systems · 31 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_relay</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_relay%2FRtpMixer">RtpMixer ↗</a>
+    <div><code>start</code> <code>mix</code> <code>silence</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_relay%2FRelaySession">RelaySession ↗</a>
+    <div><code>open</code> <code>attach</code> <code>revise</code> <code>hold</code> <code>bridge</code> <code>fork</code> <code>answer_fork</code> <code>receive</code> <code>complete</code> <code>measure</code> <code>check</code> <code>info</code> <code>end</code> <code>release</code> <code>close</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>symmetric_endpoint</code> <code>valid_profile</code> <code>address_hold</code> <code>law</code> <code>can_bridge</code> <code>media_kind</code> <code>safe_path</code> <code>translate</code> <code>control_action</code> <code>mix_pair</code> <code>no_figure</code> <code>observed</code> <code>reset_remote</code> <code>new_leg</code> <code>absent_leg</code> <code>leg_at</code> <code>replace_leg</code> <code>socket_available</code> <code>receiving</code> <code>input_count</code> <code>paired</code> <code>compatible_routes</code> <code>change_routes</code> <code>appendable</code> <code>deliveries</code> <code>incoming_traffic</code> <code>outgoing_traffic</code> <code>with_figures</code> <code>apply_results</code> <code>revised</code> <code>activity_time</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/relay.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/repair.spec</code><span>2 systems · 7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_repair</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_repair%2FGenericNack">GenericNack ↗</a>
+    <div><code>missing</code> <code>include</code> <code>cancel</code> <code>send</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_repair%2FRetransmissionSender">RetransmissionSender ↗</a>
+    <div><code>start</code> <code>remember</code> <code>repair</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>nack_bit</code> <code>nack_contains</code> <code>valid_original</code> <code>cached_index</code> <code>keep_original</code> <code>rtx_payload</code> <code>packet_time</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/repair.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/reports.spec</code><span>6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_reports</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>rtcp_time</code> <code>report_jitter</code> <code>local_cname</code> <code>report_word</code> <code>sender_report</code> <code>local_report_valid</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/reports.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/rtcp.spec</code><span>2 systems · 7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_rtcp</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_rtcp%2FRtcpScheduler">RtcpScheduler ↗</a>
+    <div><code>join</code> <code>membership</code> <code>incoming</code> <code>expire</code> <code>leave</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_rtcp%2FRtcpRoundTrip">RtcpRoundTrip ↗</a>
+    <div><code>sent</code> <code>returned</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>bandwidth_modifier</code> <code>control_bandwidth</code> <code>deterministic_ms</code> <code>randomized_ms</code> <code>rtcp_average</code> <code>valid_control</code> <code>round_trip_ticks</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/rtcp.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/source.spec</code><span>2 systems · 10 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_source</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_source%2FRtpSource">RtpSource ↗</a>
+    <div><code>receive</code> <code>sender_report</code> <code>report</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_source%2FRtpSender">RtpSender ↗</a>
+    <div><code>start</code> <code>send</code> <code>event_packet</code> <code>silence</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>rtp_u16</code> <code>rtp_u32</code> <code>rtp_next_sequence</code> <code>rtp_next_timestamp</code> <code>sequence_distance</code> <code>relative_transit</code> <code>update_jitter</code> <code>cumulative_loss</code> <code>loss_fraction</code> <code>compact_ntp</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/source.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/stream.spec</code><span>1 system · 4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_stream</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_stream%2FTcpAvp">TcpAvp ↗</a>
+    <div><code>negotiate</code> <code>established</code> <code>closed</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>frame_prefix</code> <code>frame_span</code> <code>setup_role</code> <code>separate_control</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/stream.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/telephone.spec</code><span>2 systems · 3 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_telephone</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_telephone%2FTelephoneEvent">TelephoneEvent ↗</a>
+    <div><code>start</code> <code>send</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_rtp_telephone%2FDtmfReceiver">DtmfReceiver ↗</a>
+    <div><code>receive</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>dtmf_supported</code> <code>dtmf_symbol</code> <code>telephone_bytes</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/telephone.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/rtp/wire.spec</code><span>10 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_rtp_wire</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>invalid_packet</code> <code>wire_u16</code> <code>wire_u32</code> <code>be32</code> <code>read_rtp</code> <code>rtp_header</code> <code>g711_encode</code> <code>g711_decode</code> <code>g711_packet</code> <code>g711_pcm</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/rtp/wire.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sdp/attributes.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sdp_attributes</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>sdp_attribute</code> <code>sdp_attribute_registration</code> <code>sdp_attribute_profile</code> <code>sdp_attribute_scope</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sdp/attributes.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sdp/audio.spec</code><span>1 system · 21 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sdp_audio</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sdp_audio%2FAudioOfferAnswer">AudioOfferAnswer ↗</a>
+    <div><code>offer</code> <code>reject</code> <code>answer</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>answer_direction</code> <code>control_port</code> <code>control_address</code> <code>routable</code> <code>feedback_profile</code> <code>audio_profile</code> <code>generic_nack</code> <code>valid_revision</code> <code>empty_format</code> <code>formats_valid</code> <code>valid_media</code> <code>compatible_formats</code> <code>remember_formats</code> <code>encoding_payload</code> <code>select_voice</code> <code>event_payload</code> <code>common_events</code> <code>negotiated_transport</code> <code>accepted_formats</code> <code>media_directions</code> <code>negotiated_control</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sdp/audio.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sdp/bundle.spec</code><span>1 system · 12 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sdp_bundle</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sdp_bundle%2FBundleGroup">BundleGroup ↗</a>
+    <div><code>offer</code> <code>answer</code> <code>bind</code> <code>identify</code> <code>receive</code> <code>sdes</code> <code>transmit</code> <code>control</code> <code>bye</code> <code>retire</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>absent_line</code> <code>grouped_mid</code> <code>fallback_port</code> <code>initial_bundle</code> <code>selected_tag</code> <code>bundle_answer</code> <code>absent_payload</code> <code>compatible_payload</code> <code>resolve_payload</code> <code>source_binding</code> <code>update_binding</code> <code>control_table</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sdp/bundle.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sdp/contacts.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sdp_contacts</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>sdp_uri</code> <code>sdp_display</code> <code>sdp_mailbox</code> <code>sdp_phone</code> <code>sdp_contact</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sdp/contacts.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sdp/fields.spec</code><span>7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sdp_fields</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>sdp_field</code> <code>sdp_follows</code> <code>sdp_addressed</code> <code>media_direction</code> <code>direction_ok</code> <code>sends</code> <code>receives</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sdp/fields.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sdp/lookup.spec</code><span>1 function</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sdp_lookup</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>attribute_at</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sdp/lookup.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sdp/message.spec</code><span>6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sdp_message</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>sdp_failure</code> <code>sdp_connections</code> <code>sdp_direction</code> <code>sdp_media</code> <code>sdp_text_valid</code> <code>parse_sdp_message</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sdp/message.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sdp/parser.spec</code><span>1 system</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sdp_parser</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sdp_parser%2FSdpFieldOrder">SdpFieldOrder ↗</a>
+    <div><code>append</code> <code>finish</code></div>
+  </div>
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sdp/parser.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sdp/references.spec</code><span>2 systems · 7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sdp_references</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sdp_references%2FSdpReferences">SdpReferences ↗</a>
+    <div><code>open</code> <code>select</code> <code>buffer</code> <code>leading</code> <code>incomplete</code> <code>receive</code> <code>authorize</code> <code>reserve</code> <code>send</code> <code>drain</code> <code>release</code> <code>peer_end</code> <code>lost</code> <code>close</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sdp_references%2FProtectedOffer">ProtectedOffer ↗</a>
+    <div><code>offered</code> <code>answer</code> <code>invalidate</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>frame_size</code> <code>declared_length</code> <code>outgoing_size</code> <code>release_charge</code> <code>valid_scope</code> <code>retained</code> <code>without_body</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sdp/references.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sdp/sources.spec</code><span>1 system · 4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sdp_sources</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sdp_sources%2FSourceGroup">SourceGroup ↗</a>
+    <div><code>declare</code> <code>group</code> <code>local_candidate</code> <code>observe</code> <code>retire</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>find_source</code> <code>member_known</code> <code>retire_member</code> <code>pair_known</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sdp/sources.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sdp/syntax.spec</code><span>8 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sdp_syntax</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>sdp_token</code> <code>sdp_text</code> <code>sdp_digits</code> <code>sdp_number</code> <code>sdp_address</code> <code>sdp_origin</code> <code>sdp_time</code> <code>sdp_adjustments</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sdp/syntax.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sdp/wire.spec</code><span>17 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sdp_wire</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>invalid_audio</code> <code>sdp_formats</code> <code>sdp_codec_order</code> <code>valid_codecs</code> <code>sdp_opus_fmtp</code> <code>sdp_select</code> <code>sdp_mapping</code> <code>sdp_rtcp</code> <code>sdp_excluded_attribute</code> <code>read_rtp_audio</code> <code>audio_description</code> <code>sdp_offer</code> <code>relay_description</code> <code>read_audio_sdp</code> <code>rtp_mapping</code> <code>write_audio_sdp</code> <code>local_audio_sdp</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sdp/wire.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/authentication.spec</code><span>3 systems · 9 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_authentication</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_authentication%2FSipDigestClient">SipDigestClient ↗</a>
+    <div><code>begin</code> <code>challenge</code> <code>retry</code> <code>complete</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_authentication%2FSipDigestVerifier">SipDigestVerifier ↗</a>
+    <div><code>issue</code> <code>inspect</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_authentication%2FSipBearerPolicy">SipBearerPolicy ↗</a>
+    <div><code>configure</code> <code>present</code> <code>receive</code> <code>evidence</code> <code>decide</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>challengeable</code> <code>authentication_status</code> <code>authentication_challenge</code> <code>authorization_field</code> <code>sip_digest_available</code> <code>sip_digest_qop</code> <code>sip_digest_choice</code> <code>sip_digest_match</code> <code>sip_merge_challenges</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/authentication.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/calls.spec</code><span>7 systems · 5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_calls</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_calls%2FInviteForks">InviteForks ↗</a>
+    <div><code>start</code> <code>provisional</code> <code>abandon</code> <code>success</code> <code>finish</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_calls%2FSipDialog">SipDialog ↗</a>
+    <div><code>establish</code> <code>ack</code> <code>tick</code> <code>originate</code> <code>receive</code> <code>refresh_target</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_calls%2FReliableProvisional">ReliableProvisional ↗</a>
+    <div><code>open</code> <code>send</code> <code>prack</code> <code>finish</code> <code>tick</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_calls%2FPrackClient">PrackClient ↗</a>
+    <div><code>open</code> <code>receive</code> <code>finish</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_calls%2FSipOfferAnswer">SipOfferAnswer ↗</a>
+    <div><code>offer</code> <code>preview</code> <code>answer</code> <code>prack_without_offer</code> <code>reject</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_calls%2FSessionModification">SessionModification ↗</a>
+    <div><code>incoming</code> <code>answered</code> <code>start</code> <code>drop_retry</code> <code>result</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_calls%2FSessionRefresh">SessionRefresh ↗</a>
+    <div><code>accepted</code> <code>refresh</code> <code>result</code> <code>expire</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>same_dialog</code> <code>sip_answer_channel</code> <code>incoming_change_status</code> <code>valid_glare_delay</code> <code>session_timer_reply</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/calls.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/dialog.spec</code><span>2 systems · 5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_dialog</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_dialog%2FSipCaller">SipCaller ↗</a>
+    <div><code>place_call</code> <code>on_tick</code> <code>hangup</code> <code>on_receive</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_dialog%2FSipCallee">SipCallee ↗</a>
+    <div><code>on_receive</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>is_invite</code> <code>is_ok_invite</code> <code>is_ack</code> <code>is_bye</code> <code>is_ok_bye</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/dialog.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/events.spec</code><span>7 systems · 11 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_events</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_events%2FSubscriptionForks">SubscriptionForks ↗</a>
+    <div><code>start</code> <code>route</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_events%2FSipSubscriber">SipSubscriber ↗</a>
+    <div><code>start</code> <code>refresh</code> <code>response</code> <code>notify</code> <code>expire</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_events%2FSipNotifier">SipNotifier ↗</a>
+    <div><code>subscribe</code> <code>changed</code> <code>decide</code> <code>expire</code> <code>notified</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_events%2FEventDocument">EventDocument ↗</a>
+    <div><code>apply_document</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_events%2FMessageWaiting">MessageWaiting ↗</a>
+    <div><code>summary</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_events%2FPublicationStore">PublicationStore ↗</a>
+    <div><code>publish</code> <code>expire</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_events%2FEventPublisher">EventPublisher ↗</a>
+    <div><code>request</code> <code>response</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>event_default_s</code> <code>event_content_type</code> <code>notify_spacing_ms</code> <code>ends_subscription</code> <code>subscription_retry_s</code> <code>suppress_matches</code> <code>valid_event_rows</code> <code>merge_event_rows</code> <code>message_count</code> <code>published_body</code> <code>retained_publications</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/events.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/header_section.spec</code><span>1 system</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_header_section</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_header_section%2FSipHeaderSection">SipHeaderSection ↗</a>
+    <div><code>append</code></div>
+  </div>
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/header_section.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/headers.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_headers</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>header_definition</code> <code>sip_header_definition</code> <code>sip_row_allowed</code> <code>sip_row_size</code> <code>sip_contact_allowed</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/headers.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/hop.spec</code><span>1 system · 11 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_hop</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_hop%2FSipHopBoundary">SipHopBoundary ↗</a>
+    <div><code>request</code> <code>response</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>sip_via_transport</code> <code>secure_hop</code> <code>secure_reply_target</code> <code>allowed_target</code> <code>dialog_contact</code> <code>valid_request_route</code> <code>party</code> <code>comparable_party</code> <code>record_routes</code> <code>accepts_hop</code> <code>sequence_number</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/hop.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/hop_fields.spec</code><span>2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_hop_fields</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>sent_by_text</code> <code>hop_fields</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/hop_fields.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/identity.spec</code><span>3 systems · 5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_identity</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_identity%2FSipIdentityOrigin">SipIdentityOrigin ↗</a>
+    <div><code>prepare</code> <code>signed</code> <code>retry_full</code> <code>consume_reason</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_identity%2FSipIdentityVerifier">SipIdentityVerifier ↗</a>
+    <div><code>begin</code> <code>inspect</code> <code>finish</code> <code>report</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_identity%2FSipDiversionChain">SipDiversionChain ↗</a>
+    <div><code>start</code> <code>hop</code> <code>root</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>identity_fresh</code> <code>stir_profile</code> <code>stir_error</code> <code>stir_failure</code> <code>stir_reason_text</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/identity.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/inbound.spec</code><span>8 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_inbound</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>inbound_target</code> <code>inbound_sdp_type</code> <code>inbound_decision</code> <code>inbound_request_with_codecs</code> <code>inbound_bye_result</code> <code>inbound_request</code> <code>inbound_literal</code> <code>inbound_response</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/inbound.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/location.spec</code><span>10 systems · 12 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_location</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_location%2FServiceRoutes">ServiceRoutes ↗</a>
+    <div><code>registered</code> <code>initial</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_location%2FRegistrationRouting">RegistrationRouting ↗</a>
+    <div><code>inspect</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_location%2FLocationService">LocationService ↗</a>
+    <div><code>install</code> <code>invalidate</code> <code>retired</code> <code>lookup</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_location%2FOutboundTargets">OutboundTargets ↗</a>
+    <div><code>start</code> <code>select</code> <code>result</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_location%2FEdgeFlow">EdgeFlow ↗</a>
+    <div><code>attach</code> <code>registration</code> <code>route</code> <code>failed</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_location%2FKeepNegotiation">KeepNegotiation ↗</a>
+    <div><code>request</code> <code>response</code> <code>end_usage</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_location%2FFlowKeepAlive">FlowKeepAlive ↗</a>
+    <div><code>start</code> <code>probe</code> <code>ping</code> <code>response</code> <code>timeout</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_location%2FFlowRecovery">FlowRecovery ↗</a>
+    <div><code>start</code> <code>registered</code> <code>healthy</code> <code>failure</code> <code>retry</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_location%2FConnectionAlias">ConnectionAlias ↗</a>
+    <div><code>establish</code> <code>resolve</code> <code>complete</code> <code>close</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_location%2FOutboundProxySet">OutboundProxySet ↗</a>
+    <div><code>start</code> <code>result</code> <code>refresh</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>prepend_routes</code> <code>outbound_status</code> <code>same_location_key</code> <code>valid_location_snapshot</code> <code>update_locations</code> <code>location_candidates</code> <code>next_location</code> <code>keep_interval</code> <code>recovery_bound_s</code> <code>matches_alias</code> <code>outbound_slots</code> <code>slot_flow_available</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/location.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/message.spec</code><span>16 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_message</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>sip_failure</code> <code>stream_prefix</code> <code>more_or_bad</code> <code>sip_request_line</code> <code>sip_status_line</code> <code>header_end</code> <code>blank_header</code> <code>first_value</code> <code>sip_value_count</code> <code>sip_field</code> <code>sip_required_fields</code> <code>sip_base_fields</code> <code>sip_header_layout</code> <code>sip_extent</code> <code>sip_body_layout</code> <code>parse_sip_message</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/message.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/methods.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_methods</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>sip_method</code> <code>response_class</code> <code>status_definition</code> <code>sip_status</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/methods.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/metrics.spec</code><span>1 system · 9 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_metrics</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_metrics%2FSipPerformance">SipPerformance ↗</a>
+    <div><code>registration</code> <code>setup</code> <code>first_bits</code> <code>complete</code> <code>snapshot</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>basis_points</code> <code>ratios</code> <code>interval_ns</code> <code>failure_indication</code> <code>effective_setup</code> <code>ineffective_setup</code> <code>request_delay_ns</code> <code>disconnect_delay_ns</code> <code>duration_ns</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/metrics.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/parser.spec</code><span>1 system · 14 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_parser</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_parser%2FSipParser">SipParser ↗</a>
+    <div><code>feed</code> <code>release</code> <code>end_of_stream</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>append_input</code> <code>discard_prefix</code> <code>consumed_size</code> <code>header_count</code> <code>payload_size</code> <code>wire_rows</code> <code>has_request_line</code> <code>has_status_line</code> <code>body_position</code> <code>message_end</code> <code>content_length</code> <code>typed_body</code> <code>byte_stream</code> <code>message_transport</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/parser.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/privacy.spec</code><span>2 systems · 9 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_privacy</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_privacy%2FSipTrustBoundary">SipTrustBoundary ↗</a>
+    <div><code>ingress</code> <code>forward</code> <code>consume</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_privacy%2FSipPrivacyService">SipPrivacyService ↗</a>
+    <div><code>prepare</code> <code>install</code> <code>translate</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>asserted_uris</code> <code>assertion_method</code> <code>identity_headers_allowed</code> <code>privacy_has</code> <code>privacy_syntax</code> <code>privacy_supported</code> <code>suppress_asserted</code> <code>privacy_header_action</code> <code>anonymize_history</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/privacy.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/proxy.spec</code><span>5 systems · 10 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_proxy</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_proxy%2FProxyAdmission">ProxyAdmission ↗</a>
+    <div><code>receive</code> <code>empty_location</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_proxy%2FForwardingPlan">ForwardingPlan ↗</a>
+    <div><code>forward</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_proxy%2FStatelessProxy">StatelessProxy ↗</a>
+    <div><code>request</code> <code>response</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_proxy%2FProxyInviteBranch">ProxyInviteBranch ↗</a>
+    <div><code>start</code> <code>cancel</code> <code>response</code> <code>timeout</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_proxy%2FForkingProxy">ForkingProxy ↗</a>
+    <div><code>start</code> <code>fork</code> <code>cancel</code> <code>response</code> <code>finish</code> <code>end_client</code> <code>end_server</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>forwarding_loop</code> <code>incoming_breadth</code> <code>remaining_routes</code> <code>valid_record_side</code> <code>recorded_routes</code> <code>stateless_branch</code> <code>already_targeted</code> <code>response_rank</code> <code>active_branches</code> <code>branch_share</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/proxy.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/recording.spec</code><span>1 system · 29 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_recording</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_recording%2FRecordingSession">RecordingSession ↗</a>
+    <div><code>invite</code> <code>accept</code> <code>ack</code> <code>offer</code> <code>answer</code> <code>reject_change</code> <code>snapshot</code> <code>metadata</code> <code>authorize</code> <code>terminate</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>classify_invite</code> <code>contact_feature</code> <code>src_role</code> <code>protected_recording</code> <code>valid_label</code> <code>valid_lines</code> <code>valid_offer</code> <code>accepted_streams</code> <code>valid_envelope</code> <code>valid_snapshot</code> <code>valid_metadata</code> <code>valid_unique_id</code> <code>absent_object</code> <code>by_id</code> <code>binding</code> <code>valid_elements</code> <code>merge_elements</code> <code>consistent_objects</code> <code>unbind_removed</code> <code>valid_references</code> <code>streams_of</code> <code>merge_associations</code> <code>consistent_associations</code> <code>record_indication</code> <code>indication_change</code> <code>record_preference</code> <code>permitted</code> <code>contributors</code> <code>report_policy</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/recording.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/registrar.spec</code><span>2 systems · 5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_registrar</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_registrar%2FRegistrarBindings">RegistrarBindings ↗</a>
+    <div><code>register</code> <code>finish</code> <code>lookup</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_registrar%2FRegistrationLease">RegistrationLease ↗</a>
+    <div><code>request</code> <code>response</code> <code>timeout</code> <code>expire</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>requested_lifetime</code> <code>public_contacts</code> <code>registration_error</code> <code>plan_registration</code> <code>granted_lifetime</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/registrar.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/registrar_wire.spec</code><span>1 system · 17 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_registrar_wire</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_registrar_wire%2FSipRegistrarService">SipRegistrarService ↗</a>
+    <div><code>on_receive</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>observed_endpoint</code> <code>registration_message</code> <code>registration_aor</code> <code>udp_parameters</code> <code>registration_contact</code> <code>registration_contacts</code> <code>registration_plan</code> <code>unsupported_options</code> <code>contact_rows</code> <code>registration_response</code> <code>current_bindings</code> <code>replace_bindings</code> <code>active_transactions</code> <code>register_transaction</code> <code>refuse_register</code> <code>handle_register_message</code> <code>handle_register</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/registrar_wire.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/registration.spec</code><span>2 systems · 4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_registration</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_registration%2FSipClient">SipClient ↗</a>
+    <div><code>start_register</code> <code>on_tick</code> <code>on_receive</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_registration%2FSipRegistrar">SipRegistrar ↗</a>
+    <div><code>on_receive</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>build_sip_register</code> <code>build_sip_200_ok</code> <code>is_register_msg</code> <code>is_ok_msg</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/registration.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/roles.spec</code><span>7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_roles</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>sip_role_name</code> <code>sip_peer</code> <code>sdp_peer</code> <code>rtp_peer</code> <code>transaction_link</code> <code>offer_answer_link</code> <code>transaction_message</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/roles.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/routing.spec</code><span>4 systems · 17 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_routing</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_routing%2FContactMatcher">ContactMatcher ↗</a>
+    <div><code>lookup</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_routing%2FRouteSet">RouteSet ↗</a>
+    <div><code>establish</code> <code>refresh</code> <code>request</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_routing%2FReplyPath">ReplyPath ↗</a>
+    <div><code>capture</code> <code>reply</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_routing%2FServerLocator">ServerLocator ↗</a>
+    <div><code>begin</code> <code>naptr</code> <code>srv</code> <code>choose</code> <code>resolved</code> <code>attempt</code> <code>result</code> <code>pinned</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>significant_parameter</code> <code>uri_part_count</code> <code>uri_parameter_subset</code> <code>same_sip_uri</code> <code>contact_position</code> <code>valid_routes</code> <code>dialog_routes</code> <code>plan_route</code> <code>default_sip_port</code> <code>naptr_transport</code> <code>preferred_naptr</code> <code>sip_service_name</code> <code>sip_needs_stream</code> <code>sip_srv_index</code> <code>selected_srv_port</code> <code>remaining_srv</code> <code>usable_addresses</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/routing.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/security_agreement.spec</code><span>2 systems · 6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_security_agreement</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_security_agreement%2FSipSecurityAgreement">SipSecurityAgreement ↗</a>
+    <div><code>configure</code> <code>unprotected</code> <code>choose</code> <code>activate</code> <code>verify</code> <code>expired</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_security_agreement%2FMediaSecurityAnnouncement">MediaSecurityAnnouncement ↗</a>
+    <div><code>register</code> <code>announcement</code> <code>confirmation</code> <code>stream</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>media_mechanism</code> <code>mechanism_present</code> <code>media_labels</code> <code>server_preferences</code> <code>preferred_security</code> <code>security_challenge</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/security_agreement.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/stack.spec</code><span>1 system · 21 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_stack</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_stack%2FSipStack">SipStack ↗</a>
+    <div><code>on_receive</code> <code>on_timeout</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_stack_settings</code> <code>stack_recovery</code> <code>playback_limit_ms</code> <code>valid_wall_time</code> <code>local_listener</code> <code>local_target</code> <code>dialog_partition</code> <code>prepare_media</code> <code>prepare_sip</code> <code>media_sdp</code> <code>no_call</code> <code>lookup</code> <code>find_pending</code> <code>earliest</code> <code>keep</code> <code>matches_invite</code> <code>retry</code> <code>replay_only</code> <code>media_command</code> <code>waiting</code> <code>local_bye</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/stack.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/syntax.spec</code><span>8 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_syntax</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>sip_token_char</code> <code>sip_token</code> <code>sip_text</code> <code>sip_line_text</code> <code>sip_unfold</code> <code>sip_boundary</code> <code>sip_quoted</code> <code>sip_call_id</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/syntax.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/transactions.spec</code><span>2 systems · 3 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_transactions</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_transactions%2FSipClientTransaction">SipClientTransaction ↗</a>
+    <div><code>start</code> <code>cancel</code> <code>cancel_at</code> <code>response</code> <code>tick</code> <code>transport_error</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_transactions%2FSipServerTransaction">SipServerTransaction ↗</a>
+    <div><code>receive</code> <code>repeat_request</code> <code>respond</code> <code>cancel</code> <code>ack_success</code> <code>ack_failure</code> <code>tick</code> <code>transport_error</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_sip_cseq</code> <code>valid_sip_branch</code> <code>sip_retry_ms</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/transactions.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/transfer.spec</code><span>6 systems · 14 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_transfer</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_transfer%2FDialogUsages">DialogUsages ↗</a>
+    <div><code>attach</code> <code>release</code> <code>failed</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_transfer%2FSipMessages">SipMessages ↗</a>
+    <div><code>send</code> <code>result</code> <code>receive</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_transfer%2FInfoPackages">InfoPackages ↗</a>
+    <div><code>request</code> <code>response</code> <code>send</code> <code>receive</code> <code>end_invite</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_transfer%2FSipReplacement">SipReplacement ↗</a>
+    <div><code>track</code> <code>confirm</code> <code>end_original</code> <code>replace</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_transfer%2FReferRecipient">ReferRecipient ↗</a>
+    <div><code>receive</code> <code>subscribe</code> <code>progress</code> <code>expire</code> <code>notified</code></div>
+  </div><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_transfer%2FTransferor">Transferor ↗</a>
+    <div><code>send</code> <code>response</code> <code>watch</code> <code>notify</code> <code>timeout</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>sip_failure_scope</code> <code>matches_usage</code> <code>message_size_allowed</code> <code>message_type_supported</code> <code>info_advertised</code> <code>valid_advertisement</code> <code>peer_dialog</code> <code>matches_dialog</code> <code>referrer_accepted</code> <code>valid_referral_identity</code> <code>supported_refer_target</code> <code>refer_fragment</code> <code>supported_refer_option</code> <code>may_reuse_for_refer</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/transfer.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/ua.spec</code><span>11 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_ua</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>reverse_route</code> <code>one_header_value</code> <code>direct_uri</code> <code>sip_direct_via</code> <code>via_text</code> <code>direct_via</code> <code>direct_invite</code> <code>direct_request</code> <code>response_via</code> <code>direct_response</code> <code>direct_matches</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/ua.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/udp_delivery.spec</code><span>6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_udp_delivery</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>server_failure</code> <code>client_bye</code> <code>delivery_step</code> <code>selected_delivery</code> <code>matching_delivery</code> <code>replace_delivery</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/udp_delivery.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/uri.spec</code><span>8 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_uri</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>no_host</code> <code>no_uri</code> <code>sip_hostport</code> <code>uri_chars</code> <code>tel_number</code> <code>uri_parameter_ok</code> <code>tel_name_precedes</code> <code>parse_sip_uri</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/uri.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/values.spec</code><span>19 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_values</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>invalid_value</code> <code>hex_string</code> <code>quality_value</code> <code>history_index</code> <code>valid_parameter</code> <code>sip_parameters</code> <code>sequence_value</code> <code>field_uri</code> <code>via_authority</code> <code>via_value</code> <code>sip_date</code> <code>valid_lang</code> <code>decimal_pair</code> <code>valid_media_type</code> <code>valid_product</code> <code>accepts_parameters</code> <code>valid_warning</code> <code>parse_value</code> <code>parse_header_value</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/values.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/websocket.spec</code><span>1 system · 16 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_websocket</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_websocket%2FSipWebSocket">SipWebSocket ↗</a>
+    <div><code>request</code> <code>response</code> <code>receive</code> <code>parsed</code> <code>send</code> <code>ping</code> <code>close</code> <code>lost</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>ws_destination_port</code> <code>ws_via</code> <code>ws_add_received</code> <code>ws_tokens</code> <code>ws_octets</code> <code>ws_mask_byte</code> <code>ws_mask_ready</code> <code>ws_opcode</code> <code>ws_frame_span</code> <code>ws_payload</code> <code>ws_frame</code> <code>ws_join</code> <code>ws_utf8</code> <code>ws_close_code</code> <code>ws_close_error</code> <code>ws_receive_error</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/websocket.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/websocket_parser.spec</code><span>1 system</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_ws_parser</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_sip_ws_parser%2FWebSocketSipParser">WebSocketSipParser ↗</a>
+    <div><code>parse</code></div>
+  </div>
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/websocket_parser.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/sip/wire.spec</code><span>2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_sip_wire</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>sip_single_line</code> <code>sip_message</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/sip/wire.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/srtp/replay.spec</code><span>1 system · 2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_srtp_replay</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_srtp_replay%2FSrtpStream">SrtpStream ↗</a>
+    <div><code>install</code> <code>receive_rtp</code> <code>receive_rtcp</code> <code>close</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>srtp_index</code> <code>replay_slot</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/srtp/replay.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/srtp/sdes.spec</code><span>1 system · 6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_srtp_sdes</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_srtp_sdes%2FSdesOfferAnswer">SdesOfferAnswer ↗</a>
+    <div><code>begin</code> <code>offer</code> <code>answer</code> <code>reject</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>sdes_key_salt_bytes</code> <code>sdes_tag_bytes</code> <code>sdes_media_limit</code> <code>sdes_control_limit</code> <code>sdes_mki</code> <code>sdes_id</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/srtp/sdes.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/stun/binding.spec</code><span>1 system · 7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_stun_binding</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_stun_binding%2FStunTransaction">StunTransaction ↗</a>
+    <div><code>begin</code> <code>on_timer</code> <code>response</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>discovery_port</code> <code>stun_octets</code> <code>binding_request</code> <code>stun_unmask</code> <code>stun_u16</code> <code>binding_reply</code> <code>binding_wait_ms</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/stun/binding.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/transport/exchange.spec</code><span>1 system · 5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package transport_exchange</code> <a href="#rfc3261">RFC 3261</a></p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/transport_exchange%2FPeerExchange">PeerExchange ↗</a>
+    <div><code>open</code> <code>send</code> <code>receive</code> <code>expire</code> <code>close</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>transit_key</code> <code>observed_link</code> <code>link_direction</code> <code>message_length</code> <code>transit_time</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/transport/exchange.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/transport/protocol.spec</code><span>13 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package transport_layer</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>udp_transport</code> <code>tcp_transport</code> <code>websocket_transport</code> <code>quic_transport</code> <code>valid_transport</code> <code>as_peer</code> <code>bind_roles</code> <code>named_peer</code> <code>same_actor</code> <code>valid_link</code> <code>envelope_for</code> <code>on_link</code> <code>valid_wire_message</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/transport/protocol.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/turn/allocation.spec</code><span>1 system · 4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_turn_allocation</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_turn_allocation%2FTurnAllocation">TurnAllocation ↗</a>
+    <div><code>allocate</code> <code>refresh</code> <code>expire</code> <code>permit</code> <code>forget_permission</code> <code>bind_channel</code> <code>forget_channel</code> <code>authorize</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>turn_channel</code> <code>turn_frame_size</code> <code>turn_endpoint</code> <code>turn_number</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/turn/allocation.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/webrtc/association.spec</code><span>1 system · 7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_webrtc_association</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_webrtc_association%2FDtlsSrtpAssociation">DtlsSrtpAssociation ↗</a>
+    <div><code>negotiate</code> <code>start</code> <code>complete</code> <code>migrate</code> <code>reserve</code> <code>close</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>dtls_client</code> <code>valid_tls_id</code> <code>strongest_hash</code> <code>valid_fingerprint</code> <code>dtls_export_bytes</code> <code>dtls_profile_offered</code> <code>valid_media_alpn</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/webrtc/association.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/webrtc/demux.spec</code><span>1 system · 1 function</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_webrtc_demux</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/protocols_webrtc_demux%2FMediaPortDemux">MediaPortDemux ↗</a>
+    <div><code>configure</code> <code>classify</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>media_kind</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/webrtc/demux.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/protocols/wire/address.spec</code><span>6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_wire_address</code> <a href="#rfc3261">RFC 3261</a></p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>ipv4_first_octet</code> <code>wire_ipv4</code> <code>wire_hostname</code> <code>wire_ipv6</code> <code>numeric_octets</code> <code>unicast_ipv4</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/wire/address.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/protocols/wire/bytes.spec</code><span>15 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package protocols_wire_bytes</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>wire_slice</code> <code>octet_span</code> <code>wire_decimal</code> <code>wire_find</code> <code>ascii_char</code> <code>wire_field</code> <code>wire_alpha</code> <code>wire_digit</code> <code>wire_hex</code> <code>wire_wsp</code> <code>skip_wsp</code> <code>trim_wsp</code> <code>find_wsp</code> <code>utf8_next</code> <code>wire_utf8</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/protocols/wire/bytes.spec</code>
+      </div>
+    </details>
+  </li></ul></section>
+<section id="files-standards" data-folder>
+        <h2>catalog/standards</h2><ul><li data-entry="rfc:3261">
+    <details class="file-card">
+      <summary><code>catalog/standards/rfc3261.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package standards_rfc3261</code> <a href="#rfc3261">RFC 3261</a></p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/standards/rfc3261.spec</code>
+      </div>
+    </details>
+  </li></ul></section>
+<section id="files-targets" data-folder>
+        <h2>catalog/targets</h2><ul><li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/targets/console.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package console_target</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/targets/console.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/targets/deployment.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package deployment_target</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/targets/deployment.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/targets/library.spec</code><span>Package</span></summary>
+      <div class="catalog-detail">
+        <p><code>package library_target</code> </p>
+
+
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/targets/library.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/targets/surface.spec</code><span>7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package surface_target</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>idle</code> <code>send_text</code> <code>send_points</code> <code>close</code> <code>rectangle</code> <code>label</code> <code>run</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/targets/surface.spec</code>
+      </div>
+    </details>
+  </li></ul></section>
+<section id="files-ui" data-folder>
+        <h2>catalog/ui</h2><ul><li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/caret.spec</code><span>7 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_caret</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>flag_letter</code> <code>pictograph</code> <code>syllable</code> <code>joins</code> <code>next_stop</code> <code>previous_stop</code> <code>nearest_stop</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/caret.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/composer.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_composer</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>text_area</code> <code>compose</code> <code>point_in_draft</code> <code>row_marks</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/composer.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/controls.spec</code><span>10 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_controls</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>panel</code> <code>selected_row</code> <code>value_box</code> <code>option_hit</code> <code>option_row</code> <code>fact_row</code> <code>hint</code> <code>theme_box</code> <code>theme_hit</code> <code>theme_picker</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/controls.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/decoration.spec</code><span>6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_decoration</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>backdrop</code> <code>beam</code> <code>centered</code> <code>glow</code> <code>tint</code> <code>zoom</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/decoration.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/editor.spec</code><span>22 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_editor</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>draft</code> <code>action</code> <code>fresh_decoder</code> <code>new_canvas</code> <code>resting</code> <code>with_editor</code> <code>retry_notice</code> <code>after_submit</code> <code>move_caret</code> <code>scroll</code> <code>prompt_bytes</code> <code>too_long</code> <code>invalid_text</code> <code>input_point</code> <code>valid_key_points</code> <code>insert_text</code> <code>submit</code> <code>edit</code> <code>input_keys</code> <code>interact</code> <code>inspect</code> <code>command</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/editor.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/keys.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_keys</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>named</code> <code>typed</code> <code>pasted</code> <code>pointed</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/keys.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/marks.spec</code><span>3 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_marks</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>clings</code> <code>leads</code> <code>commands</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/marks.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/menu.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_menu</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>choice</code> <code>matches</code> <code>complete</code> <code>move_choice</code> <code>first_visible</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/menu.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/palette.spec</code><span>5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_palette</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>rgb</code> <code>blend_channel</code> <code>mix</code> <code>theme_name</code> <code>palette</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/palette.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/paragraph.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_paragraph</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>cell_text</code> <code>cell_row</code> <code>reading_text</code> <code>paragraph_rows</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/paragraph.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/stream.spec</code><span>2 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_stream</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>append_entry</code> <code>stream</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/stream.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/surface.spec</code><span>4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_surface</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>area</code> <code>button_hit</code> <code>caption</code> <code>button</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/surface.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/terminal/cells.spec</code><span>15 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_terminal_cells</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>wide</code> <code>combining</code> <code>point_cells</code> <code>width</code> <code>cells_of</code> <code>line</code> <code>widest</code> <code>parts</code> <code>pour</code> <code>add_word</code> <code>fill</code> <code>wrap_text</code> <code>up_to</code> <code>behind</code> <code>beside</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/terminal/cells.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/terminal/input.spec</code><span>24 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_terminal_input</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>found</code> <code>waiting</code> <code>found_text</code> <code>printable</code> <code>control_key</code> <code>alt_key</code> <code>field_number</code> <code>held</code> <code>button</code> <code>pointer_name</code> <code>pointer_key</code> <code>numbered_key</code> <code>lettered_key</code> <code>console_key</code> <code>sequence_key</code> <code>key_of</code> <code>cuts</code> <code>add_key</code> <code>take</code> <code>paste_ends</code> <code>paste_bytes</code> <code>read_byte</code> <code>scan</code> <code>settled</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/terminal/input.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/ui/text.spec</code><span>15 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package ui_text</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>decode_byte</code> <code>decode_utf8</code> <code>unsafe_point</code> <code>clean</code> <code>blank</code> <code>one_line</code> <code>part_of</code> <code>joined_points</code> <code>span</code> <code>with_points</code> <code>owned</code> <code>same_look</code> <code>add_span</code> <code>add_spans</code> <code>words</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/ui/text.spec</code>
+      </div>
+    </details>
+  </li></ul></section>
+<section id="files-vendors" data-folder>
+        <h2>catalog/vendors</h2><ul><li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/vendors/docker-compose.spec</code><span>1 system · 4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package vendors_docker_compose</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/vendors_docker_compose%2FComposeFile">ComposeFile ↗</a>
+    <div><code>add_service</code> <code>validate</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>has_services</code> <code>has_pinned_digest</code> <code>has_env</code> <code>valid_compose_doc</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/vendors/docker-compose.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/vendors/docker.spec</code><span>1 system · 6 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package vendors_docker</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/vendors_docker%2FDockerFile">DockerFile ↗</a>
+    <div><code>add_builder_stage</code> <code>finalize_scratch</code> <code>validate_doc</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>has_from_scratch</code> <code>has_builder_stage</code> <code>has_entrypoint</code> <code>avoids_latest_tag</code> <code>valid_dockerfile</code> <code>render_scratch_dockerfile</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/vendors/docker.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/vendors/helm.spec</code><span>1 system · 4 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package vendors_helm</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/vendors_helm%2FHelmChart">HelmChart ↗</a>
+    <div><code>validate_and_release</code> <code>rollback</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>valid_chart_yaml</code> <code>valid_values_yaml</code> <code>valid_deployment_yaml</code> <code>valid_service_yaml</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/vendors/helm.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/vendors/nats.spec</code><span>1 system · 3 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package vendors_nats</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/vendors_nats%2FNatsClient">NatsClient ↗</a>
+    <div><code>connect</code> <code>publish</code> <code>subscribe</code> <code>on_ack</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>nats_connect</code> <code>nats_pub</code> <code>nats_sub</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/vendors/nats.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/vendors/postgres.spec</code><span>1 system · 5 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package vendors_postgres</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/vendors_postgres%2FPostgresClient">PostgresClient ↗</a>
+    <div><code>connect</code> <code>begin_tx</code> <code>commit_tx</code> <code>rollback_tx</code> <code>on_receive</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>pg_startup</code> <code>pg_simple_query</code> <code>sql_begin</code> <code>sql_commit</code> <code>sql_rollback</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/vendors/postgres.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/vendors/prometheus/deployment.spec</code><span>1 function</span></summary>
+      <div class="catalog-detail">
+        <p><code>package vendors_prometheus_deployment</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>prometheus</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/vendors/prometheus/deployment.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/vendors/prometheus.spec</code><span>1 system · 15 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package vendors_prometheus</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/vendors_prometheus%2FExporter">Exporter ↗</a>
+    <div><code>receive</code> <code>publish</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>limits</code> <code>family_type</code> <code>histogram_sample</code> <code>valid_count</code> <code>smaller</code> <code>signed_count</code> <code>decimal</code> <code>scalar</code> <code>histogram</code> <code>family_text</code> <code>resources_text</code> <code>endpoint_text</code> <code>exposition</code> <code>route</code> <code>header</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/vendors/prometheus.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/vendors/redis/deployment.spec</code><span>1 function</span></summary>
+      <div class="catalog-detail">
+        <p><code>package vendors_redis_deployment</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>plan</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/vendors/redis/deployment.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/vendors/redis/state.spec</code><span>23 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package vendors_redis_state</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>policy</code> <code>state_key</code> <code>partition_key</code> <code>ascii_bulk</code> <code>key_bulk</code> <code>begin_read</code> <code>reply_prefix</code> <code>read_header</code> <code>read_tail</code> <code>finish_read</code> <code>finish_result</code> <code>write_header</code> <code>write_tail</code> <code>write_result</code> <code>commit_result</code> <code>wake_query</code> <code>wake_result</code> <code>occupancy_mask</code> <code>bitmap_guard</code> <code>indexed_script</code> <code>indexed_header</code> <code>occupancy_query</code> <code>occupancy_result</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/vendors/redis/state.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/vendors/redis.spec</code><span>1 system · 3 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package vendors_redis</code> </p>
+        <h3>Systems and operations</h3><div class="catalog-system">
+    <a href="world.html#system/vendors_redis%2FRedisClient">RedisClient ↗</a>
+    <div><code>send_get</code> <code>send_set</code> <code>on_receive</code></div>
+  </div>
+        <h3>Functions</h3><div class="catalog-functions"><code>resp_ping</code> <code>resp_get</code> <code>resp_set</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/vendors/redis.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/vendors/rtpengine/deployment.spec</code><span>3 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package vendors_rtpengine_deployment</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>first_port</code> <code>last_port</code> <code>playback</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/vendors/rtpengine/deployment.spec</code>
+      </div>
+    </details>
+  </li>
+<li data-entry="">
+    <details class="file-card">
+      <summary><code>catalog/vendors/rtpengine/ng.spec</code><span>13 functions</span></summary>
+      <div class="catalog-detail">
+        <p><code>package vendors_rtpengine_ng</code> </p>
+
+        <h3>Functions</h3><div class="catalog-functions"><code>ng_visible</code> <code>ng_identifiers</code> <code>ng_string</code> <code>ng_session</code> <code>ng_offer</code> <code>ng_answer</code> <code>ng_play</code> <code>ng_delete</code> <code>ng_span</code> <code>ng_integer_end</code> <code>ng_value_end</code> <code>ng_sdp_text</code> <code>ng_reply</code></div>
+        <p>Inspect from the SDK directory</p><code>entaxis catalog inspect catalog/vendors/rtpengine/ng.spec</code>
+      </div>
+    </details>
+  </li></ul></section>
+      <section id="rfc3261">
+    <h2>Which files mention RFC 3261?</h2>
+    <p>Run these commands from the unpacked SDK. The first searches file names and contents.
+    The next two show the systems and operations in the SIP dialog and registration models.</p>
+    <pre class="commands" tabindex="0"><code>entaxis catalog search rfc:3261
+entaxis catalog inspect catalog/protocols/sip/dialog.spec
+entaxis catalog inspect catalog/protocols/sip/registration.spec</code></pre>
+    <p>The search found 35 files. <code>catalog/standards/rfc3261.spec</code> records the source.
+    Use the <a href="rfc.html">RFC index</a> to find a field or operation by section.
+    The lists below show declarations. They do not establish which operations ran or whether they conform to the RFC.</p>
+    <p><a href="example-call_centre.html#dialog">Place a call with the SDK dialog models →</a></p>
+    <h3>catalog/protocols/sip/dialog.spec</h3><ul class="sip-systems"><li><strong>protocols_sip_dialog_SipCaller</strong>
+    <ul><li><code>place_call</code></li><li><code>on_tick</code></li><li><code>hangup</code></li><li><code>on_receive</code></li></ul></li><li><strong>protocols_sip_dialog_SipCallee</strong>
+    <ul><li><code>on_receive</code></li></ul></li></ul><h3>catalog/protocols/sip/registration.spec</h3><ul class="sip-systems"><li><strong>protocols_sip_registration_SipClient</strong>
+    <ul><li><code>start_register</code></li><li><code>on_tick</code></li><li><code>on_receive</code></li></ul></li><li><strong>protocols_sip_registration_SipRegistrar</strong>
+    <ul><li><code>on_receive</code></li></ul></li></ul>
+    <a href="#files">Back to the files ↑</a>
+  </section>
+    </div>
+  </div>
+</main>
+<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.7</span><a href="docs.html">Documentation</a></div></footer>
+</body></html>

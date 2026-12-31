@@ -1,0 +1,122 @@
+openapi: "3.1.0"
+info:
+  title: "unit"
+  version: "0.1.0"
+  x-entaxis-ir-format: "entaxis-ir/1"
+  x-entaxis-source-digest: "sha256:1a0f5e1bb1973d78f2668f73cce36fa57c61097aad192a853865a125872029a3"
+paths:
+  /consensus-quorumcluster/partition:
+    post:
+      operationId: "consensus_QuorumCluster_partition"
+      tags: ["consensus_QuorumCluster"]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: ["down"]
+              properties:
+                down:
+                  type: integer
+                  format: int64
+      responses:
+        "200":
+          description: "Operation committed"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/consensus_QuorumClusterState"
+        "409":
+          description: "Operation refused (invalid-partition)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RefusalError"
+  /consensus-quorumcluster/heal:
+    post:
+      operationId: "consensus_QuorumCluster_heal"
+      tags: ["consensus_QuorumCluster"]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: ["up"]
+              properties:
+                up:
+                  type: integer
+                  format: int64
+      responses:
+        "200":
+          description: "Operation committed"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/consensus_QuorumClusterState"
+        "409":
+          description: "Operation refused (invalid-heal)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RefusalError"
+  /consensus-quorumcluster/electleader:
+    post:
+      operationId: "consensus_QuorumCluster_electLeader"
+      tags: ["consensus_QuorumCluster"]
+      responses:
+        "200":
+          description: "Operation committed"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/consensus_QuorumClusterState"
+        "409":
+          description: "Operation refused (no-quorum, term-limit)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RefusalError"
+  /consensus-quorumcluster/commitentry:
+    post:
+      operationId: "consensus_QuorumCluster_commitEntry"
+      tags: ["consensus_QuorumCluster"]
+      responses:
+        "200":
+          description: "Operation committed"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/consensus_QuorumClusterState"
+        "409":
+          description: "Operation refused (log-full, no-leader-quorum)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RefusalError"
+components:
+  schemas:
+    consensus_QuorumClusterState:
+      type: object
+      properties:
+        nodes:
+          type: integer
+          format: int64
+        healthy:
+          type: integer
+          format: int64
+        term:
+          type: integer
+          format: int64
+        committed:
+          type: integer
+          format: int64
+        has_leader:
+          type: boolean
+    RefusalError:
+      type: object
+      required: [code]
+      properties:
+        code:
+          type: string

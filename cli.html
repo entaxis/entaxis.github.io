@@ -1,0 +1,1721 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Entaxis 2.0.0-rc.7">
+<title>Find a command · entaxis</title>
+<meta name='description' content="Search by command or flag. Open a result to see the usage, arguments and options from this release of Entaxis.">
+<meta property='og:site_name' content='entaxis'>
+<meta property='og:type' content='website'>
+<meta property='og:title' content="Find a command">
+<meta property='og:description' content="Search by command or flag. Open a result to see the usage, arguments and options from this release of Entaxis.">
+<meta property='og:image' content='https://entaxis.github.io/previews/share.png'>
+<meta property='og:image:width' content='1200'>
+<meta property='og:image:height' content='630'>
+<meta name='twitter:card' content='summary_large_image'>
+<link rel="icon" href="mark.svg"><script src="site.js"></script>
+<link rel="stylesheet" href="front.css">
+<script type="module" src="filter.mjs"></script>
+<link rel="stylesheet" href="v2.css">
+</head>
+<body><a class='skip' href='#main'>Skip to content</a>
+<header><div class='bar wrap'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a>
+<nav aria-label="Main navigation"><a href="examples.html">Examples</a><a href="world.html">World</a><a href="catalog.html">Catalog</a><a href="learn.html">Learn</a><a href="core.html">Install</a><a href="docs.html">Docs</a><a href="cli.html" aria-current="page">CLI</a></nav>
+<button type="button" class="theme-control" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M20.5 14.3A8.8 8.8 0 019.7 3.5a8.8 8.8 0 1010.8 10.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></g></svg></button></div></header>
+<main id="main" class="wrap">
+<div class="detail-head">
+    <a class="back" href="docs.html">← Documentation</a>
+    <p class="eyebrow rule">Entaxis 2.0.0-rc.7 · CLI reference</p>
+    <h1>Find a command</h1><p class="intro">Search by command or flag. Open a result to see the usage, arguments and options from this release of Entaxis.</p>
+    <div class="release"><a href="core.html">Install Entaxis</a>
+      <a href="learn.html">Follow the tutorial</a><a href="model-checking.html">Verify a property</a></div>
+  </div>
+  <div class="reader command-index">
+    <div id="command-search" hidden>
+    <label for="filter">Search commands and options</label>
+    <div class="filter-field">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="filter" type="search" data-kind="command" placeholder="Try host rfc, --embedded or Z3" autocomplete="off" aria-keyshortcuts="/">
+      <kbd aria-hidden="true">/</kbd>
+      <button type="button" aria-label="Clear search" hidden>Clear</button>
+    </div>
+    <p role="status" id="matches">72 commands</p>
+  </div>
+    <aside><details class="jump-list" open><summary>Common tasks</summary>
+      <nav aria-label="Command shortcuts">
+      <a href="#check">Check a file</a>
+      <a href="#fmt">Check formatting</a>
+      <a href="#test">Run examples</a>
+      <a href="#explore">Explore a property</a>
+      <a href="#conform">Generate tests</a>
+      <a href="#prove">Prove an invariant</a>
+      <a href="#synth">Generate code</a>
+      <a href="#doctor">Inspect toolchains</a>
+      <a href="#catalog-inspect">Inspect a package</a>
+      <a href="#host-rfc">Find RFC citations</a>
+      </nav>
+    </details></aside>
+    <div class="chapters">
+      <section id="audio" data-entry>
+        <h2><a href="#audio">entaxis audio</a></h2>
+        <p>List audio devices, play raw S16_LE from stdin or record it to stdout</p>
+        <code>entaxis audio --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis audio</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis audio [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="audio-get" data-entry>
+        <h2><a href="#audio-get">entaxis audio get</a></h2>
+        <p>Inspect an exact device ID. Omit it for the default</p>
+        <code>entaxis audio get --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis audio get</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis audio get [OPTIONS] [ID]
+
+Arguments:
+  [ID]
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --input             Inspect a capture device
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="audio-list" data-entry>
+        <h2><a href="#audio-list">entaxis audio list</a></h2>
+        <p>List ALSA devices. The configured default is marked with *</p>
+        <code>entaxis audio list --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis audio list</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis audio list [OPTIONS]
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --input             List capture devices
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="audio-play" data-entry>
+        <h2><a href="#audio-play">entaxis audio play</a></h2>
+        <p>Send raw signed 16-bit little-endian PCM from stdin to one output</p>
+        <code>entaxis audio play --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis audio play</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis audio play [OPTIONS]
+
+Options:
+      --device &lt;DEVICE&gt;      Exact ID from audio list or audio list --input. Omit for the default
+      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
+      --rate &lt;RATE&gt;          [default: 48000]
+      --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --channels &lt;CHANNELS&gt;  One for mono, two for interleaved stereo [default: 2]
+      --env &lt;ENV&gt;            [default: dev]
+      --seed &lt;SEED&gt;          [default: 42]
+  -h, --help                 Print help</code></pre>
+        </details>
+      </section>
+<section id="audio-record" data-entry>
+        <h2><a href="#audio-record">entaxis audio record</a></h2>
+        <p>Capture raw signed 16-bit little-endian PCM to stdout. Redirect to a file or pipe</p>
+        <code>entaxis audio record --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis audio record</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis audio record [OPTIONS] --frames &lt;FRAMES&gt;
+
+Options:
+      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
+      --frames &lt;FRAMES&gt;      Total frames to record. Each frame contains one sample per channel
+      --device &lt;DEVICE&gt;      Exact ID from audio list or audio list --input. Omit for the default
+      --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;            [default: dev]
+      --rate &lt;RATE&gt;          [default: 48000]
+      --channels &lt;CHANNELS&gt;  One for mono, two for interleaved stereo [default: 2]
+      --seed &lt;SEED&gt;          [default: 42]
+  -h, --help                 Print help</code></pre>
+        </details>
+      </section>
+<section id="bind" data-entry>
+        <h2><a href="#bind">entaxis bind</a></h2>
+        <p>Record a validated contract -&gt; provider binding in a BindingManifest file</p>
+        <code>entaxis bind --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis bind</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis bind [OPTIONS] --bindings &lt;BINDINGS&gt; &lt;CONTRACT&gt; &lt;PROVIDER&gt;
+
+Arguments:
+  &lt;CONTRACT&gt;
+  &lt;PROVIDER&gt;
+
+Options:
+      --bindings &lt;BINDINGS&gt;
+      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;            [default: dev]
+      --seed &lt;SEED&gt;          [default: 42]
+  -h, --help                 Print help</code></pre>
+        </details>
+      </section>
+<section id="build" data-entry>
+        <h2><a href="#build">entaxis build</a></h2>
+        <p>Effectful compilation of synthesized target source under a uniform BuildProfile (+ SHA-256 BuildReceipt)</p>
+        <code>entaxis build --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis build</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis build [OPTIONS] --out &lt;OUT&gt; &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --entry &lt;ENTRY&gt;                  Build a process entry declared in the selected sources [possible values: cli]
+      --format &lt;FORMAT&gt;                [default: text] [possible values: text, json]
+      --program &lt;KERNEL&gt;               Qualified zero-argument function returning the CLI program record
+      --timings[=&lt;PATH&gt;]               Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;                      [default: dev]
+      --host-libs &lt;HOST_LIBS&gt;          Trusted native host library bundle for this Rust toolchain
+      --name &lt;NAME&gt;                    Name the command binary (lowercase letters, digits and hyphens)
+      --seed &lt;SEED&gt;                    [default: 42]
+      --allow-stdio                    Grant write access to stdout and stderr, with no stdin
+      --allow-env &lt;ALLOW_ENV&gt;          Grant read access to a named process environment variable (repeatable)
+      --target &lt;TARGET&gt;                [default: rust] [possible values: rust, go, x86_64]
+      --profile &lt;PROFILE&gt;              [default: release] [possible values: debug, release]
+      --opt &lt;OPT&gt;                      [possible values: 0, 1, 2, 3, z]
+      --strip &lt;STRIP&gt;                  [possible values: true, false]
+      --debug-info &lt;DEBUG_INFO&gt;        [possible values: true, false]
+      --reproducible[=&lt;REPRODUCIBLE&gt;]  [default: true] [possible values: true, false]
+      --target-triple &lt;TARGET_TRIPLE&gt;
+      --standalone                     For `--target rust`: build a standalone runnable binary instead of an rlib
+      --library &lt;KERNEL&gt;               Emit an importable Rust or Go package using this qualified manifest kernel
+      --system &lt;SYSTEM&gt;                Select the entry system for a Rust --standalone build
+      --lto &lt;LTO&gt;                      [default: off] [possible values: off, thin, fat]
+      --crt-static
+      --with-proofs                    Include the checked IR, Z3 and Lean reports, and Lean source for offline verification
+      --max-bytes &lt;MAX_BYTES&gt;          Enforce a binary SizeRatchet ceiling in bytes (exit 3 if compiled artifact exceeds budget)
+      --out &lt;OUT&gt;
+  -h, --help                           Print help</code></pre>
+        </details>
+      </section>
+<section id="catalog" data-entry>
+        <h2><a href="#catalog">entaxis catalog</a></h2>
+        <p>Catalog inspection commands</p>
+        <code>entaxis catalog --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis catalog</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis catalog [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="catalog-inspect" data-entry>
+        <h2><a href="#catalog-inspect">entaxis catalog inspect</a></h2>
+        <p>Inspect formal systems, operations, invariants, and contracts of a catalog spec</p>
+        <code>entaxis catalog inspect --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis catalog inspect</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis catalog inspect [OPTIONS] &lt;PATH&gt;
+
+Arguments:
+  &lt;PATH&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="catalog-lock" data-entry>
+        <h2><a href="#catalog-lock">entaxis catalog lock</a></h2>
+        <p>Resolve all cross-file `use` imports offline and write a SHA-256 `entaxis.lock`</p>
+        <code>entaxis catalog lock --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis catalog lock</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis catalog lock [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --catalog-dir &lt;CATALOG_DIR&gt;  Use only this relative catalog directory for imports
+      --format &lt;FORMAT&gt;            [default: text] [possible values: text, json]
+      --out &lt;OUT&gt;                  [default: entaxis.lock]
+      --timings[=&lt;PATH&gt;]           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;                  [default: dev]
+      --seed &lt;SEED&gt;                [default: 42]
+  -h, --help                       Print help</code></pre>
+        </details>
+      </section>
+<section id="catalog-providers" data-entry>
+        <h2><a href="#catalog-providers">entaxis catalog providers</a></h2>
+        <p>List providers satisfying a contract</p>
+        <code>entaxis catalog providers --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis catalog providers</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis catalog providers [OPTIONS] &lt;CONTRACT&gt;
+
+Arguments:
+  &lt;CONTRACT&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="catalog-search" data-entry>
+        <h2><a href="#catalog-search">entaxis catalog search</a></h2>
+        <p>Search specs inside the catalog directory</p>
+        <code>entaxis catalog search --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis catalog search</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis catalog search [OPTIONS] &lt;QUERY&gt;
+
+Arguments:
+  &lt;QUERY&gt;
+
+Options:
+      --dir &lt;DIR&gt;         [default: catalog]
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="catalog-verify-lock" data-entry>
+        <h2><a href="#catalog-verify-lock">entaxis catalog verify-lock</a></h2>
+        <p>Verify an existing offline `entaxis.lock` against files on disk</p>
+        <code>entaxis catalog verify-lock --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis catalog verify-lock</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis catalog verify-lock [OPTIONS] [LOCKFILE]
+
+Arguments:
+  [LOCKFILE]  [default: entaxis.lock]
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="check" data-entry>
+        <h2><a href="#check">entaxis check</a></h2>
+        <p>Static syntax, type, construct-discipline, and IR validation check</p>
+        <code>entaxis check --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis check</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis check [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="conform" data-entry>
+        <h2><a href="#conform">entaxis conform</a></h2>
+        <p>Generic spec-synthesized black-box conformance suite generator &amp; runner (`synthesize`, `run`)</p>
+        <code>entaxis conform --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis conform</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis conform [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="conform-library" data-entry>
+        <h2><a href="#conform-library">entaxis conform library</a></h2>
+        <p>Replay a public composition API and optionally generate independent package tests</p>
+        <code>entaxis conform library --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis conform library</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis conform library [OPTIONS] --spec &lt;SPEC&gt; --suite &lt;SUITE&gt;
+
+Options:
+      --format &lt;FORMAT&gt;    [default: text] [possible values: text, json]
+      --spec &lt;SPEC&gt;
+      --suite &lt;SUITE&gt;
+      --timings[=&lt;PATH&gt;]   Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;          [default: dev]
+      --lock &lt;LOCK&gt;        Resolve only verified files before checking the library suite
+      --package &lt;PACKAGE&gt;  Also generate tests for this verified library directory
+      --seed &lt;SEED&gt;        [default: 42]
+      --out &lt;OUT&gt;          New test project next to the library directory
+  -h, --help               Print help</code></pre>
+        </details>
+      </section>
+<section id="conform-run" data-entry>
+        <h2><a href="#conform-run">entaxis conform run</a></h2>
+        <p>Execute a ConformanceSuite against a compiled .spec (IR) or live HTTP endpoint (`host:port`)</p>
+        <code>entaxis conform run --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis conform run</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis conform run [OPTIONS] --suite &lt;SUITE&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --suite &lt;SUITE&gt;
+      --spec &lt;SPEC&gt;       Pass --spec once per source file or directory in the same program
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --lock &lt;LOCK&gt;       Resolve only verified files and require a matching suite digest
+      --http &lt;HTTP&gt;
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="conform-synthesize" data-entry>
+        <h2><a href="#conform-synthesize">entaxis conform synthesize</a></h2>
+        <p>Automatically synthesize a portable JSON black-box ConformanceSuite from any .spec</p>
+        <code>entaxis conform synthesize --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis conform synthesize</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis conform synthesize [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;          [default: text] [possible values: text, json]
+      --system &lt;SYSTEM&gt;
+      --depth &lt;DEPTH&gt;            Stop at this many steps from the initial state
+      --timings[=&lt;PATH&gt;]         Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;                [default: dev]
+      --max-states &lt;MAX_STATES&gt;  Stop discovering states after this many, including the initial state
+      --out &lt;OUT&gt;
+      --seed &lt;SEED&gt;              [default: 42]
+  -h, --help                     Print help</code></pre>
+        </details>
+      </section>
+<section id="console" data-entry>
+        <h2><a href="#console">entaxis console</a></h2>
+        <p>Run a typed, line-oriented controller against a public library</p>
+        <code>entaxis console --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis console</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis console [OPTIONS] --program &lt;PROGRAM&gt; &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;
+          [default: text] [possible values: text, json]
+      --program &lt;PROGRAM&gt;
+          Fully qualified zero-input program kernel
+      --check
+          Validate the complete program without starting a session
+      --timings[=&lt;PATH&gt;]
+          Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;
+          [default: dev]
+      --lock &lt;LOCK&gt;
+          Require the resolved source set and its contents to match this lock
+      --seed &lt;SEED&gt;
+          [default: 42]
+      --surface &lt;KERNEL&gt;
+          Exchange typed JSON lines with a presenter using this locked surface kernel
+      --surface-preferences &lt;NAME&gt;
+          Share a named, private set of display preferences with this locked surface
+      --post-json &lt;127.0.0.1:PORT/PATH&gt;
+          Grant one HTTP JSON POST destination on numeric IPv4 loopback. Without an explicit endpoint the controller starts offline
+      --https-profile &lt;NAME&gt;
+          Grant one locked program a private Linux HTTPS profile
+  -h, --help
+          Print help</code></pre>
+        </details>
+      </section>
+<section id="deploy" data-entry>
+        <h2><a href="#deploy">entaxis deploy</a></h2>
+        <p>Topology-verified deployment orchestration (`plan`, `validate`)</p>
+        <code>entaxis deploy --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis deploy</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis deploy [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="deploy-emit" data-entry>
+        <h2><a href="#deploy-emit">entaxis deploy emit</a></h2>
+        <p>Emit a runnable shared UDP service, Compose project, Helm chart and optional probes</p>
+        <code>entaxis deploy emit --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis deploy emit</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis deploy emit [OPTIONS] --system &lt;SYSTEM&gt; --bindings &lt;BINDINGS&gt; --topology &lt;TOPOLOGY&gt; --runtime &lt;RUNTIME&gt; --port &lt;PORT&gt; --first-host-port &lt;FIRST_HOST_PORT&gt; --out &lt;OUT&gt; &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;
+          [default: text] [possible values: text, json]
+      --system &lt;SYSTEM&gt;
+
+      --bindings &lt;BINDINGS&gt;
+
+      --timings[=&lt;PATH&gt;]
+          Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;
+          [default: dev]
+      --topology &lt;TOPOLOGY&gt;
+
+      --runtime &lt;RUNTIME&gt;
+          Static Linux entaxis-live executable for the container architecture
+      --seed &lt;SEED&gt;
+          [default: 42]
+      --port &lt;PORT&gt;
+          Datagram port inside the image
+      --first-host-port &lt;FIRST_HOST_PORT&gt;
+          First loopback port of the Compose range, one port per replica
+      --profile &lt;PROFILE&gt;
+          Trusted systems 2 deployment profile for listener groups and their peer
+      --profile-kernel &lt;PROFILE_KERNEL&gt;
+
+      --asset &lt;ASSET&gt;
+          Offline asset copied only into the peer build context
+      --rules &lt;RULES&gt;
+          Prometheus recording rules for the profile
+      --probes &lt;PROBES&gt;
+          Optional systems 2 source containing a ProbePlan kernel
+      --probe-kernel &lt;PROBE_KERNEL&gt;
+
+      --out &lt;OUT&gt;
+          New or empty output directory
+  -h, --help
+          Print help</code></pre>
+        </details>
+      </section>
+<section id="deploy-plan" data-entry>
+        <h2><a href="#deploy-plan">entaxis deploy plan</a></h2>
+        <p>Generate a topology-verified deployment plan placing a packaged artifact via an Orchestrator</p>
+        <code>entaxis deploy plan --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis deploy plan</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis deploy plan [OPTIONS] --bindings &lt;BINDINGS&gt; --topology &lt;TOPOLOGY&gt; &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;              [default: text] [possible values: text, json]
+      --root &lt;COMPOSITION&gt;           Select one top-level composition by qualified name or unique short name
+      --orchestrator &lt;ORCHESTRATOR&gt;  [default: compose] [possible values: compose, helm]
+      --timings[=&lt;PATH&gt;]             Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --artifact &lt;ARTIFACT&gt;
+      --env &lt;ENV&gt;                    [default: dev]
+      --bindings &lt;BINDINGS&gt;
+      --seed &lt;SEED&gt;                  [default: 42]
+      --topology &lt;TOPOLOGY&gt;
+      --strategy &lt;STRATEGY&gt;          [default: rolling] [possible values: rolling, blue-green, canary]
+      --out &lt;OUT&gt;
+  -h, --help                         Print help</code></pre>
+        </details>
+      </section>
+<section id="deploy-validate" data-entry>
+        <h2><a href="#deploy-validate">entaxis deploy validate</a></h2>
+        <p>Validate generated or external Compose/Helm deployment artifacts using catalog/vendors/*.spec</p>
+        <code>entaxis deploy validate --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis deploy validate</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis deploy validate [OPTIONS] --orchestrator &lt;ORCHESTRATOR&gt; &lt;DIR&gt;
+
+Arguments:
+  &lt;DIR&gt;
+
+Options:
+      --format &lt;FORMAT&gt;              [default: text] [possible values: text, json]
+      --orchestrator &lt;ORCHESTRATOR&gt;  [possible values: compose, helm]
+      --catalog-dir &lt;CATALOG_DIR&gt;    [default: catalog]
+      --timings[=&lt;PATH&gt;]             Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;                    [default: dev]
+      --replicas &lt;REPLICAS&gt;          [default: 1]
+      --seed &lt;SEED&gt;                  [default: 42]
+  -h, --help                         Print help</code></pre>
+        </details>
+      </section>
+<section id="deploy-worker" data-entry>
+        <h2><a href="#deploy-worker">entaxis deploy worker</a></h2>
+        <p>Generate typed Rust bindings for an optional native entaxis-live worker</p>
+        <code>entaxis deploy worker --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis deploy worker</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis deploy worker [OPTIONS] --system &lt;SYSTEM&gt; --out &lt;OUT&gt; &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;    [default: text] [possible values: text, json]
+      --system &lt;SYSTEM&gt;
+      --ingress &lt;INGRESS&gt;  Kernel prefix for input preparation and optional output encoding
+      --timings[=&lt;PATH&gt;]   Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;          [default: dev]
+      --out &lt;OUT&gt;          New or empty directory to supply as ENTAXIS_LIVE_DIR at compile time
+      --seed &lt;SEED&gt;        [default: 42]
+  -h, --help               Print help</code></pre>
+        </details>
+      </section>
+<section id="doctor" data-entry>
+        <h2><a href="#doctor">entaxis doctor</a></h2>
+        <p>Inspect availability of provers, compilers, and runtime toolchains</p>
+        <code>entaxis doctor --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis doctor</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis doctor [OPTIONS]
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="emission" data-entry>
+        <h2><a href="#emission">entaxis emission</a></h2>
+        <p>Check sealed build outputs and replay any bundled proof evidence</p>
+        <code>entaxis emission --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis emission</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis emission [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="emission-verify" data-entry>
+        <h2><a href="#emission-verify">entaxis emission verify</a></h2>
+        <p>Check the file inventory, digests and build receipt in an emission directory</p>
+        <code>entaxis emission verify --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis emission verify</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis emission verify [OPTIONS] &lt;DIR&gt;
+
+Arguments:
+  &lt;DIR&gt;
+
+
+Options:
+      --format &lt;FORMAT&gt;
+          [default: text]
+          [possible values: text, json]
+
+      --timings[=&lt;PATH&gt;]
+          Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+
+      --env &lt;ENV&gt;
+          [default: dev]
+
+      --seed &lt;SEED&gt;
+          [default: 42]
+
+  -h, --help
+          Print help (see a summary with &#39;-h&#39;)</code></pre>
+        </details>
+      </section>
+<section id="explore" data-entry>
+        <h2><a href="#explore">entaxis explore</a></h2>
+        <p>Explore reachable states and check optional CTL properties with weak fairness</p>
+        <code>entaxis explore --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis explore</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis explore [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+
+Options:
+      --format &lt;FORMAT&gt;
+          [default: text]
+          [possible values: text, json]
+
+      --system &lt;SYSTEM&gt;
+
+
+      --depth &lt;DEPTH&gt;
+          Stop at this many steps from the initial state
+
+      --timings[=&lt;PATH&gt;]
+          Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+
+      --env &lt;ENV&gt;
+          [default: dev]
+
+      --max-states &lt;MAX_STATES&gt;
+          Stop discovering states after this many, including the initial state
+
+      --require-complete
+          Explicitly require full coverage (now the default)
+
+      --seed &lt;SEED&gt;
+          [default: 42]
+
+      --property &lt;PROPERTY&gt;
+          Optional temporal formula (`AG &lt;pred&gt;`, `EF &lt;pred&gt;`, or `AF &lt;pred&gt;`)
+
+      --fair &lt;FAIR&gt;
+          Comma-separated operation names assumed weakly fair for `AF` liveness (e.g. `on_tick,start_register`)
+
+      --state-size
+          Print static &amp; measured state-space permutation hotspot report sorted descending
+
+  -h, --help
+          Print help (see a summary with &#39;-h&#39;)</code></pre>
+        </details>
+      </section>
+<section id="features" data-entry>
+        <h2><a href="#features">entaxis features</a></h2>
+        <p>Self-hosted language &amp; toolchain feature maturity tracker (`summary`, `list`, `gaps`, `check`, `markdown`)</p>
+        <code>entaxis features --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis features</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis features [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="features-check" data-entry>
+        <h2><a href="#features-check">entaxis features check</a></h2>
+        <p>Formally validate `self/features.json` against the Z3+Lean4 proved `FeatureProgressTracker` and on-disk evidence</p>
+        <code>entaxis features check --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis features check</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis features check [OPTIONS]
+
+Options:
+      --file &lt;FILE&gt;
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="features-gaps" data-entry>
+        <h2><a href="#features-gaps">entaxis features gaps</a></h2>
+        <p>Show only `partial` and `planned` features with their concrete documented gaps</p>
+        <code>entaxis features gaps --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis features gaps</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis features gaps [OPTIONS]
+
+Options:
+      --file &lt;FILE&gt;
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --area &lt;AREA&gt;
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="features-list" data-entry>
+        <h2><a href="#features-list">entaxis features list</a></h2>
+        <p>List features filtered by optional `--area` or `--status` (`shipped|partial|planned`)</p>
+        <code>entaxis features list --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis features list</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis features list [OPTIONS]
+
+Options:
+      --file &lt;FILE&gt;
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --area &lt;AREA&gt;
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --status &lt;STATUS&gt;
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="features-markdown" data-entry>
+        <h2><a href="#features-markdown">entaxis features markdown</a></h2>
+        <p>Deterministically project the verified Feature Matrix &amp; Progress Dashboard to Markdown</p>
+        <code>entaxis features markdown --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis features markdown</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis features markdown [OPTIONS]
+
+Options:
+      --file &lt;FILE&gt;
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --out &lt;OUT&gt;
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="features-summary" data-entry>
+        <h2><a href="#features-summary">entaxis features summary</a></h2>
+        <p>Print area-by-area and overall weighted completion powered by proved `self/language_features.spec`</p>
+        <code>entaxis features summary --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis features summary</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis features summary [OPTIONS]
+
+Options:
+      --file &lt;FILE&gt;
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="fmt" data-entry>
+        <h2><a href="#fmt">entaxis fmt</a></h2>
+        <p>Check canonical source formatting without changing any files</p>
+        <code>entaxis fmt --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis fmt</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis fmt [OPTIONS] --check &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --check
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="graph" data-entry>
+        <h2><a href="#graph">entaxis graph</a></h2>
+        <p>Output the formal DependencyGraph (systems, offered/required contracts, state scopes)</p>
+        <code>entaxis graph --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis graph</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis graph [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="help" data-entry>
+        <h2><a href="#help">entaxis help</a></h2>
+        <p>Print this message or the help of the given subcommand(s)</p>
+        <code>entaxis --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis help</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help
+  -V, --version           Print version</code></pre>
+        </details>
+      </section>
+<section id="host" data-entry>
+        <h2><a href="#host">entaxis host</a></h2>
+        <p>List minimal Layer 0 host capabilities required by the resolved IR</p>
+        <code>entaxis host --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis host</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis host [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="host-list" data-entry>
+        <h2><a href="#host-list">entaxis host list</a></h2>
+        <p>List Layer 0 capabilities, including provider alternatives for unbound ports</p>
+        <code>entaxis host list --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis host list</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis host list [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
+      --root &lt;COMPOSITION&gt;   Select one top-level composition by qualified name or unique short name
+      --bindings &lt;BINDINGS&gt;  Restrict the list to a resolved set of providers
+      --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;            [default: dev]
+      --seed &lt;SEED&gt;          [default: 42]
+  -h, --help                 Print help</code></pre>
+        </details>
+      </section>
+<section id="host-probe" data-entry>
+        <h2><a href="#host-probe">entaxis host probe</a></h2>
+        <p>Probe the real OS Layer 0 host boundary (clock + admission sanity check)</p>
+        <code>entaxis host probe --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis host probe</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis host probe [OPTIONS]
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="host-rfc" data-entry>
+        <h2><a href="#host-rfc">entaxis host rfc</a></h2>
+        <p>Inspect RFC annotations and document sources in a compiled module</p>
+        <code>entaxis host rfc --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis host rfc</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis host rfc [OPTIONS] [PATHS]...
+
+Arguments:
+  [PATHS]...
+
+Options:
+      --embedded
+          Query the checked catalog compiled into this binary
+      --format &lt;FORMAT&gt;
+          [default: text] [possible values: text, json]
+      --client &lt;CLIENT&gt;
+          Pass the selected RFC to a pure context function in a client spec
+      --timings[=&lt;PATH&gt;]
+          Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;
+          [default: dev]
+      --kernel &lt;KERNEL&gt;
+          Fully qualified function to evaluate in the client
+      --number &lt;NUMBER&gt;
+          RFC number, or omit to include all documents
+      --seed &lt;SEED&gt;
+          [default: 42]
+      --section &lt;SECTION&gt;
+          Section, appendix or page whose subtree overlaps a declaration
+      --expect-index-digest &lt;EXPECT_INDEX_DIGEST&gt;
+          Require sha256:&lt;hex&gt; of the complete filtered JSON including its final newline
+  -h, --help
+          Print help</code></pre>
+        </details>
+      </section>
+<section id="import" data-entry>
+        <h2><a href="#import">entaxis import</a></h2>
+        <p>Import OpenAPI, ESS/1, legacy systems or an external plugin&#39;s `entaxis-import/1` output</p>
+        <code>entaxis import --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis import</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis import [OPTIONS] &lt;INPUT&gt;
+
+Arguments:
+  &lt;INPUT&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --kind &lt;KIND&gt;       Built-in formats include openapi, ess and systems1 [default: openapi]
+      --plugin &lt;PLUGIN&gt;   Optional external CLI binary implementing `entaxis-import/1` JSON stdio protocol
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --out &lt;OUT&gt;
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="ir" data-entry>
+        <h2><a href="#ir">entaxis ir</a></h2>
+        <p>Inspect verified entaxis-ir/1 output</p>
+        <code>entaxis ir --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis ir</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis ir [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="ir-dump" data-entry>
+        <h2><a href="#ir-dump">entaxis ir dump</a></h2>
+        <p>Dump checked entaxis-ir/1 JSON</p>
+        <code>entaxis ir dump --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis ir dump</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis ir dump [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="kpi" data-entry>
+        <h2><a href="#kpi">entaxis kpi</a></h2>
+        <p>Record, check, compare and tighten release measurements</p>
+        <code>entaxis kpi --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis kpi</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis kpi [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --ledger &lt;LEDGER&gt;   Append-only release snapshots [default: measurements/ledger.jsonl]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="kpi-check" data-entry>
+        <h2><a href="#kpi-check">entaxis kpi check</a></h2>
+        <p>Check against an existing policy. A red gate exits 3</p>
+        <code>entaxis kpi check --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis kpi check</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis kpi check [OPTIONS]
+
+Options:
+      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
+      --ledger &lt;LEDGER&gt;      Append-only release snapshots [default: measurements/ledger.jsonl]
+      --release &lt;RELEASE&gt;    Commit, unambiguous prefix or release name. Defaults to the latest snapshot
+      --ratchets &lt;RATCHETS&gt;  Defaults to measurements/ratchets.json. Tighten can initialize a new file
+      --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;            [default: dev]
+      --seed &lt;SEED&gt;          [default: 42]
+  -h, --help                 Print help</code></pre>
+        </details>
+      </section>
+<section id="kpi-diff" data-entry>
+        <h2><a href="#kpi-diff">entaxis kpi diff</a></h2>
+        <p>Compare the latest snapshots for two git commits or release labels</p>
+        <code>entaxis kpi diff --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis kpi diff</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis kpi diff [OPTIONS] &lt;FROM&gt; &lt;TO&gt;
+
+Arguments:
+  &lt;FROM&gt;
+  &lt;TO&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --ledger &lt;LEDGER&gt;   Append-only release snapshots [default: measurements/ledger.jsonl]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="kpi-record" data-entry>
+        <h2><a href="#kpi-record">entaxis kpi record</a></h2>
+        <p>Append the measured snapshot, including regressions. A red gate exits 3</p>
+        <code>entaxis kpi record --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis kpi record</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis kpi record [OPTIONS] --spec &lt;SPEC&gt;
+
+Options:
+      --format &lt;FORMAT&gt;          [default: text] [possible values: text, json]
+      --ledger &lt;LEDGER&gt;          Append-only release snapshots [default: measurements/ledger.jsonl]
+      --spec &lt;SPEC&gt;              Source file or package to compile
+      --release &lt;RELEASE&gt;        Defaults to the full git commit, with -dirty for a modified checkout
+      --timings[=&lt;PATH&gt;]         Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;                [default: dev]
+      --ratchets &lt;RATCHETS&gt;
+      --seed &lt;SEED&gt;              [default: 42]
+      --toolchains &lt;TOOLCHAINS&gt;  Pinned toolchains. Defaults to toolchains.lock in the current directory
+      --features &lt;FEATURES&gt;      Feature catalog. Without self/features.json, source evidence scores are unavailable
+      --target &lt;TARGET&gt;          Release build target. Defaults to Rust [possible values: rust, go, x86_64]
+      --matrix                   Run the full live multi-target matrix for this spec
+      --docker                   Build and measure fresh OCI images in the live matrix
+      --image &lt;IMAGE&gt;            Measure an existing local OCI image with docker image inspect
+      --perf                     Run perf stat on the same standalone server workload
+      --strace                   Run strace -c -f on the same standalone server workload
+      --corpus &lt;CORPUS&gt;          Corpus manifest for ESS/1 conformance and legacy systems 2 construct coverage
+      --readings &lt;READINGS&gt;      Typed CI readings or a successful --timings report from this spec. Repeatable
+  -h, --help                     Print help</code></pre>
+        </details>
+      </section>
+<section id="kpi-tighten" data-entry>
+        <h2><a href="#kpi-tighten">entaxis kpi tighten</a></h2>
+        <p>Write stricter bounds only when the entire selected release passes</p>
+        <code>entaxis kpi tighten --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis kpi tighten</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis kpi tighten [OPTIONS]
+
+Options:
+      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
+      --ledger &lt;LEDGER&gt;      Append-only release snapshots [default: measurements/ledger.jsonl]
+      --release &lt;RELEASE&gt;    Commit, unambiguous prefix or release name. Defaults to the latest snapshot
+      --ratchets &lt;RATCHETS&gt;  Defaults to measurements/ratchets.json. Tighten can initialize a new file
+      --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;            [default: dev]
+      --seed &lt;SEED&gt;          [default: 42]
+  -h, --help                 Print help</code></pre>
+        </details>
+      </section>
+<section id="matrix" data-entry>
+        <h2><a href="#matrix">entaxis matrix</a></h2>
+        <p>Generate a live multi-target build, binary-size, Docker-size, startup, conformance, and concurrent load/CPU/RSS matrix</p>
+        <code>entaxis matrix --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis matrix</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis matrix [OPTIONS] --out &lt;OUT&gt; &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;                [default: text] [possible values: text, json]
+      --out &lt;OUT&gt;
+      --docker                         Also build real Docker images and measure exact OCI image sizes (temp tags cleaned up)
+      --timings[=&lt;PATH&gt;]               Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;                      [default: dev]
+      --load-requests &lt;LOAD_REQUESTS&gt;  Total concurrent HTTP requests for the load/CPU/RSS benchmark (`0` disables load test) [default: 300]
+      --concurrency &lt;CONCURRENCY&gt;      Concurrent worker threads during the load test [default: 8]
+      --seed &lt;SEED&gt;                    [default: 42]
+  -h, --help                           Print help</code></pre>
+        </details>
+      </section>
+<section id="mutate" data-entry>
+        <h2><a href="#mutate">entaxis mutate</a></h2>
+        <p>Mutation testing over system guards and transitions</p>
+        <code>entaxis mutate --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis mutate</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis mutate [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;          [default: text] [possible values: text, json]
+      --system &lt;SYSTEM&gt;
+      --depth &lt;DEPTH&gt;            Stop at this many steps from the initial state
+      --timings[=&lt;PATH&gt;]         Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;                [default: dev]
+      --max-states &lt;MAX_STATES&gt;  Stop discovering states after this many, including the initial state
+      --seed &lt;SEED&gt;              [default: 42]
+  -h, --help                     Print help</code></pre>
+        </details>
+      </section>
+<section id="package" data-entry>
+        <h2><a href="#package">entaxis package</a></h2>
+        <p>Immutable, topology-independent artifact packaging (`build`, `validate`)</p>
+        <code>entaxis package --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis package</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis package [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="package-build" data-entry>
+        <h2><a href="#package-build">entaxis package build</a></h2>
+        <p>Package a service or, without on_receive, an inspectable IR image</p>
+        <code>entaxis package build --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis package build</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis package build [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;
+          [default: text] [possible values: text, json]
+      --package-format &lt;PACKAGE_FORMAT&gt;
+          [default: dockerfile] [possible values: dockerfile, binary-bundle, wasm-bundle]
+      --system &lt;SYSTEM&gt;
+
+      --timings[=&lt;PATH&gt;]
+          Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;
+          [default: dev]
+      --out &lt;OUT&gt;
+
+      --execute
+          Execute vendor OCI builder (`docker build` / `buildah bud`) via Layer 0 `Process` after emitting bundle
+      --seed &lt;SEED&gt;
+          [default: 42]
+  -h, --help
+          Print help</code></pre>
+        </details>
+      </section>
+<section id="package-validate" data-entry>
+        <h2><a href="#package-validate">entaxis package validate</a></h2>
+        <p>Check bundle integrity and validate OCI recipes using catalog/vendors/docker.spec</p>
+        <code>entaxis package validate --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis package validate</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis package validate [OPTIONS] &lt;DIR&gt;
+
+Arguments:
+  &lt;DIR&gt;
+
+Options:
+      --catalog-dir &lt;CATALOG_DIR&gt;  [default: catalog]
+      --format &lt;FORMAT&gt;            [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;                  [default: dev]
+      --seed &lt;SEED&gt;                [default: 42]
+  -h, --help                       Print help</code></pre>
+        </details>
+      </section>
+<section id="project" data-entry>
+        <h2><a href="#project">entaxis project</a></h2>
+        <p>Pure read-only projections from verified IR (OpenAPI 3.1, AsyncAPI 3.0, Markdown, Docusaurus, Mermaid, Models/Interfaces)</p>
+        <code>entaxis project --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis project</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis project [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+
+Options:
+      --format &lt;FORMAT&gt;
+          [default: text]
+          [possible values: text, json]
+
+      --kind &lt;KIND&gt;
+          Possible values:
+          - openapi
+          - asyncapi
+          - markdown
+          - docusaurus
+          - mermaid
+          - models:     Pure models + interfaces / traits / structs only (zero implementation bodies)
+
+          [default: openapi]
+
+      --lang &lt;LANG&gt;
+          Target language for `--kind models` (typescript, go, rust, java, zig, c)
+
+          [default: typescript]
+          [possible values: typescript, go, rust, java, zig, c]
+
+      --timings[=&lt;PATH&gt;]
+          Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+
+      --env &lt;ENV&gt;
+          [default: dev]
+
+      --out &lt;OUT&gt;
+
+
+      --seed &lt;SEED&gt;
+          [default: 42]
+
+  -h, --help
+          Print help (see a summary with &#39;-h&#39;)</code></pre>
+        </details>
+      </section>
+<section id="prove" data-entry>
+        <h2><a href="#prove">entaxis prove</a></h2>
+        <p>Formal inductive invariant proving via Z3 SMT solver and/or independent Lean 4 kernel</p>
+        <code>entaxis prove --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis prove</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis prove [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --system &lt;SYSTEM&gt;
+      --prover &lt;PROVER&gt;   [default: z3] [possible values: z3, lean, all]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --strict-overflow   Model Int64/Uint64 as exact signed 64-bit BitVectors (`(_ BitVec 64)`) to catch overflow
+      --outcomes          Check per-operation Lean 4 outcome reachability (`by decide +kernel`) and impossibility theorems
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="replay" data-entry>
+        <h2><a href="#replay">entaxis replay</a></h2>
+        <p>Check a Layer 0 JSONL trace, optionally replaying its network effects against a spec</p>
+        <code>entaxis replay --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis replay</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis replay [OPTIONS] &lt;TRACE&gt;
+
+Arguments:
+  &lt;TRACE&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --spec &lt;SPEC&gt;       Re-execute recorded inputs and compare the emitted replies byte for byte
+      --system &lt;SYSTEM&gt;   Limit spec replay to one system
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="resolve" data-entry>
+        <h2><a href="#resolve">entaxis resolve</a></h2>
+        <p>Read-only resolution analysis returning a ResolutionPlan</p>
+        <code>entaxis resolve --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis resolve</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis resolve [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
+      --root &lt;COMPOSITION&gt;   Select one top-level composition by qualified name or unique short name
+      --bindings &lt;BINDINGS&gt;
+      --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;            [default: dev]
+      --seed &lt;SEED&gt;          [default: 42]
+  -h, --help                 Print help</code></pre>
+        </details>
+      </section>
+<section id="run" data-entry>
+        <h2><a href="#run">entaxis run</a></h2>
+        <p>Run a system on real Layer 0 sockets (UDP or raw TCP)</p>
+        <code>entaxis run --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis run</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis run [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+
+Options:
+      --format &lt;FORMAT&gt;
+          [default: text]
+          [possible values: text, json]
+
+      --system &lt;SYSTEM&gt;
+
+
+      --timings[=&lt;PATH&gt;]
+          Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+
+      --transport &lt;TRANSPORT&gt;
+          [default: tcp]
+          [possible values: udp, tcp]
+
+      --env &lt;ENV&gt;
+          [default: dev]
+
+      --listen &lt;LISTEN&gt;
+          [default: 127.0.0.1:8080]
+
+      --max-requests &lt;MAX_REQUESTS&gt;
+          [default: 1]
+
+      --seed &lt;SEED&gt;
+          [default: 42]
+
+      --endpoint-metrics
+          Measure receive handlers with the monotonic clock and print a local summary at exit
+
+      --state-dir &lt;STATE_DIR&gt;
+          Existing private state directory for this instance&#39;s durable state.wal
+
+      --ephemeral
+          Explicitly allow a persistent model to run without crash recovery
+
+  -h, --help
+          Print help (see a summary with &#39;-h&#39;)</code></pre>
+        </details>
+      </section>
+<section id="sim" data-entry>
+        <h2><a href="#sim">entaxis sim</a></h2>
+        <p>Deterministic multi-instance actor simulation over simulated Layer 0 with fault injection</p>
+        <code>entaxis sim --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis sim</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis sim [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;          [default: text] [possible values: text, json]
+      --transport &lt;TRANSPORT&gt;    [default: udp] [possible values: udp, tcp]
+      --faults &lt;FAULTS&gt;          [default: lossy-udp]
+      --timings[=&lt;PATH&gt;]         Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;                [default: dev]
+      --ticks &lt;TICKS&gt;            [default: 12]
+      --kickoff &lt;KICKOFF&gt;        Optional initial command in the form `&lt;node&gt;.&lt;op&gt;` (e.g. `client.start_register`)
+      --seed &lt;SEED&gt;              [default: 42]
+      --save-trace &lt;SAVE_TRACE&gt;  Optional path to write deterministic Layer 0 JSONL trace for `entaxis replay`
+  -h, --help                     Print help</code></pre>
+        </details>
+      </section>
+<section id="synth" data-entry>
+        <h2><a href="#synth">entaxis synth</a></h2>
+        <p>Deterministically synthesize verified IR into a target language/runtime</p>
+        <code>entaxis synth --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis synth</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis synth [OPTIONS] --target &lt;TARGET&gt; &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+
+Options:
+      --format &lt;FORMAT&gt;
+          [default: text]
+          [possible values: text, json]
+
+      --target &lt;TARGET&gt;
+          [possible values: rust, go, wat, x86_64, c, zig, erlang, node, deno, java, quarkus, quarkus-native, rattle, wgsl, lean, lean-exec, python, kotlin, swift, csharp, ada, dart, ocaml, plpgsql, tla, systemverilog]
+
+      --standalone
+          Rust standalone entry point for a TCP service or binary stdout producer
+
+      --timings[=&lt;PATH&gt;]
+          Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+
+      --env &lt;ENV&gt;
+          [default: dev]
+
+      --host-abi
+          Emit a zero-interpreter compiled actor bound directly to `entaxis-host-abi/1` (Rust `H: Host` or 2-import Wasm ABI)
+
+      --seed &lt;SEED&gt;
+          [default: 42]
+
+      --system &lt;SYSTEM&gt;
+          Select an entry for Rust --standalone or --host-abi. Rust host actors also accept a composition
+
+      --out &lt;OUT&gt;
+
+
+      --certify
+          Request translation validation. A negative certificate exits 2.
+
+          For Rattle crate output, the JSON field `certified` is null when validation was not requested. Otherwise it reports the certificate&#39;s verdict.
+
+  -h, --help
+          Print help (see a summary with &#39;-h&#39;)</code></pre>
+        </details>
+      </section>
+<section id="targets" data-entry>
+        <h2><a href="#targets">entaxis targets</a></h2>
+        <p>Check compatibility across target, host, platform and packaging</p>
+        <code>entaxis targets --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis targets</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis targets [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="targets-check" data-entry>
+        <h2><a href="#targets-check">entaxis targets check</a></h2>
+        <p>Check a spec against a target, host, platform (--os and --arch) and packaging (--oci-scratch)</p>
+        <code>entaxis targets check --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis targets check</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis targets check [OPTIONS] --target &lt;TARGET&gt; --host &lt;HOST&gt; &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --target &lt;TARGET&gt;   [possible values: rust, go, wat, x86_64, c, zig, erlang, node, deno, java, quarkus, quarkus-native, rattle, wgsl, lean, lean-exec, python, kotlin, swift, csharp, ada, dart, ocaml, plpgsql, tla, systemverilog, deno-compiled]
+      --host &lt;HOST&gt;       [possible values: sim, native-rust, native-go, native-erlang, native-java, native-node, native-deno, native-rattle, shared-zig-cabi, wasm-wasmtime, wasm-wazero, wasm-v8]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --os &lt;OS&gt;           [default: linux] [possible values: linux, macos, windows, browser, sim]
+      --arch &lt;ARCH&gt;       [default: x86_64] [possible values: x86_64, aarch64, wasm32, any-vm]
+      --seed &lt;SEED&gt;       [default: 42]
+      --oci-scratch
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="targets-list" data-entry>
+        <h2><a href="#targets-list">entaxis targets list</a></h2>
+        <p>Print the compatibility matrix for target, host, platform (OS and arch) and linkage</p>
+        <code>entaxis targets list --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis targets list</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis targets list [OPTIONS]
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --os &lt;OS&gt;           [possible values: linux, macos, windows, browser, sim]
+      --arch &lt;ARCH&gt;       [possible values: x86_64, aarch64, wasm32, any-vm]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="test" data-entry>
+        <h2><a href="#test">entaxis test</a></h2>
+        <p>Run inline examples on the IR and optionally on compiled Rust</p>
+        <code>entaxis test --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis test</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis test [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;            [default: text] [possible values: text, json]
+      --target &lt;TARGET&gt;            Run on the IR (default) or compare the IR and generated Rust [possible values: ir, rust]
+      --require-examples           Require at least one case for each selected function
+      --timings[=&lt;PATH&gt;]           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;                  [default: dev]
+      --require-sources            Require a declared source citation on each example case
+      --require-docs               Require summary lines on selected declarations
+      --seed &lt;SEED&gt;                [default: 42]
+      --compiled                   Also run generated Rust (equivalent to --target rust)
+      --scratch &lt;SCRATCH&gt;          Parent for the temporary compiled test program
+      --source-tree &lt;SOURCE_TREE&gt;  Enforce a source-only tree, except for root Git metadata and named files
+      --allow-file &lt;ALLOW_FILE&gt;    Exact relative file to permit in a source-only tree (repeatable)
+  -h, --help                       Print help</code></pre>
+        </details>
+      </section>
+<section id="toolchain" data-entry>
+        <h2><a href="#toolchain">entaxis toolchain</a></h2>
+        <p>Hermetic pinned toolchain lockfile generator &amp; offline SHA-256 verifier (`lock`, `verify`)</p>
+        <code>entaxis toolchain --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis toolchain</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis toolchain [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="toolchain-host-bundle" data-entry>
+        <h2><a href="#toolchain-host-bundle">entaxis toolchain host-bundle</a></h2>
+        <p>Package a trusted native host from a successful Cargo JSON build log</p>
+        <code>entaxis toolchain host-bundle --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis toolchain host-bundle</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis toolchain host-bundle [OPTIONS] --artifacts &lt;ARTIFACTS&gt; --out &lt;OUT&gt;
+
+Options:
+      --artifacts &lt;ARTIFACTS&gt;
+      --format &lt;FORMAT&gt;        [default: text] [possible values: text, json]
+      --out &lt;OUT&gt;
+      --timings[=&lt;PATH&gt;]       Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;              [default: dev]
+      --seed &lt;SEED&gt;            [default: 42]
+  -h, --help                   Print help</code></pre>
+        </details>
+      </section>
+<section id="toolchain-lock" data-entry>
+        <h2><a href="#toolchain-lock">entaxis toolchain lock</a></h2>
+        <p>Hash every installed compiler, prover, and runtime into an offline `toolchains.lock`</p>
+        <code>entaxis toolchain lock --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis toolchain lock</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis toolchain lock [OPTIONS]
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --out &lt;OUT&gt;         [default: toolchains.lock]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="toolchain-verify" data-entry>
+        <h2><a href="#toolchain-verify">entaxis toolchain verify</a></h2>
+        <p>Verify every locked toolchain binary on disk against its SHA-256 digest in `toolchains.lock`</p>
+        <code>entaxis toolchain verify --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis toolchain verify</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis toolchain verify [OPTIONS] [LOCKFILE]
+
+Arguments:
+  [LOCKFILE]  [default: toolchains.lock]
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="topology" data-entry>
+        <h2><a href="#topology">entaxis topology</a></h2>
+        <p>Multi-instance topology validation against declared state scopes</p>
+        <code>entaxis topology --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis topology</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis topology [OPTIONS] &lt;COMMAND&gt;
+
+Options:
+      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+      --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;         [default: dev]
+      --seed &lt;SEED&gt;       [default: 42]
+  -h, --help              Print help</code></pre>
+        </details>
+      </section>
+<section id="topology-check" data-entry>
+        <h2><a href="#topology-check">entaxis topology check</a></h2>
+        <p>Check state scopes against instance counts &amp; bound providers</p>
+        <code>entaxis topology check --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis topology check</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis topology check [OPTIONS] --bindings &lt;BINDINGS&gt; --topology &lt;TOPOLOGY&gt; &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+Options:
+      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
+      --root &lt;COMPOSITION&gt;   Select one top-level composition by qualified name or unique short name
+      --bindings &lt;BINDINGS&gt;
+      --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+      --env &lt;ENV&gt;            [default: dev]
+      --topology &lt;TOPOLOGY&gt;
+      --seed &lt;SEED&gt;          [default: 42]
+  -h, --help                 Print help</code></pre>
+        </details>
+      </section>
+<section id="verify" data-entry>
+        <h2><a href="#verify">entaxis verify</a></h2>
+        <p>Check, resolve, validate topology, prove obligations and explore every system</p>
+        <code>entaxis verify --help</code>
+        <details class="cli-help">
+          <summary>Usage and options<span class="sr"> for entaxis verify</span></summary>
+          <pre class="commands" tabindex="0"><code>Usage: entaxis verify [OPTIONS] &lt;PATHS&gt;...
+
+Arguments:
+  &lt;PATHS&gt;...
+
+
+Options:
+      --format &lt;FORMAT&gt;
+          [default: text]
+          [possible values: text, json]
+
+      --root &lt;COMPOSITION&gt;
+          Select one top-level composition by qualified name or unique short name
+
+      --bindings &lt;BINDINGS&gt;
+
+
+      --timings[=&lt;PATH&gt;]
+          Write phase timings as JSON to stderr, or to a new file with --timings=PATH
+
+      --env &lt;ENV&gt;
+          [default: dev]
+
+      --topology &lt;TOPOLOGY&gt;
+
+
+      --depth &lt;DEPTH&gt;
+          Stop at this many steps from the initial state
+
+      --seed &lt;SEED&gt;
+          [default: 42]
+
+      --max-states &lt;MAX_STATES&gt;
+          Stop discovering states after this many, including the initial state
+
+  -h, --help
+          Print help (see a summary with &#39;-h&#39;)</code></pre>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.7</span><a href="docs.html">Documentation</a></div></footer>
+</body></html>

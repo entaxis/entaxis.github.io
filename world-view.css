@@ -403,3 +403,10 @@
     padding: 0.6rem 0.7rem;
   }
 }
+
+.world-editions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-block: 1.2rem; }
+.world-editions a, .world-inspector a { overflow-wrap: anywhere; }
+.world-editions a { min-height: 44px; display: inline-flex; align-items: center; }
+.world-inspector .world-source { font: .85rem/1.5 var(--mono); overflow-wrap: anywhere; }
+.world-inspector .world-rfcs { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.world-inspector code { font-size: .85rem; overflow-wrap: anywhere; }

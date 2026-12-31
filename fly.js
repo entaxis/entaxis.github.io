@@ -12,7 +12,7 @@
     (kids || []).forEach((c) => { if (c !== null && c !== undefined) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
     return e;
   };
-  
+
   /* labels placed one by one at the candidate [x, y, anchor] that meets the fewest circles
      [x, y, r], segments [x1, y1, x2, y2] and labels placed before it, inside W x H */
   const labelBox = (c, text, px, bold) => {

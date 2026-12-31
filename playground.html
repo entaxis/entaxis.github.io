@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Entaxis 2.0.0-rc.7">
+<title>Try the models · entaxis</title>
+<meta name='description' content="Run an operation and watch the state change. Each model runs in this tab.">
+<meta property='og:site_name' content='entaxis'>
+<meta property='og:type' content='website'>
+<meta property='og:title' content="Try the models">
+<meta property='og:description' content="Run an operation and watch the state change. Each model runs in this tab.">
+<meta property='og:image' content='https://entaxis.github.io/previews/share.png'>
+<meta property='og:image:width' content='1200'>
+<meta property='og:image:height' content='630'>
+<meta name='twitter:card' content='summary_large_image'>
+<link rel="icon" href="mark.svg"><script src="site.js"></script>
+<link rel="stylesheet" href="front.css">
+<script type="module" src="playground.mjs"></script>
+<link rel="stylesheet" href="v2.css">
+</head>
+<body><a class='skip' href='#main'>Skip to content</a>
+<header><div class='bar wrap'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a>
+<nav aria-label="Main navigation"><a href="examples.html">Examples</a><a href="world.html">World</a><a href="catalog.html">Catalog</a><a href="learn.html">Learn</a><a href="core.html">Install</a><a href="docs.html">Docs</a><a href="cli.html">CLI</a></nav>
+<button type="button" class="theme-control" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M20.5 14.3A8.8 8.8 0 019.7 3.5a8.8 8.8 0 1010.8 10.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></g></svg></button></div></header>
+<main id="main" class="wrap">
+<div class="detail-head">
+    <a class="back" href="examples.html">← Examples</a>
+    <p class="eyebrow rule">Entaxis v2 · Interactive examples</p>
+    <h1>Try the models</h1><p class="intro">Run an operation and watch the state change. Each model runs in this tab.</p>
+  </div>
+  <noscript>JavaScript enables the controls. You can still read the initial states and download the sources.</noscript>
+  <div class="reader playground">
+    <aside><nav aria-label="Select a model"><strong>Models</strong>
+      <a href="#consensus">Quorum</a>
+<a href="#library">Library</a>
+<a href="#todo-app">Task list</a>
+<a href="#store">Store</a>
+<a href="#tenants">Tenants</a>
+<a href="#playback">Playback</a>
+<a href="#swarm">Coverage</a>
+    </nav></aside>
+    <div class="chapters">
+      <section class="workbench" id="consensus" data-system="consensus_QuorumCluster">
+    <h2>Quorum</h2>
+    <p>Partition a five-node cluster and recover a majority.</p>
+    <div class="model-console">
+      <div class="state-view">
+        <h3>Current state</h3>
+        <dl><div><dt>nodes</dt><dd data-field="nodes">5</dd></div>
+<div><dt>healthy</dt><dd data-field="healthy">5</dd></div>
+<div><dt>term</dt><dd data-field="term">1</dd></div>
+<div><dt>committed</dt><dd data-field="committed">0</dd></div>
+<div><dt>has_leader</dt><dd data-field="has_leader">true</dd></div></dl>
+        <p role="status" aria-atomic="true">Ready</p>
+      </div>
+      <div class="model-actions" hidden>
+        <h3>Operations</h3>
+        <form data-operation="partition">
+    <button type="submit">partition</button><label>down
+      <input name="down" type="text" inputmode="numeric" pattern="-?[0-9]+" value="3" required>
+    </label>
+  </form>
+<form data-operation="heal">
+    <button type="submit">heal</button><label>up
+      <input name="up" type="text" inputmode="numeric" pattern="-?[0-9]+" value="1" required>
+    </label>
+  </form>
+<form data-operation="electLeader">
+    <button type="submit">electLeader</button>
+  </form>
+<form data-operation="commitEntry">
+    <button type="submit">commitEntry</button>
+  </form>
+        <button type="button" class="restart">Start over</button>
+      </div>
+    </div>
+    <p class="exercise">Partition three nodes and try to elect a leader. Heal one node, elect again, then commit an entry.</p>
+    <details><summary>Read consensus.spec</summary>
+      <pre class="spec-code" tabindex="0"><code><span class="tok-keyword">systems</span> <span class="tok-number">2</span>
+
+<span class="tok-doc">/// A quorum election in a five-node cluster.</span>
+<span class="tok-keyword">package</span> consensus;
+
+<span class="tok-doc">/// A majority must still be reachable.</span>
+<span class="tok-keyword">fn</span> hasQuorum(healthy: <span class="tok-keyword">Int</span>, nodes: <span class="tok-keyword">Int</span>) -&gt; <span class="tok-keyword">Bool</span> {
+    <span class="tok-keyword">example</span> hasQuorum(<span class="tok-number">3</span>, <span class="tok-number">5</span>);
+    <span class="tok-keyword">example</span> !hasQuorum(<span class="tok-number">2</span>, <span class="tok-number">5</span>);
+    <span class="tok-keyword">example</span> !hasQuorum(<span class="tok-number">2</span>, <span class="tok-number">4</span>);
+
+    healthy * <span class="tok-number">2</span> &gt; nodes
+}
+
+<span class="tok-doc">/// A new leader is necessary after the cluster loses its majority.</span>
+<span class="tok-keyword">system</span> QuorumCluster {
+    <span class="tok-keyword">state</span> {
+        nodes: <span class="tok-keyword">Int</span> = <span class="tok-number">5</span>;
+        healthy: <span class="tok-keyword">Int</span> = <span class="tok-number">5</span>;
+        term: <span class="tok-keyword">Int</span> = <span class="tok-number">1</span>;
+        committed: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
+        has_leader: <span class="tok-keyword">Bool</span> = true;
+    }
+
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.nodes == <span class="tok-number">5</span>;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.term &gt; <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.committed &gt;= <span class="tok-number">0</span>;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.healthy &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.healthy &lt;= <span class="tok-keyword">state</span>.nodes;
+    <span class="tok-keyword">invariant</span> !<span class="tok-keyword">state</span>.has_leader || <span class="tok-keyword">state</span>.healthy * <span class="tok-number">2</span> &gt; <span class="tok-keyword">state</span>.nodes;
+
+    <span class="tok-doc">/// A partition cannot elect a leader.</span>
+    <span class="tok-keyword">operation</span> partition(down: <span class="tok-keyword">Int</span>) {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">input</span>.down &gt; <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">input</span>.down &lt;= <span class="tok-keyword">state</span>.healthy <span class="tok-keyword">else</span> invalid-partition;
+        <span class="tok-keyword">update</span> {
+            healthy: <span class="tok-keyword">state</span>.healthy - <span class="tok-keyword">input</span>.down,
+            has_leader: <span class="tok-keyword">state</span>.has_leader &amp;&amp; hasQuorum(<span class="tok-keyword">state</span>.healthy - <span class="tok-keyword">input</span>.down, <span class="tok-keyword">state</span>.nodes),
+        };
+    }
+
+    <span class="tok-doc">/// Bring nodes online without changing the term.</span>
+    <span class="tok-keyword">operation</span> heal(up: <span class="tok-keyword">Int</span>) {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">input</span>.up &gt; <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">input</span>.up &lt;= <span class="tok-keyword">state</span>.nodes - <span class="tok-keyword">state</span>.healthy <span class="tok-keyword">else</span> invalid-heal;
+        <span class="tok-keyword">update</span> { healthy: <span class="tok-keyword">state</span>.healthy + <span class="tok-keyword">input</span>.up };
+    }
+
+    <span class="tok-doc">/// Require a majority before advancing the term.</span>
+    <span class="tok-keyword">operation</span> electLeader() {
+        <span class="tok-keyword">require</span> hasQuorum(<span class="tok-keyword">state</span>.healthy, <span class="tok-keyword">state</span>.nodes) <span class="tok-keyword">else</span> no-quorum;
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.term &lt; <span class="tok-number">9223372036854775807</span> <span class="tok-keyword">else</span> term-limit;
+        <span class="tok-keyword">update</span> { term: <span class="tok-keyword">state</span>.term + <span class="tok-number">1</span>, has_leader: true };
+    }
+
+    <span class="tok-doc">/// The leader commits entries while it has a quorum.</span>
+    <span class="tok-keyword">operation</span> commitEntry() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.has_leader &amp;&amp; hasQuorum(<span class="tok-keyword">state</span>.healthy, <span class="tok-keyword">state</span>.nodes) <span class="tok-keyword">else</span> no-leader-quorum;
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.committed &lt; <span class="tok-number">9223372036854775807</span> <span class="tok-keyword">else</span> log-full;
+        <span class="tok-keyword">update</span> { committed: <span class="tok-keyword">state</span>.committed + <span class="tok-number">1</span> };
+    }
+}
+</code></pre>
+    </details>
+    <div class="release"><a href="source/v2/consensus.spec" download>Download consensus.spec ↓</a>
+      <a href="models.mjs" download>Generated JavaScript ↓</a></div>
+  </section>
+<section class="workbench" id="library" data-system="library_LibraryBookShelf">
+    <h2>Lending library</h2>
+    <p>Borrow, return and count loans without exceeding three copies.</p>
+    <div class="model-console">
+      <div class="state-view">
+        <h3>Current state</h3>
+        <dl><div><dt>copies</dt><dd data-field="copies">3</dd></div>
+<div><dt>on_loan</dt><dd data-field="on_loan">0</dd></div>
+<div><dt>total_loans</dt><dd data-field="total_loans">0</dd></div></dl>
+        <p role="status" aria-atomic="true">Ready</p>
+      </div>
+      <div class="model-actions" hidden>
+        <h3>Operations</h3>
+        <form data-operation="lend">
+    <button type="submit">lend</button>
+  </form>
+<form data-operation="returnCopy">
+    <button type="submit">returnCopy</button>
+  </form>
+        <button type="button" class="restart">Start over</button>
+      </div>
+    </div>
+    <p class="exercise">Lend four times. Return a book and try another loan.</p>
+    <details><summary>Read library.spec</summary>
+      <pre class="spec-code" tabindex="0"><code><span class="tok-keyword">systems</span> <span class="tok-number">2</span>
+
+<span class="tok-doc">/// Lend and return copies of one title.</span>
+<span class="tok-keyword">package</span> library;
+
+<span class="tok-doc">/// Copies that can still be lent.</span>
+<span class="tok-keyword">fn</span> available(copies: <span class="tok-keyword">Int</span>, on_loan: <span class="tok-keyword">Int</span>) -&gt; <span class="tok-keyword">Int</span> {
+    <span class="tok-keyword">example</span> available(<span class="tok-number">3</span>, <span class="tok-number">0</span>) == <span class="tok-number">3</span>;
+    <span class="tok-keyword">example</span> available(<span class="tok-number">3</span>, <span class="tok-number">3</span>) == <span class="tok-number">0</span>;
+
+    copies - on_loan
+}
+
+<span class="tok-doc">/// The shelf starts with three copies and no loans.</span>
+<span class="tok-keyword">system</span> LibraryBookShelf {
+    <span class="tok-keyword">state</span> {
+        copies: <span class="tok-keyword">Int</span> = <span class="tok-number">3</span>;
+        on_loan: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
+        total_loans: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
+    }
+
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.copies == <span class="tok-number">3</span>;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.on_loan &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.on_loan &lt;= <span class="tok-keyword">state</span>.copies;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.total_loans &gt;= <span class="tok-keyword">state</span>.on_loan;
+
+    <span class="tok-doc">/// Lend one copy if one is available.</span>
+    <span class="tok-keyword">operation</span> lend() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.on_loan &lt; <span class="tok-keyword">state</span>.copies <span class="tok-keyword">else</span> none-left;
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.total_loans &lt; <span class="tok-number">9223372036854775807</span> <span class="tok-keyword">else</span> ledger-full;
+        <span class="tok-keyword">update</span> {
+            on_loan: <span class="tok-keyword">state</span>.on_loan + <span class="tok-number">1</span>,
+            total_loans: <span class="tok-keyword">state</span>.total_loans + <span class="tok-number">1</span>,
+        };
+    }
+
+    <span class="tok-doc">/// Return a copy without changing the historical loan count.</span>
+    <span class="tok-keyword">operation</span> returnCopy() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.on_loan &gt; <span class="tok-number">0</span> <span class="tok-keyword">else</span> none-on-loan;
+        <span class="tok-keyword">update</span> { on_loan: <span class="tok-keyword">state</span>.on_loan - <span class="tok-number">1</span> };
+    }
+}
+</code></pre>
+    </details>
+    <div class="release"><a href="source/v2/library.spec" download>Download library.spec ↓</a>
+      <a href="models.mjs" download>Generated JavaScript ↓</a></div>
+  </section>
+<section class="workbench" id="todo-app" data-system="todo_TodoList">
+    <h2>Task list</h2>
+    <p>Add, complete and clear tasks with a limit of 50 items.</p>
+    <div class="model-console">
+      <div class="state-view">
+        <h3>Current state</h3>
+        <dl><div><dt>open_items</dt><dd data-field="open_items">0</dd></div>
+<div><dt>done_items</dt><dd data-field="done_items">0</dd></div>
+<div><dt>max_items</dt><dd data-field="max_items">50</dd></div></dl>
+        <p role="status" aria-atomic="true">Ready</p>
+      </div>
+      <div class="model-actions" hidden>
+        <h3>Operations</h3>
+        <form data-operation="add">
+    <button type="submit">add</button>
+  </form>
+<form data-operation="complete">
+    <button type="submit">complete</button>
+  </form>
+<form data-operation="clearDone">
+    <button type="submit">clearDone</button>
+  </form>
+        <button type="button" class="restart">Start over</button>
+      </div>
+    </div>
+    <p class="exercise">Try to complete an item, then add one and complete it. Clear the finished items.</p>
+    <details><summary>Read todo-app.spec</summary>
+      <pre class="spec-code" tabindex="0"><code><span class="tok-keyword">systems</span> <span class="tok-number">2</span>
+
+<span class="tok-doc">/// A bounded list that fits in WebAssembly scalar state.</span>
+<span class="tok-keyword">package</span> todo;
+
+<span class="tok-doc">/// Both completed and open items occupy slots.</span>
+<span class="tok-keyword">fn</span> total(open_items: <span class="tok-keyword">Int</span>, done_items: <span class="tok-keyword">Int</span>) -&gt; <span class="tok-keyword">Int</span> {
+    <span class="tok-keyword">example</span> total(<span class="tok-number">0</span>, <span class="tok-number">0</span>) == <span class="tok-number">0</span>;
+    <span class="tok-keyword">example</span> total(<span class="tok-number">39</span>, <span class="tok-number">11</span>) == <span class="tok-number">50</span>;
+
+    open_items + done_items
+}
+
+<span class="tok-doc">/// Clear completed items to free their slots.</span>
+<span class="tok-keyword">system</span> TodoList {
+    <span class="tok-keyword">state</span> {
+        open_items: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
+        done_items: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
+        max_items: <span class="tok-keyword">Int</span> = <span class="tok-number">50</span>;
+    }
+
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.max_items == <span class="tok-number">50</span>;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.open_items &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.open_items &lt;= <span class="tok-keyword">state</span>.max_items;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.done_items &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.done_items &lt;= <span class="tok-keyword">state</span>.max_items;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.open_items + <span class="tok-keyword">state</span>.done_items &lt;= <span class="tok-keyword">state</span>.max_items;
+
+    <span class="tok-doc">/// Create an open item.</span>
+    <span class="tok-keyword">operation</span> add() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.open_items &lt; <span class="tok-keyword">state</span>.max_items - <span class="tok-keyword">state</span>.done_items <span class="tok-keyword">else</span> list-full;
+        <span class="tok-keyword">update</span> { open_items: <span class="tok-keyword">state</span>.open_items + <span class="tok-number">1</span> };
+    }
+
+    <span class="tok-doc">/// Move one open item to the completed group.</span>
+    <span class="tok-keyword">operation</span> complete() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.open_items &gt; <span class="tok-number">0</span> <span class="tok-keyword">else</span> none-open;
+        <span class="tok-keyword">update</span> { open_items: <span class="tok-keyword">state</span>.open_items - <span class="tok-number">1</span>, done_items: <span class="tok-keyword">state</span>.done_items + <span class="tok-number">1</span> };
+    }
+
+    <span class="tok-doc">/// Delete only completed items.</span>
+    <span class="tok-keyword">operation</span> clearDone() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.done_items &gt; <span class="tok-number">0</span> <span class="tok-keyword">else</span> none-done;
+        <span class="tok-keyword">update</span> { done_items: <span class="tok-number">0</span> };
+    }
+}
+</code></pre>
+    </details>
+    <div class="release"><a href="source/v2/todo-app.spec" download>Download todo-app.spec ↓</a>
+      <a href="models.mjs" download>Generated JavaScript ↓</a></div>
+  </section>
+<section class="workbench" id="store" data-system="orders_Store">
+    <h2>Store deliveries</h2>
+    <p>Track an order from checkout to the books and the audit log.</p>
+    <div class="model-console">
+      <div class="state-view">
+        <h3>Current state</h3>
+        <dl><div><dt>in_cart</dt><dd data-field="in_cart">false</dd></div>
+<div><dt>placed</dt><dd data-field="placed">0</dd></div>
+<div><dt>booked</dt><dd data-field="booked">0</dd></div>
+<div><dt>audited</dt><dd data-field="audited">0</dd></div></dl>
+        <p role="status" aria-atomic="true">Ready</p>
+      </div>
+      <div class="model-actions" hidden>
+        <h3>Operations</h3>
+        <form data-operation="add">
+    <button type="submit">add</button>
+  </form>
+<form data-operation="place">
+    <button type="submit">place</button>
+  </form>
+<form data-operation="record">
+    <button type="submit">record</button>
+  </form>
+<form data-operation="audit">
+    <button type="submit">audit</button>
+  </form>
+        <button type="button" class="restart">Start over</button>
+      </div>
+    </div>
+    <p class="exercise">Try to place an empty cart. Add an item, place the order, then audit it before and after the books receive it.</p>
+    <details><summary>Read store.spec</summary>
+      <pre class="spec-code" tabindex="0"><code><span class="tok-keyword">systems</span> <span class="tok-number">2</span>
+
+<span class="tok-doc">/// A shop can have two orders in flight between its cart, books and audit log.</span>
+<span class="tok-keyword">package</span> orders;
+
+<span class="tok-doc">/// Record an order only after checkout. Audit only entries that reached the books.</span>
+<span class="tok-keyword">fn</span> inOrder(placed: <span class="tok-keyword">Int</span>, booked: <span class="tok-keyword">Int</span>, audited: <span class="tok-keyword">Int</span>) -&gt; <span class="tok-keyword">Bool</span> {
+    <span class="tok-keyword">example</span> inOrder(<span class="tok-number">2</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span>);
+    <span class="tok-keyword">example</span> !inOrder(<span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span>);
+    <span class="tok-keyword">example</span> !inOrder(<span class="tok-number">2</span>, <span class="tok-number">1</span>, <span class="tok-number">2</span>);
+
+    audited &lt;= booked &amp;&amp; booked &lt;= placed
+}
+
+<span class="tok-doc">/// Each operation delivers one message. The two delivery steps can lag behind checkout.</span>
+<span class="tok-keyword">system</span> Store {
+    <span class="tok-keyword">state</span> {
+        in_cart: <span class="tok-keyword">Bool</span> = false;
+        placed: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
+        booked: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
+        audited: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
+    }
+
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.placed &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.placed &lt;= <span class="tok-number">2</span>;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.booked &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.audited &gt;= <span class="tok-number">0</span>;
+    <span class="tok-keyword">invariant</span> inOrder(<span class="tok-keyword">state</span>.placed, <span class="tok-keyword">state</span>.booked, <span class="tok-keyword">state</span>.audited);
+    <span class="tok-keyword">invariant</span> !<span class="tok-keyword">state</span>.in_cart || <span class="tok-keyword">state</span>.placed &lt; <span class="tok-number">2</span>;
+
+    <span class="tok-doc">/// Put one item in the cart while there is space in the batch.</span>
+    <span class="tok-keyword">operation</span> add() {
+        <span class="tok-keyword">require</span> !<span class="tok-keyword">state</span>.in_cart <span class="tok-keyword">else</span> already-in-cart;
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.placed &lt; <span class="tok-number">2</span> <span class="tok-keyword">else</span> batch-full;
+        <span class="tok-keyword">update</span> { in_cart: true };
+    }
+
+    <span class="tok-doc">/// Check out the cart and queue the first delivery.</span>
+    <span class="tok-keyword">operation</span> place() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.in_cart <span class="tok-keyword">else</span> empty-cart;
+        <span class="tok-keyword">update</span> { in_cart: false, placed: <span class="tok-keyword">state</span>.placed + <span class="tok-number">1</span> };
+    }
+
+    <span class="tok-doc">/// Deliver the oldest checkout to the books.</span>
+    <span class="tok-keyword">operation</span> record() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.booked &lt; <span class="tok-keyword">state</span>.placed <span class="tok-keyword">else</span> nothing-to-book;
+        <span class="tok-keyword">update</span> { booked: <span class="tok-keyword">state</span>.booked + <span class="tok-number">1</span> };
+    }
+
+    <span class="tok-doc">/// Write one pending audit record.</span>
+    <span class="tok-keyword">operation</span> audit() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.audited &lt; <span class="tok-keyword">state</span>.booked <span class="tok-keyword">else</span> nothing-to-audit;
+        <span class="tok-keyword">update</span> { audited: <span class="tok-keyword">state</span>.audited + <span class="tok-number">1</span> };
+    }
+}
+</code></pre>
+    </details>
+    <div class="release"><a href="source/v2/store.spec" download>Download store.spec ↓</a>
+      <a href="models.mjs" download>Generated JavaScript ↓</a></div>
+  </section>
+<section class="workbench" id="tenants" data-system="tenants_TenantGate">
+    <h2>Tenant access</h2>
+    <p>Change who a caller may act for and see which reads are refused.</p>
+    <div class="model-console">
+      <div class="state-view">
+        <h3>Current state</h3>
+        <dl><div><dt>delegated</dt><dd data-field="delegated">0</dd></div>
+<div><dt>served</dt><dd data-field="served">0</dd></div></dl>
+        <p role="status" aria-atomic="true">Ready</p>
+      </div>
+      <div class="model-actions" hidden>
+        <h3>Operations</h3>
+        <form data-operation="grantFirst">
+    <button type="submit">grantFirst</button>
+  </form>
+<form data-operation="grantSecond">
+    <button type="submit">grantSecond</button>
+  </form>
+<form data-operation="readFirst">
+    <button type="submit">readFirst</button>
+  </form>
+<form data-operation="readSecond">
+    <button type="submit">readSecond</button>
+  </form>
+<form data-operation="revoke">
+    <button type="submit">revoke</button>
+  </form>
+        <button type="button" class="restart">Start over</button>
+      </div>
+    </div>
+    <p class="exercise">Zero means no grant. Grant access to the first tenant, try reading both, then switch to the second tenant. Revoke the grant and read again.</p>
+    <details><summary>Read tenants.spec</summary>
+      <pre class="spec-code" tabindex="0"><code><span class="tok-keyword">systems</span> <span class="tok-number">2</span>
+
+<span class="tok-doc">/// A caller may act for one tenant at a time. Zero denotes no current grant.</span>
+<span class="tok-keyword">package</span> tenants;
+
+<span class="tok-doc">/// A read needs an active grant for exactly the requested tenant.</span>
+<span class="tok-keyword">fn</span> allowed(delegated: <span class="tok-keyword">Int</span>, requested: <span class="tok-keyword">Int</span>) -&gt; <span class="tok-keyword">Bool</span> {
+    <span class="tok-keyword">example</span> !allowed(<span class="tok-number">0</span>, <span class="tok-number">0</span>);
+    <span class="tok-keyword">example</span> allowed(<span class="tok-number">1</span>, <span class="tok-number">1</span>);
+    <span class="tok-keyword">example</span> !allowed(<span class="tok-number">1</span>, <span class="tok-number">2</span>);
+    <span class="tok-keyword">example</span> allowed(<span class="tok-number">2</span>, <span class="tok-number">2</span>);
+
+    delegated &gt; <span class="tok-number">0</span> &amp;&amp; delegated == requested
+}
+
+<span class="tok-doc">/// A new grant clears the previous result. A refusal keeps both fields unchanged.</span>
+<span class="tok-keyword">system</span> TenantGate {
+    <span class="tok-keyword">state</span> {
+        delegated: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
+        served: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
+    }
+
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.delegated &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.delegated &lt;= <span class="tok-number">2</span>;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.served == <span class="tok-number">0</span> || <span class="tok-keyword">state</span>.served == <span class="tok-keyword">state</span>.delegated;
+
+    <span class="tok-doc">/// Delegate access for the first tenant.</span>
+    <span class="tok-keyword">operation</span> grantFirst() {
+        <span class="tok-keyword">update</span> { delegated: <span class="tok-number">1</span>, served: <span class="tok-number">0</span> };
+    }
+
+    <span class="tok-doc">/// Replace the grant with one for the second tenant.</span>
+    <span class="tok-keyword">operation</span> grantSecond() {
+        <span class="tok-keyword">update</span> { delegated: <span class="tok-number">2</span>, served: <span class="tok-number">0</span> };
+    }
+
+    <span class="tok-doc">/// Read the first tenant&#39;s data under the current grant.</span>
+    <span class="tok-keyword">operation</span> readFirst() {
+        <span class="tok-keyword">require</span> allowed(<span class="tok-keyword">state</span>.delegated, <span class="tok-number">1</span>) <span class="tok-keyword">else</span> first-denied;
+        <span class="tok-keyword">update</span> { served: <span class="tok-number">1</span> };
+    }
+
+    <span class="tok-doc">/// Read the second tenant&#39;s data under the current grant.</span>
+    <span class="tok-keyword">operation</span> readSecond() {
+        <span class="tok-keyword">require</span> allowed(<span class="tok-keyword">state</span>.delegated, <span class="tok-number">2</span>) <span class="tok-keyword">else</span> second-denied;
+        <span class="tok-keyword">update</span> { served: <span class="tok-number">2</span> };
+    }
+
+    <span class="tok-doc">/// Invalidate the current grant and clear the result.</span>
+    <span class="tok-keyword">operation</span> revoke() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.delegated != <span class="tok-number">0</span> <span class="tok-keyword">else</span> no-grant;
+        <span class="tok-keyword">update</span> { delegated: <span class="tok-number">0</span>, served: <span class="tok-number">0</span> };
+    }
+}
+</code></pre>
+    </details>
+    <div class="release"><a href="source/v2/tenants.spec" download>Download tenants.spec ↓</a>
+      <a href="models.mjs" download>Generated JavaScript ↓</a></div>
+  </section>
+<section class="workbench" id="playback" data-system="playback_GuidePlayback">
+    <h2>Playback</h2>
+    <p>Seek within a recording and reject a frame outside its bounds.</p>
+    <div class="model-console">
+      <div class="state-view">
+        <h3>Current state</h3>
+        <dl><div><dt>frame</dt><dd data-field="frame">0</dd></div>
+<div><dt>total_frames</dt><dd data-field="total_frames">12</dd></div>
+<div><dt>playing</dt><dd data-field="playing">false</dd></div></dl>
+        <p role="status" aria-atomic="true">Ready</p>
+      </div>
+      <div class="model-actions" hidden>
+        <h3>Operations</h3>
+        <form data-operation="play">
+    <button type="submit">play</button>
+  </form>
+<form data-operation="stepForward">
+    <button type="submit">stepForward</button>
+  </form>
+<form data-operation="seek">
+    <button type="submit">seek</button><label>target
+      <input name="target" type="text" inputmode="numeric" pattern="-?[0-9]+" value="1" required>
+    </label>
+  </form>
+<form data-operation="reset">
+    <button type="submit">reset</button>
+  </form>
+        <button type="button" class="restart">Start over</button>
+      </div>
+    </div>
+    <p class="exercise">Seek to frame 11 and step forward. Try frame 12, then reset.</p>
+    <details><summary>Read playback.spec</summary>
+      <pre class="spec-code" tabindex="0"><code><span class="tok-keyword">systems</span> <span class="tok-number">2</span>
+
+<span class="tok-doc">/// Controls for a twelve-frame recording.</span>
+<span class="tok-keyword">package</span> playback;
+
+<span class="tok-doc">/// The position always identifies an existing frame.</span>
+<span class="tok-keyword">system</span> GuidePlayback {
+    <span class="tok-keyword">state</span> {
+        frame: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
+        total_frames: <span class="tok-keyword">Int</span> = <span class="tok-number">12</span>;
+        playing: <span class="tok-keyword">Bool</span> = false;
+    }
+
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.total_frames == <span class="tok-number">12</span>;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.frame &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.frame &lt; <span class="tok-keyword">state</span>.total_frames;
+
+    <span class="tok-doc">/// Resume at the current position.</span>
+    <span class="tok-keyword">operation</span> play() {
+        <span class="tok-keyword">update</span> { playing: true };
+    }
+
+    <span class="tok-doc">/// Refuse to skip past the last frame.</span>
+    <span class="tok-keyword">operation</span> stepForward() {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.frame + <span class="tok-number">1</span> &lt; <span class="tok-keyword">state</span>.total_frames <span class="tok-keyword">else</span> end-of-trace;
+        <span class="tok-keyword">update</span> { frame: <span class="tok-keyword">state</span>.frame + <span class="tok-number">1</span> };
+    }
+
+    <span class="tok-doc">/// Seek to a zero-based frame number.</span>
+    <span class="tok-keyword">operation</span> seek(target: <span class="tok-keyword">Int</span>) {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">input</span>.target &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">input</span>.target &lt; <span class="tok-keyword">state</span>.total_frames <span class="tok-keyword">else</span> out-of-range;
+        <span class="tok-keyword">update</span> { frame: <span class="tok-keyword">input</span>.target };
+    }
+
+    <span class="tok-doc">/// Stop and rewind.</span>
+    <span class="tok-keyword">operation</span> reset() {
+        <span class="tok-keyword">update</span> { frame: <span class="tok-number">0</span>, playing: false };
+    }
+}
+</code></pre>
+    </details>
+    <div class="release"><a href="source/v2/playback.spec" download>Download playback.spec ↓</a>
+      <a href="models.mjs" download>Generated JavaScript ↓</a></div>
+  </section>
+<section class="workbench" id="swarm" data-system="swarm_SwarmMapping">
+    <h2>Coverage</h2>
+    <p>Restore lost links before mapping more tiles.</p>
+    <div class="model-console">
+      <div class="state-view">
+        <h3>Current state</h3>
+        <dl><div><dt>agents</dt><dd data-field="agents">6</dd></div>
+<div><dt>tiles_total</dt><dd data-field="tiles_total">64</dd></div>
+<div><dt>tiles_mapped</dt><dd data-field="tiles_mapped">0</dd></div>
+<div><dt>active_links</dt><dd data-field="active_links">10</dd></div></dl>
+        <p role="status" aria-atomic="true">Ready</p>
+      </div>
+      <div class="model-actions" hidden>
+        <h3>Operations</h3>
+        <form data-operation="observe">
+    <button type="submit">observe</button><label>new_tiles
+      <input name="new_tiles" type="text" inputmode="numeric" pattern="-?[0-9]+" value="1" required>
+    </label>
+  </form>
+<form data-operation="dropLinks">
+    <button type="submit">dropLinks</button><label>lost
+      <input name="lost" type="text" inputmode="numeric" pattern="-?[0-9]+" value="1" required>
+    </label>
+  </form>
+<form data-operation="repairLinks">
+    <button type="submit">repairLinks</button><label>added
+      <input name="added" type="text" inputmode="numeric" pattern="-?[0-9]+" value="1" required>
+    </label>
+  </form>
+        <button type="button" class="restart">Start over</button>
+      </div>
+    </div>
+    <p class="exercise">Drop seven links and try to observe a tile. Repair three links and observe again.</p>
+    <details><summary>Read swarm.spec</summary>
+      <pre class="spec-code" tabindex="0"><code><span class="tok-keyword">systems</span> <span class="tok-number">2</span>
+
+<span class="tok-doc">/// A six-agent mapping exercise on an eight-by-eight grid.</span>
+<span class="tok-keyword">package</span> swarm;
+
+<span class="tok-doc">/// Whole percent of mapped tiles.</span>
+<span class="tok-keyword">fn</span> coveragePercent(mapped: <span class="tok-keyword">Int</span>, tiles: <span class="tok-keyword">Int</span>) -&gt; <span class="tok-keyword">Int</span> {
+    <span class="tok-keyword">example</span> coveragePercent(<span class="tok-number">0</span>, <span class="tok-number">64</span>) == <span class="tok-number">0</span>;
+    <span class="tok-keyword">example</span> coveragePercent(<span class="tok-number">1</span>, <span class="tok-number">64</span>) == <span class="tok-number">1</span>;
+    <span class="tok-keyword">example</span> coveragePercent(<span class="tok-number">64</span>, <span class="tok-number">64</span>) == <span class="tok-number">100</span>;
+
+    (mapped * <span class="tok-number">100</span>) / tiles
+}
+
+<span class="tok-doc">/// At least five links are necessary to connect six agents.</span>
+<span class="tok-keyword">system</span> SwarmMapping {
+    <span class="tok-keyword">state</span> {
+        agents: <span class="tok-keyword">Int</span> = <span class="tok-number">6</span>;
+        tiles_total: <span class="tok-keyword">Int</span> = <span class="tok-number">64</span>;
+        tiles_mapped: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
+        active_links: <span class="tok-keyword">Int</span> = <span class="tok-number">10</span>;
+    }
+
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.agents == <span class="tok-number">6</span> &amp;&amp; <span class="tok-keyword">state</span>.tiles_total == <span class="tok-number">64</span>;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.tiles_mapped &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.tiles_mapped &lt;= <span class="tok-keyword">state</span>.tiles_total;
+    <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.active_links &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.active_links &lt;= <span class="tok-number">15</span>;
+
+    <span class="tok-doc">/// Only advance while the swarm has enough links.</span>
+    <span class="tok-keyword">operation</span> observe(new_tiles: <span class="tok-keyword">Int</span>) {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">input</span>.new_tiles &gt; <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">input</span>.new_tiles &lt;= <span class="tok-keyword">state</span>.tiles_total - <span class="tok-keyword">state</span>.tiles_mapped <span class="tok-keyword">else</span> invalid-tiles;
+        <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.active_links &gt;= <span class="tok-keyword">state</span>.agents - <span class="tok-number">1</span> <span class="tok-keyword">else</span> disconnected-swarm;
+        <span class="tok-keyword">update</span> { tiles_mapped: <span class="tok-keyword">state</span>.tiles_mapped + <span class="tok-keyword">input</span>.new_tiles };
+    }
+
+    <span class="tok-doc">/// Disconnect existing links.</span>
+    <span class="tok-keyword">operation</span> dropLinks(lost: <span class="tok-keyword">Int</span>) {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">input</span>.lost &gt; <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">input</span>.lost &lt;= <span class="tok-keyword">state</span>.active_links <span class="tok-keyword">else</span> invalid-drop;
+        <span class="tok-keyword">update</span> { active_links: <span class="tok-keyword">state</span>.active_links - <span class="tok-keyword">input</span>.lost };
+    }
+
+    <span class="tok-doc">/// Add repaired links back to the network.</span>
+    <span class="tok-keyword">operation</span> repairLinks(added: <span class="tok-keyword">Int</span>) {
+        <span class="tok-keyword">require</span> <span class="tok-keyword">input</span>.added &gt; <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">input</span>.added &lt;= <span class="tok-number">15</span> - <span class="tok-keyword">state</span>.active_links <span class="tok-keyword">else</span> invalid-repair;
+        <span class="tok-keyword">update</span> { active_links: <span class="tok-keyword">state</span>.active_links + <span class="tok-keyword">input</span>.added };
+    }
+}
+</code></pre>
+    </details>
+    <div class="release"><a href="source/v2/swarm.spec" download>Download swarm.spec ↓</a>
+      <a href="models.mjs" download>Generated JavaScript ↓</a></div>
+  </section>
+    </div>
+  </div>
+</main>
+<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.7</span><a href="docs.html">Documentation</a></div></footer>
+</body></html>

@@ -112,7 +112,7 @@ function playback(run) {
     get('climb-leader').textContent = describe(current);
     const exhaustive = samples.length === count;
     get('leader-title').textContent = exhaustive ? 'Best shift for this workload'
-      : done() ? 'Local best shift' : 'Best shift so far';
+      : done() ? 'Local best shift' : 'Best shift in this replay';
     get('climb-delta').textContent = delta ? '+' + delta + ' vs. the reference shift' : 'Reference score';
     const limit = full ? count : shortCount;
     get('climb-count').textContent = format(samples.length) + ' of ' + format(limit) + ' configurations';
