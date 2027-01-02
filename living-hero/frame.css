@@ -2,3 +2,6 @@
   .hero-copy { display: none; }
   .legend { grid-row: 2; }
 }
+
+body.background :is(.hero-copy, .legend, main, footer) { display: none; }
+body.background .hero { min-height: 100vh; }

@@ -1,0 +1,101 @@
+/* Only the two guides with an inline model load this sheet. */
+.detail-head { padding-block: 1.5rem; }
+.detail-head .back { margin-bottom: 1rem; }
+.detail-head h1 { max-width: 24ch; font-size: clamp(2.1rem, 5vw, 3.65rem); }
+.detail-head .intro { font-size: 1.1rem; }
+.reader { margin-top: 0; padding-top: 1.75rem; }
+.reader .chapters { max-width: none; }
+.chapters p, .chapters section:not(:first-child) { max-width: 68ch; }
+.lesson {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  margin-block: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--surface);
+  box-shadow: 0 1rem 2rem -1.5rem #04231f40;
+  overflow: hidden;
+}
+.lesson-run {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: radial-gradient(ellipse at top left, #40867552, transparent 75%), #0c2626;
+  color: var(--panel-ink);
+}
+.lesson dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .45rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--out);
+}
+.lesson dt { font-size: .82rem; color: var(--panel-muted); }
+.lesson dd { margin-top: .25rem; font: 600 1.8rem/1.15 var(--mono); }
+.lesson label, .lesson-source > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  font-size: .9rem;
+  font-weight: 570;
+}
+.lesson label { margin-block: 1rem .7rem; }
+.lesson form div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lesson :is(button, select) {
+  min-height: 44px;
+  min-width: 3.5rem;
+  padding: .5rem .65rem;
+  border: 1px solid var(--out);
+  border-radius: .45rem;
+  font: 580 .875rem/1.2 Inter, sans-serif;
+  color: var(--panel-ink);
+  background: var(--panel);
+  cursor: pointer;
+}
+.lesson button.current, .lesson button:hover {
+  background: var(--book);
+  color: var(--book-ink);
+}
+.lesson button.current:hover { background: var(--book2); }
+.lesson-run :focus-visible { outline: 2px solid var(--book2); outline-offset: 2px; }
+.lesson [role=status], .lesson [data-fallback] {
+  margin-top: 1rem;
+  color: var(--panel-muted);
+  font-size: .92rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.lesson [role=status] strong {
+  display: block;
+  margin-bottom: .2rem;
+  color: var(--book);
+  font: 600 .925rem/1.4 var(--mono);
+}
+.lesson [role=status].refused strong { color: var(--book2); }
+.lesson-source { min-width: 0; }
+.lesson-source > div:first-child {
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.lesson-source .spec-code {
+  font-size: .84rem;
+  border: 0;
+  border-radius: 0;
+}
+.lesson-source .spec-code:focus-visible { outline-offset: -3px; }
+@media (min-width: 45rem) {
+  .reader { grid-template-columns: minmax(10rem, 1fr) minmax(0, 4fr); }
+}
+@media (max-width: 44.99rem) {
+  .reader { gap: .8rem; padding-top: .65rem; }
+  .reader aside nav { display: flex; flex-wrap: wrap; gap: 0 .85rem; }
+  .reader aside strong, .detail-head .back { display: none; }
+  .reader aside a { display: inline-flex; align-items: center; min-height: 44px; }
+  .detail-head { padding-block: 1rem; }
+  .detail-head h1 { margin-block: .6rem; }
+  .detail-head .intro, .reader .chapters p { font-size: 1rem; line-height: 1.45; }
+  .reader .chapters h2 { margin-bottom: .55rem; }
+  .lesson { margin-block: .85rem; }
+  #lesson-consensus form div { display: grid; grid-template-columns: repeat(2, 1fr); }
+}

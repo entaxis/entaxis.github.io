@@ -15,7 +15,12 @@
   const stacked = matchMedia("(max-width: 780px)");
   const format = new Intl.NumberFormat("en");
   const fixed = (n) => Number(n).toFixed(2);
-  const recorded = new URLSearchParams(location.search).get("edition") === "2026-12-11";
+  const params = new URLSearchParams(location.search);
+  const recorded = params.get("edition") === "2026-12-11";
+  const filter = recorded ? "" : (params.get("q") || "").trim();
+  function listView(query) {
+    get("list").href = "catalog.html" + (query ? "?q=" + encodeURIComponent(query) : "");
+  }
   // The SDK packages form several thin bands in the projection. Open the map
   // across those bands so the separate packages are easier to pick on touch.
   const opening = recorded
@@ -73,7 +78,9 @@
   if (recorded) {
     get("edition").href = "world.html";
     get("edition").textContent = "View the Entaxis v2 catalog";
-    get("title").textContent = "World · 11 December 2026";
+    get("title").textContent = "3D catalog · 11 December 2026";
+    // The historical data has no corresponding list of current SDK files.
+    get("list").parentElement.hidden = true;
     root.querySelector(".world-stage-label").textContent = "Recorded catalog / 3D";
     get("introduction").textContent = "Explore the earlier catalog. Select a point to see its recorded facts.";
     field.placeholder = "Search by name…";
@@ -207,7 +214,7 @@
     if (data.regions) {
       const region = packageMap.get(activePackage);
       get("kind").textContent = region ? "Selected region" : "Catalog";
-      get("object").textContent = region ? region.package : "World overview";
+      get("object").textContent = region ? region.package : "Catalog overview";
       get("context").textContent = region ? region.package : format.format(packages.length) + " regions";
       get("preview-fact").textContent = format.format(region ? region.count : data.n) + " systems";
       if (region) {
@@ -225,12 +232,12 @@
           ["Feature dimensions", format.format(data.d)], ["Catalog date", data.catalog_date],
         ]), list("Largest regions", ranked.map(r => [r.package, "region", r.package, r.count + " systems"]), 5));
       }
-      get("status").textContent = region ? "Selected region " + region.package : "World overview";
+      get("status").textContent = region ? "Selected region " + region.package : "Catalog overview";
       return;
     }
     const system = selected == null ? null : data.points[selected];
     const pkg = activePackage && packageMap.get(activePackage);
-    const title = system ? short(system.q) : pkg ? pkg.package : "World overview";
+    const title = system ? short(system.q) : pkg ? pkg.package : "Catalog overview";
     get("kind").textContent = system ? "Selected system" : pkg ? "Selected package" : "Catalog";
     get("object").textContent = title;
     get("context").textContent = system
@@ -370,6 +377,10 @@
       activePackage = null;
       selected = null;
     }
+    if (!recorded) {
+      field.value = selected != null ? short(data.points[selected].q) : activePackage || filter;
+      listView(field.value);
+    }
     hover = null;
     tooltip.hidden = true;
     matches.hidden = true;
@@ -383,6 +394,7 @@
   }
   function chooseMatch(match) {
     field.value = match.id;
+    if (!recorded) listView(short(match.id));
     if (stacked.matches) {
       if (location.hash === route(match.kind, match.id)) showFacts();
       else window.addEventListener("hashchange", showFacts, { once: true });
@@ -431,7 +443,10 @@
     }
     matches.hidden = false;
   }
-  field.addEventListener("input", search);
+  field.addEventListener("input", () => {
+    search();
+    if (!recorded) listView(field.value.trim());
+  });
   field.addEventListener("focus", () => {
     if (field.value) search();
   });
@@ -878,6 +893,12 @@
         el.disabled = false;
       if (!p.pairs?.length) get("pairs").closest("details").hidden = true;
       projectionFacts();
+      // Respect existing bookmarks. A unique exact name from the list can
+      // open directly. Preserve broader filters for the return trip.
+      if (filter && !location.hash) {
+        const exact = choices.filter(x => short(x.id).toLowerCase() === filter.toLowerCase());
+        if (exact.length === 1) history.replaceState(history.state, "", route(exact[0].kind, exact[0].id));
+      }
       sync();
       get("load").hidden = true;
       setRotation(rotating);

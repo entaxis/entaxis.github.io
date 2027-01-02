@@ -6,9 +6,6 @@
   const SIDE = 20;
   const CELLS = SIDE * SIDE;
   const EXT = 1.3;
-  const GROUND_RES = 256;
-  const GRID = 192;
-  const VEIN_SEGMENTS = 40;
   const FOV = 0.74;
   const ELEVATION = 0.38;
   const LENS_SHIFT = 0.12;
@@ -135,555 +132,6 @@
     blade(x, z) { return 0.012 + 0.036 * Math.sqrt(clamp(this.plant(x, z) / 0.38, 0, 1)); },
   };
 
-  // ---------- shaders ----------
-  const header = (range) => `#version 300 es
-precision highp float;
-precision highp int;
-precision highp sampler2D;
-#define RANGE ${range.toFixed(1)}
-#define EXT ${EXT.toFixed(3)}
-`;
-
-  const FRAME = `
-layout(std140) uniform Frame {
-  mat4 uVP;
-  mat4 uInvVP;
-  vec4 uEye;
-  vec4 uClock;
-  vec4 uSunDir;
-  vec4 uSunCol;
-  vec4 uMoonDir;
-  vec4 uMoonCol;
-  vec4 uZenith;
-  vec4 uHorizon;
-  vec4 uDuskCol;
-  vec4 uAmbSky;
-  vec4 uAmbGround;
-  vec4 uVeg;
-  vec4 uWind;
-  vec4 uRight;
-  vec4 uUp;
-};
-#define TIME uClock.x
-#define FIELD_MIX uClock.y
-#define LIGHT uClock.z
-#define DARK uClock.w
-#define FOG uDuskCol.w
-#define WARMTH uVeg.w
-#define PHASE uWind.w
-`;
-
-  const FIELD = `
-uniform sampler2D uFieldA;
-uniform sampler2D uFieldB;
-vec2 fieldAt(vec2 xz) {
-  vec2 uv = clamp(xz * 0.5 + 0.5, 0.0, 1.0);
-  return mix(texture(uFieldA, uv).rg, texture(uFieldB, uv).rg, FIELD_MIX);
-}
-float rimAt(vec2 xz) {
-  vec2 a = abs(xz);
-  float r = pow(pow(a.x, 6.0) + pow(a.y, 6.0), 1.0 / 6.0);
-  return 1.0 - smoothstep(0.95, 1.2, r);
-}
-float reliefAt(vec2 p) {
-  return 0.028 * sin(p.x * 2.1 + 0.6) * cos(p.y * 1.7 - 0.3)
-    + 0.012 * sin(p.x * 4.7 - p.y * 3.9 + 1.2) + 0.006 * sin(p.x * 9.1 + p.y * 8.3);
-}
-float heightAt(vec2 xz) {
-  vec2 f = fieldAt(xz);
-  float rim = rimAt(xz);
-  float edge = 1.0 - rim;
-  return reliefAt(xz) - ${HEIGHT.drop} * edge * edge + rim * (${HEIGHT.nutrient} * f.x + ${HEIGHT.plant} * f.y);
-}
-`;
-
-  const GROUNDMAP = `
-uniform sampler2D uGround;
-vec4 groundMapAt(vec2 xz) {
-  vec4 g = texture(uGround, xz / (2.0 * EXT) + 0.5);
-  return vec4(g.rgb * RANGE, min(g.a, 1.0));
-}
-`;
-
-  const ATMOS = `
-vec3 skyAt(vec3 d) {
-  float h = d.y;
-  vec3 c = mix(uHorizon.rgb, uZenith.rgb, smoothstep(-0.04, 0.62, h));
-  vec2 sh = normalize(uSunDir.xz + vec2(1e-5));
-  vec2 dh = normalize(d.xz + vec2(1e-5));
-  float toward = max(dot(sh, dh), 0.0);
-  c += uDuskCol.rgb * (0.12 + 0.88 * pow(toward, 4.0)) * (h > 0.0 ? exp(-h * 6.0) : exp(h * 14.0));
-  return mix(c, uHorizon.rgb * vec3(0.3, 0.38, 0.5), smoothstep(0.0, -0.45, h));
-}
-float transmittance(vec3 p) {
-  return exp(-max(distance(p, uEye.xyz) - 2.6, 0.0) * FOG);
-}
-vec3 fogged(vec3 c, vec3 p) {
-  vec3 v = p - uEye.xyz;
-  float d = length(v);
-  return mix(skyAt(v / d), c, exp(-max(d - 2.6, 0.0) * FOG));
-}
-vec3 lit(vec3 albedo, vec3 n, float shade) {
-  float sun = max(dot(n, uSunDir.xyz), 0.0) * shade;
-  float moon = max(dot(n, normalize(uMoonDir.xyz + vec3(0.0, 1.3, 0.0))), 0.0) * mix(1.0, shade, 0.6);
-  vec3 amb = mix(uAmbGround.rgb, uAmbSky.rgb, n.y * 0.5 + 0.5) * mix(1.0, shade, 0.4);
-  return albedo * (uSunCol.rgb * sun + uMoonCol.rgb * moon + amb);
-}
-`;
-
-  const NOISE = `
-float hash12(vec2 p) {
-  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-  p3 += dot(p3, p3.yzx + 33.33);
-  return fract((p3.x + p3.y) * p3.z);
-}
-float vnoise(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash12(i), hash12(i + vec2(1.0, 0.0)), u.x), mix(hash12(i + vec2(0.0, 1.0)), hash12(i + vec2(1.0, 1.0)), u.x), u.y);
-}
-float fbm(vec2 p) {
-  return vnoise(p) * 0.55 + vnoise(p * 2.03 + 7.1) * 0.3 + vnoise(p * 4.07 - 3.3) * 0.15;
-}
-`;
-
-  const OUT = `
-out vec4 o;
-void outColor(vec3 c) { o = vec4(c / RANGE, 1.0); }
-`;
-
-  const SHADERS = {
-    sky: {
-      vs: FRAME + `
-layout(location = 0) in vec2 aPos;
-out vec3 vDir;
-void main() {
-  vec4 far = uInvVP * vec4(aPos, 1.0, 1.0);
-  vDir = far.xyz / far.w - uEye.xyz;
-  gl_Position = vec4(aPos, 1.0, 1.0);
-}`,
-      fs: FRAME + ATMOS + NOISE + OUT + `
-in vec3 vDir;
-float stars(vec2 sp, float cell, float threshold, float salt) {
-  vec2 g = sp / cell;
-  vec2 id = floor(g);
-  float h = hash12(id + salt);
-  vec2 at = vec2(hash12(id + salt + 7.1), hash12(id + salt + 3.7)) * 0.6 + 0.2;
-  float d = length(fract(g) - at);
-  float twinkle = 0.6 + 0.4 * sin(TIME * (1.1 + 2.5 * h) + h * 97.0);
-  return step(threshold, h) * smoothstep(0.16, 0.0, d) * twinkle * (0.5 + 2.0 * fract(h * 113.0));
-}
-void main() {
-  vec3 d = normalize(vDir);
-  vec3 c = skyAt(d);
-  float above = smoothstep(-0.02, 0.03, d.y);
-  float sd = max(dot(d, uSunDir.xyz), 0.0);
-  c += uSunCol.rgb * (smoothstep(0.99962, 0.99984, sd) * 26.0 * above + pow(sd, 380.0) * 1.6 + pow(sd, 9.0) * 0.06);
-  float md = max(dot(d, uMoonDir.xyz), 0.0);
-  float disc = smoothstep(0.99948, 0.99962, md);
-  float limb = 0.86 + 0.14 * smoothstep(0.99948, 0.99985, md);
-  c += vec3(0.8, 0.85, 1.0) * DARK * above * (disc * 0.95 * limb + pow(md, 2500.0) * 0.3 + pow(md, 90.0) * 0.03);
-  if (DARK > 0.02 && d.y > 0.0) {
-    float a = atan(d.z, d.x) + PHASE * 0.05;
-    vec2 sp = vec2(a, asin(clamp(d.y, -1.0, 1.0)));
-    float s = stars(sp, 0.013, 0.965, 0.0) + 0.55 * stars(sp, 0.0065, 0.975, 41.0);
-    c += vec3(0.82, 0.88, 1.0) * s * DARK * DARK * smoothstep(0.0, 0.06, d.y) * (1.0 - disc);
-  }
-  outColor(c);
-}`,
-    },
-
-    terrain: {
-      vs: FRAME + FIELD + `
-layout(location = 0) in vec2 aXZ;
-out vec3 vPos;
-out vec3 vN;
-void main() {
-  float h = heightAt(aXZ);
-  const float e = 0.012;
-  float hx = heightAt(aXZ + vec2(e, 0.0)) - heightAt(aXZ - vec2(e, 0.0));
-  float hz = heightAt(aXZ + vec2(0.0, e)) - heightAt(aXZ - vec2(0.0, e));
-  vN = normalize(vec3(-hx, 2.0 * e, -hz));
-  vPos = vec3(aXZ.x, h, aXZ.y);
-  gl_Position = uVP * vec4(vPos, 1.0);
-}`,
-      fs: FRAME + FIELD + GROUNDMAP + ATMOS + NOISE + OUT + `
-in vec3 vPos;
-in vec3 vN;
-void main() {
-  vec2 xz = vPos.xz;
-  vec2 f = fieldAt(xz);
-  float rim = rimAt(xz);
-  float rich = smoothstep(0.015, 0.3, f.x);
-  float n1 = fbm(xz * 13.0);
-  float n2 = vnoise(xz * 70.0);
-  vec3 dust = vec3(0.5, 0.41, 0.29);
-  vec3 loam = vec3(0.06, 0.04, 0.026);
-  vec3 soil = mix(dust, loam, rich) * (0.76 + 0.38 * n1) * (0.88 + 0.24 * n2);
-  float cover = smoothstep(0.004, 0.3, f.y) * rim;
-  vec3 moss = uVeg.rgb * mix(1.0, 0.62, rich) * (0.75 + 0.5 * n1);
-  vec3 albedo = mix(soil, moss, cover * 0.9);
-  albedo = mix(vec3(0.05, 0.042, 0.034) * (0.8 + 0.4 * n1), albedo, smoothstep(0.6, 0.985, rim));
-  vec4 g = groundMapAt(xz);
-  float shade = 1.0 - min(g.a, 0.72);
-  vec3 col = lit(albedo, normalize(vN), shade) + albedo * g.rgb * 1.8 + g.rgb * 0.06;
-  col = fogged(col, vPos);
-  vec3 v = normalize(vPos - uEye.xyz);
-  outColor(mix(skyAt(v), col, smoothstep(0.0, 0.55, rim)));
-}`,
-    },
-
-    grass: {
-      vs: FRAME + FIELD + `
-layout(location = 0) in vec2 aCorner;
-layout(location = 1) in vec4 aBlade;
-out vec3 vCol;
-out vec3 vPos;
-out vec3 vN;
-out float vT;
-void main() {
-  vec2 xz = aBlade.xy;
-  vec2 f = fieldAt(xz);
-  float cover = clamp(f.y / 0.38, 0.0, 1.0);
-  float grow = smoothstep(aBlade.z * 0.9, aBlade.z * 0.9 + 0.1, cover);
-  float h = (0.012 + 0.036 * sqrt(cover)) * (0.55 + 0.9 * aBlade.w) * grow;
-  if (h < 0.0012) { gl_Position = vec4(0.0, 0.0, -2.0, 1.0); return; }
-  float t = aCorner.y;
-  float ang = aBlade.w * 37.0 + aBlade.z * 11.0;
-  vec2 across = vec2(cos(ang), sin(ang));
-  vec2 lean = vec2(-across.y, across.x) * (fract(aBlade.z * 7.3) - 0.5) * 0.7;
-  float gust = 0.5 + 0.5 * sin(dot(xz, uWind.xy) * 6.5 - TIME * 1.8 + aBlade.z * 1.2);
-  float flutter = sin(TIME * 3.3 + aBlade.w * 41.0) * 0.1;
-  vec2 bend = (uWind.xy * uWind.z * (0.25 + 0.75 * gust) + lean + across * flutter) * t * t;
-  float bl = length(bend);
-  float width = 0.0062 * (1.0 - t * 0.9) * (0.75 + 0.25 * grow);
-  vec3 p = vec3(xz.x + across.x * aCorner.x * width + bend.x * h,
-                heightAt(xz) + t * h * inversesqrt(1.0 + bl * bl),
-                xz.y + across.y * aCorner.x * width + bend.y * h);
-  vPos = p;
-  vT = t;
-  vN = normalize(vec3(-across.y, 0.0, across.x));
-  float dry = clamp(0.5 * (1.0 - cover) + 0.55 * (0.62 - WARMTH) + 0.25 * (0.08 - f.x) * 4.0, 0.0, 0.85);
-  vec3 tip = mix(uVeg.rgb * vec3(2.2, 2.0, 1.6), vec3(0.42, 0.36, 0.17), dry);
-  vec3 base = uVeg.rgb * 0.35;
-  vCol = mix(base, tip, t) * (0.82 + 0.36 * aBlade.w);
-  gl_Position = uVP * vec4(p, 1.0);
-}`,
-      fs: FRAME + GROUNDMAP + ATMOS + OUT + `
-in vec3 vCol;
-in vec3 vPos;
-in vec3 vN;
-in float vT;
-void main() {
-  vec3 v = normalize(uEye.xyz - vPos);
-  vec3 n = vN;
-  if (dot(n, v) < 0.0) n = -n;
-  n = normalize(n + vec3(0.0, 0.9, 0.0));
-  vec4 g = groundMapAt(vPos.xz);
-  float shade = 1.0 - min(g.a, 0.72) * (1.0 - 0.4 * vT);
-  vec3 col = lit(vCol, n, shade);
-  float back = pow(max(dot(-v, uSunDir.xyz), 0.0), 3.0) * vT;
-  col += vCol * uSunCol.rgb * back * 0.5 * shade;
-  col *= mix(0.4, 1.0, vT);
-  col += vCol * g.rgb * (1.4 + vT) + g.rgb * 0.02 * vT;
-  outColor(fogged(col, vPos));
-}`,
-    },
-
-    vein: {
-      vs: FRAME + FIELD + `
-layout(location = 0) in vec2 aUV;
-layout(location = 1) in vec4 aEnds;
-layout(location = 2) in vec4 aLook;
-layout(location = 3) in vec4 aMore;
-out vec2 vUV;
-out vec4 vLook;
-out float vLen;
-out float vFog;
-void main() {
-  vec2 a = aEnds.xy, b = aEnds.zw;
-  vec2 d = b - a;
-  float len = length(d);
-  vec2 dir = d / max(len, 1e-4);
-  vec2 perp = vec2(-dir.y, dir.x);
-  float u = aUV.x;
-  float wig = sin(u * 3.14159) * (0.5 * sin(u * 8.0 + aMore.x) + 0.22 * sin(u * 19.0 + aMore.x * 2.3)) * 0.06 * len;
-  vec2 xz = a + d * u + perp * (wig + aUV.y * aLook.x);
-  vec3 p = vec3(xz.x, heightAt(xz) + 0.006, xz.y);
-  vUV = aUV;
-  vLook = aLook;
-  vLen = len;
-  vFog = exp(-max(distance(p, uEye.xyz) - 2.6, 0.0) * FOG);
-  gl_Position = uVP * vec4(p, 1.0);
-}`,
-      fs: FRAME + OUT + `
-in vec2 vUV;
-in vec4 vLook;
-in float vLen;
-in float vFog;
-uniform vec3 uColor;
-void main() {
-  float v = vUV.y;
-  float core = exp(-v * v * 14.0);
-  float halo = exp(-v * v * 2.5) * 0.3;
-  float s = fract(vUV.x * vLen * 7.0 - vLook.y * 7.0);
-  float pulse = exp(-pow((s - 0.5) * 6.0, 2.0)) * vLook.z;
-  float ends = smoothstep(0.0, 0.05, vUV.x) * smoothstep(1.0, 0.95, vUV.x);
-  vec3 c = uColor * (core * (vLook.w + pulse) + halo * (vLook.w * 0.6 + pulse * 0.5)) * ends;
-  outColor(c * vFog);
-}`,
-    },
-
-    creature: {
-      vs: FRAME + GROUNDMAP + `
-layout(location = 0) in vec3 aPos;
-layout(location = 1) in vec3 aNormal;
-layout(location = 2) in vec4 aAnim;
-layout(location = 3) in vec4 aI0;
-layout(location = 4) in vec4 aI1;
-layout(location = 5) in vec4 aI2;
-layout(location = 6) in vec4 aI3;
-out vec3 vPos;
-out vec3 vN;
-flat out vec4 vEmit;
-flat out vec4 vLook;
-flat out vec3 vLocal;
-vec2 rot(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }
-void main() {
-  vec3 p = aPos;
-  vec3 n = aNormal;
-  float part = aAnim.x;
-  float walk = aI1.y, gait = aI1.z;
-  if (part > 1.5 && part < 5.5) {
-    float a = sin(walk + aAnim.w) * 0.62 * gait;
-    p.xy = rot(p.xy - aAnim.yz, a) + aAnim.yz;
-    n.xy = rot(n.xy, a);
-  } else if (part > 0.5 && part < 1.5) {
-    float a = -aI3.x * 0.95 + sin(walk * 2.0) * 0.05 * gait;
-    p.xy = rot(p.xy - aAnim.yz, a) + aAnim.yz;
-    n.xy = rot(n.xy, a);
-  } else if (part > 5.5 && part < 6.5) {
-    float a = sin(walk * 0.5 + TIME * 2.1) * 0.35;
-    p.xz = rot(p.xz - vec2(aAnim.y, 0.0), a) + vec2(aAnim.y, 0.0);
-    n.xz = rot(n.xz, a);
-  }
-  if (part < 1.5 || part > 5.5) p.y += abs(sin(walk)) * 0.05 * gait;
-  p.y *= aI3.y;
-  float c = cos(aI0.w), s = sin(aI0.w);
-  vec3 w = vec3(c * p.x - s * p.z, p.y, s * p.x + c * p.z) * aI1.x + aI0.xyz + vec3(0.0, aI1.w, 0.0);
-  vN = vec3(c * n.x - s * n.z, n.y, s * n.x + c * n.z);
-  vPos = w;
-  vEmit = aI2;
-  vLook = vec4(part, aI3.z, aI3.w, 0.0);
-  vLocal = groundMapAt(aI0.xz).rgb;
-  gl_Position = uVP * vec4(w, 1.0);
-}`,
-      fs: FRAME + ATMOS + OUT + `
-in vec3 vPos;
-in vec3 vN;
-flat in vec4 vEmit;
-flat in vec4 vLook;
-flat in vec3 vLocal;
-uniform vec3 uAlbedo[8];
-uniform vec3 uRim;
-void main() {
-  int part = int(vLook.x + 0.5);
-  vec3 albedo = uAlbedo[part] * vLook.y;
-  vec3 n = normalize(vN);
-  vec3 v = normalize(uEye.xyz - vPos);
-  vec3 col = lit(albedo, n, 1.0) + albedo * vLocal * 1.3;
-  float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0);
-  col += uRim * fres + vEmit.rgb * vEmit.a * fres;
-  if (part == 7) col += vEmit.rgb * vLook.z;
-  outColor(fogged(col, vPos));
-}`,
-    },
-
-    sprite: {
-      vs: FRAME + `
-layout(location = 0) in vec2 aCorner;
-layout(location = 1) in vec4 aS0;
-layout(location = 2) in vec4 aS1;
-out vec2 vC;
-out vec4 vCol;
-out float vFog;
-void main() {
-  vec3 p = aS0.xyz + (uRight.xyz * aCorner.x + uUp.xyz * aCorner.y) * aS0.w;
-  vC = aCorner;
-  vCol = aS1;
-  vFog = exp(-max(distance(aS0.xyz, uEye.xyz) - 2.6, 0.0) * FOG);
-  gl_Position = uVP * vec4(p, 1.0);
-}`,
-      fs: FRAME + OUT + `
-in vec2 vC;
-in vec4 vCol;
-in float vFog;
-void main() {
-  float r2 = dot(vC, vC);
-  if (r2 >= 1.0) discard;
-  float glow = exp(-r2 * 6.0) * (1.0 - r2);
-  float core = exp(-r2 * 42.0);
-  outColor(vCol.rgb * mix(glow, glow * 0.4 + core * 1.6, vCol.a) * vFog);
-}`,
-    },
-
-    ribbon: {
-      vs: FRAME + `
-layout(location = 0) in vec3 aPos;
-layout(location = 1) in vec4 aCol;
-layout(location = 2) in vec2 aUV;
-out vec4 vCol;
-out vec2 vUV;
-out float vFog;
-void main() {
-  vCol = aCol;
-  vUV = aUV;
-  vFog = exp(-max(distance(aPos, uEye.xyz) - 2.6, 0.0) * FOG);
-  gl_Position = uVP * vec4(aPos, 1.0);
-}`,
-      fs: FRAME + OUT + `
-in vec4 vCol;
-in vec2 vUV;
-in float vFog;
-uniform float uDash;
-void main() {
-  float a = 1.0 - vUV.y * vUV.y;
-  a *= a;
-  if (uDash > 0.0) {
-    float f = fract(vUV.x * uDash - TIME * 1.4);
-    a *= smoothstep(0.0, 0.12, f) * (1.0 - smoothstep(0.42, 0.56, f));
-  }
-  outColor(vCol.rgb * vCol.a * a * vFog);
-}`,
-    },
-
-    splat: {
-      vs: `
-layout(location = 0) in vec2 aCorner;
-layout(location = 1) in vec4 aG0;
-layout(location = 2) in vec4 aG1;
-out vec2 vC;
-out vec4 vCol;
-out float vShape;
-void main() {
-  vC = aCorner;
-  vCol = aG1;
-  vShape = aG0.w;
-  gl_Position = vec4((aG0.xy + aCorner * aG0.z) / EXT, 0.0, 1.0);
-}`,
-      fs: `
-in vec2 vC;
-in vec4 vCol;
-in float vShape;
-out vec4 o;
-void main() {
-  float r = length(vC);
-  if (r >= 1.0) discard;
-  float w;
-  if (vShape < 0.5) w = exp(-r * r * 5.0) * (1.0 - r * r);
-  else if (vShape < 1.5) w = exp(-pow((r - 0.8) * 7.0, 2.0)) * (1.0 - smoothstep(0.9, 1.0, r));
-  else w = 1.0 - smoothstep(0.2, 1.0, r);
-  o = vec4(vCol.rgb * w / RANGE, vCol.a * w);
-}`,
-    },
-
-    prefilter: {
-      fs: `
-in vec2 vUv;
-out vec4 o;
-uniform sampler2D uSrc;
-uniform vec2 uTexel;
-uniform vec2 uThreshold;
-vec3 tap(vec2 d) { return texture(uSrc, vUv + uTexel * d).rgb; }
-void main() {
-  vec3 c = tap(vec2(0.0)) * 0.125
-    + (tap(vec2(-2.0, 2.0)) + tap(vec2(2.0, 2.0)) + tap(vec2(-2.0, -2.0)) + tap(vec2(2.0, -2.0))) * 0.03125
-    + (tap(vec2(0.0, 2.0)) + tap(vec2(-2.0, 0.0)) + tap(vec2(2.0, 0.0)) + tap(vec2(0.0, -2.0))) * 0.0625
-    + (tap(vec2(-1.0, 1.0)) + tap(vec2(1.0, 1.0)) + tap(vec2(-1.0, -1.0)) + tap(vec2(1.0, -1.0))) * 0.125;
-  c *= RANGE;
-  float br = max(c.r, max(c.g, c.b));
-  float knee = uThreshold.y;
-  float soft = clamp(br - uThreshold.x + knee, 0.0, 2.0 * knee);
-  soft = soft * soft / (4.0 * knee + 1e-4);
-  float w = max(soft, br - uThreshold.x) / max(br, 1e-4);
-  o = vec4(min(c * w, vec3(60.0)) / RANGE, 1.0);
-}`,
-    },
-
-    down: {
-      fs: `
-in vec2 vUv;
-out vec4 o;
-uniform sampler2D uSrc;
-uniform vec2 uTexel;
-vec3 tap(vec2 d) { return texture(uSrc, vUv + uTexel * d).rgb; }
-void main() {
-  vec3 c = tap(vec2(0.0)) * 0.125
-    + (tap(vec2(-2.0, 2.0)) + tap(vec2(2.0, 2.0)) + tap(vec2(-2.0, -2.0)) + tap(vec2(2.0, -2.0))) * 0.03125
-    + (tap(vec2(0.0, 2.0)) + tap(vec2(-2.0, 0.0)) + tap(vec2(2.0, 0.0)) + tap(vec2(0.0, -2.0))) * 0.0625
-    + (tap(vec2(-1.0, 1.0)) + tap(vec2(1.0, 1.0)) + tap(vec2(-1.0, -1.0)) + tap(vec2(1.0, -1.0))) * 0.125;
-  o = vec4(c, 1.0);
-}`,
-    },
-
-    up: {
-      fs: `
-in vec2 vUv;
-out vec4 o;
-uniform sampler2D uSrc;
-uniform vec2 uTexel;
-vec3 tap(vec2 d) { return texture(uSrc, vUv + uTexel * d).rgb; }
-void main() {
-  vec3 c = tap(vec2(0.0)) * 4.0
-    + (tap(vec2(-1.0, 0.0)) + tap(vec2(1.0, 0.0)) + tap(vec2(0.0, 1.0)) + tap(vec2(0.0, -1.0))) * 2.0
-    + tap(vec2(-1.0, -1.0)) + tap(vec2(1.0, -1.0)) + tap(vec2(-1.0, 1.0)) + tap(vec2(1.0, 1.0));
-  o = vec4(c / 16.0, 1.0);
-}`,
-    },
-
-    composite: {
-      fs: `
-in vec2 vUv;
-out vec4 o;
-uniform sampler2D uScene;
-uniform sampler2D uBloom;
-uniform float uBloomStrength;
-uniform float uExposure;
-uniform float uTime;
-uniform vec2 uCenter;
-uniform vec2 uAspect;
-const mat3 ACES_IN = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777);
-const mat3 ACES_OUT = mat3(1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602);
-vec3 aces(vec3 c) {
-  c = ACES_IN * c;
-  vec3 a = c * (c + 0.0245786) - 0.000090537;
-  vec3 b = c * (0.983729 * c + 0.4329510) + 0.238081;
-  return clamp(ACES_OUT * (a / b), 0.0, 1.0);
-}
-vec3 toSrgb(vec3 c) {
-  return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
-}
-float noise(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-void main() {
-  vec3 c = texture(uScene, vUv).rgb * RANGE + texture(uBloom, vUv).rgb * RANGE * uBloomStrength;
-  c = aces(c * uExposure);
-  vec2 q = (vUv - uCenter) * uAspect;
-  c *= mix(0.62, 1.0, smoothstep(1.35, 0.3, length(q)));
-  c = toSrgb(c);
-  c += (noise(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) / 255.0;
-  o = vec4(c, 1.0);
-}`,
-    },
-  };
-
-  const POST_VS = `
-layout(location = 0) in vec2 aPos;
-out vec2 vUv;
-void main() {
-  vUv = aPos * 0.5 + 0.5;
-  gl_Position = vec4(aPos, 0.0, 1.0);
-}`;
-
   // ---------- meshes ----------
   function meshBuilder() {
     const out = [];
@@ -786,373 +234,12 @@ void main() {
     return data;
   }
 
-  // ---------- GL ----------
-  function detectFormat(gl) {
-    const test = (internal, format, type) => {
-      const tex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, internal, 4, 4, 0, format, type, null);
-      const fb = gl.createFramebuffer();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-      const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.deleteFramebuffer(fb);
-      gl.deleteTexture(tex);
-      return ok;
-    };
-    const float = gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float");
-    if (float && test(gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT)) return { hdr: true, internal: gl.RGBA16F, range: 1 };
-    return { hdr: false, internal: gl.RGBA8, range: 4 };
-  }
-
-  function createRenderer(gl) {
-    const fmt = detectFormat(gl);
-    const range = fmt.range;
-    const programs = {};
-    const build = (name, vs, fs) => {
-      const prog = gl.createProgram();
-      const shaders = [[gl.VERTEX_SHADER, header(range) + vs], [gl.FRAGMENT_SHADER, header(range) + fs]].map(([type, src]) => {
-        const s = gl.createShader(type);
-        gl.shaderSource(s, src);
-        gl.compileShader(s);
-        gl.attachShader(prog, s);
-        return s;
-      });
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-        const log = shaders.map((s) => gl.getShaderInfoLog(s)).filter(Boolean).join("\n") || gl.getProgramInfoLog(prog);
-        throw Error("shader " + name + ": " + log);
-      }
-      for (const s of shaders) { gl.detachShader(prog, s); gl.deleteShader(s); }
-      const block = gl.getUniformBlockIndex(prog, "Frame");
-      if (block !== gl.INVALID_INDEX) gl.uniformBlockBinding(prog, block, 0);
-      const cache = new Map();
-      const u = (n) => {
-        if (!cache.has(n)) cache.set(n, gl.getUniformLocation(prog, n));
-        return cache.get(n);
-      };
-      gl.useProgram(prog);
-      for (const [sampler, unit] of [["uFieldA", 0], ["uFieldB", 1], ["uGround", 2], ["uSrc", 3], ["uScene", 3], ["uBloom", 4]]) {
-        const loc = gl.getUniformLocation(prog, sampler);
-        if (loc) gl.uniform1i(loc, unit);
-      }
-      programs[name] = { prog, u };
-    };
-    for (const [name, src] of Object.entries(SHADERS)) build(name, src.vs || POST_VS, src.fs);
-
-    const buffer = (data, usage = gl.STATIC_DRAW, target = gl.ARRAY_BUFFER) => {
-      const b = gl.createBuffer();
-      gl.bindBuffer(target, b);
-      gl.bufferData(target, data, usage);
-      return b;
-    };
-    const attrib = (loc, size, stride, offset, divisor = 0) => {
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, offset);
-      gl.vertexAttribDivisor(loc, divisor);
-    };
-    const vao = (setup) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); setup(); gl.bindVertexArray(null); return v; };
-
-    const ubo = gl.createBuffer();
-    gl.bindBuffer(gl.UNIFORM_BUFFER, ubo);
-    gl.bufferData(gl.UNIFORM_BUFFER, 92 * 4, gl.DYNAMIC_DRAW);
-    gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, ubo);
-
-    const fullscreen = vao(() => { buffer(new Float32Array([-1, -1, 3, -1, -1, 3])); attrib(0, 2, 8, 0); });
-
-    const gridVerts = new Float32Array((GRID + 1) * (GRID + 1) * 2);
-    for (let j = 0, k = 0; j <= GRID; j++) for (let i = 0; i <= GRID; i++) {
-      gridVerts[k++] = -EXT + (2 * EXT * i) / GRID;
-      gridVerts[k++] = -EXT + (2 * EXT * j) / GRID;
-    }
-    const gridIdx = new Uint16Array(GRID * GRID * 6);
-    for (let j = 0, k = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) {
-      const a = j * (GRID + 1) + i, b = a + 1, c = a + GRID + 1, d = c + 1;
-      gridIdx[k++] = a; gridIdx[k++] = c; gridIdx[k++] = b; gridIdx[k++] = b; gridIdx[k++] = c; gridIdx[k++] = d;
-    }
-    const terrain = vao(() => { buffer(gridVerts); attrib(0, 2, 8, 0); buffer(gridIdx, gl.STATIC_DRAW, gl.ELEMENT_ARRAY_BUFFER); });
-
-    const blades = bladeField(QUALITY[0].blades);
-    const grass = vao(() => {
-      buffer(new Float32Array([-1, 0, 1, 0, -1, 0.34, 1, 0.34, -1, 0.68, 1, 0.68, 0, 1]));
-      attrib(0, 2, 8, 0);
-      buffer(blades);
-      attrib(1, 4, 16, 0, 1);
-    });
-
-    const veinStrip = new Float32Array((VEIN_SEGMENTS + 1) * 4);
-    for (let s = 0; s <= VEIN_SEGMENTS; s++) veinStrip.set([s / VEIN_SEGMENTS, -1, s / VEIN_SEGMENTS, 1], s * 4);
-    const inst = {
-      veins: new Float32Array(32 * 12),
-      creatures: new Float32Array(MAX.creatures * 16),
-      hunters: new Float32Array(4 * 16),
-      sprites: new Float32Array(MAX.sprites * 8),
-      splats: new Float32Array(MAX.splats * 8),
-      ribbon: new Float32Array(MAX.ribbon * 9),
-    };
-    const veinBuf = buffer(inst.veins.byteLength, gl.DYNAMIC_DRAW);
-    const veins = vao(() => {
-      buffer(veinStrip);
-      attrib(0, 2, 8, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, veinBuf);
-      attrib(1, 4, 48, 0, 1); attrib(2, 4, 48, 16, 1); attrib(3, 4, 48, 32, 1);
-    });
-
-    const creatureVao = (mesh, instBuf) => vao(() => {
-      buffer(mesh);
-      attrib(0, 3, 40, 0); attrib(1, 3, 40, 12); attrib(2, 4, 40, 24);
-      gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
-      for (let i = 0; i < 4; i++) attrib(3 + i, 4, 64, i * 16, 1);
-    });
-    const grazerMeshData = grazerMesh(), hunterMeshData = hunterMesh();
-    const grazerBuf = buffer(inst.creatures.byteLength, gl.DYNAMIC_DRAW);
-    const hunterBuf = buffer(inst.hunters.byteLength, gl.DYNAMIC_DRAW);
-    const grazers = creatureVao(grazerMeshData, grazerBuf), hunters = creatureVao(hunterMeshData, hunterBuf);
-
-    const quad = new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]);
-    const spriteBuf = buffer(inst.sprites.byteLength, gl.DYNAMIC_DRAW);
-    const sprites = vao(() => { buffer(quad); attrib(0, 2, 8, 0); gl.bindBuffer(gl.ARRAY_BUFFER, spriteBuf); attrib(1, 4, 32, 0, 1); attrib(2, 4, 32, 16, 1); });
-    const splatBuf = buffer(inst.splats.byteLength, gl.DYNAMIC_DRAW);
-    const splats = vao(() => { buffer(quad); attrib(0, 2, 8, 0); gl.bindBuffer(gl.ARRAY_BUFFER, splatBuf); attrib(1, 4, 32, 0, 1); attrib(2, 4, 32, 16, 1); });
-    const ribbonBuf = buffer(inst.ribbon.byteLength, gl.DYNAMIC_DRAW);
-    const ribbons = vao(() => { gl.bindBuffer(gl.ARRAY_BUFFER, ribbonBuf); attrib(0, 3, 36, 0); attrib(1, 4, 36, 12); attrib(2, 2, 36, 28); });
-
-    const texture = (w, h, internal, filter = gl.LINEAR) => {
-      const t = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texStorage2D(gl.TEXTURE_2D, 1, internal, w, h);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      return t;
-    };
-    const target = (w, h) => {
-      const tex = texture(w, h, fmt.internal);
-      const fb = gl.createFramebuffer();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-      return { tex, fb, w, h };
-    };
-
-    const fields = [texture(SIDE, SIDE, gl.RG16F), texture(SIDE, SIDE, gl.RG16F)];
-    const fieldData = new Float32Array(CELLS * 2);
-    const groundTarget = target(GROUND_RES, GROUND_RES);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-
-    let size = null;
-    const owned = { textures: [], framebuffers: [], renderbuffers: [] };
-    function release() {
-      owned.textures.forEach((t) => gl.deleteTexture(t));
-      owned.framebuffers.forEach((f) => gl.deleteFramebuffer(f));
-      owned.renderbuffers.forEach((r) => gl.deleteRenderbuffer(r));
-      owned.textures.length = owned.framebuffers.length = owned.renderbuffers.length = 0;
-    }
-    function resize(cw, ch, level) {
-      const q = QUALITY[level];
-      const scale = Math.min(1, Math.sqrt(q.pixels / (cw * ch)));
-      const rw = Math.max(1, Math.round(cw * scale)), rh = Math.max(1, Math.round(ch * scale));
-      const supported = gl.getInternalformatParameter(gl.RENDERBUFFER, fmt.internal, gl.SAMPLES) || [];
-      const samples = Array.from(supported).find((s) => s <= q.samples) || 0;
-      if (size && size.rw === rw && size.rh === rh && size.samples === samples) { size.cw = cw; size.ch = ch; size.blades = q.blades; return; }
-      release();
-      const scene = target(rw, rh);
-      owned.textures.push(scene.tex); owned.framebuffers.push(scene.fb);
-      const depth = gl.createRenderbuffer();
-      gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
-      let draw = scene.fb;
-      if (samples > 1) {
-        const color = gl.createRenderbuffer();
-        gl.bindRenderbuffer(gl.RENDERBUFFER, color);
-        gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, fmt.internal, rw, rh);
-        gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
-        gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.DEPTH_COMPONENT24, rw, rh);
-        draw = gl.createFramebuffer();
-        gl.bindFramebuffer(gl.FRAMEBUFFER, draw);
-        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, color);
-        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
-        owned.renderbuffers.push(color);
-        owned.framebuffers.push(draw);
-      } else {
-        gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, rw, rh);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, scene.fb);
-        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
-      }
-      owned.renderbuffers.push(depth);
-      const bloom = [];
-      let bw = Math.max(1, rw >> 1), bh = Math.max(1, rh >> 1);
-      while (bloom.length < 6 && Math.min(bw, bh) >= 6) {
-        const t = target(bw, bh);
-        owned.textures.push(t.tex); owned.framebuffers.push(t.fb);
-        bloom.push(t);
-        bw = Math.max(1, bw >> 1); bh = Math.max(1, bh >> 1);
-      }
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      size = { cw, ch, rw, rh, samples, scene, draw, bloom, blades: q.blades };
-    }
-
-    function uploadField(slot, frame) {
-      const n = frame.nutrient, p = frame.plant;
-      for (let i = 0; i < CELLS; i++) { fieldData[i * 2] = n[i]; fieldData[i * 2 + 1] = p[i]; }
-      gl.bindTexture(gl.TEXTURE_2D, fields[slot]);
-      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, SIDE, SIDE, gl.RG, gl.FLOAT, fieldData);
-    }
-
-    const ALBEDO = {
-      grazer: new Float32Array([0.78, 0.7, 0.56, 0.2, 0.15, 0.12, 0.17, 0.13, 0.11, 0.17, 0.13, 0.11, 0.17, 0.13, 0.11, 0.17, 0.13, 0.11, 0.7, 0.62, 0.5, 0, 0, 0]),
-      hunter: new Float32Array([0.085, 0.085, 0.1, 0.07, 0.07, 0.085, 0.05, 0.05, 0.06, 0.05, 0.05, 0.06, 0.05, 0.05, 0.06, 0.05, 0.05, 0.06, 0.07, 0.07, 0.085, 0.05, 0.05, 0.05]),
-    };
-
-    function render(v) {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, groundTarget.fb);
-      gl.viewport(0, 0, GROUND_RES, GROUND_RES);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.disable(gl.DEPTH_TEST);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.ONE, gl.ONE);
-      if (v.counts.splats) {
-        gl.useProgram(programs.splat.prog);
-        gl.bindBuffer(gl.ARRAY_BUFFER, splatBuf);
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst.splats, 0, v.counts.splats * 8);
-        gl.bindVertexArray(splats);
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, v.counts.splats);
-      }
-
-      gl.bindBuffer(gl.UNIFORM_BUFFER, ubo);
-      gl.bufferSubData(gl.UNIFORM_BUFFER, 0, v.block);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fields[v.fieldA]);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, fields[1 - v.fieldA]);
-      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, groundTarget.tex);
-
-      gl.bindFramebuffer(gl.FRAMEBUFFER, size.draw);
-      gl.viewport(0, 0, size.rw, size.rh);
-      gl.clearColor(0, 0, 0, 1);
-      gl.depthMask(true);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.disable(gl.BLEND);
-      gl.useProgram(programs.sky.prog);
-      gl.bindVertexArray(fullscreen);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-      gl.enable(gl.DEPTH_TEST);
-      gl.depthFunc(gl.LEQUAL);
-      gl.useProgram(programs.terrain.prog);
-      gl.bindVertexArray(terrain);
-      gl.drawElements(gl.TRIANGLES, gridIdx.length, gl.UNSIGNED_SHORT, 0);
-
-      gl.useProgram(programs.grass.prog);
-      gl.bindVertexArray(grass);
-      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 7, Math.min(size.blades, QUALITY[0].blades));
-
-      const creature = programs.creature;
-      gl.useProgram(creature.prog);
-      if (v.counts.creatures) {
-        gl.uniform3fv(creature.u("uAlbedo"), ALBEDO.grazer);
-        gl.uniform3fv(creature.u("uRim"), v.grazerRim);
-        gl.bindBuffer(gl.ARRAY_BUFFER, grazerBuf);
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst.creatures, 0, v.counts.creatures * 16);
-        gl.bindVertexArray(grazers);
-        gl.drawArraysInstanced(gl.TRIANGLES, 0, grazerMeshData.length / 10, v.counts.creatures);
-      }
-      if (v.counts.hunters) {
-        gl.uniform3fv(creature.u("uAlbedo"), ALBEDO.hunter);
-        gl.uniform3fv(creature.u("uRim"), v.hunterRim);
-        gl.bindBuffer(gl.ARRAY_BUFFER, hunterBuf);
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst.hunters, 0, v.counts.hunters * 16);
-        gl.bindVertexArray(hunters);
-        gl.drawArraysInstanced(gl.TRIANGLES, 0, hunterMeshData.length / 10, v.counts.hunters);
-      }
-
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.ONE, gl.ONE);
-      gl.depthMask(false);
-      if (v.counts.veins) {
-        gl.useProgram(programs.vein.prog);
-        gl.uniform3fv(programs.vein.u("uColor"), COLOR.network);
-        gl.bindBuffer(gl.ARRAY_BUFFER, veinBuf);
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst.veins, 0, v.counts.veins * 12);
-        gl.bindVertexArray(veins);
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (VEIN_SEGMENTS + 1) * 2, v.counts.veins);
-      }
-      if (v.counts.ribbon) {
-        gl.useProgram(programs.ribbon.prog);
-        gl.bindBuffer(gl.ARRAY_BUFFER, ribbonBuf);
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst.ribbon, 0, v.counts.ribbon * 9);
-        gl.bindVertexArray(ribbons);
-        if (v.counts.dashed) {
-          gl.uniform1f(programs.ribbon.u("uDash"), 16);
-          gl.drawArrays(gl.TRIANGLES, 0, v.counts.dashed);
-        }
-        if (v.counts.ribbon > v.counts.dashed) {
-          gl.uniform1f(programs.ribbon.u("uDash"), 0);
-          gl.drawArrays(gl.TRIANGLES, v.counts.dashed, v.counts.ribbon - v.counts.dashed);
-        }
-      }
-      if (v.counts.sprites) {
-        gl.useProgram(programs.sprite.prog);
-        gl.bindBuffer(gl.ARRAY_BUFFER, spriteBuf);
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst.sprites, 0, v.counts.sprites * 8);
-        gl.bindVertexArray(sprites);
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, v.counts.sprites);
-      }
-      gl.depthMask(true);
-      gl.disable(gl.DEPTH_TEST);
-      gl.disable(gl.BLEND);
-
-      if (size.draw !== size.scene.fb) {
-        gl.bindFramebuffer(gl.READ_FRAMEBUFFER, size.draw);
-        gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, size.scene.fb);
-        gl.blitFramebuffer(0, 0, size.rw, size.rh, 0, 0, size.rw, size.rh, gl.COLOR_BUFFER_BIT, gl.NEAREST);
-        gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
-      }
-
-      gl.bindVertexArray(fullscreen);
-      const bloom = size.bloom;
-      const pass = (prog, dst, src, sw, sh) => {
-        gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fb);
-        gl.viewport(0, 0, dst.w, dst.h);
-        gl.useProgram(prog.prog);
-        gl.activeTexture(gl.TEXTURE3);
-        gl.bindTexture(gl.TEXTURE_2D, src);
-        gl.uniform2f(prog.u("uTexel"), 1 / sw, 1 / sh);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      };
-      if (bloom.length) {
-        gl.useProgram(programs.prefilter.prog);
-        gl.uniform2f(programs.prefilter.u("uThreshold"), v.bloom.threshold, v.bloom.knee);
-        pass(programs.prefilter, bloom[0], size.scene.tex, size.rw, size.rh);
-        for (let i = 1; i < bloom.length; i++) pass(programs.down, bloom[i], bloom[i - 1].tex, bloom[i - 1].w, bloom[i - 1].h);
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.ONE, gl.ONE);
-        for (let i = bloom.length - 2; i >= 0; i--) pass(programs.up, bloom[i], bloom[i + 1].tex, bloom[i + 1].w, bloom[i + 1].h);
-        gl.disable(gl.BLEND);
-      }
-
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.viewport(0, 0, size.cw, size.ch);
-      const comp = programs.composite;
-      gl.useProgram(comp.prog);
-      gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, size.scene.tex);
-      gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, bloom.length ? bloom[0].tex : size.scene.tex);
-      gl.uniform1f(comp.u("uBloomStrength"), bloom.length ? v.bloom.strength : 0);
-      gl.uniform1f(comp.u("uExposure"), v.exposure);
-      gl.uniform1f(comp.u("uTime"), v.time);
-      gl.uniform2f(comp.u("uCenter"), v.vignette[0], v.vignette[1]);
-      gl.uniform2f(comp.u("uAspect"), v.vignette[2], v.vignette[3]);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.bindVertexArray(null);
-    }
-
-    return { hdr: fmt.hdr, inst, resize, render, uploadField, get size() { return size; } };
-  }
-
   // ---------- page glue ----------
   function mount(opts) {
     const { canvas, stage } = opts;
     const params = new URLSearchParams(location.search);
     const background = params.has("background");
+    if (background) document.documentElement.classList.add("background");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches && params.get("motion") !== "1";
     const speed = clamp(Number(params.get("speed")) || 1, 0.25, 4);
     const pinned = QUALITY.findIndex((q) => q.name === params.get("quality"));
@@ -1164,10 +251,26 @@ void main() {
       if (node && node.textContent !== text) node.textContent = text;
     };
 
-    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: "default" });
-    if (!gl) { document.documentElement.classList.add("no-webgl"); say("WebGL2 is unavailable. Showing a recorded frame."); return null; }
+    const albedo = {
+      a: new Float32Array([0.78, 0.7, 0.56, 0.2, 0.15, 0.12, 0.17, 0.13, 0.11, 0.17, 0.13, 0.11, 0.17, 0.13, 0.11, 0.17, 0.13, 0.11, 0.7, 0.62, 0.5, 0, 0, 0]),
+      b: new Float32Array([0.085, 0.085, 0.1, 0.07, 0.07, 0.085, 0.05, 0.05, 0.06, 0.05, 0.05, 0.06, 0.05, 0.05, 0.06, 0.05, 0.05, 0.06, 0.07, 0.07, 0.085, 0.05, 0.05, 0.05]),
+    };
+    const createRenderer = () => window.EntaxisSurface?.open(canvas, "terrain", {
+      quality: QUALITY, side: SIDE, extent: EXT,
+      limits: { ...MAX, groupA: MAX.creatures },
+      heights: [HEIGHT.nutrient, HEIGHT.plant, HEIGHT.drop],
+      blades: bladeField(QUALITY[0].blades), meshA: grazerMesh(), meshB: hunterMesh(),
+      albedo, linkColor: COLOR.network,
+    });
     let renderer;
-    try { renderer = createRenderer(gl); } catch (error) {
+    try {
+      renderer = createRenderer();
+      if (!renderer) {
+        document.documentElement.classList.add("no-webgl");
+        say("3D is unavailable. Showing a recorded frame.");
+        return null;
+      }
+    } catch (error) {
       console.error(error);
       document.documentElement.classList.add("no-webgl");
       say("The habitat could not be drawn here: " + error.message);
@@ -1300,13 +403,13 @@ void main() {
       const A = frames[i], B = frames[i + 1];
       if (A === segB) {
         fieldA = 1 - fieldA;
-        renderer.uploadField(1 - fieldA, B);
+        renderer.uploadField(1 - fieldA, B.nutrient, B.plant);
         const spare = indexA;
         indexA = indexB;
         indexB = spare;
       } else {
-        renderer.uploadField(fieldA, A);
-        renderer.uploadField(1 - fieldA, B);
+        renderer.uploadField(fieldA, A.nutrient, A.plant);
+        renderer.uploadField(1 - fieldA, B.nutrient, B.plant);
         indexHerd(indexA, A.herd);
       }
       indexHerd(indexB, B.herd);
@@ -1376,13 +479,11 @@ void main() {
 
     // ---------- per-frame buffers ----------
     const proj = new Float32Array(16), view = new Float32Array(16), pv = new Float32Array(16), offset = new Float32Array(16), vp = new Float32Array(16);
-    const block = new Float32Array(92);
-    const inverse = block.subarray(16, 32);
-    const counts = { splats: 0, creatures: 0, hunters: 0, veins: 0, sprites: 0, ribbon: 0, dashed: 0 };
-    const look = { block, counts, fieldA: 0, grazerRim: new Float32Array(3), hunterRim: new Float32Array(3), exposure: 1, time: 0, bloom: { threshold: 1.1, knee: 0.6, strength: 0.42 }, vignette: [0.5, 0.5, 1, 1] };
-    const I = renderer.inst;
+    let lighting = renderer.frame;
+    const counts = { splats: 0, groupA: 0, groupB: 0, arcs: 0, sprites: 0, ribbon: 0, dashed: 0 };
+    const look = { counts, fieldA: 0, firstRim: new Float32Array(3), secondRim: new Float32Array(3), exposure: 1, time: 0, bloom: { threshold: 1.1, knee: 0.6, strength: 0.42 }, vignette: [0.5, 0.5, 1, 1] };
+    let I = renderer.inst;
     const sun = [0, 1, 0], moon = [0, 1, 0], right = [1, 0, 0], up = [0, 1, 0], eye = [0, 0, 0];
-    const set4 = (o, a, b, c, d) => { block[o] = a; block[o + 1] = b; block[o + 2] = c; block[o + 3] = d; };
 
     function splat(x, z, radius, shape, r, g, b, shadow) {
       if (counts.splats >= MAX.splats) return;
@@ -1457,7 +558,7 @@ void main() {
       ground.k = k;
       frameNo++;
 
-      counts.splats = counts.creatures = counts.hunters = counts.veins = counts.sprites = counts.ribbon = counts.dashed = 0;
+      counts.splats = counts.groupA = counts.groupB = counts.arcs = counts.sprites = counts.ribbon = counts.dashed = 0;
 
       // Climate and light.
       const light = lerp(A.light, B.light, k), warmth = lerp(A.warmth, B.warmth, k);
@@ -1490,6 +591,7 @@ void main() {
       offset[0] = box.sx; offset[5] = box.sy; offset[10] = 1; offset[12] = box.cx; offset[13] = box.cy - 2 * lensShift * box.sy; offset[15] = 1;
       multiply(vp, offset, pv);
 
+      const inverse = lighting.inverse;
       invert(inverse, vp);
 
       // Sun and moon from the day's phase: the sun rises behind the viewer and sets beyond the
@@ -1511,30 +613,30 @@ void main() {
       right[0] = view[0]; right[1] = view[4]; right[2] = view[8];
       up[0] = view[1]; up[1] = view[5]; up[2] = view[9];
 
-      block.set(vp, 0);
-      set4(32, eye[0], eye[1], eye[2], 0);
-      set4(36, wall, k, light, dark);
-      set4(40, sun[0], sun[1], sun[2], 0);
-      set4(44, lerp(1.0, 1.0, high) * sunI, lerp(0.5, 0.94, high) * sunI, lerp(0.24, 0.86, high) * sunI, 0);
-      set4(48, moon[0], moon[1], moon[2], 0);
-      set4(52, 0.12 * night, 0.16 * night, 0.3 * night, 0);
-      set4(56, lerp(0.004, 0.035 + 0.01 * summer, day), lerp(0.007, 0.1, day), lerp(0.02, 0.3 - 0.03 * summer, day), 0);
-      set4(60, lerp(0.02, 0.2 + 0.04 * summer, day), lerp(0.03, 0.36, day), lerp(0.065, 0.6 - 0.05 * summer, day), 0);
-      set4(64, 1.0 * dusk * 0.85, 0.4 * dusk * 0.85, 0.15 * dusk * 0.85, lerp(0.3, 0.2, day));
-      set4(68, lerp(0.04, 0.34, day), lerp(0.055, 0.42, day), lerp(0.11, 0.56, day), 0);
-      set4(72, lerp(0.012, 0.2, day), lerp(0.014, 0.17, day), lerp(0.024, 0.12, day), 0);
-      set4(76, 0.1 + 0.09 * autumn + 0.02 * winter, 0.23 - 0.04 * autumn - 0.06 * winter, 0.05 + 0.01 * winter, warmth);
+      lighting.viewProjection.set(vp);
+      lighting.eye.set([eye[0], eye[1], eye[2], 0]);
+      lighting.clock.set([wall, k, light, dark]);
+      lighting.sunDir.set([sun[0], sun[1], sun[2], 0]);
+      lighting.sunColor.set([lerp(1.0, 1.0, high) * sunI, lerp(0.5, 0.94, high) * sunI, lerp(0.24, 0.86, high) * sunI, 0]);
+      lighting.moonDir.set([moon[0], moon[1], moon[2], 0]);
+      lighting.moonColor.set([0.12 * night, 0.16 * night, 0.3 * night, 0]);
+      lighting.zenith.set([lerp(0.004, 0.035 + 0.01 * summer, day), lerp(0.007, 0.1, day), lerp(0.02, 0.3 - 0.03 * summer, day), 0]);
+      lighting.horizon.set([lerp(0.02, 0.2 + 0.04 * summer, day), lerp(0.03, 0.36, day), lerp(0.065, 0.6 - 0.05 * summer, day), 0]);
+      lighting.dusk.set([1.0 * dusk * 0.85, 0.4 * dusk * 0.85, 0.15 * dusk * 0.85, lerp(0.3, 0.2, day)]);
+      lighting.ambientSky.set([lerp(0.04, 0.34, day), lerp(0.055, 0.42, day), lerp(0.11, 0.56, day), 0]);
+      lighting.ambientGround.set([lerp(0.012, 0.2, day), lerp(0.014, 0.17, day), lerp(0.024, 0.12, day), 0]);
+      lighting.foliage.set([0.1 + 0.09 * autumn + 0.02 * winter, 0.23 - 0.04 * autumn - 0.06 * winter, 0.05 + 0.01 * winter, warmth]);
       const windA = 0.6 + Math.sin(wall * 0.05) * 0.5;
-      set4(80, Math.cos(windA), Math.sin(windA), 0.32 + 0.18 * Math.sin(wall * 0.31) + 0.1 * Math.sin(wall * 0.77), phase);
-      set4(84, right[0], right[1], right[2], 0);
-      set4(88, up[0], up[1], up[2], 0);
+      lighting.wind.set([Math.cos(windA), Math.sin(windA), 0.32 + 0.18 * Math.sin(wall * 0.31) + 0.1 * Math.sin(wall * 0.77), phase]);
+      lighting.right.set([right[0], right[1], right[2], 0]);
+      lighting.up.set([up[0], up[1], up[2], 0]);
       look.fieldA = fieldA;
       look.exposure = lerp(1.75, 1.0, day);
       look.time = wall;
       look.vignette[0] = box.cx * 0.5 + 0.5; look.vignette[1] = box.cy * 0.5 + 0.5;
       look.vignette[2] = cssW / Math.max(cssW, cssH) * 1.15; look.vignette[3] = cssH / Math.max(cssW, cssH) * 1.15;
-      look.grazerRim[0] = 0.03 + 0.07 * night; look.grazerRim[1] = 0.04 + 0.09 * night; look.grazerRim[2] = 0.06 + 0.16 * night;
-      look.hunterRim[0] = 0.02 + 0.05 * night; look.hunterRim[1] = 0.025 + 0.06 * night; look.hunterRim[2] = 0.04 + 0.12 * night;
+      look.firstRim[0] = 0.03 + 0.07 * night; look.firstRim[1] = 0.04 + 0.09 * night; look.firstRim[2] = 0.06 + 0.16 * night;
+      look.secondRim[0] = 0.02 + 0.05 * night; look.secondRim[1] = 0.025 + 0.06 * night; look.secondRim[2] = 0.04 + 0.12 * night;
       const shadowX = clamp(-sun[0] / Math.max(sun[1], 0.25), -2.5, 2.5), shadowZ = clamp(-sun[2] / Math.max(sun[1], 0.25), -2.5, 2.5);
       const shadowStrength = 0.75 * day + 0.3 * night;
 
@@ -1562,7 +664,7 @@ void main() {
         }
         const gait = clamp(speedNow / 0.22, 0, 1);
         const y = ground.height(x, z);
-        creature(I.creatures, n, x, y, z, being.heading, scale, being.walk, gait, 0, 0, 0, 0, 0, being.eat, 1, being.tone, 0);
+        creature(I.groupA, n, x, y, z, being.heading, scale, being.walk, gait, 0, 0, 0, 0, 0, being.eat, 1, being.tone, 0);
         slots.set(q.id, n);
         pos.x[n] = x; pos.y[n] = y; pos.z[n] = z; pos.top[n] = y + scale * 0.7;
         splat(x + shadowX * scale * 0.35, z + shadowZ * scale * 0.35, scale * 1.1, 2, 0, 0, 0, shadowStrength);
@@ -1575,13 +677,13 @@ void main() {
         const s = clamp(age / life, 0, 1), y = ground.height(h.x, h.z);
         if (h.caught) {
           const f = 1 - s;
-          creature(I.creatures, n++, h.x, y, h.z, h.heading, h.scale * (0.6 + 0.4 * f), h.walk, 0, 0, 1, 0.25, 0.2, 6 * f, 0, f * f, h.tone, 0);
+          creature(I.groupA, n++, h.x, y, h.z, h.heading, h.scale * (0.6 + 0.4 * f), h.walk, 0, 0, 1, 0.25, 0.2, 6 * f, 0, f * f, h.tone, 0);
         } else {
-          creature(I.creatures, n++, h.x, y, h.z, h.heading, h.scale * (1 - 0.3 * s), h.walk, 0, -h.scale * 0.9 * s * s, 0, 0, 0, 0, 0.6 * s, 1 - 0.5 * s, h.tone * (1 - 0.55 * s), 0);
+          creature(I.groupA, n++, h.x, y, h.z, h.heading, h.scale * (1 - 0.3 * s), h.walk, 0, -h.scale * 0.9 * s * s, 0, 0, 0, 0, 0.6 * s, 1 - 0.5 * s, h.tone * (1 - 0.55 * s), 0);
           splat(h.x, h.z, h.scale * 0.95, 2, 0, 0, 0, shadowStrength * (1 - s));
         }
       }
-      counts.creatures = n;
+      counts.groupA = n;
 
       // Hunters.
       for (let h = 0; h < Math.min(A.hunters.length, B.hunters.length, hunterState.length); h++) {
@@ -1603,7 +705,7 @@ void main() {
         const y = ground.height(x, z);
         st.x = x; st.y = y; st.z = z; st.top = y + scale * 0.62;
         const gait = clamp(sp / 0.35, 0, 1);
-        creature(I.hunters, counts.hunters++, x, y, z, st.heading, scale, st.walk, gait, 0, st.color[0], st.color[1], st.color[2], st.glow * 0.45, 0, 1, 1, st.glow);
+        creature(I.groupB, counts.groupB++, x, y, z, st.heading, scale, st.walk, gait, 0, st.color[0], st.color[1], st.color[2], st.glow * 0.45, 0, 1, 1, st.glow);
         splat(x + shadowX * scale * 0.3, z + shadowZ * scale * 0.3, scale * 1.05, 2, 0, 0, 0, shadowStrength);
         splat(x, z, 0.13, 0, st.color[0] * st.glow * 0.06, st.color[1] * st.glow * 0.06, st.color[2] * st.glow * 0.06, 0);
         if (running && (clock - st.trailAt > 0.03 || clock < st.trailAt)) {
@@ -1615,7 +717,7 @@ void main() {
       }
 
       // Hunters' lines to the grazer they follow, laid on the ground.
-      for (let h = 0; h < counts.hunters; h++) {
+      for (let h = 0; h < counts.groupB; h++) {
         const q = B.hunters[h], st = hunterState[h];
         if ((q.mode !== "track" && q.mode !== "chase") || q.target === null || q.target === undefined) continue;
         const slot = slots.get(q.target);
@@ -1635,7 +737,7 @@ void main() {
       counts.dashed = counts.ribbon;
 
       // A short streak behind a chasing hunter.
-      for (let h = 0; h < counts.hunters; h++) {
+      for (let h = 0; h < counts.groupB; h++) {
         const st = hunterState[h];
         const tr = st.trail;
         let points = 0;
@@ -1664,7 +766,7 @@ void main() {
         const flux = vq.flux, mag = Math.abs(flux);
         if (running) veinPhase[e] += Math.sign(flux) * Math.min(mag * 420, 1.4) * step;
         const core = 0.0024 + 0.0068 * Math.sqrt(cond);
-        const o = counts.veins++ * 12, s = I.veins;
+        const o = counts.arcs++ * 12, s = I.arcs;
         s[o] = a.x; s[o + 1] = a.z; s[o + 2] = b.x; s[o + 3] = b.z;
         s[o + 4] = core * 3.4; s[o + 5] = veinPhase[e]; s[o + 6] = clamp(mag / 8e-4, 0, 1.6) * (0.9 + 1.3 * dark);
         s[o + 7] = (0.24 + 0.5 * dark) * (0.3 + 0.7 * clamp(cond / 1.2, 0, 1));
@@ -1804,9 +906,10 @@ void main() {
       }).observe(canvas);
     }
     document.addEventListener("visibilitychange", () => { last = performance.now(); });
-    canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); paused = true; say("The graphics context was lost; the habitat will resume when it is restored."); });
-    canvas.addEventListener("webglcontextrestored", () => {
-      renderer = createRenderer(gl);
+    renderer.onContext(() => { paused = true; say("The graphics context was lost; the habitat will resume when it is restored."); }, () => {
+      renderer = createRenderer();
+      lighting = renderer.frame;
+      I = renderer.inst;
       segA = segB = null;
       resize();
       setPaused(false);

@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="Entaxis 2.0.0-rc.8">
-<title>Refactor a topology · entaxis</title>
-<meta name='description' content="Field guide · Refactor a topology">
+<title>Replay a topology refactoring · entaxis</title>
+<meta name='description' content="Field guide · Replay a topology refactoring">
 <meta property='og:site_name' content='entaxis'>
 <meta property='og:type' content='website'>
-<meta property='og:title' content="Refactor a topology">
-<meta property='og:description' content="Field guide · Refactor a topology">
+<meta property='og:title' content="Replay a topology refactoring">
+<meta property='og:description' content="Field guide · Replay a topology refactoring">
 <meta property='og:image' content='https://entaxis.github.io/previews/share.png'>
 <meta property='og:image:width' content='1200'>
 <meta property='og:image:height' content='630'>
@@ -17,16 +17,23 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="example-refactor.css">
 <script defer src="example-refactor.js"></script>
+<link rel="stylesheet" href="site-search.css">
+<script type="module" src="site-search.mjs"></script>
 </head>
 <body>
 <a class="sr-only" href="#content">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html" aria-label="entaxis home"><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a>
-<nav class="main" aria-label="Main navigation"><a href="examples.html">Examples</a><a href="world.html">World</a><a href="catalog.html">Catalog</a><a href="learn.html">Learn</a><a href="core.html">Install</a><a href="docs.html">Docs</a><a href="cli.html">CLI</a></nav><button type="button" class="theme-control" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M20.5 14.3A8.8 8.8 0 019.7 3.5a8.8 8.8 0 1010.8 10.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></g></svg></button>
+<nav class="main" aria-label="Main navigation"><a href="examples.html">Examples</a><a href="catalog.html">Catalog</a><a href="learn.html">Learn</a><a href="core.html">Install</a><a href="docs.html">Docs</a><a href="cli.html">CLI</a></nav><div class="site-tools">
+<button type="button" class="site-search-button" data-site-search hidden aria-label="Search site" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Search site">
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+  <span>Search</span> <kbd aria-hidden="true">Ctrl K</kbd>
+</button>
+<button type="button" class="theme-control" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M20.5 14.3A8.8 8.8 0 019.7 3.5a8.8 8.8 0 1010.8 10.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></g></svg></button></div>
 </header>
 <main id="content">
 
-<header class='phead experiment-heading'><p class='crumb'><a href='examples.html'>Examples</a></p><h1>Refactor a topology</h1><p class='out'>Step through nine changes to a ship’s systems and see why one gets rejected.</p></header>  <div class="rf">
+<header class='phead experiment-heading'><p class='crumb'><a href='examples.html'>Examples</a></p><h1>Replay a topology refactoring</h1><p class='out'>Step through nine recorded changes to a ship’s systems and see why one was rejected.</p></header>  <div class="rf">
         <section class="rf-stage" aria-label="Refactoring player" aria-busy="true">
       <div class="rf-bar">
         <div class="rf-controls">
@@ -115,12 +122,12 @@
       </div>
     </section>
   </div>
-<section class='feature'><h2>Which changes passed?</h2><table class='lab-readings'><thead><tr><th scope='col'>Change</th><th scope='col'>Result</th></tr></thead><tbody><tr><td>Split the flight executive</td><td>Accepted. No new violation.</td></tr><tr><td>Consolidate the two recorders</td><td>Accepted. Resolves 1 known violation: each responsibility has one owner.</td></tr><tr><td>Invert the sensor dependency</td><td>Accepted. Resolves 1 known violation: builds point down the layers.</td></tr><tr><td>Break the power and thermal cycle</td><td>Accepted. Resolves 1 known violation: no build cycles.</td></tr><tr><td>Retire the UHF radio</td><td>Rejected: 3 new violations (every used contract has a provider; retired systems have no dependents). The topology stays as it was.</td></tr><tr><td>Retire the UHF radio, with migration</td><td>Accepted. No new violation.</td></tr><tr><td>Move the estimator kit to core</td><td>Accepted. No new violation.</td></tr><tr><td>Validate the mission sequencer</td><td>Accepted. No new violation.</td></tr><tr><td>Rename the X-band radio</td><td>Accepted. No new violation.</td></tr></tbody></table><p><a href='example-refactoring.html'>Try a smaller refactoring with a room and heater</a>.</p></section>
+<section class='feature'><h2>Which changes passed?</h2><table class='lab-readings'><thead><tr><th scope='col'>Change</th><th scope='col'>Result</th></tr></thead><tbody><tr><td>Split the flight executive</td><td>Accepted. No new violation.</td></tr><tr><td>Consolidate the two recorders</td><td>Accepted. Resolves 1 known violation: each responsibility has one owner.</td></tr><tr><td>Invert the sensor dependency</td><td>Accepted. Resolves 1 known violation: builds point down the layers.</td></tr><tr><td>Break the power and thermal cycle</td><td>Accepted. Resolves 1 known violation: no build cycles.</td></tr><tr><td>Retire the UHF radio</td><td>Rejected: 3 new violations (every used contract has a provider; retired systems have no dependents). The topology stays as it was.</td></tr><tr><td>Retire the UHF radio, with migration</td><td>Accepted. No new violation.</td></tr><tr><td>Move the estimator kit to core</td><td>Accepted. No new violation.</td></tr><tr><td>Validate the mission sequencer</td><td>Accepted. No new violation.</td></tr><tr><td>Rename the X-band radio</td><td>Accepted. No new violation.</td></tr></tbody></table><p><a href='example-refactoring.html'>Read the room and heater refactoring example</a>.</p></section>
 <nav class='related-examples' aria-label='More in Build and change a system'><h2>More in Build and change a system</h2><ul><li><a href='example-realization.html'>Realize a to-do app</a></li><li><a href='example-infrastructure.html'>Place a store</a></li><li><a href='example-polyglot.html'>Translate an interface</a></li><li><a href='example-probes.html'>Inspect a registrar probe</a></li><li><a href='form.html'>Edit a profile handle</a></li></ul></nav>
 
 </main>
 <footer>
-<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M23 12 H14 V52 H23" class="s-ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 12 H50 V52 H41" class="s-ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="7.5" class="f-accent"/></svg><span>entaxis · 2.0.0-rc.8</span><nav class="field-links" aria-label="Field guide"><a href="matrix.html">Matrix</a><a href="live.html">Live</a><a href="zoom.html">Zoom</a><a href="examples.html">Examples</a><a href="changes.html">Changelog</a></nav>
+<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M23 12 H14 V52 H23" class="s-ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 12 H50 V52 H41" class="s-ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="7.5" class="f-accent"/></svg><span>entaxis · 2.0.0-rc.8</span><nav class="field-links" aria-label="Field guide"><a href="archive.html">Archive</a><a href="zoom.html">Zoom</a><a href="examples.html">Examples</a><a href="changes.html">Changelog</a></nav>
 <button type="button" data-theme-set="auto" hidden>Use system theme</button><p class="field-date">Original field guide · December 2026. Interactive models use Entaxis 2.0.0-rc.8.</p>
 </footer>
 </body></html>

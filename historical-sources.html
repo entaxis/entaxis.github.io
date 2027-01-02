@@ -1,0 +1,2537 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Entaxis 2.0.0-rc.8">
+<title>Historical source excerpts · entaxis</title>
+<meta name='description' content="Read examples recorded from earlier Entaxis releases.">
+<meta property='og:site_name' content='entaxis'>
+<meta property='og:type' content='website'>
+<meta property='og:title' content="Historical source excerpts">
+<meta property='og:description' content="Read examples recorded from earlier Entaxis releases.">
+<meta property='og:image' content='https://entaxis.github.io/previews/share.png'>
+<meta property='og:image:width' content='1200'>
+<meta property='og:image:height' content='630'>
+<meta name='twitter:card' content='summary_large_image'>
+<link rel="icon" href="mark.svg"><script src="site.js"></script>
+<link rel="stylesheet" href="front.css">
+<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="site-search.css">
+<script type="module" src="site-search.mjs"></script>
+</head>
+<body><a class='skip' href='#main'>Skip to content</a>
+<header><div class='bar wrap'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a>
+<nav aria-label="Main navigation"><a href="examples.html">Examples</a><a href="catalog.html">Catalog</a><a href="learn.html">Learn</a><a href="core.html">Install</a><a href="docs.html">Docs</a><a href="cli.html">CLI</a></nav>
+<div class="site-tools">
+<button type="button" class="site-search-button" data-site-search hidden aria-label="Search site" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Search site">
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+  <span>Search</span> <kbd aria-hidden="true">Ctrl K</kbd>
+</button>
+<button type="button" class="theme-control" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M20.5 14.3A8.8 8.8 0 019.7 3.5a8.8 8.8 0 1010.8 10.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></g></svg></button></div></div></header>
+<main id="main" class="wrap">
+<header class="phead"><p class="crumb"><a href="reference.html">Language reference</a></p><h1>Historical source excerpts</h1><p>These examples document earlier Entaxis releases. The former source download URLs have been retired. The excerpts preserve the original text for reference. Use the <a href="language.html">Systems 2 guide</a> for runnable examples.</p></header>
+<section class="feature" aria-label="Historical excerpts">
+<details id="source--dispatch-exploration"><summary>source/dispatch-exploration.spec</summary>
+<pre class="spec-code" tabindex="0"><code>/// Best-first exploration of measured configurations of the dispatch warehouse.
+package website-exploration;
+layer world;
+
+/// The settings and measured KPIs from one native order surge.
+struct WarehouseRow {
+    pickers: Int, packers: Int, dispatch_every: Int, inspectors: Int, replenishment: Int, loaders: Int,
+    shipped: Int, backlog: Int, waiting: Int, cost: Int, score: Int,
+}
+
+/// Closing inventory of the warehouse&#x27;s linked stations.
+struct WarehouseFrame {
+    period: Int, arrived: Int, shipped: Int, backlog: Int, stock: Int,
+    unpicked: Int, inspection_queue: Int, rework_queue: Int, packing_queue: Int, dock_queue: Int, loaded: Int,
+}
+
+/// Measured parent and the newly simulated neighbors discovered in a round.
+struct Probe { parent: Int, tested: List&lt;Int&gt; }
+
+/// The full experiment, with each candidate and its measurements stored once.
+struct WarehouseRun {
+    rows: List&lt;WarehouseRow&gt;,
+    baseline: Int,
+    winner: Int,
+    baseline_trace: List&lt;WarehouseFrame&gt;,
+    winner_trace: List&lt;WarehouseFrame&gt;,
+    probes: List&lt;Probe&gt;,
+}
+
+/// The server-rendered figure needs only the reference and the two traces.
+struct WarehouseSummary {
+    count: Int,
+    baseline_row: WarehouseRow,
+    baseline_trace: List&lt;WarehouseFrame&gt;,
+    winner_trace: List&lt;WarehouseFrame&gt;,
+}
+
+/// Coordinate axes use sorted choices from the warehouse objective, in this order.
+fn shift_axes() -&gt; List&lt;String&gt; {
+    [&quot;pickers&quot;, &quot;packers&quot;, &quot;dispatch_every&quot;, &quot;inspectors&quot;, &quot;replenishment&quot;, &quot;loaders&quot;]
+}
+
+/// An index in the Cartesian product varies fastest along its last axis.
+struct Axis { width: Int, stride: Int }
+
+/// Move to an immediate predecessor or successor without wrapping at an axis boundary.
+fn axis_steps(index: Int, axis: Axis) -&gt; List&lt;Int&gt; {
+    let coordinate = mod(floor(index / axis.stride), axis.width);
+    (if coordinate &gt; 0 { [index - axis.stride] } else { [] })
+        + (if coordinate + 1 &lt; axis.width { [index + axis.stride] } else { [] })
+}
+
+/// All one-setting mutations of a configuration, in stable coordinate order.
+fn shift_neighbors(index: Int, axes: List&lt;Axis&gt;) -&gt; List&lt;Int&gt; {
+    sorted(flatten(map(axes, |a| axis_steps(index, a))))
+}
+
+examples shift_neighbors {
+    case(0, [{width: 2, stride: 3}, {width: 3, stride: 1}]) =&gt; [1, 3];
+    case(2, [{width: 2, stride: 3}, {width: 3, stride: 1}]) =&gt; [1, 5];
+}
+
+/// Score from a measured shift with at least one untested neighbor.
+struct Observation { index: Int, score: Int }
+
+/// Expand the highest-scoring reachable shift. Equal scores prefer the smaller coordinate index.
+fn best_measured(frontier: List&lt;Observation&gt;) -&gt; Int {
+    let high = max(map(frontier, |o| o.score));
+    min(map(filter(frontier, |o| o.score == high), |o| o.index))
+}
+
+examples best_measured {
+    case([{index: 8, score: 40}, {index: 2, score: 40}, {index: 4, score: 39}]) =&gt; 2;
+}
+
+/// Exploration of measured alternatives within a bounded configuration space.
+domain configuration-search;
+
+/// The capture driver supplies a fresh native warehouse result for every proposed mutation.
+#[domain(configuration-search)]
+system Planner {
+    params {
+        axes: List&lt;Axis&gt; = [];
+        size: Int = 0;
+        frontier: List&lt;Observation&gt; = [];
+    }
+    state {
+        names: List&lt;String&gt; = [];
+        graph: List&lt;List&lt;Int&gt;&gt; = [];
+        parent: Int = 0;
+    }
+    /// Expose the order used to encode the search indices.
+    operation read-axes() { update { names: shift_axes() } }
+    /// Prepare the mutation graph once, before any candidate has been scored.
+    operation build-graph() {
+        require params.size &gt; 0 &amp;&amp; len(params.axes) == len(shift_axes()) else invalid-grid;
+        update { graph: map(range(params.size), |i| shift_neighbors(i, params.axes)) }
+    }
+    /// Select using only scores of shifts that have been measured and can still expand.
+    operation choose-parent() {
+        require len(params.frontier) &gt; 0 else exhausted;
+        update { parent: best_measured(params.frontier) }
+    }
+    /// Name the axes before reading their domains from the compiled objective.
+    scenario axes { step read-axes(); expect { len(state.names) == 6; } }
+    /// Resolve all allowed mutations without evaluating a single score.
+    scenario topology { step build-graph(); expect { len(state.graph) == params.size; } }
+    /// An actual observed score decides which neighborhood to simulate next.
+    scenario propose { step choose-parent(); expect { state.parent &gt;= 0; } }
+}
+
+/// Each round may expand only a previously measured parent, through legal one-setting mutations.
+fn legal_probe(rows: List&lt;WarehouseRow&gt;, births: Map&lt;Int&gt;, round: Int, p: Probe) -&gt; Bool {
+    p.parent &gt;= 0 &amp;&amp; p.parent &lt; len(rows) &amp;&amp; births[str(p.parent)] &lt;= round
+        &amp;&amp; len(p.tested) &gt; 0 &amp;&amp; p.tested == sorted(p.tested)
+        &amp;&amp; all(p.tested, |i| i &gt;= 0 &amp;&amp; i &lt; len(rows)
+            &amp;&amp; sum(map(shift_axes(), |name| abs(rows[i][name] - rows[p.parent][name]))) == 1)
+}
+
+/// Index discovery rounds once, keeping the replay linear in the recorded mutations.
+fn legal_probes(run: WarehouseRun) -&gt; Bool {
+    let count = len(run.probes);
+    let births = flatten(map(range(count), |r| map(run.probes[r].tested, |i| {index: i, round: r + 1})));
+    let discovered = put({}, [str(run.baseline)] + map(births, |b| str(b.index)), [0] + map(births, |b| b.round));
+    all(range(count), |r| legal_probe(run.rows, discovered, r, run.probes[r]))
+}
+
+/// Verify every candidate was reached exactly once and compare to the independent objective.
+#[domain(configuration-search)]
+system Search {
+    params {
+        run: WarehouseRun = {rows: [], baseline: 0, winner: 0, baseline_trace: [], winner_trace: [], probes: []};
+    }
+    state { traversal: List&lt;Int&gt; = []; }
+    /// A replay records the seed and newly measured indices, without copying prefixes of the search.
+    operation replay-order() {
+        require len(params.run.rows) &gt; 0 else no-candidates;
+        update { traversal: [params.run.baseline] + flatten(map(params.run.probes, |p| p.tested)) }
+    }
+    /// Complete coverage and maximum score for the precise set of measured shifts.
+    scenario replay {
+        step replay-order();
+        expect {
+            sorted(state.traversal) == range(len(params.run.rows));
+            legal_probes(params.run);
+            params.run.rows[params.run.winner].score == max(map(params.run.rows, |r| r.score));
+        }
+    }
+}
+</code></pre>
+<p><a href="source/v2/warehouse.spec">Try a current Systems 2 example</a></p></details>
+<details id="source--elevator-building"><summary>source/elevator-building.spec</summary>
+<pre class="spec-code" tabindex="0"><code>/// Level 0 of an elevator refined from the building down to the electrons in its control unit
+/// (specs/examples/elevator/, format § 6.4): the building&#x27;s elevator as its users and the safety
+/// rules see it. Ten floors, 0 to 9, of 3.5 m, served by a group of two cars; a hall call is
+/// pressed at a floor, registered and acknowledged by the button&#x27;s lamp, and answered by a car that
+/// departs only with its doors closed, never runs faster than its governor allows, and stops level
+/// at the called floor before its doors open. Its budgets bind every level below: the power the
+/// installation may draw, the time from a press to the doors opening for a call five floors from an
+/// idle car, and the time within which a press is acknowledged. Its safety properties are
+/// model-checked here and on every level that refines it.
+package elevator-building;
+use vertical-transport;
+
+source lift-code {
+    how: &quot;recalled&quot;;
+    cite: &quot;European lift safety rules for electric lifts (EN 81-20 style): stopping accuracy of \
+        the car at a landing +-10 mm, levelling accuracy +-20 mm while loading; the overspeed \
+        governor trips at no less than 115 % of rated speed; the doors must be closed and locked \
+        before the car moves (memory, not verified).&quot;;
+}
+
+source lift-planning {
+    how: &quot;recalled&quot;;
+    cite: &quot;Planning dimensions of passenger lifts (ISO 4190-1 style): a 1000 kg car about 1.1 m \
+        wide, 2.1 m deep and 2.2 m high inside behind a 0.9 m centre-opening door, in a shaft of \
+        about 1.8 x 2.6 m with a pit of about 1.5 m and some 4 m of headroom above the top \
+        landing; rated speed 1.6 m/s common for ten floors (memory).&quot;;
+}
+
+source supply {
+    how: &quot;recalled&quot;;
+    cite: &quot;The feed of a traction lift: 400 V three-phase protected at about 32 A per car, \
+        sqrt(3) x 400 V x 32 A = 22.2 kW (memory).&quot;;
+}
+
+source waiting-time {
+    how: &quot;recalled&quot;;
+    cite: &quot;Barney G, Al-Sharif L. Elevator Traffic Handbook, 2nd ed., Routledge 2016: an average \
+        waiting time under 20 s is excellent and under 30 s acceptable in an office building; 25 \
+        s taken here as the design limit for one call (memory).&quot;;
+}
+
+source response-limit {
+    how: &quot;recalled&quot;;
+    cite: &quot;Nielsen J. Usability Engineering, Academic Press 1993, chapter 5: about 0.1 s is the \
+        limit for a user to feel that the system reacts instantaneously; accessibility rules for \
+        lifts (EN 81-70 style) ask that a registered call be acknowledged by light and sound as \
+        it is pressed (memory).&quot;;
+}
+
+source building {
+    how: &quot;tuned&quot;;
+    cite: &quot;This example&#x27;s building: ten floors, 0 to 9, of 3.5 m, two cars side by side.&quot;;
+}
+
+/// An elevator at every level of fidelity: the building&#x27;s car, the hoistway and machine, the signal
+/// path and the drive, their components, the input stage, the electrons.
+domain elevator within vertical-transport::elevators;
+
+/// The building&#x27;s elevator (level 0): a car of the group of two as its controller sees it
+/// (vertical-transport&#x27;s ElevatorCar: calls served by collective control, doors interlocked, the
+/// governor), with the hall call contract: a press at a floor registers the call and lights the
+/// button&#x27;s lamp, which goes out when the car arrives there; the car stops within the stopping
+/// accuracy of the floor (lift-code). Its budgets for the levels below: the power the installation
+/// draws (supply), the time from a press to the doors opening for a call five floors from an idle
+/// car (waiting-time), the time to acknowledge a press (response-limit).
+#[extends(vertical-transport::ElevatorCar), domain(elevator)]
+system Elevator {
+    params {
+        #[unit(m), source(building)]
+        floor_height: Number = 3.5;
+        #[source(building)]
+        cars: Int = 2;
+        #[unit(kg), source(lift-planning)]
+        rated_load: Number = 1000;
+        /// The most the installation of one car may draw; every level&#x27;s parts roll up within it.
+        #[unit(W), source(supply)]
+        power: Number = 22200;
+        /// From a press to the doors open, for a call five floors from an idle car; every level&#x27;s
+        /// shares roll up within it.
+        #[unit(s), source(waiting-time)]
+        answer: Number = 25;
+        /// From a press to the lamp lit.
+        #[unit(s), source(response-limit)]
+        ack: Number = 0.1;
+        #[unit(m), source(lift-code)]
+        level_tolerance: Number = 0.01;
+        /// The contract: the car stops level; each level below computes its own error.
+        #[unit(m), source(lift-code)]
+        stop_error: Number = 0;
+        #[unit(m), source(lift-planning)]
+        shaft_w: Number = 1.8;
+        #[unit(m), source(lift-planning)]
+        shaft_d: Number = 2.6;
+        #[unit(m), source(lift-planning)]
+        pit: Number = 1.5;
+        #[unit(m), source(lift-planning)]
+        headroom: Number = 4;
+        #[unit(m), source(lift-planning)]
+        car_w: Number = 1.1;
+        #[unit(m), source(lift-planning)]
+        car_d: Number = 2.1;
+        #[unit(m), source(lift-planning)]
+        car_h: Number = 2.2;
+        #[unit(m), source(lift-planning)]
+        door_w: Number = 0.9;
+    }
+
+    state {
+        /// Floors whose hall button lamp is lit.
+        lamps: List&lt;Int&gt; = [];
+        /// Height of the car&#x27;s sill above the landing&#x27;s at the last stop.
+        #[unit(m)]
+        level_error: Number = 0;
+    }
+
+    /// A hall button at a floor: the call is registered and the button&#x27;s lamp lit (none at the
+    /// floor where the car stands idle).
+    #[refuse([
+        {
+            reason: &quot;no-such-floor&quot;,
+            when: [&quot;input.floor &gt;= 0 &amp;&amp; input.floor &lt; params.floors&quot;],
+            data: {floors: &quot;params.floors&quot;},
+        },
+    ])]
+    operation press(floor: Int) {
+        update {
+            calls: if contains(state.calls, floor) || floor == state.floor &amp;&amp; !state.moving {
+                state.calls
+            } else {
+                append(state.calls, floor)
+            },
+            lamps: if contains(state.lamps, floor) || floor == state.floor &amp;&amp; !state.moving {
+                state.lamps
+            } else {
+                append(state.lamps, floor)
+            },
+        }
+    }
+
+    /// The car stops at its target: the lamp there goes out, and the car stands as level as its
+    /// level of fidelity says.
+    #[refines(true)]
+    operation arrive() {
+        update {
+            lamps: filter(state.lamps, |f| f != state.target),
+            level_error: params.stop_error,
+        }
+    }
+
+    /// The car waits at floor 0 with its doors closed; a press at floor 5 registers the call and
+    /// lights its lamp; the car departs for 5 (opening the doors on the way is refused), arrives
+    /// level within 10 mm, the lamp goes out and the doors open.
+    scenario hall-call-at-five {
+        given { floor: 0, doors_open: false }
+        step press(floor: 5) expect { state.lamps == [5] &amp;&amp; state.calls == [5]; };
+        step press(floor: 12) reason(no-such-floor);
+        step depart() expect { state.target == 5 &amp;&amp; state.moving; };
+        step open_doors() reason(car-moving);
+        step arrive();
+        step open_doors();
+        expect {
+            state.floor == 5 &amp;&amp; state.lamps == [] &amp;&amp; state.doors_open
+                &amp;&amp; abs(state.level_error) &lt;= params.level_tolerance;
+        }
+    }
+
+    /// The speed the car keeps never exceeds the governor&#x27;s trip speed, 115 % of rated: above it
+    /// the safety gear has already stopped the car (lift-code).
+    property within-trip-speed {
+        formula: &quot;AG {state.speed &lt;= params.rated_speed * params.trip_ratio}&quot;;
+    }
+
+    /// The doors are open only where the car stands within the stopping accuracy of the floor
+    /// (lift-code).
+    property doors-open-level {
+        formula: &quot;AG ({state.doors_open} -&gt; {abs(state.level_error) &lt;= params.level_tolerance})&quot;;
+    }
+
+    /// A lit hall lamp is always a registered call not yet served: the lamp never promises what the
+    /// car will not do.
+    property lamp-is-a-call {
+        formula: &quot;AG {all(state.lamps, f =&gt; contains(state.calls, f))}&quot;;
+    }
+
+    explore {
+        depth: 6;
+        inputs: {call: {floor: [0, 3, 9]}, press: {floor: [5]}, sense_speed: {v: [1.6, 1.7, 1.9]}};
+    }
+}
+</code></pre>
+</details>
+<details id="source--entaxis-ui-form"><summary>source/entaxis-ui-form.spec</summary>
+<pre class="spec-code" tabindex="0"><code>/// One profile handle, edited by its owner and confirmed by a directory service.
+package entaxis-ui-form;
+layer world;
+
+/// Editing a profile handle.
+domain profiles;
+
+/// Signed identity from the host, never a form input.
+struct Principal {
+    sub: String,
+}
+
+/// The host supplies its issuer&#x27;s public key.
+struct VerificationKey {
+    kty: String,
+    crv: String,
+    x: String,
+}
+
+/// A validation issue safe to display next to the named field.
+struct FieldIssue {
+    field: String,
+    code: String,
+    message: String,
+}
+
+/// The only record sent to the renderer.
+struct FormSnapshot {
+    value: String,
+    revision: Int,
+    enabled: Bool,
+    message: String,
+}
+
+/// The same rule drives feedback and the authoritative submit guard.
+fn form_issues(value: String) -&gt; List&lt;FieldIssue&gt; {
+    if value == &quot;&quot; {
+        [{field: &quot;value&quot;, code: &quot;required&quot;, message: &quot;Enter a handle.&quot;}]
+    } else if !matches_regex(value, &quot;^[a-zA-Z][a-zA-Z0-9_-]{1,31}$&quot;) {
+        [
+            {
+                field: &quot;value&quot;,
+                code: &quot;format&quot;,
+                message: &quot;Use 2 to 32 ASCII letters, digits, underscores or hyphens. Start with \
+                    a letter.&quot;,
+            },
+        ]
+    } else {
+        []
+    }
+}
+
+examples form_issues {
+    case(&quot;&quot;) =&gt; [{field: &quot;value&quot;, code: &quot;required&quot;, message: &quot;Enter a handle.&quot;}];
+    case(&quot;Ada_2&quot;) =&gt; [];
+}
+
+/// Project a trusted access decision and committed state. No pending handle or identity leaves the
+/// host.
+fn form_snapshot(allowed: Bool, value: String, revision: Int, pending: Bool) -&gt; FormSnapshot {
+    if !allowed {
+        {value: &quot;&quot;, revision: 0, enabled: false, message: &quot;Sign in as the profile owner.&quot;}
+    } else {
+        {
+            value: value,
+            revision: revision,
+            enabled: !pending,
+            message: if pending { &quot;Waiting for the directory.&quot; } else { &quot;Edit your handle.&quot; },
+        }
+    }
+}
+
+/// Renderers read a projection and submit a candidate against its revision.
+#[domain(profiles)]
+#[operations([&quot;snapshot&quot;, &quot;submit&quot;])]
+#[signatures({
+    snapshot: {returns: &quot;FormSnapshot&quot;},
+    submit: {
+        input: {value: &quot;string&quot;, revision: &quot;int&quot;},
+        refuses: [&quot;forbidden&quot;, &quot;conflict&quot;, &quot;invalid&quot;],
+    },
+})]
+contract profile-edit {
+    guarantee len(form_issues(state.value)) == 0;
+    guarantee state.revision &gt;= 0;
+}
+
+/// A single profile. Simulation supplies the verified claims at the caller boundary.
+#[domain(profiles)]
+system ProfileForm {
+    params {
+        /// Closed until a host supplies the issuer&#x27;s public key.
+        key: VerificationKey = {kty: &quot;OKP&quot;, crv: &quot;Ed25519&quot;, x: &quot;&quot;};
+    }
+
+    state {
+        value: String = &quot;Ada&quot;;
+        revision: Int = 0;
+        pending: String = &quot;&quot;;
+    }
+
+    caller: token {
+        alg: &quot;EdDSA&quot;,
+        key: params.key,
+        issuer: &quot;https://profiles.invalid&quot;,
+        audience: &quot;entaxis-ui-form&quot;,
+        claims: Principal,
+    }
+
+    invariant state.pending == &quot;&quot; || len(form_issues(state.pending)) == 0;
+    invariant state.pending == &quot;&quot; || state.revision &gt; 0;
+
+    /// A complete edit has two revisions, one request and one decision.
+    measure resolved_edits = idiv(state.revision, 2);
+
+    measure pending_edits = if state.pending == &quot;&quot; { 0 } else { 1 };
+
+    port editing: offers profile-edit;
+
+    /// Reload the canonical snapshot on a conflict.
+    #[http({method: &quot;GET&quot;, path: &quot;/profile&quot;})]
+    query snapshot() -&gt; FormSnapshot {
+        form_snapshot(caller.sub == &quot;owner&quot;, state.value, state.revision, state.pending != &quot;&quot;)
+    }
+
+    /// The browser sends the handle and revision only. A refusal carries no profile data.
+    #[http({
+        method: &quot;POST&quot;,
+        path: &quot;/profile&quot;,
+        status: {ok: 202, forbidden: 403, conflict: 409, invalid: 422},
+    })]
+    operation submit(value: String, revision: Int) {
+        require caller.sub == &quot;owner&quot; else forbidden;
+        require revision == state.revision &amp;&amp; state.pending == &quot;&quot; else conflict;
+        require len(form_issues(value)) == 0 else invalid;
+        update {
+            pending: value,
+            revision: state.revision + 1,
+        }
+    }
+
+    /// Only the directory service can confirm the candidate stored for this request.
+    #[http({method: &quot;POST&quot;, path: &quot;/decision&quot;, status: {ok: 200, forbidden: 403, stale: 409}})]
+    operation resolve(revision: Int, accepted: Bool) {
+        require caller.sub == &quot;directory&quot; else forbidden;
+        require state.pending != &quot;&quot; &amp;&amp; revision == state.revision else stale;
+        update {
+            value: if accepted { state.pending } else { state.value },
+            pending: &quot;&quot;,
+            revision: state.revision + 1,
+        }
+    }
+
+    /// Only the matching directory result can replace the committed handle.
+    scenario save {
+        step snapshot() caller {sub: &quot;owner&quot;} expect { result.enabled &amp;&amp; result.revision == 0; };
+        step submit(value: &quot;Mira&quot;, revision: 0) caller {sub: &quot;owner&quot;};
+        step snapshot() caller {sub: &quot;owner&quot;} expect { !result.enabled &amp;&amp; result.value == &quot;Ada&quot;; };
+        step resolve(revision: 1, accepted: true) caller {sub: &quot;owner&quot;} refused(forbidden);
+        step resolve(revision: 0, accepted: true) caller {sub: &quot;directory&quot;} refused(stale);
+        step resolve(revision: 1, accepted: true) caller {sub: &quot;directory&quot;};
+        step resolve(revision: 1, accepted: true) caller {sub: &quot;directory&quot;} refused(stale);
+        step snapshot() caller {sub: &quot;owner&quot;} expect {
+            result.enabled &amp;&amp; result.value == &quot;Mira&quot; &amp;&amp; result.revision == 2;
+        };
+    }
+
+    /// Refusals do not change state or disclose another user&#x27;s handle or revision.
+    scenario refuse {
+        step submit(
+            value: &quot;Mira&quot;,
+            revision: 0,
+        ) caller {sub: &quot;owner&quot;} flaw(signature) reason(unauthenticated);
+        step submit(value: &quot;&lt;script&gt;&quot;, revision: 0) caller {sub: &quot;owner&quot;} refused(invalid);
+        step submit(value: &quot;&quot;, revision: 0) caller {sub: &quot;owner&quot;} refused(invalid);
+        step submit(value: &quot;Mira&quot;, revision: 0) caller {sub: &quot;owner&quot;};
+        step submit(value: &quot;Lee&quot;, revision: 1) caller {sub: &quot;owner&quot;} refused(conflict);
+        step resolve(revision: 1, accepted: false) caller {sub: &quot;directory&quot;};
+        step submit(value: &quot;Lee&quot;, revision: 0) caller {sub: &quot;owner&quot;} refused(conflict);
+        step submit(value: &quot;&quot;, revision: 0) caller {sub: &quot;guest&quot;} refused(forbidden);
+        step snapshot() caller {sub: &quot;guest&quot;} expect {
+            !result.enabled &amp;&amp; result.value == &quot;&quot; &amp;&amp; result.revision == 0;
+        };
+        expect {
+            state.value == &quot;Ada&quot; &amp;&amp; state.pending == &quot;&quot; &amp;&amp; state.revision == 2;
+        }
+    }
+
+    /// A delayed approval for a rejected request cannot commit a later candidate.
+    scenario retry {
+        step submit(value: &quot;Mira&quot;, revision: 0) caller {sub: &quot;owner&quot;};
+        step resolve(revision: 1, accepted: false) caller {sub: &quot;directory&quot;};
+        step submit(value: &quot;Lee&quot;, revision: 2) caller {sub: &quot;owner&quot;};
+        step resolve(revision: 1, accepted: true) caller {sub: &quot;directory&quot;} refused(stale);
+        step snapshot() caller {sub: &quot;owner&quot;} expect { result.value == &quot;Ada&quot; &amp;&amp; !result.enabled; };
+        step resolve(revision: 3, accepted: true) caller {sub: &quot;directory&quot;};
+        expect {
+            state.value == &quot;Lee&quot; &amp;&amp; state.pending == &quot;&quot; &amp;&amp; state.revision == 4;
+        }
+    }
+
+    property valid {
+        formula: &quot;AG invariants&quot;;
+    }
+
+    property both-outcomes {
+        formula: &quot;EF {state.value == &#x27;Mira&#x27;} &amp;&amp; EF {state.revision == 2 &amp;&amp; state.value == &#x27;Ada&#x27;}&quot;;
+    }
+
+    explore {
+        depth: 4;
+        inputs: {
+            snapshot: [{caller: {sub: &quot;owner&quot;}}, {caller: {sub: &quot;guest&quot;}}],
+            submit: [
+                {caller: {sub: &quot;owner&quot;}, value: &quot;Mira&quot;, revision: 0},
+                {caller: {sub: &quot;owner&quot;}, value: &quot;Lee&quot;, revision: 2},
+                {caller: {sub: &quot;owner&quot;}, value: &quot;&quot;, revision: 0},
+                {caller: {sub: &quot;guest&quot;}, value: &quot;Mira&quot;, revision: 0},
+            ],
+            resolve: [
+                {caller: {sub: &quot;owner&quot;}, revision: 1, accepted: true},
+                {caller: {sub: &quot;directory&quot;}, revision: 1, accepted: true},
+                {caller: {sub: &quot;directory&quot;}, revision: 1, accepted: false},
+                {caller: {sub: &quot;directory&quot;}, revision: 3, accepted: true},
+            ],
+        };
+    }
+}
+</code></pre>
+</details>
+<details id="source--hill-climb"><summary>source/hill-climb.spec</summary>
+<pre class="spec-code" tabindex="0"><code>/// A warehouse with a bounded pick face, inspection and rework, packing, a loading dock and scheduled trucks.
+package dispatch-search;
+layer world;
+
+/// Warehouse operations between customer arrival and truck departure.
+domain fulfillment;
+
+/// Order kits on the pick face and orders waiting for a kit and picker.
+struct PickFace {
+    stock: Int,
+    unpicked: Int,
+}
+
+/// Orders awaiting inspection or label repair, and cumulative first-pass inspections.
+struct InspectionBench {
+    pending: Int,
+    rework: Int,
+    checked: Int,
+}
+
+/// Packed orders waiting at the dock and loaded orders waiting for departure.
+struct ShippingDock {
+    pending: Int,
+    loaded: Int,
+}
+
+/// Inventory and the batch transferred to inspection this period.
+struct PickReceipt { face: PickFace, to_inspection: Int }
+
+/// Inspection queues and the cleared orders released to packing.
+struct InspectionReceipt { bench: InspectionBench, cleared: Int }
+
+/// Packing queue and newly sealed parcels released to the dock.
+struct PackReceipt { pending: Int, sealed: Int }
+
+/// Dock inventory and orders on the truck that left this period.
+struct DispatchReceipt { dock: ShippingDock, departed: Int }
+
+/// The exact order queues, pick-face inventory and cumulative orders at the end of one half-hour.
+struct PeriodClose {
+    period: Int,
+    arrived: Int,
+    shipped: Int,
+    backlog: Int,
+    stock: Int,
+    unpicked: Int,
+    inspection_queue: Int,
+    rework_queue: Int,
+    packing_queue: Int,
+    dock_queue: Int,
+    loaded: Int,
+}
+
+/// Synthetic order arrivals during a four-hour shift. The last hour admits no new orders.
+fn order_arrivals() -&gt; List&lt;Int&gt; {
+    [10, 18, 26, 18, 10, 6, 0, 0]
+}
+
+/// Each replenishment cart brings up to five kits. The shared pick face holds twenty-four.
+fn replenish(stock: Int, carts: Int) -&gt; Int { min(24, stock + 5 * carts) }
+
+/// A picker handles up to five orders a period. Each picked order consumes one kit.
+fn pick_orders(face: PickFace, incoming: Int, pickers: Int, carts: Int) -&gt; PickReceipt {
+    let kits = replenish(face.stock, carts);
+    let orders = face.unpicked + incoming;
+    let picked = min(kits, min(orders, 5 * pickers));
+    {face: {stock: kits - picked, unpicked: orders - picked}, to_inspection: picked}
+}
+
+/// Each inspector handles four checks. The two-place repair bench has first call on inspectors.
+/// Every seventh first-pass label needs repair. Today&#x27;s picks join the queue for the next period.
+fn inspect_orders(bench: InspectionBench, new_picks: Int, inspectors: Int) -&gt; InspectionReceipt {
+    let repaired = min(bench.rework, min(2, 4 * inspectors));
+    let checked = min(bench.pending, 4 * inspectors - repaired);
+    let failed = floor((bench.checked + checked) / 7) - floor(bench.checked / 7);
+    {bench: {pending: bench.pending + new_picks - checked, rework: bench.rework - repaired + failed,
+             checked: bench.checked + checked}, cleared: repaired + checked - failed}
+}
+
+/// Each packer seals up to four previously cleared orders. New clearances wait until the next period.
+fn pack_orders(pending: Int, cleared: Int, packers: Int) -&gt; PackReceipt {
+    let sealed = min(pending, 4 * packers);
+    {pending: pending + cleared - sealed, sealed: sealed}
+}
+
+/// Each loading team moves five parcels onto the waiting truck. Loaded orders leave on scheduled departures.
+fn dispatch_orders(dock: ShippingDock, sealed: Int, loaders: Int, due: Bool) -&gt; DispatchReceipt {
+    let ready = dock.pending + sealed;
+    let loaded = min(ready, 5 * loaders);
+    let on_truck = dock.loaded + loaded;
+    let departed = if due { on_truck } else { 0 };
+    {dock: {pending: ready - loaded, loaded: on_truck - departed}, departed: departed}
+}
+
+/// Units committed per half-hour, with a fixed dispatch charge for a truck carrying at least one parcel.
+fn shift_cost(pickers: Int, packers: Int, inspectors: Int, carts: Int, loaders: Int, departed: Int) -&gt; Int {
+    3 * (pickers + packers + inspectors) + 2 * (carts + loaders) + (if departed &gt; 0 { 14 } else { 0 })
+}
+
+/// Exercise every handoff on the same arrival stream while staffing and transport settings vary.
+#[domain(fulfillment)]
+system Warehouse {
+    params {
+        /// Picking crew.
+        #[source(tuned)]
+        pickers: Int = 1;
+        /// Packing crew.
+        #[source(tuned)]
+        packers: Int = 1;
+        /// Half-hours between scheduled truck departures.
+        #[source(tuned)]
+        dispatch_every: Int = 1;
+        /// Label inspectors shared with the repair bench.
+        #[source(tuned)]
+        inspectors: Int = 1;
+        /// Replenishment carts assigned to the pick face.
+        #[source(tuned)]
+        replenishment: Int = 1;
+        /// Teams loading the outbound truck.
+        #[source(tuned)]
+        loaders: Int = 1;
+    }
+
+    state {
+        period: Int = 0;
+        arrived: Int = 0;
+        face: PickFace = {stock: 0, unpicked: 0};
+        bench: InspectionBench = {pending: 0, rework: 0, checked: 0};
+        packing: Int = 0;
+        dock: ShippingDock = {pending: 0, loaded: 0};
+        shipped: Int = 0;
+        waiting: Int = 0;
+        cost: Int = 0;
+    }
+
+    invariant params.pickers &gt; 0 &amp;&amp; params.packers &gt; 0 &amp;&amp; params.dispatch_every &gt; 0;
+    invariant params.inspectors &gt; 0 &amp;&amp; params.replenishment &gt; 0 &amp;&amp; params.loaders &gt; 0;
+    invariant state.face.stock &gt;= 0 &amp;&amp; state.face.stock &lt;= 24 &amp;&amp; state.face.unpicked &gt;= 0;
+    invariant state.bench.pending &gt;= 0 &amp;&amp; state.bench.rework &gt;= 0 &amp;&amp; state.packing &gt;= 0;
+    invariant state.dock.pending &gt;= 0 &amp;&amp; state.dock.loaded &gt;= 0;
+    invariant state.arrived == state.face.unpicked + state.bench.pending + state.bench.rework
+        + state.packing + state.dock.pending + state.dock.loaded + state.shipped;
+
+    /// Orders that have left on a truck.
+    #[aggregate(last), better(higher)]
+    measure shipped = state.shipped;
+
+    /// Orders in any queue or on an undeparted truck at cutoff.
+    #[aggregate(last), better(lower)]
+    measure backlog = state.arrived - state.shipped;
+
+    /// One waiting order-period accrues per unshipped order at each close.
+    #[aggregate(last), better(lower)]
+    measure waiting = state.waiting;
+
+    /// Staffing, cart assignments and loaded departures in model credits.
+    #[aggregate(last), better(lower)]
+    measure cost = state.cost;
+
+    /// Each shipment earns twenty credits. A waiting order-period costs one credit.
+    #[aggregate(last), better(higher)]
+    measure score = 20 * state.shipped - state.waiting - state.cost;
+
+    /// Run one half-hour and issue the receipt used by the trace viewer.
+    #[results([&quot;PeriodClose&quot;])]
+    operation advance() {
+        require state.period &lt; len(order_arrivals()) else shift-closed;
+        let period = state.period + 1;
+        let incoming = order_arrivals()[state.period];
+        let pick = pick_orders(state.face, incoming, params.pickers, params.replenishment);
+        let inspect = inspect_orders(state.bench, pick.to_inspection, params.inspectors);
+        let pack = pack_orders(state.packing, inspect.cleared, params.packers);
+        let dispatch = dispatch_orders(state.dock, pack.sealed, params.loaders, mod(period, params.dispatch_every) == 0);
+        let arrived = state.arrived + incoming;
+        let shipped = state.shipped + dispatch.departed;
+        let backlog = arrived - shipped;
+        returns {
+            period: period, arrived: arrived, shipped: shipped, backlog: backlog,
+            stock: pick.face.stock, unpicked: pick.face.unpicked, inspection_queue: inspect.bench.pending,
+            rework_queue: inspect.bench.rework, packing_queue: pack.pending,
+            dock_queue: dispatch.dock.pending, loaded: dispatch.dock.loaded,
+        };
+        update {
+            period: period, arrived: arrived, face: pick.face, bench: inspect.bench, packing: pack.pending,
+            dock: dispatch.dock, shipped: shipped, waiting: state.waiting + backlog,
+            cost: state.cost + shift_cost(params.pickers, params.packers, params.inspectors,
+                                         params.replenishment, params.loaders, dispatch.departed),
+        }
+    }
+
+    /// Every candidate faces all eighty-eight orders and exactly eight period closes.
+    scenario order-surge {
+        step advance() * 8;
+        expect {
+            state.period == 8 &amp;&amp; state.arrived == 88;
+            measures.shipped + measures.backlog == 88;
+        }
+    }
+
+    /// The seventh first-pass label enters repair while the first truck leaves with four orders.
+    scenario first-exception {
+        step advance() * 3;
+        expect {
+            state.bench.checked == 8 &amp;&amp; state.bench.rework == 1;
+            state.packing == 3 &amp;&amp; measures.shipped == 4;
+            measures.waiting == 88 &amp;&amp; measures.cost == 53;
+        }
+    }
+
+    /// Freight waits on the loaded truck until the fourth-period departure.
+    scenario hold-for-truck {
+        given { params: {dispatch_every: 4} }
+        step advance() * 3;
+        expect { state.dock.loaded == 4 &amp;&amp; state.shipped == 0; }
+    }
+
+    /// The repair bench clears the first exception and the scheduled truck empties the dock.
+    scenario release-truck {
+        given { params: {dispatch_every: 4} }
+        step advance() * 4;
+        expect { state.bench.rework == 0 &amp;&amp; state.dock.loaded == 0 &amp;&amp; state.shipped == 7; }
+    }
+
+    /// Recovery carts cannot overfill the pick face even when production slows downstream.
+    scenario bounded-face {
+        given { params: {replenishment: 4} }
+        step advance() * 2;
+        expect { state.face.stock == 19 &amp;&amp; state.face.unpicked == 18; }
+    }
+
+    /// The cutoff closes every station and accounts for the sixty-seven orders still in the building.
+    scenario cutoff {
+        step advance() * 8;
+        step advance() refused(shift-closed);
+        expect {
+            measures.shipped == 21 &amp;&amp; measures.backlog == 67;
+            measures.waiting == 435 &amp;&amp; measures.cost == 188 &amp;&amp; measures.score == -203;
+        }
+    }
+
+    /// Compare all six four-level staffing, handling and transport settings under the same shift.
+    objective best-shift {
+        scenario: &quot;order-surge&quot;;
+        explore: true;
+        maximize: measures.score;
+        vary: {pickers: [1, 2, 3, 4], packers: [1, 2, 3, 4], dispatch_every: [1, 2, 3, 4],
+               inspectors: [1, 2, 3, 4], replenishment: [1, 2, 3, 4], loaders: [1, 2, 3, 4]};
+    }
+
+    explore {
+        depth: 8;
+        inputs: {advance: {}};
+    }
+}
+</code></pre>
+<p><a href="source/v2/warehouse.spec">Try a current Systems 2 example</a></p></details>
+<details id="source--library"><summary>source/library.spec</summary>
+<pre class="spec-code" tabindex="0"><code>/// The lending shelf from the entaxis tutorial, with its contract and executable scenarios.
+package library;
+use economics;
+
+/// Lending things that come back.
+domain lending within economics::exchange;
+
+/// What a desk can count on from a shelf it lends from: never more copies out than the shelf owns.
+#[domain(lending), operations([&quot;lend&quot;, &quot;give-back&quot;])]
+contract lending {
+    guarantee state.on_loan &lt;= params.copies;
+}
+
+/// One title on a shelf: the library owns some copies, and some of them are out on loan.
+#[domain(lending)]
+system Shelf {
+    params {
+        /// How many copies the library owns.
+        #[source(tuned)]
+        copies: Int = 3;
+    }
+
+    state {
+        on_loan: Int = 0;
+    }
+
+    invariant state.on_loan &gt;= 0 &amp;&amp; state.on_loan &lt;= params.copies;
+
+    #[aggregate(last)]
+    measure available = params.copies - state.on_loan;
+
+    port loans: offers lending;
+
+    /// Lend one copy; refused when none is left.
+    operation lend() {
+        require state.on_loan &lt; params.copies else none-left;
+        update {
+            on_loan: state.on_loan + 1,
+        }
+    }
+
+    /// Take one copy back; refused when none is out.
+    operation give-back() {
+        require state.on_loan &gt; 0 else none-out;
+        update {
+            on_loan: state.on_loan - 1,
+        }
+    }
+
+    /// Three copies go out; a fourth loan is refused, and nothing is left on the shelf.
+    scenario lend-them-all {
+        step lend() * 3;
+        step lend() refused(none-left);
+        expect {
+            state.on_loan == 3;
+            measures.available == 0;
+        }
+    }
+
+    /// Two copies go out and one comes back.
+    scenario a-copy-comes-back {
+        step lend() * 2;
+        step give-back();
+        expect {
+            state.on_loan == 1;
+        }
+    }
+
+    /// Nothing is out, so nothing comes back.
+    scenario nothing-to-give-back {
+        step give-back() refused(none-out);
+        expect {
+            state.on_loan == 0;
+        }
+    }
+}
+</code></pre>
+<p><a href="source/v2/library.spec">Try a current Systems 2 example</a></p></details>
+<details id="source--resilience"><summary>source/resilience.spec</summary>
+<pre class="spec-code" tabindex="0"><code>/// Availability of a two-zone request service during a repeatable failure drill.
+package availability-drill;
+layer world;
+
+/// Redundant request serving, durable writes and restoration after a zone failure.
+domain resilience;
+
+/// Primary and warm application workers, cross-zone lanes, edge cache and failover controls.
+struct Deployment {
+    primary: Int,
+    standby: Int,
+    lanes: Int,
+    cache: Int,
+    detection: Int,
+    defer_jobs: Bool,
+}
+
+/// Each segment has constant demand and dependency capacity, measured in requests per minute.
+struct Window {
+    name: String,
+    minutes: Int,
+    demand: Int,
+    app: Int,
+    writer: Int,
+    cached: Int,
+}
+
+/// Portion of the fixed drill spent below 95% successful requests, broken down by incident.
+struct Reading {
+    config: Deployment,
+    cost: Int,
+    downtime: Int,
+    lost: Int,
+    by_incident: List&lt;Int&gt;,
+}
+
+/// Reserve faster health probes and spare job capacity in the same budget as physical capacity.
+fn credits(c: Deployment) -&gt; Int {
+    2 * c.primary + 3 * c.standby + 2 * c.lanes + c.cache + (4 - c.detection)
+        + (if c.defer_jobs { 2 } else { 0 })
+}
+
+/// The surviving replica needs the witness and must catch up before accepting database traffic.
+/// Fast checks can also divert traffic during a two-minute monitoring fault.
+fn windows(c: Deployment) -&gt; List&lt;Window&gt; {
+    let active = c.primary * 32;
+    let warm = c.standby * 24;
+    let hits = c.cache * 8;
+    let diversion = max(0, 2 - c.detection);
+    let election = c.detection + (4 - c.lanes);
+    let recovery = if c.defer_jobs { 112 } else { 68 };
+    [
+        {name: &quot;Steady traffic&quot;, minutes: 6, demand: 64, app: active, writer: 110, cached: hits},
+        {
+            name: &quot;Probe fault&quot;,
+            minutes: 2 - diversion,
+            demand: 72,
+            app: active,
+            writer: 110,
+            cached: hits,
+        },
+        {name: &quot;Probe fault&quot;, minutes: diversion, demand: 72, app: warm, writer: 36, cached: hits},
+        {
+            name: &quot;Traffic surge&quot;,
+            minutes: 7,
+            demand: 110,
+            app: active + floor(warm / 2),
+            writer: 100,
+            cached: hits,
+        },
+        {
+            name: &quot;Primary zone lost&quot;,
+            minutes: election,
+            demand: 80,
+            app: 0,
+            writer: 0,
+            cached: hits,
+        },
+        {
+            name: &quot;Primary zone lost&quot;,
+            minutes: 12 - election,
+            demand: 80,
+            app: warm,
+            writer: 52 + c.lanes * 9,
+            cached: hits,
+        },
+        {
+            name: &quot;Link degraded&quot;,
+            minutes: 7,
+            demand: 80,
+            app: warm,
+            writer: 20 + c.lanes * 12,
+            cached: hits,
+        },
+        {
+            name: &quot;Replica catch-up&quot;,
+            minutes: 6,
+            demand: 94,
+            app: active + floor(warm / 2),
+            writer: min(recovery, 44 + c.lanes * 14),
+            cached: hits,
+        },
+        {name: &quot;Cache cold&quot;, minutes: 4, demand: 82, app: active, writer: recovery, cached: 0},
+        {name: &quot;Traffic restored&quot;, minutes: 4, demand: 64, app: active, writer: 110, cached: hits},
+    ]
+}
+
+/// Only cacheable reads bypass the application and the database. A missed deadline is lost.
+fn missed(w: Window) -&gt; Int {
+    let cached = min(floor(w.demand / 2), w.cached);
+    w.demand - min(w.demand, cached + min(w.app, w.writer))
+}
+
+/// Count a minute below the availability target when strictly more than 5% of requests miss.
+fn unavailable(w: Window) -&gt; Int {
+    if 20 * missed(w) &gt; w.demand { w.minutes } else { 0 }
+}
+
+examples unavailable {
+    case({name: &quot;threshold&quot;, minutes: 3, demand: 100, app: 95, writer: 100, cached: 0}) =&gt; 0;
+    case({name: &quot;below&quot;, minutes: 3, demand: 100, app: 94, writer: 100, cached: 0}) =&gt; 3;
+}
+
+/// Measure exactly the same 48 minutes and offered traffic for each deployment.
+fn measure_deployment(c: Deployment) -&gt; Reading {
+    let trace = windows(c);
+    let down = map(trace, |w| unavailable(w));
+    {
+        config: c,
+        cost: credits(c),
+        downtime: sum(down),
+        lost: sum(map(trace, |w| missed(w) * w.minutes)),
+        by_incident: [
+            down[0],
+            down[1] + down[2],
+            down[3],
+            down[4] + down[5],
+            down[6],
+            down[7],
+            down[8],
+            down[9],
+        ],
+    }
+}
+
+/// Reflected mixed-radix coordinates move a single knob between consecutive candidates.
+fn coordinate(i: Int, stride: Int, width: Int) -&gt; Int {
+    let digit = mod(floor(i / stride), width);
+    if mod(floor(i / (stride * width)), 2) == 0 { digit } else { width - 1 - digit }
+}
+
+/// Start with two primary workers, one standby, one lane, an empty cache and slow detection.
+fn candidate(i: Int) -&gt; Deployment {
+    {
+        primary: 2 + coordinate(i, 512, 4),
+        standby: 1 + coordinate(i, 128, 4),
+        lanes: 1 + coordinate(i, 32, 4),
+        cache: coordinate(i, 8, 4),
+        detection: 4 - coordinate(i, 2, 4),
+        defer_jobs: coordinate(i, 1, 2) == 1,
+    }
+}
+
+/// Operate one deployment through the same drill and optimize its KPIs at a fixed budget.
+#[domain(resilience)]
+system RequestService {
+    params {
+        primary: Int = 2;
+        standby: Int = 1;
+        lanes: Int = 1;
+        cache: Int = 0;
+        detection: Int = 4;
+        defer_jobs: Bool = false;
+        budget: Int = 22;
+    }
+
+    state {
+        unavailable_minutes: Int = 0;
+        missed_requests: Int = 0;
+        credits_used: Int = 0;
+    }
+
+    /// Minutes with fewer than 95% of requests served.
+    #[aggregate(last), better(lower)]
+    measure downtime = state.unavailable_minutes;
+
+    /// Requests that missed their deadline during the drill.
+    #[aggregate(last), better(lower)]
+    measure lost = state.missed_requests;
+
+    /// Reserve capacity and health monitoring credits charged to the deployment.
+    #[aggregate(last), better(lower)]
+    measure cost = state.credits_used;
+
+    /// Minimize downtime first, then losses, then cost. The drill offers fewer than 5,000 requests
+    /// and costs fewer than 100 credits, so a lower-priority KPI cannot overwhelm another.
+    measure loss = (if state.credits_used &gt; params.budget { 100000000 } else { 0 })
+            + state.unavailable_minutes * 500000
+            + state.missed_requests * 100
+            + state.credits_used;
+
+    /// Apply the incident schedule once and record the service KPIs.
+    operation replay() {
+        let r = measure_deployment(
+            {
+                primary: params.primary,
+                standby: params.standby,
+                lanes: params.lanes,
+                cache: params.cache,
+                detection: params.detection,
+                defer_jobs: params.defer_jobs,
+            },
+        );
+        update {
+            unavailable_minutes: r.downtime,
+            missed_requests: r.lost,
+            credits_used: r.cost,
+        }
+    }
+
+    scenario failure-drill {
+        step replay();
+        expect {
+            measures.downtime &lt;= 48 &amp;&amp; measures.lost &lt; 5000 &amp;&amp; measures.cost &lt; 100;
+        }
+    }
+
+    /// With the initial sizing, normal traffic fits; the incident windows account for 38 minutes.
+    scenario reference-deployment {
+        step replay();
+        expect {
+            measures.downtime == 38 &amp;&amp; measures.lost == 1774 &amp;&amp; measures.cost == 9;
+        }
+    }
+
+    /// The standby can carry traffic after promotion; the cold cache still exposes the writer.
+    scenario warm-standby {
+        given { params: {standby: 3, lanes: 3, cache: 3} }
+        step replay();
+        expect {
+            measures.downtime == 9 &amp;&amp; measures.lost == 364 &amp;&amp; measures.cost == 22;
+        }
+    }
+
+    objective least-downtime {
+        scenario: &quot;failure-drill&quot;;
+        explore: true;
+        minimize: measures.loss;
+        vary: {
+            primary: [2, 3, 4, 5],
+            standby: [1, 2, 3, 4],
+            lanes: [1, 2, 3, 4],
+            cache: [0, 1, 2, 3],
+            detection: [1, 2, 3, 4],
+            defer_jobs: [false, true],
+        };
+    }
+}
+
+/// Run either a slice or the whole configuration space against the same incident schedule.
+#[domain(resilience)]
+system Drill {
+    params {
+        start: Int = 0;
+        count: Int = 1;
+    }
+
+    state {
+        readings: List&lt;Reading&gt; = [];
+        minutes: Int = 48;
+        budgets: List&lt;Int&gt; = [16, 22, 28];
+        incidents: List&lt;String&gt; = [
+            &quot;Steady traffic&quot;,
+            &quot;Probe fault&quot;,
+            &quot;Traffic surge&quot;,
+            &quot;Primary zone lost&quot;,
+            &quot;Link degraded&quot;,
+            &quot;Replica catch-up&quot;,
+            &quot;Cache cold&quot;,
+            &quot;Traffic restored&quot;,
+        ];
+    }
+
+    /// Evaluate consecutive one-setting mutations over the original drill.
+    operation run() {
+        require params.start &gt;= 0 &amp;&amp; params.count &gt; 0
+                    &amp;&amp; params.start + params.count &lt;= 2048 else outside-space;
+        update {
+            readings: map(
+                range(params.count),
+                |n| measure_deployment(candidate(params.start + n)),
+            ),
+        }
+    }
+
+    /// Every measured outage fits inside the 48-minute drill and agrees with the incident ledger.
+    scenario capture {
+        step run();
+        expect {
+            len(state.readings) == params.count;
+            all(
+                state.readings,
+                |r| r.downtime &gt;= 0 &amp;&amp; r.downtime &lt;= 48 &amp;&amp; sum(r.by_incident) == r.downtime
+                    &amp;&amp; r.lost &gt;= 0,
+            );
+        }
+    }
+}
+</code></pre>
+<p><a href="source/v2/resilience.spec">Try a current Systems 2 example</a></p></details>
+<details id="source--swarm"><summary>source/swarm.spec</summary>
+<pre class="spec-code" tabindex="0"><code>/// Simulated mapping agents exchange local tile observations and adapt their communication graph.
+package swarm-mapping;
+layer world;
+
+/// Six local maps assembled by sending observations between peers.
+domain collective-mapping;
+
+/// Routing topology, stale-ACK threshold, tile limit and payload ordering for every mapper.
+struct Routing {
+    fanout: Int,
+    stride: Int,
+    patience: Int,
+    packet_size: Int,
+    selection: Int,
+}
+
+/// An agent remembers tile identifiers and the health of its preferred outgoing link.
+struct Mapper {
+    tiles: List&lt;Int&gt;,
+    offset: Int,
+    misses: Int,
+}
+
+/// Packets carry a subset of the sender&#x27;s previous map; fresh counts tiles the recipient lacked.
+struct Packet {
+    from: Int,
+    to: Int,
+    delivered: Bool,
+    fresh: Int,
+    tiles: List&lt;Int&gt;,
+}
+
+/// Cumulative measurements and the actual messages sent during one round.
+struct Snapshot {
+    tick: Int,
+    known: List&lt;Int&gt;,
+    links: List&lt;Packet&gt;,
+    coverage: Int,
+    messages: Int,
+    rewires: Int,
+}
+
+/// A synchronized exchange returns the six updated maps, all observed transmissions and local
+/// reroutes.
+struct Exchange {
+    agents: List&lt;Mapper&gt;,
+    links: List&lt;Packet&gt;,
+    changed: Int,
+}
+
+/// An already measured trial&#x27;s policy and score, in original measurement order.
+struct Reading {
+    policy: Routing,
+    score: Int,
+}
+
+/// A mapper starts with only its own observation and the policy&#x27;s initial primary peer.
+fn new_maps(stride: Int) -&gt; List&lt;Mapper&gt; {
+    map(range(6), |i| {tiles: [i], offset: stride, misses: 0})
+}
+
+/// A shared, deterministic intermittent-link schedule gives every policy the same conditions.
+fn can_deliver(sender: Int, recipient: Int, tick: Int) -&gt; Bool {
+    mod(2 * sender + 3 * recipient + tick, 7) &gt; 1
+}
+
+/// Fresh acknowledgments compare the receiver&#x27;s old map with this packet&#x27;s content.
+fn send_packet(agents: List&lt;Mapper&gt;, sender: Int, recipient: Int, tick: Int,
+    tiles: List&lt;Int&gt;) -&gt; Packet {
+    let ok = can_deliver(sender, recipient, tick);
+    {
+        from: sender,
+        to: recipient,
+        delivered: ok,
+        tiles: tiles,
+        fresh: if ok { count(tiles, |t| !contains(agents[recipient].tiles, t)) } else { 0 },
+    }
+}
+
+/// Send the oldest evidence first, the newest first, or a rotating window over the acquired tiles.
+fn payload(known: List&lt;Int&gt;, policy: Routing, tick: Int) -&gt; List&lt;Int&gt; {
+    map(
+        range(min(len(known), policy.packet_size)),
+        |j| known[if policy.selection == 1 {
+            j
+        } else if policy.selection == 2 {
+            len(known) - 1 - j
+        } else {
+            mod(tick - 1 + j, len(known))
+        }],
+    )
+}
+
+/// Every sender tries its primary peer, then distinct neighboring offsets for any extra copies.
+fn outgoing(agents: List&lt;Mapper&gt;, sender: Int, policy: Routing, tick: Int) -&gt; List&lt;Packet&gt; {
+    let tiles = payload(agents[sender].tiles, policy, tick);
+    map(
+        range(policy.fanout),
+        |j| send_packet(
+            agents,
+            sender,
+            mod(sender + 1 + mod(agents[sender].offset - 1 + j, 5), 6),
+            tick,
+            tiles,
+        ),
+    )
+}
+
+/// Merge all successfully received maps once; rotate the preferred link after repeated stale ACKs.
+fn receive(agents: List&lt;Mapper&gt;, messages: List&lt;Packet&gt;, i: Int, patience: Int) -&gt; Mapper {
+    let incoming = filter(messages, |m| m.to == i &amp;&amp; m.delivered);
+    let primary = filter(messages, |m| m.from == i)[0];
+    let misses = if primary.fresh &gt; 0 { 0 } else { agents[i].misses + 1 };
+    let rotate = misses &gt;= patience;
+    {
+        tiles: agents[i].tiles + filter(
+            range(6),
+            |t| !contains(agents[i].tiles, t) &amp;&amp; count(incoming, |m| contains(m.tiles, t)) &gt; 0,
+        ),
+        offset: if rotate { 1 + mod(agents[i].offset, 5) } else { agents[i].offset },
+        misses: if rotate { 0 } else { misses },
+    }
+}
+
+/// All messages read the maps at the start of the round; the trial ends traffic after convergence.
+fn exchange(agents: List&lt;Mapper&gt;, policy: Routing, tick: Int) -&gt; Exchange {
+    let links = if all(agents, |a| len(a.tiles) == 6) {
+        []
+    } else {
+        flatten(map(range(6), |i| outgoing(agents, i, policy, tick)))
+    };
+    let next = if len(links) == 0 {
+        agents
+    } else {
+        map(range(6), |i| receive(agents, links, i, policy.patience))
+    };
+    {agents: next, links: links, changed: count(range(6), |i| next[i].offset != agents[i].offset)}
+}
+
+/// Reward each confirmed tile at each mapper; unresolved tiles accrue a penalty every round.
+fn map_score(coverage: Int, messages: Int, delay: Int, traffic: Int) -&gt; Int {
+    10 * coverage - messages - delay - floor(traffic / 4)
+}
+
+/// Mutations change one setting by one legal level in the compiled best-policy objective.
+fn neighbors(p: Routing, domains: Map&lt;List&lt;Int&gt;&gt;) -&gt; List&lt;Routing&gt; {
+    flatten(
+        map(keys(domains), |a| map(filter(domains[a], |v| abs(v - p[a]) == 1), |v| put(p, a, v))),
+    )
+}
+
+/// The same six rounds are replayed for every candidate routing policy.
+#[domain(collective-mapping)]
+system Swarm {
+    params {
+        #[source(tuned)]
+        fanout: Int = 1;
+        #[source(tuned)]
+        stride: Int = 1;
+        #[source(tuned)]
+        patience: Int = 2;
+        #[source(tuned)]
+        packet_size: Int = 2;
+        #[source(tuned)]
+        selection: Int = 1;
+    }
+
+    state {
+        agents: List&lt;Mapper&gt; = [];
+        tick: Int = 0;
+        coverage: Int = 6;
+        messages: Int = 0;
+        traffic: Int = 0;
+        delay: Int = 0;
+        rewires: Int = 0;
+        frames: List&lt;Snapshot&gt; = [];
+    }
+
+    invariant state.coverage &gt;= 6 &amp;&amp; state.coverage &lt;= 36 &amp;&amp; state.tick &lt;= 6;
+    invariant params.fanout &gt;= 1 &amp;&amp; params.fanout &lt;= 5 &amp;&amp; params.stride &gt;= 1 &amp;&amp; params.stride &lt;= 5;
+    invariant params.patience &gt;= 1 &amp;&amp; params.patience &lt;= 4 &amp;&amp; params.packet_size &gt;= 1
+        &amp;&amp; params.packet_size &lt;= 6;
+    invariant params.selection &gt;= 1 &amp;&amp; params.selection &lt;= 3;
+
+    /// Correct agent/tile pairs at the deadline, out of 36.
+    #[aggregate(last), better(higher)]
+    measure coverage = state.coverage;
+
+    /// Every attempted packet costs one, including an unsuccessful transmission.
+    #[aggregate(last), better(lower)]
+    measure messages = state.messages;
+
+    /// Attempted tile transmissions, counting every copy on every link whether or not it arrived.
+    #[aggregate(last), better(lower)]
+    measure traffic = state.traffic;
+
+    /// Missing agent/tile pairs summed at the end of each round.
+    #[aggregate(last), better(lower)]
+    measure delay = state.delay;
+
+    /// Number of times a mapper chose another primary peer after failed or stale acknowledgments.
+    #[aggregate(last), better(lower)]
+    measure rewires = state.rewires;
+
+    /// Net value of a shared map at the deadline, less communication and delay costs.
+    #[aggregate(last), better(higher)]
+    measure score = map_score(state.coverage, state.messages, state.delay, state.traffic);
+
+    /// Exchange observations on the current network, then let each mapper update its own routes.
+    operation gossip() {
+        let agents = if state.tick == 0 { new_maps(params.stride) } else { state.agents };
+        let tick = state.tick + 1;
+        let step = exchange(
+            agents,
+            {
+                fanout: params.fanout,
+                stride: params.stride,
+                patience: params.patience,
+                packet_size: params.packet_size,
+                selection: params.selection,
+            },
+            tick,
+        );
+        let known = map(step.agents, |a| len(a.tiles));
+        let coverage = sum(known);
+        let messages = state.messages + len(step.links);
+        let rewires = state.rewires + step.changed;
+        require state.tick &lt; 6 else deadline;
+        update {
+            tick: tick,
+            agents: step.agents,
+            coverage: coverage,
+            messages: messages,
+            traffic: state.traffic + sum([0] + map(step.links, |m| len(m.tiles))),
+            delay: state.delay + 36 - coverage,
+            rewires: rewires,
+            frames: append(
+                state.frames,
+                {
+                    tick: tick,
+                    known: known,
+                    links: step.links,
+                    coverage: coverage,
+                    messages: messages,
+                    rewires: rewires,
+                },
+            ),
+        }
+    }
+
+    /// Every candidate starts with six independent observations under the same intermittent links.
+    scenario map-the-tiles {
+        step gossip() * 6;
+        expect {
+            len(state.frames) == 6 &amp;&amp; state.tick == 6
+                &amp;&amp; state.coverage == sum(state.frames[5].known);
+        }
+    }
+
+    /// A blocked link is still charged. No observer learns tiles originating two hops away in round
+    /// one.
+    scenario one-hop {
+        step gossip();
+        expect {
+            state.messages == 6 &amp;&amp; state.traffic == 6 &amp;&amp; state.delay == 25
+                &amp;&amp; max(state.frames[0].known) &lt;= 2;
+        }
+    }
+
+    /// A mapper with a single-stale-ACK budget changes its primary peer after a failed delivery.
+    scenario adapt {
+        given { params: {patience: 1} }
+        step gossip();
+        expect {
+            state.rewires == 1 &amp;&amp; state.agents[2].offset == 2 &amp;&amp; state.agents[3].tiles == [3];
+        }
+    }
+
+    /// A one-tile ceiling limits every transmitted copy, even when a mapper has learned several
+    /// tiles.
+    scenario narrow-packet {
+        given { params: {packet_size: 1, selection: 2} }
+        step gossip() * 3;
+        expect {
+            measures.traffic == measures.messages &amp;&amp; max(state.frames[2].known) &gt; 1;
+        }
+    }
+
+    /// All six rounds are accounted for; the deadline prevents further transmissions.
+    scenario deadline {
+        step gossip() * 6;
+        step gossip() refused(deadline);
+        expect {
+            measures.score == map_score(
+                measures.coverage,
+                measures.messages,
+                measures.delay,
+                measures.traffic,
+            );
+        }
+    }
+
+    objective best-policy {
+        scenario: &quot;map-the-tiles&quot;;
+        explore: true;
+        maximize: measures.score;
+        vary: {
+            fanout: [1, 2, 3, 4, 5],
+            stride: [1, 2, 3, 4, 5],
+            patience: [1, 2, 3, 4],
+            packet_size: [1, 2, 3, 4, 5, 6],
+            selection: [1, 2, 3],
+        };
+    }
+}
+
+/// Compare measured scores, inherit the highest scoring policy and request its untested neighbors.
+#[domain(collective-mapping)]
+system Evolution {
+    params {
+        readings: List&lt;Reading&gt; = [
+            {policy: {fanout: 1, stride: 1, patience: 2, packet_size: 2, selection: 1}, score: 0},
+        ];
+        domains: Map&lt;List&lt;Int&gt;&gt; = {
+            fanout: [1, 2],
+            stride: [1],
+            patience: [2],
+            packet_size: [2],
+            selection: [1],
+        };
+    }
+
+    state {
+        parent: Int = 0;
+        proposals: List&lt;Routing&gt; = [];
+        domain_size: Int = 0;
+    }
+
+    /// Earlier observations retain ties; an empty proposal set marks a local optimum.
+    operation mutate() {
+        let best = max(map(params.readings, |r| r.score));
+        let parent = filter(range(len(params.readings)), |i| params.readings[i].score == best)[0];
+        let seen = map(params.readings, |r| r.policy);
+        require len(params.readings) &gt; 0 else no-readings;
+        update {
+            parent: parent,
+            proposals: filter(neighbors(seen[parent], params.domains), |p| !contains(seen, p)),
+            domain_size: fold(values(params.domains), 1, |total, levels| total * len(levels)),
+        }
+    }
+
+    /// The observed leader alone proposes fresh mutations on all five legal axes.
+    scenario propose {
+        step mutate();
+        expect {
+            state.parent &gt;= 0 &amp;&amp; state.domain_size &gt;= 1;
+        }
+    }
+
+    /// The controller needs an observed seed before it can inherit a policy.
+    scenario empty {
+        given { params: {readings: []} }
+        step mutate() refused(no-readings);
+    }
+
+    /// Higher measured utility selects a new parent and prevents measuring its predecessor again.
+    scenario inherit {
+        given {
+            params: {
+                domains: {
+                    fanout: [1, 2, 3],
+                    stride: [1, 2],
+                    patience: [2, 3, 4],
+                    packet_size: [1, 2],
+                    selection: [1, 2],
+                },
+                readings: [
+                    {
+                        policy: {fanout: 1, stride: 1, patience: 3, packet_size: 1, selection: 1},
+                        score: 18,
+                    },
+                    {
+                        policy: {fanout: 2, stride: 1, patience: 3, packet_size: 1, selection: 1},
+                        score: 41,
+                    },
+                ],
+            },
+        }
+        step mutate();
+        expect {
+            state.parent == 1 &amp;&amp; len(state.proposals) == 6
+                &amp;&amp; !contains(state.proposals, params.readings[0].policy);
+        }
+    }
+}
+</code></pre>
+<p><a href="source/v2/routing.spec">Try a current Systems 2 example</a></p></details>
+<details id="sources--adapters"><summary>sources/adapters.spec</summary>
+<pre class="spec-code" tabindex="0"><code>struct HowThisSiteIsRealized {
+    step: Int,
+    node: String,
+    summary: String,
+}
+</code></pre>
+</details>
+<details id="sources--archetypes"><summary>sources/archetypes.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(delivery-pipeline::PipelineRun), domain(delivery-pipeline::delivery-pipeline)]
+system ServiceRun {
+    params {
+        source: String = &quot;ci-optimize/Service&quot;;
+        #[source(tuned)]
+        pool: delivery-pipeline::RunnerPool = {
+            runners: 2,
+            class: {name: &quot;standard&quot;, cpu: 2, memory_mb: 8192, speed: 1, cost_per_minute: 0.008},
+            start_minutes: 0.5,
+            transfer_mb_per_s: 50,
+        };
+        #[source(tuned)]
+</code></pre>
+</details>
+<details id="sources--browser"><summary>sources/browser.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(Store), domain(proof)]
+system StoreInBrowser {
+    placement {
+        units: {
+            page: {
+                kind: &quot;browser&quot;,
+                host: &quot;synthesis/BrowserPage&quot;,
+                parts: [&quot;cart&quot;, &quot;books&quot;, &quot;audit&quot;],
+            },
+        };
+    }
+}
+</code></pre>
+</details>
+<details id="sources--call-centre"><summary>sources/call-centre.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    scenario one-open-offer-and-logged-out {
+        given { params: {capacity: {a1: 2}} }
+        #[input({item: &quot;c1&quot;})]
+        step arrive();
+        #[input({item: &quot;c2&quot;})]
+        step arrive();
+        #[input({item: &quot;c1&quot;, worker: &quot;a1&quot;})]
+        step offer();
+        #[input({item: &quot;c2&quot;, worker: &quot;a1&quot;})]
+        step offer() reason(offer-open);
+        #[input({item: &quot;c1&quot;, worker: &quot;a1&quot;})]
+        step accept();
+</code></pre>
+</details>
+<details id="sources--chains"><summary>sources/chains.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(computer-science::Process), domain(proof), computation(actor)]
+system Pipeline {
+    part source: Source;
+
+    part double: Doubler;
+
+    part limit: Limit { limit: 12 };
+
+    part sink: Sink;
+
+    link source.next -&gt; double.in {
+        deliver source.item =&gt; double.apply;
+</code></pre>
+</details>
+<details id="sources--change-events"><summary>sources/change-events.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    scenario round-one-change-set {
+        step add(
+            id: &quot;c1&quot;,
+            findings: [&quot;UXF-1&quot;],
+            test: &quot;regress/UXF-1&quot;,
+            decision: false,
+            severity: &quot;S2&quot;,
+        );
+        step add(
+            id: &quot;c2&quot;,
+            findings: [&quot;UXF-2&quot;],
+            test: &quot;&quot;,
+</code></pre>
+</details>
+<details id="sources--checking"><summary>sources/checking.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    scenario measured {
+        given { instance: &quot;entaxis-systems&quot; }
+        expect {
+            measures.build_time &gt; 0 &amp;&amp; measures.build_time &lt; 120;
+            measures.binary_size &lt; 8000000;
+            measures.wasm_size &lt; 2000000;
+            measures.warnings == 0;
+            state.third_party &gt; 0;
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--continuous-dynamics"><summary>sources/continuous-dynamics.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    #[warmup(60), dt(0.01), sample(0.25), until(80)]
+    scenario stress-test {
+        step oligomycin() at 20;
+        step fccp() at 40;
+        step rotenone-antimycin() at 60;
+        expect {
+            measures.resting_dp &gt;= 180 &amp;&amp; measures.resting_dp &lt;= 220;
+            measures.coupling_efficiency &gt;= 0.7 &amp;&amp; measures.coupling_efficiency &lt;= 0.9;
+            measures.spare_capacity &gt;= 0.1;
+            measures.residual_share &lt;= 0.05;
+            measures.resting_po &gt;= 2.0 &amp;&amp; measures.resting_po &lt;= 2.7;
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--contracts"><summary>sources/contracts.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(physics::energy-flow)]
+contract heat {
+    guarantee state.power &gt;= 0;
+}
+</code></pre>
+<p><a href="source/v2/replicas.spec">Try a current Systems 2 example</a></p></details>
+<details id="sources--counterexamples"><summary>sources/counterexamples.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    property sum-double-counts {
+        params: {merge: &quot;sum&quot;};
+        formula: &quot;AG invariants&quot;;
+        expect: &quot;violated&quot;;
+        length: 3;
+    }
+</code></pre>
+<p><a href="source/v2/replicas.spec">Try a current Systems 2 example</a></p></details>
+<details id="sources--declared-functions"><summary>sources/declared-functions.spec</summary>
+<pre class="spec-code" tabindex="0"><code>fn theme_contrast(a: List&lt;Number&gt;, b: List&lt;Number&gt;) -&gt; Number {
+    (max(theme_luminance(a), theme_luminance(b)) + 0.05)
+        / (min(theme_luminance(a), theme_luminance(b)) + 0.05)
+}
+</code></pre>
+</details>
+<details id="sources--deployment"><summary>sources/deployment.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(Desk), domain(desks)]
+system DeskPerPart {
+    placement {
+        binding: &quot;synthesis/NotifyOverHttp&quot;;
+        units: {
+            front: {kind: &quot;deployment&quot;, host: &quot;synthesis/ClusterPod&quot;, parts: [&quot;front&quot;, &quot;log&quot;]},
+            back: {kind: &quot;deployment&quot;, host: &quot;synthesis/ClusterPod&quot;, parts: [&quot;back&quot;]},
+        };
+    }
+}
+</code></pre>
+</details>
+<details id="sources--drawn-by-kind"><summary>sources/drawn-by-kind.spec</summary>
+<pre class="spec-code" tabindex="0"><code>fn uc_kinds() -&gt; List&lt;String&gt; {
+    [
+        &quot;stack&quot;,
+        &quot;row&quot;,
+        &quot;grid&quot;,
+        &quot;columns&quot;,
+        &quot;region&quot;,
+        &quot;heading&quot;,
+        &quot;text&quot;,
+        &quot;badge&quot;,
+        &quot;list&quot;,
+        &quot;item&quot;,
+</code></pre>
+</details>
+<details id="sources--exploration"><summary>sources/exploration.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    property delegation-stays-in-range {
+        formula: &quot;AG invariants&quot;;
+        class: &quot;safety&quot;;
+    }
+</code></pre>
+<p><a href="source/v2/tenants.spec">Try a current Systems 2 example</a></p></details>
+<details id="sources--faults-and-ladders"><summary>sources/faults-and-ladders.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    #[faults([{at: &quot;voice.rtp&quot;, fault: &quot;drop&quot;, nth: 7}])]
+    scenario call {
+        step uac.invite();
+        step uas.trying();
+        step uas.ring();
+        step uas.answer();
+        step voice.send() * 12;
+        step uac.bye(leg: 0);
+        expect {
+            parts.uac.confirmed_legs == [] &amp;&amp; parts.uac.acks_sent == 1 &amp;&amp; parts.uac.byes_sent == 1;
+            parts.uas.phase == &quot;ended&quot; &amp;&amp; parts.uas.acks == 1 &amp;&amp; parts.uas.trying_sent;
+            parts.ear.got == 11 &amp;&amp; parts.ear.lost == 1;
+</code></pre>
+</details>
+<details id="sources--fly-through"><summary>sources/fly-through.spec</summary>
+<pre class="spec-code" tabindex="0"><code>struct Concept {
+    id: String,
+    kind: String,
+    layer: String,
+    name: String,
+    package: String,
+    summary: String,
+}
+</code></pre>
+</details>
+<details id="sources--gap-log"><summary>sources/gap-log.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    scenario open-a-gap {
+        step open(page: &quot;queue&quot;);
+        step open(page: &quot;gap&quot;);
+        expect {
+            state.found;
+            measures.lostness == 0;
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--gap-rate"><summary>sources/gap-rate.spec</summary>
+<pre class="spec-code" tabindex="0"><code>struct GapDay {
+    day: String,
+    opened: Int,
+    resolved: Int,
+}
+</code></pre>
+</details>
+<details id="sources--grounding"><summary>sources/grounding.spec</summary>
+<pre class="spec-code" tabindex="0"><code>fn main_sequence_distance(abstract_decls: Number, decls: Number, incoming: Number,
+    outgoing: Number) -&gt; Number {
+    abs(ratio(abstract_decls, decls) + ratio(outgoing, incoming + outgoing) - 1)
+}
+</code></pre>
+</details>
+<details id="sources--imported-todo"><summary>sources/imported-todo.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(computer-science::StateMachine), domain(code::cir)]
+system List {
+    state {
+        Items: List&lt;String&gt;;
+        Done: Int;
+    }
+
+    /// Add, todo.go:12.
+    #[kind(command), input({item: &quot;string&quot;}), receiver(l), results([&quot;int&quot;])]
+    operation Add() {
+        update {}
+    }
+</code></pre>
+</details>
+<details id="sources--infrastructure"><summary>sources/infrastructure.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(computer-science::Process), domain(proof), computation(actor)]
+system Store {
+    invariant parts.audit.seen &lt;= parts.books.orders;
+
+    part cart: Cart;
+
+    part books: Books;
+
+    part audit: Audit { threshold: 40 };
+
+    link books.sales -&gt; cart.shop {
+        deliver cart.placed =&gt; books.record;
+</code></pre>
+</details>
+<details id="sources--interface-documents"><summary>sources/interface-documents.spec</summary>
+<pre class="spec-code" tabindex="0"><code>struct WritersOfInterfaceDocuments {
+    adapter: String,
+    from: String,
+    to: String,
+}
+</code></pre>
+</details>
+<details id="sources--kpi-history"><summary>sources/kpi-history.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    scenario commits-make-a-series {
+        given { revisions: [&quot;z@&quot;], worlds: [&quot;z&quot;], values: [68], head: &quot;z@&quot; }
+        step commit(world: &quot;a&quot;, value: 70) at 1;
+        step commit(world: &quot;b&quot;, value: 72) at 2;
+        step commit(world: &quot;c&quot;, value: 74) at 3 expect {
+            state.head == &quot;c@b@a@z@&quot;;
+            len(state.revisions) == 4;
+        };
+        step commit(world: &quot;c&quot;, value: 75) refused;
+        step diff(from: &quot;z@&quot;, to: &quot;c@b@a@z@&quot;) expect { result == 6; };
+        expect {
+            measures.value == 74;
+</code></pre>
+</details>
+<details id="sources--layers"><summary>sources/layers.spec</summary>
+<pre class="spec-code" tabindex="0"><code>package ci-optimize;
+layer world;
+use delivery-pipeline;
+</code></pre>
+</details>
+<details id="sources--load-tests"><summary>sources/load-tests.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    scenario take-two {
+        step front.take(ticket: &quot;a1&quot;);
+        step front.take(ticket: &quot;a2&quot;);
+        expect {
+            parts.back.served == 2;
+            parts.back.last == &quot;a2&quot;;
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--looks-as-data"><summary>sources/looks-as-data.spec</summary>
+<pre class="spec-code" tabindex="0"><code>fn theme_luminance(rgb: List&lt;Number&gt;) -&gt; Number {
+    0.2126 * theme_linear(rgb[0]) + 0.7152 * theme_linear(rgb[1]) + 0.0722 * theme_linear(rgb[2])
+}
+</code></pre>
+</details>
+<details id="sources--loop-policy"><summary>sources/loop-policy.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    property limits-never-traded {
+        formula: &quot;AG invariants&quot;;
+        class: &quot;safety&quot;;
+    }
+</code></pre>
+</details>
+<details id="sources--model-architecture"><summary>sources/model-architecture.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    part v4: compute-ops::MatMul {
+        ssa: &quot;%4&quot;,
+        tensors: {
+            in0: {shape: [&quot;batch&quot;, &quot;pixels&quot;], dtype: &quot;f32&quot;},
+            in1: {shape: [&quot;pixels&quot;, &quot;hidden&quot;], dtype: &quot;f32&quot;},
+            out: {shape: [&quot;batch&quot;, &quot;hidden&quot;], dtype: &quot;f32&quot;},
+        },
+    };
+</code></pre>
+</details>
+<details id="sources--model-checking"><summary>sources/model-checking.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    property election-safety {
+        formula: &quot;AG {all(let.servers, a =&gt; all(let.servers, b =&gt; a.params.id == b.params.id || \
+            !(a.role == &#x27;leader&#x27; &amp;&amp; b.role == &#x27;leader&#x27; &amp;&amp; a.term == b.term)))}&quot;;
+    }
+</code></pre>
+</details>
+<details id="sources--next-gaps"><summary>sources/next-gaps.spec</summary>
+<pre class="spec-code" tabindex="0"><code>struct NextGap {
+    gap: String,
+    reporters: Int,
+    opened: String,
+}
+</code></pre>
+</details>
+<details id="sources--observability"><summary>sources/observability.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[domain(observability), params({retention: &quot;number&quot;}), operations([&quot;write&quot;, &quot;expire&quot;])]
+contract metric-sink {
+    guarantee state.received == len(state.points) + state.dropped + state.expired;
+    guarantee all(state.points, |p| p.t &gt; state.now - params.retention);
+    guarantee all(state.points, |p| p.kind != &quot;counter&quot; || p.value &gt;= 0);
+}
+</code></pre>
+</details>
+<details id="sources--observation"><summary>sources/observation.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(ux-loop::FindingLog), domain(ux-loop::improvement-loop)]
+system RaftPageFindings {
+    /// R-0 files small text (14 declarations below 14 px in lab/raft.css), the raw colours of the
+    /// commit mark (lab/raft.css:117) and the per-server hue (lab/raft.css:111, 115). R-1 fixes the
+    /// commit mark with a test red on R-0 and green on R-1; the owner waives the hue (a colour per
+    /// server is data, not a token); small text stays open at 7. R-2a adds an icon-only button with
+    /// no name (lab/raft.html:125, rule button-name, every cell), filed S1; R-2b leaves the button
+    /// out and its test passes again. Small text is still open at 6.
+    scenario two-rounds {
+        step file(
+            id: &quot;UXF-1&quot;,
+            rule: &quot;small-text&quot;,
+</code></pre>
+</details>
+<details id="sources--one-format"><summary>sources/one-format.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    scenario concurrent-increments {
+        step inc(i: 0);
+        step inc(i: 1);
+        step sync(from: 0);
+        step sync(from: 1);
+        step sync(from: 0);
+        expect {
+            state.values == [2, 2];
+            state.p == [[1, 1], [1, 1]];
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--optimization"><summary>sources/optimization.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    objective cheap-and-warm {
+        scenario: &quot;winter-day&quot;;
+        minimize: measures.energy_kwh;
+        subject_to: measures.cold_degree_hours &lt; 25;
+        vary: {gain: {min: 100, max: 2000, step: 100}, max_power: [1000, 1500, 2000, 3000]};
+    }
+</code></pre>
+<p><a href="source/v2/thermal.spec">Try a current Systems 2 example</a></p></details>
+<details id="sources--own-code"><summary>sources/own-code.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    operation add(price: Int) {
+        require state.status == &quot;open&quot;;
+        require price &gt; 0;
+        update {
+            amount: state.amount + price,
+            lines: state.lines + 1,
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--page-checks"><summary>sources/page-checks.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    scenario within-budget {
+        expect {
+            fl_breaches(
+                fl_kpis(params.record),
+                {requests_start: 12, transfer_start: 150000, lcp: 2500, cls: 0.1, long_tasks: 2},
+            )
+                == [];
+            fl_kpis(params.warm).cache_hits &gt; 0;
+            fl_kpis(params.warm).transfer_bytes &lt; fl_kpis(params.record).transfer_bytes;
+            fl_kpis(params.record).requests_start == len(params.resources);
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--parameter-search"><summary>sources/parameter-search.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    objective lr-and-width {
+        scenario: &quot;observed&quot;;
+        observe: true;
+        minimize: measures.log_loss;
+        subject_to: measures.gpu_us_per_step &lt;= 2000;
+        vary: {lr: [0.05, 0.2], width: [32, 64, 128]};
+    }
+</code></pre>
+</details>
+<details id="sources--parts-and-links"><summary>sources/parts-and-links.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(computer-science::Service), domain(consensus)]
+system Cluster3 {
+    let servers = [parts.s1, parts.s2, parts.s3];
+
+    invariant all(
+        let.servers,
+        |a| all(
+            let.servers,
+            |b| a.params.id == b.params.id
+                || !(a.role == &quot;leader&quot; &amp;&amp; b.role == &quot;leader&quot; &amp;&amp; a.term == b.term),
+        ),
+    );
+</code></pre>
+</details>
+<details id="sources--performance"><summary>sources/performance.spec</summary>
+<pre class="spec-code" tabindex="0"><code>struct ThePerformanceBaseline {
+    band: Number,
+    better: String,
+    measure: String,
+    median: Number,
+    samples: Int,
+    unit: String,
+    file: String,
+    record_format: String,
+}
+</code></pre>
+</details>
+<details id="sources--pillars"><summary>sources/pillars.spec</summary>
+<pre class="spec-code" tabindex="0"><code>fn mass_action(k: Number, conc: List&lt;Number&gt;, orders: List&lt;Number&gt;) -&gt; Number {
+    k
+        * fixpoint(
+            {i: 0, acc: 1},
+            len(conc) + 1,
+            |s| if s.i &gt;= len(conc) {
+                s
+            } else {
+                {i: s.i + 1, acc: s.acc * pow(max(conc[s.i], 0), orders[s.i])}
+            },
+        ).acc
+}
+</code></pre>
+</details>
+<details id="sources--placements"><summary>sources/placements.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(Store), domain(proof)]
+system StorePerPart {
+    placement {
+        binding: &quot;synthesis/NotifyOverHttp&quot;;
+        units: {
+            cart: {kind: &quot;deployment&quot;, host: &quot;synthesis/ClusterPod&quot;, parts: [&quot;cart&quot;], replicas: 2},
+            books: {kind: &quot;deployment&quot;, host: &quot;synthesis/ClusterPod&quot;, parts: [&quot;books&quot;]},
+            audit: {kind: &quot;deployment&quot;, host: &quot;synthesis/ClusterPod&quot;, parts: [&quot;audit&quot;]},
+        };
+    }
+}
+</code></pre>
+</details>
+<details id="sources--polyglot"><summary>sources/polyglot.spec</summary>
+<pre class="spec-code" tabindex="0"><code>struct LanguageChain {
+    from: String,
+    to: String,
+    steps: List&lt;String&gt;,
+    what: String,
+}
+</code></pre>
+</details>
+<details id="sources--primitives"><summary>sources/primitives.spec</summary>
+<pre class="spec-code" tabindex="0"><code>struct ThePrimitives {
+    primitive: String,
+    effect: String,
+    contract: String,
+    summary: String,
+}
+</code></pre>
+</details>
+<details id="sources--probes"><summary>sources/probes.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(probing::SipProbe), domain(probe-proof)]
+system RegistrarWatch {
+    probe [
+        {
+            name: &quot;registrar&quot;,
+            summary: &quot;Every minute, five checks; an alert after one failed run, posted to the \
+                webhook.&quot;,
+            target: {
+                system: &quot;probe-proof/Registrar&quot;,
+                endpoint: &quot;sip&quot;,
+                address: &quot;127.0.0.1:5060&quot;,
+                param: &quot;target&quot;,
+</code></pre>
+</details>
+<details id="sources--protocols"><summary>sources/protocols.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(computer-science::request-response)]
+#[domain(consensus)]
+#[operations([&quot;election-timeout&quot;, &quot;request-vote&quot;, &quot;vote-reply&quot;, &quot;win-election&quot;])]
+contract vote-rpc {
+    guarantee state.voted_for &gt;= 0;
+}
+</code></pre>
+</details>
+<details id="sources--provenance"><summary>sources/provenance.spec</summary>
+<pre class="spec-code" tabindex="0"><code>struct ValuesByProvenance {
+    how: String,
+    declarations_and_values: Int,
+}
+</code></pre>
+</details>
+<details id="sources--raft-advance-commit"><summary>sources/raft-advance-commit.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    operation advance-commit() {
+        require state.role == &quot;leader&quot;;
+        require let.quorum_commit &gt; state.commit_index;
+        emit committed {commit_index: let.quorum_commit};
+        update {
+            commit_index: let.quorum_commit,
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--raft-append-entries"><summary>sources/raft-append-entries.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    operation append-entries(to: Int, leader: Int, term: Int, prev_log_index: Int,
+        prev_log_term: Int, entries: List&lt;Entry&gt;, leader_commit: Int) {
+        require to == params.id;
+        require !(state.role == &quot;leader&quot; &amp;&amp; term == state.term);
+        emit append-replied {
+            to: leader,
+            from: params.id,
+            term: max(state.term, term),
+            success: term &gt;= state.term &amp;&amp; prev_log_index &gt;= 0 &amp;&amp; prev_log_index &lt;= let.last_index
+                &amp;&amp; state.log[prev_log_index].term == prev_log_term,
+            match_index: if term &gt;= state.term &amp;&amp; prev_log_index &gt;= 0
+                &amp;&amp; prev_log_index &lt;= let.last_index
+</code></pre>
+</details>
+<details id="sources--raft-append-reply"><summary>sources/raft-append-reply.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    operation append-reply(to: Int, from: Int, term: Int, success: Bool, match_index: Int) {
+        require to == params.id;
+        require term &gt; state.term
+                    || state.role == &quot;leader&quot; &amp;&amp; term == state.term &amp;&amp; from != params.id
+                        &amp;&amp; contains(state.match, from)
+                        &amp;&amp; (success == false || match_index &lt;= let.last_index);
+        update {
+            match: if term == state.term &amp;&amp; success {
+                put(state.match, from, max(state.match[from], match_index))
+            } else {
+                state.match
+            },
+</code></pre>
+</details>
+<details id="sources--raft-apply"><summary>sources/raft-apply.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    operation apply() {
+        require state.last_applied &lt; state.commit_index;
+        emit applied {
+            index: state.last_applied + 1,
+            command: state.log[state.last_applied + 1].command,
+        };
+        if state.role == &quot;leader&quot; {
+            emit client-answered {
+                index: state.last_applied + 1,
+                command: state.log[state.last_applied + 1].command,
+            };
+            update {
+</code></pre>
+</details>
+<details id="sources--raft-client-request"><summary>sources/raft-client-request.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    operation client-request(command: String) {
+        require state.role == &quot;leader&quot;;
+        emit client-accepted {index: let.last_index + 1, term: state.term};
+        update {
+            log: append(state.log, {term: state.term, command: command}),
+            match: put(state.match, params.id, let.last_index + 1),
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--raft-election-timeout"><summary>sources/raft-election-timeout.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    #[auto(true)]
+    operation election-timeout() {
+        require state.role != &quot;leader&quot;;
+        require state.elapsed &gt;= params.election_timeout;
+        emit vote-requested {
+            to: let.peer_a,
+            candidate: params.id,
+            term: state.term + 1,
+            last_log_index: let.last_index,
+            last_log_term: let.last_term,
+        };
+        emit vote-requested {
+</code></pre>
+</details>
+<details id="sources--raft-heartbeat"><summary>sources/raft-heartbeat.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    #[auto(true)]
+    operation heartbeat() {
+        require state.role == &quot;leader&quot;;
+        require state.elapsed &gt;= params.heartbeat_ticks;
+        emit append-sent {
+            to: let.peer_a,
+            leader: params.id,
+            term: state.term,
+            prev_log_index: let.next_a - 1,
+            prev_log_term: state.log[let.next_a - 1].term,
+            entries: slice(state.log, let.next_a, len(state.log)),
+            leader_commit: state.commit_index,
+</code></pre>
+</details>
+<details id="sources--raft-record-commit"><summary>sources/raft-record-commit.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    #[auto(true)]
+    operation record-commit() {
+        require state.commit_index &gt; len(state.history);
+        update {
+            history: state.history + map(
+                range(state.commit_index - len(state.history)),
+                |k| {
+                    index: len(state.history) + 1 + k,
+                    entry: state.log[len(state.history) + 1 + k],
+                    term: state.term,
+                },
+            ),
+</code></pre>
+</details>
+<details id="sources--raft-request-vote"><summary>sources/raft-request-vote.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    operation request-vote(to: Int, candidate: Int, term: Int, last_log_index: Int,
+        last_log_term: Int) {
+        require to == params.id;
+        emit vote-replied {
+            to: candidate,
+            from: params.id,
+            term: max(state.term, term),
+            granted: term &gt;= state.term
+                &amp;&amp; (term &gt; state.term || state.voted_for == 0 || state.voted_for == candidate)
+                &amp;&amp; (last_log_term &gt; let.last_term
+                    || last_log_term == let.last_term &amp;&amp; last_log_index &gt;= let.last_index),
+        };
+</code></pre>
+</details>
+<details id="sources--raft-restart"><summary>sources/raft-restart.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    #[restart(true)]
+    operation restart() {
+        emit restarted;
+        update {}
+    }
+</code></pre>
+</details>
+<details id="sources--raft-server"><summary>sources/raft-server.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(computer-science::StateMachine), domain(consensus)]
+system Server {
+    params {
+        /// This server&#x27;s number in the cluster of three.
+        #[min(1), max(3)]
+        id: Int = 1;
+        /// Votes or copies that make a majority; 2 of 3.
+        #[min(2), max(3), source(ongaro2014)]
+        quorum: Int = 2;
+        /// Ticks without word from a leader or a vote granted until this server starts an election;
+        /// the paper draws it at random per server, here a server&#x27;s value is fixed and differs
+        /// between servers.
+</code></pre>
+</details>
+<details id="sources--raft-tick"><summary>sources/raft-tick.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    operation tick() {
+        update {
+            elapsed: state.elapsed + 1,
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--raft-vote-reply"><summary>sources/raft-vote-reply.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    operation vote-reply(to: Int, from: Int, term: Int, granted: Bool) {
+        require to == params.id;
+        require term &gt; state.term
+                    || state.role == &quot;candidate&quot; &amp;&amp; term == state.term &amp;&amp; granted == true
+                        &amp;&amp; !contains(state.voters, from)
+                        &amp;&amp; len(state.voters) + 1 &lt; params.quorum;
+        update {
+            role: if term &gt; state.term { &quot;follower&quot; } else { state.role },
+            term: max(state.term, term),
+            voted_for: if term &gt; state.term { 0 } else { state.voted_for },
+            voters: if term &gt; state.term { [] } else { state.voters + [from] },
+        }
+</code></pre>
+</details>
+<details id="sources--raft-win-election"><summary>sources/raft-win-election.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    operation win-election(to: Int, from: Int, term: Int, granted: Bool) {
+        require to == params.id;
+        require state.role == &quot;candidate&quot;;
+        require term == state.term;
+        require granted == true;
+        require !contains(state.voters, from);
+        require len(state.voters) + 1 &gt;= params.quorum;
+        emit leader-elected {term: state.term, next_index: let.last_index + 1};
+        emit append-sent {
+            to: let.peer_a,
+            leader: params.id,
+            term: state.term,
+</code></pre>
+</details>
+<details id="sources--ratchets"><summary>sources/ratchets.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    #[kind(command)]
+    operation measure(value: Number) {
+        update {
+            value: value,
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--realization"><summary>sources/realization.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(computer-science::Process), domain(todo), computation(actor)]
+system TodoApp {
+    invariant parts.stats.finished == parts.api.done;
+
+    part api: Todos;
+
+    part stats: Stats;
+
+    link stats.todos -&gt; api.api {
+        deliver api.finished =&gt; stats.count;
+    };
+</code></pre>
+</details>
+<details id="sources--refactoring"><summary>sources/refactoring.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    scenario renaming-keeps-the-traces {
+        given {
+            left: [[&quot;s0&quot;, &quot;inc&quot;, &quot;s1&quot;], [&quot;s1&quot;, &quot;inc&quot;, &quot;s2&quot;], [&quot;s2&quot;, &quot;reset&quot;, &quot;s0&quot;]],
+            right: [[&quot;s0&quot;, &quot;inc&quot;, &quot;s1&quot;], [&quot;s1&quot;, &quot;inc&quot;, &quot;s2&quot;], [&quot;s2&quot;, &quot;reset&quot;, &quot;s0&quot;]],
+            left_start: &quot;s0&quot;,
+            right_start: &quot;s0&quot;,
+            relation: [[&quot;s0&quot;, &quot;s0&quot;], [&quot;s1&quot;, &quot;s1&quot;], [&quot;s2&quot;, &quot;s2&quot;]],
+            results_before: {&quot;count-to-two&quot;: 2, reset: 0},
+            results_after: {&quot;count-to-two&quot;: 2, reset: 0},
+        }
+        step apply(
+            step: &quot;rename-variable&quot;,
+</code></pre>
+</details>
+<details id="sources--revisions"><summary>sources/revisions.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    operation commit(world: String, value: Number) {
+        let id = world + &quot;@&quot; + state.head;
+        require world != let.head_world;
+        require !contains(state.revisions, id);
+        update {
+            head: id,
+            revisions: append(state.revisions, id),
+            values: append(state.values, value),
+            worlds: append(state.worlds, world),
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--scenarios"><summary>sources/scenarios.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    #[dt(60), until(86400)]
+    scenario winter-day {
+        expect {
+            measures.final_temp &gt; 19;
+            measures.energy_kwh &lt; 48;
+        }
+    }
+</code></pre>
+<p><a href="source/v2/thermal.spec">Try a current Systems 2 example</a></p></details>
+<details id="sources--scores"><summary>sources/scores.spec</summary>
+<pre class="spec-code" tabindex="0"><code>struct ScoresAtTheHead {
+    model: String,
+    score: Number,
+    moved: Int,
+}
+</code></pre>
+</details>
+<details id="sources--security-kpi"><summary>sources/security-kpi.spec</summary>
+<pre class="spec-code" tabindex="0"><code>struct OpenSecurityGaps {
+    gap: String,
+    risk: String,
+    what: String,
+    opened: String,
+}
+</code></pre>
+</details>
+<details id="sources--stand-ins"><summary>sources/stand-ins.spec</summary>
+<pre class="spec-code" tabindex="0"><code>fn ideal_mac(key: String, msg: String) -&gt; String {
+    &quot;mac(&quot; + key + &quot;,&quot; + msg + &quot;)&quot;
+}
+</code></pre>
+</details>
+<details id="sources--synthesis-matrix"><summary>sources/synthesis-matrix.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    #[steps([])]
+    scenario three-axes {
+        given {
+            parts: {
+                measured: {
+                    params: {
+                        cells: [
+                            {
+                                system: &quot;s/C&quot;,
+                                placement: &quot;s/P&quot;,
+                                target: &quot;wasm&quot;,
+                                mode: &quot;wasm&quot;,
+</code></pre>
+</details>
+<details id="sources--targets"><summary>sources/targets.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    #[requirements([&quot;entaxis-plan/EntaxisPlan#R0&quot;]), steps([])]
+    scenario measured {
+        expect {
+            let.cells &gt;= 25;
+            let.systems &gt;= 3;
+            let.modes &gt;= 6;
+        }
+    }
+</code></pre>
+</details>
+<details id="sources--ticket-interface"><summary>sources/ticket-interface.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[provenance({how: &quot;imported&quot;, from: [&quot;tickets-oas#/components/schemas/TicketObject&quot;]})]
+struct TicketObject {
+    id: Int?,
+    subject: String?,
+    description: String?,
+    status: TicketStatus?,
+    requester_id: Int,
+    assignee_id: Int?,
+    tags: List&lt;String&gt;?,
+    custom_fields: Map&lt;String&gt;?,
+    created_at: Time?,
+}
+</code></pre>
+</details>
+<details id="sources--training-run"><summary>sources/training-run.spec</summary>
+<pre class="spec-code" tabindex="0"><code>#[extends(compute::TrainingRun)]
+system Fit {
+    params {
+        model_name: String = &quot;MnistMlp&quot;;
+        train_name: String = &quot;Fit&quot;;
+        /// Learning rate of the train block.
+        #[source(train_block)]
+        lr: Number = 0.1;
+        steps: Int = 1800;
+        seed: Int = 42;
+        optimizer: String = &quot;sgd&quot;;
+</code></pre>
+</details>
+<details id="sources--vendors"><summary>sources/vendors.spec</summary>
+<pre class="spec-code" tabindex="0"><code>instance product-a-1 {
+    system: &quot;software-engineering/StoreProduct&quot;;
+    params: {
+        supplier: &quot;supplier-a&quot;,
+        product: &quot;product-a&quot;,
+        version: &quot;1&quot;,
+        features: [&quot;select&quot;, &quot;insert&quot;, &quot;update&quot;, &quot;delete&quot;, &quot;join&quot;, &quot;group-by&quot;, &quot;transactions&quot;],
+    };
+}
+</code></pre>
+</details>
+<details id="sources--verdicts"><summary>sources/verdicts.spec</summary>
+<pre class="spec-code" tabindex="0"><code>struct NewestVerdicts {
+    kind: String,
+    subjects: Int,
+    passed: Int,
+    failed: Int,
+}
+</code></pre>
+</details>
+<details id="sources--wire-charts"><summary>sources/wire-charts.spec</summary>
+<pre class="spec-code" tabindex="0"><code>    scenario open-a-run {
+        step open(page: &quot;run&quot;);
+        expect {
+            state.found;
+            measures.lostness == 0;
+        }
+    }
+</code></pre>
+</details>
+</section>
+
+</main>
+<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.8</span><a href="docs.html">Documentation</a><a href="archive.html">Archive</a></div></footer>
+</body></html>

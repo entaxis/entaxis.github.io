@@ -1,8 +1,17 @@
-if (location.hash && !document.getElementById(location.hash.slice(1))) location.replace('field-guide.html' + location.hash);
+const bookmark = location.hash.slice(1);
+if (bookmark && !document.getElementById(bookmark)) {
+  const reports = ['goal', 'matrix', 'target', 'limits', 'limits-open'];
+  const manuals = ['product-entaxis-ui', 'ui-open', 'also', 'spec-open', 'studio-open', 'slot-open', 'worktree-open', 'syntax'];
+  if (reports.includes(bookmark)) location.replace('archive.html#reports');
+  else if (manuals.includes(bookmark)) location.replace('archive.html#manuals');
+  else location.replace('field-guide.html' + location.hash);
+}
 
 const figure = document.querySelector('.quorum');
 const source = figure.querySelector('.spec-code');
 const steps = figure.querySelector('.kit-tabs');
+// A short signal burst accompanies each selected step.
+figure.addEventListener('change', () => figure.setAttribute('data-tracing', ''));
 const wide = matchMedia('(min-width: 48rem)');
 
 // Keep the DOM, Tab order and visible order together across rotations.
@@ -35,6 +44,7 @@ async function enableSplit() {
       epoch.textContent = term;
       scene.querySelector('.status').classList.toggle('refused', !majority);
       scene.querySelector('.status b').textContent = description;
+      scene.querySelector('.quorum-value').textContent = 'hasQuorum → ' + majority;
       scene.previousElementSibling.querySelector('.sr').textContent =
         ' · ' + description + ', ' + healthy + ' online, term ' + term;
     });

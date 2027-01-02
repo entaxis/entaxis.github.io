@@ -4,39 +4,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="Entaxis 2.0.0-rc.8">
 <title>Build a lending library · entaxis</title>
-<meta name='description' content="Write down what the shelf owns. Specify when it may lend a copy. Then check the rule and try the generated program.">
+<meta name='description' content="Run the lending rule on a shelf with three copies. Then generate the same program on your machine.">
 <meta property='og:site_name' content='entaxis'>
 <meta property='og:type' content='website'>
 <meta property='og:title' content="Build a lending library">
-<meta property='og:description' content="Write down what the shelf owns. Specify when it may lend a copy. Then check the rule and try the generated program.">
+<meta property='og:description' content="Run the lending rule on a shelf with three copies. Then generate the same program on your machine.">
 <meta property='og:image' content='https://entaxis.github.io/previews/share.png'>
 <meta property='og:image:width' content='1200'>
 <meta property='og:image:height' content='630'>
 <meta name='twitter:card' content='summary_large_image'>
 <link rel="icon" href="mark.svg"><script src="site.js"></script>
 <link rel="stylesheet" href="front.css">
+<link rel="stylesheet" href="lesson.css">
+<script type="module" src="lesson-ui.mjs"></script>
 <link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="site-search.css">
+<script type="module" src="site-search.mjs"></script>
 </head>
 <body><a class='skip' href='#main'>Skip to content</a>
 <header><div class='bar wrap'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a>
-<nav aria-label="Main navigation"><a href="examples.html">Examples</a><a href="world.html">World</a><a href="catalog.html">Catalog</a><a href="learn.html" aria-current="page">Learn</a><a href="core.html">Install</a><a href="docs.html">Docs</a><a href="cli.html">CLI</a></nav>
-<button type="button" class="theme-control" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M20.5 14.3A8.8 8.8 0 019.7 3.5a8.8 8.8 0 1010.8 10.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></g></svg></button></div></header>
+<nav aria-label="Main navigation"><a href="examples.html">Examples</a><a href="catalog.html">Catalog</a><a href="learn.html" aria-current="page">Learn</a><a href="core.html">Install</a><a href="docs.html">Docs</a><a href="cli.html">CLI</a></nav>
+<div class="site-tools">
+<button type="button" class="site-search-button" data-site-search hidden aria-label="Search site" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Search site">
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+  <span>Search</span> <kbd aria-hidden="true">Ctrl K</kbd>
+</button>
+<button type="button" class="theme-control" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M20.5 14.3A8.8 8.8 0 019.7 3.5a8.8 8.8 0 1010.8 10.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></g></svg></button></div></div></header>
 <main id="main" class="wrap">
 <div class="detail-head">
   <a class="back" href="index.html">← Overview</a>
   <p class="eyebrow rule">Entaxis v2 · Tutorial</p>
-  <h1>Build a lending library</h1><p class="intro">Write down what the shelf owns. Specify when it may lend a copy. Then check the rule and try the generated program.</p>
+  <h1>Build a lending library</h1><p class="intro">Run the lending rule on a shelf with three copies. Then generate the same program on your machine.</p>
 </div>
 <div class="reader">
   <aside><nav aria-label="On this page"><strong>On this page</strong>
-    <a href="#section-1">Read the rule</a>
-<a href="#section-2">Try a fourth loan</a>
+    <a href="#section-1">Try a fourth loan</a>
+<a href="#section-2">Read the rule</a>
 <a href="#section-3">Generate JavaScript</a>
 <a href="#section-4">Run the module</a>
   </nav></aside>
   <div class="chapters">
-    <section id="section-1"><h2>Read the rule</h2><p>Download <a href="source/v2/library.spec" download>library.spec</a> and open it in a text editor.
-      The shelf starts with three copies and no loans. The invariant keeps the number out on loan between zero and three.</p>
+    <section id="section-1"><h2>Try a fourth loan</h2><p>Choose <strong>4</strong> loan requests and press <strong>Lend</strong>.
+      Each request runs <code>lend()</code> once. Watch what happens when the shelf is empty.</p>
+      <div class="lesson" data-lesson="library" id="lesson-library">
+    <div class="lesson-run">
+      <dl><div><dt>Available</dt><dd data-field="available">3</dd></div><div><dt>On loan</dt><dd data-field="on_loan">0</dd></div><div><dt>Total loans</dt><dd data-field="total_loans">0</dd></div></dl>
+      <form hidden>
+        <label>Loan requests
+          <select name="requests"><option selected>1</option><option>2</option><option>3</option><option>4</option></select>
+        </label>
+        <div><button type="submit" value="lend">Lend</button><button type="submit" value="returnCopy">Return one</button><button type="submit" value="reset">Reset</button></div>
+      </form>
+      <div role="status" aria-atomic="true" hidden>
+        <strong>Ready</strong><span>Try four loan requests.</span>
+      </div>
+      <div data-fallback>Initial state. Enable JavaScript to run the example in this tab.</div>
+    </div>
+    <div class="lesson-source">
+      <div>Source <a href="source/v2/library.spec" download>library.spec</a></div>
+      <div data-rule="lend"><pre class="spec-code" tabindex="0"><code><span class="tok-keyword">operation</span> lend() {
+    <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.on_loan &lt; <span class="tok-keyword">state</span>.copies <span class="tok-keyword">else</span> none-left;
+    <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.total_loans &lt; <span class="tok-number">9223372036854775807</span> <span class="tok-keyword">else</span> ledger-full;
+    <span class="tok-keyword">update</span> {
+        on_loan: <span class="tok-keyword">state</span>.on_loan + <span class="tok-number">1</span>,
+        total_loans: <span class="tok-keyword">state</span>.total_loans + <span class="tok-number">1</span>,
+    };
+}</code></pre></div><div data-rule="returnCopy" hidden><pre class="spec-code" tabindex="0"><code><span class="tok-keyword">operation</span> returnCopy() {
+    <span class="tok-keyword">require</span> <span class="tok-keyword">state</span>.on_loan &gt; <span class="tok-number">0</span> <span class="tok-keyword">else</span> none-on-loan;
+    <span class="tok-keyword">update</span> { on_loan: <span class="tok-keyword">state</span>.on_loan - <span class="tok-number">1</span> };
+}</code></pre></div>
+    </div>
+  </div>
+      <p>The fourth request returns <code>none-left</code>. The first three loans still count.
+      Press <strong>Return one</strong>, choose <strong>1</strong> request and lend again.
+      Three books are out and four loans have succeeded.
+      <a href="shelf.html">Follow the copies on the shelf</a>.</p></section>
+<section id="section-2"><h2>Read the rule</h2><p>Open <a href="source/v2/library.spec" download>library.spec</a> in a text editor.
+      The shelf starts with three copies and no loans. The invariants keep the number out on loan between zero and three.</p>
       <pre class="spec-code" tabindex="0"><code><span class="tok-keyword">state</span> {
     copies: <span class="tok-keyword">Int</span> = <span class="tok-number">3</span>;
     on_loan: <span class="tok-keyword">Int</span> = <span class="tok-number">0</span>;
@@ -46,9 +90,6 @@
 <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.copies == <span class="tok-number">3</span>;
 <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.on_loan &gt;= <span class="tok-number">0</span> &amp;&amp; <span class="tok-keyword">state</span>.on_loan &lt;= <span class="tok-keyword">state</span>.copies;
 <span class="tok-keyword">invariant</span> <span class="tok-keyword">state</span>.total_loans &gt;= <span class="tok-keyword">state</span>.on_loan;</code></pre></section>
-<section id="section-2"><h2>Try a fourth loan</h2><p>Open the <a href="shelf.html">interactive shelf</a>.
-      Press <strong>Lend</strong> four times. The fourth request returns <code>none-left</code>.
-      Return one book, then lend again. Three books are out and four loans have succeeded.</p></section>
 <section id="section-3"><h2>Generate JavaScript</h2><p><a href="core.html">Install Entaxis</a> and open the directory that holds
       <code>library.spec</code>. Check the file and its formatting, run its inline examples, then generate an ES module.</p><pre class="commands" tabindex="0"><code>entaxis check library.spec
 entaxis fmt --check library.spec
@@ -71,5 +112,5 @@ for (let i = 0; i &lt; 4; i++) {
   </div>
 </div>
 </main>
-<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.8</span><a href="docs.html">Documentation</a></div></footer>
+<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.8</span><a href="docs.html">Documentation</a><a href="archive.html">Archive</a></div></footer>
 </body></html>

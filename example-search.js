@@ -1,192 +1,144 @@
-import features from "./example-index.js";
+import { matches, previewScene } from './example-index.js';
 
-const query = document.getElementById("example-query");
-const clear = document.getElementById("example-clear");
-const count = document.getElementById("example-count");
-const results = document.getElementById("example-results");
-const groups = document.getElementById("example-groups");
-const phaseMenu = document.querySelector(".phase-menu");
-const live = document.querySelector(".live-filter");
-const targets = document.getElementById("live-targets").content.children;
-const runs = new Map([...targets].map((target, order) =>
-  [target.dataset.href.replace(/#(?:try|dialog)$/, ""),
-    { ...target.dataset, order, preview: target.querySelector(".example-preview") }]));
-const entries = new Map(features.map(f => [f.href, {...f, aliases: [f.title, f.showcase, f.detail]}]));
-function label(mode, runnable) {
-  const tag = document.createElement("span");
-  tag.className = runnable ? "example-mode runnable" : "example-mode";
-  tag.textContent = mode;
-  return tag;
+const cards = [...document.querySelectorAll('[data-scene]')];
+const stage = document.querySelector('.scene-stage');
+const screen = stage.querySelector('.scene-screen');
+const link = stage.querySelector('#open-scene');
+const actions = stage.querySelector('.scene-actions');
+const dialog = document.querySelector('#scene-dialog');
+const controls = stage.querySelector('.scene-controls');
+const motion = controls.querySelector('#motion');
+const search = document.querySelector('.scene-tools input');
+const empty = document.querySelector('#no-scenes');
+const params = new URLSearchParams(location.search);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let animate = !reduced.matches;
+let active;
+let visible;
+
+function showMotion(playing) {
+  motion.setAttribute('aria-label', playing ? 'Stop preview' : 'Play preview');
+  motion.querySelector('path').setAttribute('d', playing ? 'M8 5v14m8-14v14' : 'M6 4v16l13-8Z');
 }
 
-function modeFor(href, group, run) {
-  if (group === "group-held") return "Archive";
-  if (group === "group-3d") return href.startsWith("living-") ? "3D replay" : "3D viewer";
-  if (href === "example-fly_through.html") return "Viewer";
-  if (run) {
-    const replay = group === "group-optimize" || ["example-scenarios.html", "example-call_centre.html"].includes(href);
-    return replay ? "Live model + replay" : "Live model";
-  }
-  if (["example-raft-spec.html", "example-raft.html", "example-systems.html",
-    "example-continuous_dynamics.html", "example-refactor.html"].includes(href)) return "Replay";
-  return "Guide";
+function play() {
+  motion.hidden = !active.dataset.preview;
+  showMotion(animate);
+  previewScene(screen, animate && active.dataset.preview, active.querySelector('span').textContent,
+    () => showMotion(false));
 }
 
-for (const group of groups.querySelectorAll("details")) {
-  const section = group.querySelector("summary").firstChild.textContent.trim();
-  for (const card of group.querySelectorAll(".showcase")) {
-    const link = card.querySelector("a");
-    const href = link.getAttribute("href");
-    const entry = entries.get(href) || {href, aliases: [], phase: section};
-    entry.aliases.push(section, link.textContent, card.querySelector("p").textContent, card.dataset.keywords || "");
-    const run = group.id !== "group-held" && runs.get(href);
-    if (run?.preview) card.prepend(run.preview.cloneNode(true));
-    const mode = modeFor(href, group.id, run);
-    card.querySelector("h3").before(label(mode, run));
-    if (group.id !== "group-held") {
-      entry.mode = mode;
-      entry.title = link.textContent;
-      entry.detail = card.querySelector("p").textContent;
-      entry.preview = card.querySelector(".example-preview");
-    }
-    entries.set(href, entry);
-  }
-}
-const normalize = text => text.toLowerCase().replace(/[-_./]+/g, " ").trim();
-const library = [...entries.values()].map(entry => {
-  const run = runs.get(entry.href);
-  const keywords = normalize([run?.title, run?.detail, entry.title, entry.phase, entry.href, ...entry.aliases,
-    entry.hold ? "on hold " + entry.hold : ""].join(" "));
-  // A page may also describe an older recording or a different system.
-  const liveKeywords = run?.title ? normalize([run.title, run.detail, run.href].join(" ")) : keywords;
-  return { ...entry, run, keywords, liveKeywords };
-});
-
-function resultCard(entry, liveOnly) {
-  const run = liveOnly ? entry.run : null;
-  const card = document.createElement("article");
-  card.className = "showcase";
-  const heading = document.createElement("h3");
-  const link = document.createElement("a");
-  link.href = run?.href ?? entry.href;
-  link.textContent = run?.title ?? entry.title;
-  heading.append(link);
-  const detail = document.createElement("p");
-  detail.textContent = run?.detail ?? entry.detail;
-  const preview = entry.preview ?? entry.run?.preview;
-  if (preview) card.append(preview.cloneNode(true));
-  const mode = liveOnly ? "Live model" : entry.mode ?? (entry.run ? "Live model" : "Guide");
-  card.append(label(mode, entry.run), heading, detail);
-  if (entry.hold && !liveOnly) {
-    const status = document.createElement("p");
-    status.className = "core-hold";
-    const label = document.createElement("strong");
-    label.textContent = "On hold";
-    status.append(label, " " + entry.hold);
-    card.append(status);
-  }
-  return card;
-}
-
-function filter() {
-  const text = query.value.trim();
-  const term = normalize(text);
-  const wantsHeld = /\bon\s+hold\b/.test(term);
-  const words = term.replace(/\bon\s+hold\b/g, "").split(/\s+/).filter(Boolean);
-  const liveOnly = live.getAttribute("aria-pressed") === "true";
-  const active = Boolean(text) || liveOnly;
-  const matches = active ? library.filter(entry => {
-    if (liveOnly && (!entry.run || wantsHeld)) return false;
-    if (wantsHeld && !entry.hold) return false;
-    const keywords = liveOnly ? entry.liveKeywords : entry.keywords;
-    return words.every(word => keywords.includes(word));
-  }) : [];
-  if (liveOnly) matches.sort((a, b) => a.run.order - b.run.order);
-  else matches.sort((a, b) => Number(normalize(b.title).includes(term)) - Number(normalize(a.title).includes(term)));
-  groups.hidden = active;
-  results.hidden = !active;
-  clear.hidden = !query.value;
-  const noun = liveOnly ? "live model" : "example";
-  count.textContent = !active ? "" : matches.length
-    ? matches.length + " " + noun + (matches.length === 1 ? "" : "s")
-      + (liveOnly ? " · Your browser runs JavaScript generated by Entaxis v2." : "")
-    : "No " + noun + "s match “" + text + "”.";
-  results.firstElementChild.replaceChildren(...matches.map(entry => resultCard(entry, liveOnly)));
-}
-function update() {
+function select(card) {
   const url = new URL(location.href);
-  if (query.value.trim()) url.searchParams.set("q", query.value.trim());
-  else url.searchParams.delete("q");
-  if (live.getAttribute("aria-pressed") === "true") url.searchParams.set("live", "1");
-  else url.searchParams.delete("live");
-  history.replaceState(history.state, "", url);
-  filter();
+  if (search.value) url.searchParams.set('q', search.value);
+  else url.searchParams.delete('q');
+  if (card && card !== cards[0]) url.searchParams.set('scene', card.dataset.scene);
+  else url.searchParams.delete('scene');
+  if (url.href !== location.href) history.replaceState(null, '', url);
+  if (active && active === card) return;
+  document.querySelector('[data-scene][aria-current]')?.removeAttribute('aria-current');
+  active = card;
+  if (!card) {
+    screen.querySelector('iframe')?.remove();
+    return;
+  }
+  card.setAttribute('aria-current', 'true');
+  stage.querySelector('#scene-title').textContent = card.querySelector('span').textContent;
+  stage.querySelector('.scene-kind').textContent = card.dataset.kind;
+  stage.querySelector('.scene-detail').textContent = card.dataset.detail;
+  link.setAttribute('href', card.getAttribute('href'));
+  link.title = card.dataset.action;
+  screen.querySelector('img').src = card.querySelector('img').src;
+  play();
 }
-function restore() {
-  const params = new URLSearchParams(location.search);
-  query.value = params.get("q") || "";
-  live.setAttribute("aria-pressed", String(params.get("live") === "1"));
-  const collection = history.state?.collection ?? location.hash.slice(1);
-  if (collection) {
-    const target = document.getElementById(collection);
-    if (target?.matches(".collection")) target.open = true;
-  } else if (history.state?.collection === "") {
-    groups.querySelector(".collection[open]")?.removeAttribute("open");
-  }
-  filter();
+
+function filter(preferred) {
+  visible = cards.filter(card => {
+    card.hidden = !matches(card, search.value);
+    return !card.hidden;
+  });
+  stage.hidden = !visible.length;
+  empty.hidden = !!visible.length;
+  for (const button of controls.querySelectorAll('#previous, #next')) button.hidden = visible.length < 2;
+  select(visible.includes(preferred) ? preferred : visible[0]);
 }
-// One native details group can close and open two panels in the same click.
-// Remember the resulting group, including an explicit "all closed" state.
-groups.addEventListener("toggle", event => {
-  const panel = event.target;
-  if (!panel.matches(".collection")) return;
-  const collection = groups.querySelector(".collection[open]")?.id || "";
-  if (collection !== history.state?.collection) {
-    history.replaceState({...history.state, collection}, "");
+
+// On a short screen the last row can be a full viewport below Play.
+// Keep focus with the visible controls when moving back to the stage.
+function revealActions() {
+  const { top, bottom } = actions.getBoundingClientRect();
+  if (top >= 8 && bottom <= innerHeight - 8) return;
+  link.focus({ preventScroll: true });
+  stage.scrollIntoView({ block: stage.offsetHeight > innerHeight ? 'end' : 'center' });
+}
+
+function move(step, from) {
+  select(visible[(visible.indexOf(from ?? active) + step + visible.length) % visible.length]);
+  if (from) active.focus();
+  revealActions();
+}
+
+for (const card of cards) {
+  card.addEventListener('click', event => {
+    if (card === active || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+    event.preventDefault();
+    select(card);
+    revealActions();
+  });
+}
+
+for (const item of [...cards, actions]) {
+  item.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1, item === actions ? undefined : item);
+  });
+}
+
+for (const view of ['inspect', 'build']) {
+  const button = actions.querySelector('#' + view + '-scene');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    dialog.dataset.view = view;
+    dialog.querySelector('#scene-task').textContent = button.textContent + ' · ' + active.dataset.kind;
+    dialog.querySelector('#scene-heading').textContent = active.querySelector('span').textContent;
+    for (const guide of dialog.querySelector('.scene-notes').children) {
+      guide.hidden = guide.id !== 'guide-' + active.dataset.scene;
+    }
+    dialog.showModal();
+    dialog.querySelector('.scene-notes').scrollTop = 0;
+  });
+}
+dialog.querySelector('#close-scene').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', async event => {
+  const button = event.target.closest('.copy-commands');
+  if (!button) return;
+  const code = button.previousElementSibling.querySelector('code');
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    button.textContent = 'Copied';
+  } catch {
+    window.getSelection().selectAllChildren(code);
+    button.textContent = 'Commands selected';
   }
-  if (panel.open && !groups.hidden) {
-    const summary = panel.querySelector("summary");
-    const box = summary.getBoundingClientRect();
-    if (box.top < 0 || box.bottom > innerHeight) summary.scrollIntoView({block:"start"});
-  }
-}, true);
-query.addEventListener("input", update);
-live.addEventListener("click", () => {
-  live.setAttribute("aria-pressed", String(live.getAttribute("aria-pressed") !== "true"));
-  update();
 });
-document.querySelector(".gallery-jump").addEventListener("click", event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const url = event.currentTarget.href;
-  if (url !== location.href) {
-    const collection = groups.querySelector(".collection[open]")?.id || "";
-    history.replaceState({...history.state, collection}, "");
-    history.pushState(null, "", url);
-  }
-  const gallery = groups.querySelector("#group-3d");
-  gallery.open = true;
-  live.setAttribute("aria-pressed", "false");
-  query.value = "";
+dialog.addEventListener('close', () => {
+  for (const button of dialog.querySelectorAll('.copy-commands')) button.textContent = 'Copy commands';
+});
+
+controls.querySelector('#previous').addEventListener('click', () => move(-1));
+controls.querySelector('#next').addEventListener('click', () => move(1));
+motion.addEventListener('click', () => {
+  animate = !screen.querySelector('iframe');
+  play();
+});
+reduced.addEventListener('change', () => { animate = !reduced.matches; if (active) play(); });
+search.addEventListener('input', () => filter(active));
+empty.querySelector('button').addEventListener('click', () => {
+  search.value = '';
   filter();
-  const summary = gallery.querySelector("summary");
-  summary.focus({preventScroll:true});
-  summary.scrollIntoView({block:"start"});
+  search.focus();
 });
-clear.addEventListener("click", () => { query.value = ""; update(); query.focus(); });
-phaseMenu.addEventListener("keydown", event => {
-  if (event.key === "Escape" && phaseMenu.open) {
-    phaseMenu.open = false;
-    phaseMenu.querySelector("summary").focus();
-  }
-});
-phaseMenu.addEventListener("focusout", event => {
-  if (event.relatedTarget && !phaseMenu.contains(event.relatedTarget)) phaseMenu.open = false;
-});
-document.addEventListener("click", event => {
-  if (phaseMenu.open && !phaseMenu.contains(event.target)) phaseMenu.open = false;
-});
-window.addEventListener("pageshow", restore);
-window.addEventListener("popstate", restore);
-restore();
-query.parentElement.hidden = live.hidden = false;
+search.closest('label').hidden = controls.hidden = false;
+search.value = params.get('q') ?? '';
+filter(cards.find(card => card.dataset.scene === params.get('scene')));

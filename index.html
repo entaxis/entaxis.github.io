@@ -16,21 +16,99 @@
 <link rel="icon" href="mark.svg"><script src="site.js"></script>
 <link rel="stylesheet" href="front.css">
 <script defer src="home-links.js"></script>
-<script defer src="claim.js"></script>
 <script defer src="hero.js"></script>
+<script type="module" src="featured.mjs"></script>
 <link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="site-search.css">
+<script type="module" src="site-search.mjs"></script>
 </head>
 <body><a class='skip' href='#main'>Skip to content</a>
 <header><div class='bar wrap'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a>
-<nav aria-label="Main navigation"><a href="examples.html">Examples</a><a href="world.html">World</a><a href="catalog.html">Catalog</a><a href="learn.html">Learn</a><a href="core.html">Install</a><a href="docs.html">Docs</a><a href="cli.html">CLI</a></nav>
-<button type="button" class="theme-control" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M20.5 14.3A8.8 8.8 0 019.7 3.5a8.8 8.8 0 1010.8 10.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></g></svg></button></div></header>
+<nav aria-label="Main navigation"><a href="examples.html">Examples</a><a href="catalog.html">Catalog</a><a href="learn.html">Learn</a><a href="core.html">Install</a><a href="docs.html">Docs</a><a href="cli.html">CLI</a></nav>
+<div class="site-tools">
+<button type="button" class="site-search-button" data-site-search hidden aria-label="Search site" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Search site">
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+  <span>Search</span> <kbd aria-hidden="true">Ctrl K</kbd>
+</button>
+<button type="button" class="theme-control" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M20.5 14.3A8.8 8.8 0 019.7 3.5a8.8 8.8 0 1010.8 10.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></g></svg></button></div></div></header>
 <main id="main" class="wrap">
-<section class='masthead' aria-labelledby='headline'><canvas id='hero-world' aria-hidden='true'></canvas>
-<div class='lead'><div class='logo-line'><div class="claim" aria-hidden="true"><span class="br l"></span><span class="stage"><span class="text">entaxis</span></span><span class="core"><span class="pulse"></span></span><span class="br r"></span></div></div>
-<h1 id='headline'>Making systems <em>executable.</em></h1>
-<div id="pitch" class="Column ">
-<p id="promise" class="intro">Model a system in Entaxis v2. Test what happens when a link fails, prove a rule and run the generated code in your browser.</p></div>
-<div class='actions'><a class='primary' href='playground.html'>Try the models</a><a href='core.html'>Get Entaxis v2</a></div></div>
+<section class="masthead" aria-labelledby="headline" data-hero="night">
+  <canvas id="aurora" aria-hidden="true"></canvas>
+  <div class="lead">
+    <p class="eyebrow rule">Entaxis v2</p>
+    <h1 id="headline">Making systems <em>executable.</em></h1>
+    <p id="promise" class="intro">Model a system in Entaxis v2. Test what happens when a link fails, prove a rule and run the generated code in your browser.</p>
+    <div class="actions">
+      <a class="primary" href="examples.html">Explore the scenes</a>
+      <a href="core.html">Get Entaxis v2</a>
+    </div>
+  </div>
+  <div class="hero-player">
+    <div class="hero-picks" role="group" aria-label="Interactive illustrations" hidden>
+      <button type="button" data-pick="night" aria-pressed="true" data-page="examples.html?scene=elevator" data-link="Explore the elevator">Night shift</button>
+      <button type="button" data-pick="signal" aria-pressed="false" data-page="catalog.html#files-audio" data-link="Explore audio functions">Signal path</button>
+      <button type="button" data-pick="rain" aria-pressed="false" data-page="examples.html?scene=living-world" data-link="Explore Living world">After the rain</button>
+    </div>
+    <div class="hero-frame">
+      <img src="previews/elevator.webp" width="640" height="320" alt="The elevator in cutaway">
+      <canvas id="hero-world" width="900" height="740" aria-hidden="true" hidden></canvas>
+    </div>
+    <div class="hero-controls" hidden>
+      <button type="button" id="hero-act">Call floor 1</button>
+      <button type="button" id="hero-motion">Pause</button>
+      <output id="hero-state" aria-live="off"></output>
+    </div>
+    <div class="hero-links">
+      <a id="hero-open" href="examples.html?scene=elevator">Explore the elevator →</a>
+      <a href="source/v2/hero.spec" download>hero.spec ↓</a>
+    </div>
+  </div>
+</section>
+<section class="paths experiments" aria-labelledby="featured">
+  <div class="section-head">
+    <h2 id="featured">Explore the scenes</h2>
+    <a href="examples.html">All scenes <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="featured-scenes"><article class="feature-scene">
+        <div class="feature-media" data-preview="living-world/index.html" aria-hidden="true" inert>
+          <img src="previews/living-world.webp" width="640" height="320" alt="" loading="lazy">
+        </div>
+        <div class="feature-copy">
+          <p class="eyebrow">Recorded run</p>
+          <h3><a href="examples.html?scene=living-world">Living world <span aria-hidden="true">→</span></a></h3>
+          <p>Walk among machines and creatures that inherit their shapes, hunt and raise new generations.</p>
+        </div>
+        <button type="button" class="feature-motion" hidden aria-label="Play preview of Living world"></button>
+      </article><article class="feature-scene">
+        <div class="feature-media" data-preview="living-cycle/index.html" aria-hidden="true" inert>
+          <img src="previews/living-cycle.webp" width="640" height="320" alt="" loading="lazy">
+        </div>
+        <div class="feature-copy">
+          <p class="eyebrow">Recorded run</p>
+          <h3><a href="examples.html?scene=living-cycle">Living cycle <span aria-hidden="true">→</span></a></h3>
+          <p>Follow a single store of matter through the soil, grazing herds, hunters and a network of fungi.</p>
+        </div>
+        <button type="button" class="feature-motion" hidden aria-label="Play preview of Living cycle"></button>
+      </article><article class="feature-scene">
+        <div class="feature-media" data-preview="living-hero/index.html" aria-hidden="true" inert>
+          <img src="previews/living-hero.webp" width="640" height="320" alt="" loading="lazy">
+        </div>
+        <div class="feature-copy">
+          <p class="eyebrow">Recorded run</p>
+          <h3><a href="examples.html?scene=living-hero">The flock <span aria-hidden="true">→</span></a></h3>
+          <p>Follow a hunter through the meadow. Watch the flock break apart and fireflies fall into rhythm.</p>
+        </div>
+        <button type="button" class="feature-motion" hidden aria-label="Play preview of The flock"></button>
+      </article></div>
+</section>
+<section class="paths quorum-guide" aria-labelledby="quorum-heading">
+  <div>
+    <p class="eyebrow rule">Try a rule</p>
+    <h2 id="quorum-heading">Can the cluster elect a leader?</h2>
+    <p>Five servers share a rule. More than half must be online to elect a leader.</p>
+    <p>Choose how many to disconnect. Try <strong>Elect</strong>, bring one back with <strong>Heal</strong> and try again.</p>
+    <a href="playground.html#consensus">Open the model →</a>
+  </div>
 <div class='rule-trace' id='try'><figure class='trace quorum'>
 <figcaption><span data-recorded>Recorded steps</span>
 <label class="split-control" hidden>Split size <select autocomplete="off">
@@ -40,188 +118,348 @@
 <fieldset class="kit-tabs"><legend class="sr">Follow a five-node cluster through a partition</legend>
     <input class="choice" type="radio" name="trace" id="step-0" checked>
       <label for="step-0">Start<span class="sr"> · Leader active, 5 online, term 1</span></label><div class="scene">
-    <svg viewBox="0 0 348 155" aria-hidden="true"><path class="linked" d="M174 81L56 127"/><path class="linked" d="M174 81L56 37"/><path class="linked" d="M174 81L292 37"/><path class="linked" d="M174 81L292 127"/><g class="elected" transform="translate(174 76)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="peer" transform="translate(56 121)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="peer" transform="translate(56 31)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="peer" transform="translate(292 31)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="peer" transform="translate(292 121)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
+    <svg viewBox="0 0 348 164" aria-hidden="true"><path class="linked" d="M174 87L57 133"/>
+      <line class="signal" x1="174" y1="87" x2="57" y2="133" pathLength="100"/><path class="linked" d="M174 87L57 41"/>
+      <line class="signal" x1="174" y1="87" x2="57" y2="41" pathLength="100"/><path class="linked" d="M174 87L291 41"/>
+      <line class="signal" x1="174" y1="87" x2="291" y2="41" pathLength="100"/><path class="linked" d="M174 87L291 133"/>
+      <line class="signal" x1="174" y1="87" x2="291" y2="133" pathLength="100"/><g class="elected" transform="translate(174 81)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="peer" transform="translate(57 127)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="peer" transform="translate(57 35)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="peer" transform="translate(291 35)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="peer" transform="translate(291 127)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
     </g></svg>
     <div class="reading"><strong>5/5</strong><span>online</span>
       <strong>1</strong><span>term</span></div>
-    <div class="status"><b>Leader active</b></div>
+    <div class="outcome">
+      <div class="status"><b>Leader active</b></div>
+      <code class="quorum-value">hasQuorum → true</code>
+    </div>
   </div>
 <input class="choice" type="radio" name="trace" id="step-1">
       <label for="step-1">Split<span class="sr"> · Three nodes lost, 2 online, term 1</span></label><div class="scene">
-    <svg viewBox="0 0 348 155" aria-hidden="true"><path class="linked" d="M174 81L56 127"/><path class="cut" d="M174 81L56 37"/><path class="cut" d="M174 81L292 37"/><path class="cut" d="M174 81L292 127"/><g class="peer" transform="translate(174 76)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="peer" transform="translate(56 121)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="offline" transform="translate(56 31)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="offline" transform="translate(292 31)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="offline" transform="translate(292 121)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
+    <svg viewBox="0 0 348 164" aria-hidden="true"><path class="linked" d="M174 87L57 133"/>
+      <line class="signal" x1="174" y1="87" x2="57" y2="133" pathLength="100"/><path class="cut" d="M174 87L57 41"/>
+      <line class="signal" x1="174" y1="87" x2="57" y2="41" pathLength="100"/><path class="cut" d="M174 87L291 41"/>
+      <line class="signal" x1="174" y1="87" x2="291" y2="41" pathLength="100"/><path class="cut" d="M174 87L291 133"/>
+      <line class="signal" x1="174" y1="87" x2="291" y2="133" pathLength="100"/><g class="peer" transform="translate(174 81)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="peer" transform="translate(57 127)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="offline" transform="translate(57 35)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="offline" transform="translate(291 35)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="offline" transform="translate(291 127)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
     </g></svg>
     <div class="reading"><strong>2/5</strong><span>online</span>
       <strong>1</strong><span>term</span></div>
-    <div class="status refused"><b>Three nodes lost</b></div>
+    <div class="outcome">
+      <div class="status refused"><b>Three nodes lost</b></div>
+      <code class="quorum-value">hasQuorum → false</code>
+    </div>
   </div>
 <input class="choice" type="radio" name="trace" id="step-2">
       <label for="step-2">Elect<span class="sr"> · Refused · no-quorum, 2 online, term 1</span></label><div class="scene">
-    <svg viewBox="0 0 348 155" aria-hidden="true"><path class="linked" d="M174 81L56 127"/><path class="cut" d="M174 81L56 37"/><path class="cut" d="M174 81L292 37"/><path class="cut" d="M174 81L292 127"/><g class="peer" transform="translate(174 76)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="peer" transform="translate(56 121)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="offline" transform="translate(56 31)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="offline" transform="translate(292 31)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="offline" transform="translate(292 121)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
+    <svg viewBox="0 0 348 164" aria-hidden="true"><path class="linked" d="M174 87L57 133"/>
+      <line class="signal" x1="174" y1="87" x2="57" y2="133" pathLength="100"/><path class="cut" d="M174 87L57 41"/>
+      <line class="signal" x1="174" y1="87" x2="57" y2="41" pathLength="100"/><path class="cut" d="M174 87L291 41"/>
+      <line class="signal" x1="174" y1="87" x2="291" y2="41" pathLength="100"/><path class="cut" d="M174 87L291 133"/>
+      <line class="signal" x1="174" y1="87" x2="291" y2="133" pathLength="100"/><g class="peer" transform="translate(174 81)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="peer" transform="translate(57 127)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="offline" transform="translate(57 35)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="offline" transform="translate(291 35)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="offline" transform="translate(291 127)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
     </g></svg>
     <div class="reading"><strong>2/5</strong><span>online</span>
       <strong>1</strong><span>term</span></div>
-    <div class="status refused"><b>Refused · no-quorum</b></div>
+    <div class="outcome">
+      <div class="status refused"><b>Refused · no-quorum</b></div>
+      <code class="quorum-value">hasQuorum → false</code>
+    </div>
   </div>
 <input class="choice" type="radio" name="trace" id="step-3">
       <label for="step-3">Heal<span class="sr"> · Majority restored, 3 online, term 1</span></label><div class="scene">
-    <svg viewBox="0 0 348 155" aria-hidden="true"><path class="linked" d="M174 81L56 127"/><path class="linked" d="M174 81L56 37"/><path class="cut" d="M174 81L292 37"/><path class="cut" d="M174 81L292 127"/><g class="peer" transform="translate(174 76)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="peer" transform="translate(56 121)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="peer" transform="translate(56 31)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="offline" transform="translate(292 31)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="offline" transform="translate(292 121)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
+    <svg viewBox="0 0 348 164" aria-hidden="true"><path class="linked" d="M174 87L57 133"/>
+      <line class="signal" x1="174" y1="87" x2="57" y2="133" pathLength="100"/><path class="linked" d="M174 87L57 41"/>
+      <line class="signal" x1="174" y1="87" x2="57" y2="41" pathLength="100"/><path class="cut" d="M174 87L291 41"/>
+      <line class="signal" x1="174" y1="87" x2="291" y2="41" pathLength="100"/><path class="cut" d="M174 87L291 133"/>
+      <line class="signal" x1="174" y1="87" x2="291" y2="133" pathLength="100"/><g class="peer" transform="translate(174 81)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="peer" transform="translate(57 127)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="peer" transform="translate(57 35)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="offline" transform="translate(291 35)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="offline" transform="translate(291 127)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
     </g></svg>
     <div class="reading"><strong>3/5</strong><span>online</span>
       <strong>1</strong><span>term</span></div>
-    <div class="status"><b>Majority restored</b></div>
+    <div class="outcome">
+      <div class="status"><b>Majority restored</b></div>
+      <code class="quorum-value">hasQuorum → true</code>
+    </div>
   </div>
 <input class="choice" type="radio" name="trace" id="step-4">
       <label for="step-4">Retry<span class="sr"> · New leader elected, 3 online, term 2</span></label><div class="scene">
-    <svg viewBox="0 0 348 155" aria-hidden="true"><path class="linked" d="M174 81L56 127"/><path class="linked" d="M174 81L56 37"/><path class="cut" d="M174 81L292 37"/><path class="cut" d="M174 81L292 127"/><g class="elected" transform="translate(174 76)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="peer" transform="translate(56 121)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="peer" transform="translate(56 31)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="offline" transform="translate(292 31)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
-    </g><g class="offline" transform="translate(292 121)">
-      <path class="pad" d="M-39 6L0-13 39 6 0 25Z"/>
-      <path class="rack" d="M-26-8L0-21 26-8V6L0 19-26 6Z"/>
-      <path class="lid" d="M-26-8L0-21 26-8 0 5Z"/>
-      <path class="detail" d="M0 5V19M-20 1l8 4m28-4 4-2"/>
-      <path class="leader" d="M-7-8l7-3.5L7-8 0-4.5Z"/>
+    <svg viewBox="0 0 348 164" aria-hidden="true"><path class="linked" d="M174 87L57 133"/>
+      <line class="signal" x1="174" y1="87" x2="57" y2="133" pathLength="100"/><path class="linked" d="M174 87L57 41"/>
+      <line class="signal" x1="174" y1="87" x2="57" y2="41" pathLength="100"/><path class="cut" d="M174 87L291 41"/>
+      <line class="signal" x1="174" y1="87" x2="291" y2="41" pathLength="100"/><path class="cut" d="M174 87L291 133"/>
+      <line class="signal" x1="174" y1="87" x2="291" y2="133" pathLength="100"/><g class="elected" transform="translate(174 81)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="peer" transform="translate(57 127)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="peer" transform="translate(57 35)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="offline" transform="translate(291 35)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
+    </g><g class="offline" transform="translate(291 127)">
+      <path class="halo" d="M-46 9L0-14 46 9 0 32Z"/>
+      <path class="pad" d="M-38 9L0-10 38 9 0 28Z"/>
+      <path class="rack" d="M-29-9L0-24 29-9V9L0 24-29 9Z"/>
+      <path class="facet" d="M-29-9L0 6V24L-29 9Z"/>
+      <path class="lid" d="M-29-9L0-24 29-9 0 6Z"/>
+      <path class="inset" d="M-18-9L0-18 18-9 0 0Z"/>
+      <path class="seam" d="M0 6V24M-29 0L0 15 29 0"/>
+      <path class="vent" d="M9 10V7M13 8V5M17 6V3M21 4V1M9 19V16M13 17V14M17 15V12M21 13V10"/>
+      <path class="light" d="M-23-1l6 3M-23 7l6 3"/>
+      <path class="leader" d="M-9-9l9-4.5L9-9 0-4.5Z"/>
     </g></svg>
     <div class="reading"><strong>3/5</strong><span>online</span>
       <strong>2</strong><span>term</span></div>
-    <div class="status"><b>New leader elected</b></div>
+    <div class="outcome">
+      <div class="status"><b>New leader elected</b></div>
+      <code class="quorum-value">hasQuorum → true</code>
+    </div>
   </div>
   </fieldset>
 <pre class="spec-code" tabindex="0"><code><span class="tok-keyword">fn</span> hasQuorum(healthy: <span class="tok-keyword">Int</span>, nodes: <span class="tok-keyword">Int</span>) -&gt; <span class="tok-keyword">Bool</span> {
@@ -233,7 +471,7 @@
 }</code></pre>
 <span class="sr" role="status"></span>
 </figure></div>
-<button type='button' data-logo-toggle hidden>Pause</button></section>
+</section>
 <div id="evidence" class="Column paths">
 <div id="results-head" class="Row section-head"><h2 id="results-title">Claims you can check</h2>
 <a id="examples" href="catalog.html">Explore the SDK catalog</a></div>
@@ -250,110 +488,32 @@
 <p id="dispatch-mode" class="eyebrow">Recorded shifts · Warehouse</p><h2 id="dispatch-result">21 → 79 orders shipped</h2>
 <p id="dispatch-detail">Across 4,096 simulated shifts, the best plan cut waiting from 435 to 283 order periods. Cost rose from 188 to 402 units.</p>
 <a id="dispatch-open" href="hill-climb.html">Compare the shifts</a></div></div></div>
-<div id="products" class="Column paths">
-<div id="products-head" class="Row section-head"><h2 id="products-title">Pick a starting point</h2>
-<a id="tutorial-open" href="learn.html">Follow the Entaxis tutorial</a></div>
-<div id="toolkit" class="Grid cards">
-<div id="product-runtime" class="Column card">
-<p id="runtime-kind" class="eyebrow">Check and generate</p><h2 id="runtime-name">Entaxis v2</h2>
-<p id="runtime-detail">Check a property and generate JavaScript from the same model.</p>
-<a id="runtime-open" href="core.html">Choose a download</a></div>
-<div id="product-dev-tools" class="Column card">
-<p id="dev-kind" class="eyebrow">Verification</p><h2 id="dev-name">Model checking</h2>
-<p id="dev-detail">See how a complete search differs from testing a few inputs.</p>
-<a id="dev-open" href="model-checking.html">Explore a property</a></div>
-<div id="product-entaxis-ui" class="Column card">
-<p id="ui-kind" class="eyebrow">Interface archive</p><h2 id="ui-name">Entaxis UI</h2>
-<p id="ui-detail">Explore the six layers of the earlier UI toolkit, from controls to browser output.</p>
-<a id="ui-open" href="ui.html">See the UI layers</a></div></div>
-<div id="also" class="Row also">
-<div id="also-spec" class="Column ">
-<a id="spec-open" href="tools.html">Dev Tools</a>
-<p id="spec-detail">covers the earlier editor integrations.</p></div>
-<div id="also-studio" class="Column ">
-<a id="studio-open" href="studio.html">UI Studio</a>
-<p id="studio-detail">compares two layouts of a screen.</p></div>
-<div id="also-slot" class="Column ">
-<a id="slot-open" href="tools.html">slot</a>
-<p id="slot-detail">shares one build pool between sessions.</p></div>
-<div id="also-worktree" class="Column ">
-<a id="worktree-open" href="tools.html">worktree</a>
-<p id="worktree-detail">gives each agent its own Git checkout.</p></div></div></div>
-<section class='paths experiments'><div class='section-head'><h2>Run or replay</h2><a href="examples.html">All examples</a></div><div class='cards'>
-<article class='showcase' data-keywords="hill climbing exploration mutations measured KPIs inspection rework"><svg class='example-preview' viewBox='0 0 390 160' aria-hidden='true'><path opacity=".36" d="M-20 1l340 170M35 -10l365 183M36 67l170 85m36 -146l174 87"/>
-       <path class="wire" d="M98 54L8 9M65 92l63 32m171 11l85 42m-35 -69l62 31"/>
-       <path class="face" d="M79 45l196 98v9L79 54z"/>
-       <path class="side" d="M275 143l54 -27v9l-54 27z"/>
-       <path class="cap" d="M79 45l54 -27 196 98 -54 27z"/><path d='M79 45l54 -27'/><path d='M93 52l54 -27'/><path d='M107 59l54 -27'/><path d='M121 66l54 -27'/><path d='M135 73l54 -27'/><path d='M149 80l54 -27'/><path d='M163 87l54 -27'/><path d='M177 94l54 -27'/><path d='M191 101l54 -27'/><path d='M205 108l54 -27'/><path d='M219 115l54 -27'/><path d='M233 122l54 -27'/><path d='M247 129l54 -27'/><path d='M261 136l54 -27'/><path d='M275 143l54 -27'/><g transform='translate(116 43)'><path class="face" d="M-21 -23v23L0 11v-23z"/>
-             <path class="side" d="M0 -12v23L21 0v-23z"/>
-             <path class="cap" d="M-21 -23l21 -11 21 11 -21 11z"/>
-             <path class="lit" d="M-14 -26.5l6 -3.2 21 11v8l-6 3.2v-8z"/>
-             <path d="M-16 -9l8 4m-8 -1l5 2.5"/></g><g transform='translate(179 74)'><path class="face" d="M-21 -23v23L0 11v-23z"/>
-             <path class="side" d="M0 -12v23L21 0v-23z"/>
-             <path class="cap" d="M-21 -23l21 -11 21 11 -21 11z"/>
-             <path class="lit" d="M-14 -26.5l6 -3.2 21 11v8l-6 3.2v-8z"/>
-             <path d="M-16 -9l8 4m-8 -1l5 2.5"/></g><g transform='translate(242 105)'><path class="face" d="M-21 -23v23L0 11v-23z"/>
-             <path class="side" d="M0 -12v23L21 0v-23z"/>
-             <path class="cap" d="M-21 -23l21 -11 21 11 -21 11z"/>
-             <path class="lit" d="M-14 -26.5l6 -3.2 21 11v8l-6 3.2v-8z"/>
-             <path d="M-16 -9l8 4m-8 -1l5 2.5"/></g></svg><span class="example-mode runnable">Live model + replay</span><h3><a href="hill-climb.html">Tune a dispatch warehouse</a></h3><p>Adjust staffing and truck schedules to ship more orders with less waiting.</p></article>
-<article class='showcase' data-keywords="infrastructure architecture reliability availability outage incident caching capacity"><svg class='example-preview' viewBox='0 0 390 160' aria-hidden='true'><path opacity=".4" d="M-20 105l123 -61 91 45 93 -46 120 60M-20 112l123 -61 91 45 93 -46 120 60"/>
-       <path d="M0 155l102 -51 93 46 93 -46 103 51M102 104l93 -46 93 46"/>
-       <path class="wire" d="M100 104H290M195 58v92"/>
-       <path class="face" d="M195 87l30 15v7l-30 15 -30 -15v-7z"/>
-       <path class="cap" d="M195 87l30 15 -30 15 -30 -15z"/>
-       <path class="lit" d="M181 102l14 -7 14 7 -14 7z"/><g transform='translate(102 104)'><g transform='translate(0 -0)'><path class="face" d="M-39 -14L0 5v14L-39 0z"/>
-                 <path class="side" d="M0 5l39 -19V0L0 19z"/>
-                 <path class="cap" d="M0 -33l39 19L0 5l-39 -19z"/>
-                 <path d="M-34 -5L-15 4"/>
-                 <circle class="lit" cx="-7" cy="8" r="2.5"/></g><g transform='translate(0 -18)'><path class="face" d="M-39 -14L0 5v14L-39 0z"/>
-                 <path class="side" d="M0 5l39 -19V0L0 19z"/>
-                 <path class="cap" d="M0 -33l39 19L0 5l-39 -19z"/>
-                 <path d="M-34 -5L-15 4"/>
-                 <circle class="lit" cx="-7" cy="8" r="2.5"/></g><g transform='translate(0 -36)'><path class="face" d="M-39 -14L0 5v14L-39 0z"/>
-                 <path class="side" d="M0 5l39 -19V0L0 19z"/>
-                 <path class="cap" d="M0 -33l39 19L0 5l-39 -19z"/>
-                 <path d="M-34 -5L-15 4"/>
-                 <circle class="lit" cx="-7" cy="8" r="2.5"/></g></g><g transform='translate(288 104)'><g transform='translate(0 -0)'><path class="face" d="M-39 -14L0 5v14L-39 0z"/>
-                 <path class="side" d="M0 5l39 -19V0L0 19z"/>
-                 <path class="cap" d="M0 -33l39 19L0 5l-39 -19z"/>
-                 <path d="M-34 -5L-15 4"/>
-                 <circle class="lit" cx="-7" cy="8" r="2.5"/></g><g transform='translate(0 -18)'><path class="face" d="M-39 -14L0 5v14L-39 0z"/>
-                 <path class="side" d="M0 5l39 -19V0L0 19z"/>
-                 <path class="cap" d="M0 -33l39 19L0 5l-39 -19z"/>
-                 <path d="M-34 -5L-15 4"/>
-                 <circle class="lit" cx="-7" cy="8" r="2.5"/></g><g transform='translate(0 -36)'><path class="face" d="M-39 -14L0 5v14L-39 0z"/>
-                 <path class="side" d="M0 5l39 -19V0L0 19z"/>
-                 <path class="cap" d="M0 -33l39 19L0 5l-39 -19z"/>
-                 <path d="M-34 -5L-15 4"/>
-                 <circle class="lit" cx="-7" cy="8" r="2.5"/></g></g></svg><span class="example-mode runnable">Live model + replay</span><h3><a href="resilience.html">Reduce service downtime</a></h3><p>Compare failover and replication settings for a two-zone service on a fixed budget.</p></article>
-<article class='showcase' data-keywords="animation 3d world evolution genetics mutation crossover hill climbing walk agents inspect"><img class='example-preview' src='previews/living-world.webp' width='640' height='320' loading='lazy' alt=''><span class="example-mode">3D replay</span><h3><a href="living-world.html">Walk among systems that evolve</a></h3><p>Beings grown from body plans mate, mutate, tune their drives by hill climbing and die in a world you can walk through.</p></article></div></section>
-<div id="goal" class="Column paths">
-<div id="goal-head" class="Row section-head"><h2 id="goal-title">Earlier test reports</h2></div>
-<div id="open-list" class="Column open-list">
-<div id="target" class="Row ">
-<p id="target-count" class="count">75 of 156</p>
-<p id="target-detail">combinations of placement and target passed the recorded scenarios.</p>
-<a id="matrix" href="matrix.html">Open the matrix</a></div>
-<div id="limits" class="Row ">
-<p id="limits-count" class="count">7 of 9</p>
-<p id="limits-detail">Order Inbox goals have a recorded test. Starting from a prompt and the CI check are open.</p>
-<a id="limits-open" href="order-inbox.html">Read the test</a></div></div></div>
 <section class='census' aria-labelledby='catalog'><div><h2 id='catalog'><a href="world.html">Explore Entaxis v2 in 3D</a></h2>
 <p>SDK 2.0.0-rc.8 · <a href="catalog.html">Browse the catalog</a> · <a href="rfc.html">Find RFC declarations</a></p></div>
 <dl><div><dt>files</dt><dd>202</dd></div><div><dt>systems</dt><dd>155</dd></div><div><dt>operations</dt><dd>692</dd></div></dl></section>
+<section class="paths" id="products">
+<div class="section-head"><h2>Build your own model</h2>
+<a href="docs.html">Documentation <span aria-hidden="true">→</span></a></div>
+<div class="cards">
+  <div class="card"><h3>Try a rule</h3>
+    <p>Request four loans from a shelf with three copies. Watch the model refuse the fourth.</p>
+    <a href="learn.html#lesson-library">Start the tutorial</a></div>
+  <div class="card"><h3>Check every state</h3>
+    <p>See how a complete search differs from testing a few inputs.</p>
+    <a href="model-checking.html">Check the lending rule</a></div>
+  <div class="card"><h3>Run it locally</h3>
+    <p>Install Entaxis v2, try the bundled example and generate JavaScript from your own file.</p>
+    <a href="core.html">Choose a download</a></div>
+</div></section>
 <div id="explore" class="Row reference"><h2 id="next">Explore Entaxis</h2>
-<div id="guides" class="Row ">
+<div id="guides" class="Row">
 <a id="language" href="language.html">The language</a>
 <a href="cli.html">CLI reference</a>
-<a href="examples.html?live=1">Live models</a>
+<a href="playground.html">Try the models</a>
 <a href="catalog.html">SDK catalog</a>
 <a id="manual" href="docs.html">Documentation</a>
-<a id="syntax" href="reference.html">0.7.3 reference</a>
-<a id="features" href="features.html">Features</a>
-<a id="recordings" href="field-guide.html">Field guide</a>
-<a id="changes" href="changes.html">Changelog</a></div></div>
+<a href="archive.html">Archive</a></div></div>
 
 </main>
-<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.8</span><a href="docs.html">Documentation</a></div></footer>
+<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.8</span><a href="docs.html">Documentation</a><a href="archive.html">Archive</a></div></footer>
 </body></html>

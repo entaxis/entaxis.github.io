@@ -505,6 +505,61 @@ export function kernel$consensus_hasQuorum($healthy, $nodes) {
   });
 }
 
+function pure$hero_ramp($start, $goal, $phase) {
+  const $x = ($phase < 0n) ? 0n : (($phase > 1000n) ? 1000n : $phase);
+  return checked($start + divide(checked(checked(checked(checked($goal - $start) * $x) * $x) * checked(3000n - checked(2n * $x))), 1000000000n));
+}
+
+/**
+ * Kernel "hero_ramp".
+ * @param {bigint} $start Int64
+ * @param {bigint} $goal Int64
+ * @param {bigint} $phase Int64
+ * @returns {Returned<bigint>} Int64
+ */
+export function kernel$hero_ramp($start, $goal, $phase) {
+  return attempt(() => {
+    const input = accept("input", pick([["start", int64], ["goal", int64], ["phase", int64]]), { start: $start, goal: $goal, phase: $phase });
+    return Object.freeze({ status: "returned", value: pure$hero_ramp(input.start, input.goal, input.phase) });
+  });
+}
+
+function pure$hero_doors($position, $goal, $initial, $elapsed, $arrival) {
+  return ($elapsed < 500n) ? pure$hero_ramp($initial, 0n, checked($elapsed * 2n)) : ((($position === $goal) && ($elapsed >= $arrival)) ? pure$hero_ramp(0n, 1000n, checked(checked($elapsed - $arrival) * 2n)) : 0n);
+}
+
+/**
+ * Kernel "hero_doors".
+ * @param {bigint} $position Int64
+ * @param {bigint} $goal Int64
+ * @param {bigint} $initial Int64
+ * @param {bigint} $elapsed Int64
+ * @param {bigint} $arrival Int64
+ * @returns {Returned<bigint>} Int64
+ */
+export function kernel$hero_doors($position, $goal, $initial, $elapsed, $arrival) {
+  return attempt(() => {
+    const input = accept("input", pick([["position", int64], ["goal", int64], ["initial", int64], ["elapsed", int64], ["arrival", int64]]), { position: $position, goal: $goal, initial: $initial, elapsed: $elapsed, arrival: $arrival });
+    return Object.freeze({ status: "returned", value: pure$hero_doors(input.position, input.goal, input.initial, input.elapsed, input.arrival) });
+  });
+}
+
+function pure$hero_scale($sample) {
+  return divide(checked($sample * 19661n), 32768n);
+}
+
+/**
+ * Kernel "hero_scale".
+ * @param {bigint} $sample Int64
+ * @returns {Returned<bigint>} Int64
+ */
+export function kernel$hero_scale($sample) {
+  return attempt(() => {
+    const input = accept("input", pick([["sample", int64]]), { sample: $sample });
+    return Object.freeze({ status: "returned", value: pure$hero_scale(input.sample) });
+  });
+}
+
 function pure$library_available($copies, $on_loan) {
   return checked($copies - $on_loan);
 }

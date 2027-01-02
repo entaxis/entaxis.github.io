@@ -8,7 +8,7 @@
   };
   const MODE_RING = { roam: 0.32, stalk: 0.9, strike: 1.0, rest: 0.1 };
   const BOID_COLOR = [0.96, 0.92, 0.84];
-  const MAX_FLIES = 64, MAX_WAVES = 4, TRAIL = 32, TRAIL_EVERY = 0.05;
+  const TRAIL = 32, TRAIL_EVERY = 0.05;
 
   // ---------- matrices, column-major ----------
   function perspective(fovy, aspect, near, far) {
@@ -32,152 +32,6 @@
       o[c * 4 + r] = s;
     }
     return o;
-  }
-
-  // ---------- shaders ----------
-  const SKY_VS = `#version 300 es
-in vec2 aPos; out vec2 vUv;
-void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.999, 1.0); }`;
-  const SKY_FS = `#version 300 es
-precision highp float;
-in vec2 vUv; out vec4 o;
-uniform float uLight, uTime, uDpr;
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-void main() {
-  vec3 top = mix(vec3(0.010, 0.014, 0.032), vec3(0.045, 0.115, 0.20), uLight);
-  vec3 low = mix(vec3(0.026, 0.040, 0.085), vec3(0.14, 0.27, 0.33), uLight);
-  float dusk = smoothstep(0.0, 0.3, uLight) * (1.0 - smoothstep(0.35, 0.9, uLight));
-  low += vec3(0.30, 0.13, 0.07) * dusk;
-  vec3 c = mix(low, top, smoothstep(0.0, 1.0, vUv.y));
-  vec2 cell = floor(gl_FragCoord.xy / (3.0 * uDpr));
-  float h = hash(cell);
-  float star = step(0.9966, h) * (0.55 + 0.45 * sin(uTime * 1.3 + h * 90.0));
-  c += vec3(0.72, 0.8, 1.0) * star * (1.0 - uLight) * smoothstep(0.25, 0.85, vUv.y) * 0.75;
-  o = vec4(c, 1.0);
-}`;
-
-  const GROUND_VS = `#version 300 es
-in vec2 aXZ;
-uniform mat4 uVP; uniform sampler2D uA, uB; uniform float uMix;
-out vec3 vPos; out float vGrass;
-float grassAt(vec2 xz) {
-  vec2 uv = clamp((xz + 1.0) * 0.5, 0.0, 1.0);
-  return mix(texture(uA, uv).r, texture(uB, uv).r, uMix);
-}
-void main() {
-  float g = grassAt(aXZ);
-  float edge = max(abs(aXZ.x), abs(aXZ.y));
-  float h = (g * 0.16 + 0.015 * sin(aXZ.x * 5.0 + 1.3) * cos(aXZ.y * 4.0)) * (1.0 - smoothstep(1.0, 1.3, edge));
-  vPos = vec3(aXZ.x, h, aXZ.y);
-  vGrass = g;
-  gl_Position = uVP * vec4(vPos, 1.0);
-}`;
-  const GROUND_FS = `#version 300 es
-precision highp float;
-in vec3 vPos; in float vGrass; out vec4 o;
-uniform vec3 uSun; uniform float uLight, uTime;
-uniform vec4 uFlies[${MAX_FLIES}]; uniform int uFlyCount;
-uniform vec4 uHunter; uniform vec3 uHunterColor;
-uniform vec4 uWaves[${MAX_WAVES}];
-void main() {
-  vec3 n = normalize(cross(dFdx(vPos), dFdy(vPos)));
-  if (n.y < 0.0) n = -n;
-  float diff = max(dot(n, uSun), 0.0);
-  vec3 soil = vec3(0.055, 0.065, 0.09);
-  vec3 grass = vec3(0.06, 0.44, 0.36);
-  float g = smoothstep(0.03, 0.9, vGrass);
-  vec3 base = mix(soil, grass, g);
-  vec3 amb = mix(vec3(0.16, 0.19, 0.34), vec3(0.3, 0.36, 0.42), uLight);
-  vec3 col = base * (amb + diff * (uLight * vec3(0.85, 0.8, 0.7) + (1.0 - uLight) * vec3(0.1, 0.13, 0.22)));
-  col += grass * g * 0.16 * (1.0 - uLight);
-  float inside = 1.0 - step(1.0, max(abs(vPos.x), abs(vPos.z)));
-  vec2 cell = (vPos.xz + 1.0) * 6.0;
-  vec2 f = abs(fract(cell - 0.5) - 0.5) / fwidth(cell);
-  float line = 1.0 - min(min(f.x, f.y), 1.0);
-  col += vec3(0.4, 0.75, 1.0) * line * 0.09 * inside;
-  for (int i = 0; i < ${MAX_FLIES}; i++) {
-    if (i >= uFlyCount) break;
-    vec4 fl = uFlies[i];
-    vec2 d = vPos.xz - fl.xz;
-    col += vec3(0.75, 0.95, 0.4) * fl.w * exp(-dot(d, d) / 0.018) * 0.55;
-  }
-  float dh = distance(vPos.xz, uHunter.xy);
-  col += uHunterColor * smoothstep(0.014, 0.0, abs(dh - uHunter.z)) * uHunter.w * 0.6;
-  col += uHunterColor * exp(-dh * dh / 0.003) * 0.3;
-  for (int i = 0; i < ${MAX_WAVES}; i++) {
-    vec4 w = uWaves[i];
-    float dw = distance(vPos.xz, w.xy);
-    col += vec3(1.0, 0.42, 0.24) * smoothstep(0.035, 0.0, abs(dw - w.z)) * w.w;
-  }
-  float edge = max(abs(vPos.x), abs(vPos.z));
-  o = vec4(col, 1.0 - smoothstep(0.92, 1.3, edge));
-}`;
-
-  const AGENT_VS = `#version 300 es
-in vec3 aPos; in vec3 aNormal; in vec4 aInst; in vec4 aStyle; in float aGlow;
-uniform mat4 uVP;
-out vec3 vN; out vec3 vColor; out float vGlow;
-void main() {
-  float c = cos(aInst.w), s = sin(aInst.w);
-  vec3 p = aPos * aStyle.x;
-  vN = vec3(c * aNormal.x - s * aNormal.z, aNormal.y, s * aNormal.x + c * aNormal.z);
-  vColor = aStyle.yzw; vGlow = aGlow;
-  gl_Position = uVP * vec4(vec3(c * p.x - s * p.z, p.y, s * p.x + c * p.z) + aInst.xyz, 1.0);
-}`;
-  const AGENT_FS = `#version 300 es
-precision highp float;
-in vec3 vN; in vec3 vColor; in float vGlow; out vec4 o;
-uniform vec3 uSun; uniform float uLight;
-void main() {
-  float d = max(dot(normalize(vN), uSun), 0.0);
-  vec3 amb = mix(vec3(0.22, 0.24, 0.38), vec3(0.5, 0.55, 0.6), uLight);
-  o = vec4(vColor * (amb + d * (0.25 + 0.75 * uLight)) + vColor * vGlow, 1.0);
-}`;
-
-  const LINE_VS = `#version 300 es
-in vec3 aPos; in vec4 aColor; uniform mat4 uVP; out vec4 vC;
-void main() { vC = aColor; gl_Position = uVP * vec4(aPos, 1.0); }`;
-  const LINE_FS = `#version 300 es
-precision highp float;
-in vec4 vC; out vec4 o;
-void main() { o = vC; }`;
-
-  const FLY_VS = `#version 300 es
-in vec3 aPos; in float aI; uniform mat4 uVP; uniform float uPx; out float vI;
-void main() {
-  vI = aI;
-  gl_Position = uVP * vec4(aPos, 1.0);
-  gl_PointSize = uPx * (0.45 + 1.7 * aI) / gl_Position.w;
-}`;
-  const FLY_FS = `#version 300 es
-precision highp float;
-in float vI; out vec4 o;
-void main() {
-  vec2 d = gl_PointCoord * 2.0 - 1.0;
-  float r2 = dot(d, d);
-  if (r2 > 1.0) discard;
-  float a = exp(-r2 * 3.5);
-  vec3 c = mix(vec3(0.45, 0.8, 0.3), vec3(1.0, 0.98, 0.62), vI);
-  o = vec4(c * a * (0.14 + vI), 1.0);
-}`;
-
-  function compile(gl, vs, fs) {
-    const prog = gl.createProgram();
-    for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
-      gl.attachShader(prog, s);
-    }
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
-    const cache = {};
-    return {
-      prog,
-      u: (name) => (name in cache ? cache[name] : (cache[name] = gl.getUniformLocation(prog, name))),
-      a: (name) => gl.getAttribLocation(prog, name),
-    };
   }
 
   // A dart pointing along +x, with a flat normal per face.
@@ -224,95 +78,11 @@ void main() {
     const params = new URLSearchParams(location.search);
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let still = motion.matches && params.get("motion") !== "1";
-    const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, premultipliedAlpha: false });
+    const surface = window.EntaxisSurface?.open(canvas, "field", { mesh: dart() });
     const say = (text) => { if (opts.status) opts.status.textContent = text; };
-    if (!gl) { canvas.classList.add("hero-fallback"); say("WebGL2 is unavailable. Showing a recorded frame."); return; }
+    if (!surface) { canvas.classList.add("hero-fallback"); say("3D is unavailable. Showing a recorded frame."); return; }
 
-    const sky = compile(gl, SKY_VS, SKY_FS), ground = compile(gl, GROUND_VS, GROUND_FS);
-    const agent = compile(gl, AGENT_VS, AGENT_FS), line = compile(gl, LINE_VS, LINE_FS), fly = compile(gl, FLY_VS, FLY_FS);
-
-    // Sky: one triangle over the screen.
-    const skyVao = gl.createVertexArray();
-    gl.bindVertexArray(skyVao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(sky.a("aPos"));
-    gl.vertexAttribPointer(sky.a("aPos"), 2, gl.FLOAT, false, 0, 0);
-
-    // Ground: a grid wider than the habitat, faded at its rim.
-    const GRID = 140, EXT = 1.32;
-    const groundVerts = new Float32Array((GRID + 1) * (GRID + 1) * 2);
-    for (let j = 0, k = 0; j <= GRID; j++) for (let i = 0; i <= GRID; i++) {
-      groundVerts[k++] = -EXT + (2 * EXT * i) / GRID;
-      groundVerts[k++] = -EXT + (2 * EXT * j) / GRID;
-    }
-    const groundIdx = new Uint16Array(GRID * GRID * 6);
-    for (let j = 0, k = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) {
-      const a = j * (GRID + 1) + i, b = a + 1, c = a + GRID + 1, d = c + 1;
-      groundIdx.set([a, c, b, b, c, d], k);
-      k += 6;
-    }
-    const groundVao = gl.createVertexArray();
-    gl.bindVertexArray(groundVao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, groundVerts, gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(ground.a("aXZ"));
-    gl.vertexAttribPointer(ground.a("aXZ"), 2, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, groundIdx, gl.STATIC_DRAW);
-
-    function grassTexture() {
-      const t = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      return t;
-    }
-    const texA = grassTexture(), texB = grassTexture();
-    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    function upload(tex, cells, side) {
-      const data = new Uint8Array(side * side);
-      for (let i = 0; i < data.length; i++) data[i] = Math.round(Math.min(Math.max(cells[i], 0), 1) * 255);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, side, side, 0, gl.RED, gl.UNSIGNED_BYTE, data);
-    }
-
-    // Agents: one dart, drawn once per agent and once for the hunter.
-    const agentVao = gl.createVertexArray();
-    gl.bindVertexArray(agentVao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, dart(), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(agent.a("aPos"));
-    gl.vertexAttribPointer(agent.a("aPos"), 3, gl.FLOAT, false, 24, 0);
-    gl.enableVertexAttribArray(agent.a("aNormal"));
-    gl.vertexAttribPointer(agent.a("aNormal"), 3, gl.FLOAT, false, 24, 12);
-    const instBuf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
-    for (const [name, size, offset] of [["aInst", 4, 0], ["aStyle", 4, 16], ["aGlow", 1, 32]]) {
-      const loc = agent.a(name);
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 36, offset);
-      gl.vertexAttribDivisor(loc, 1);
-    }
-
-    const lineVao = gl.createVertexArray(), lineBuf = gl.createBuffer();
-    gl.bindVertexArray(lineVao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
-    gl.enableVertexAttribArray(line.a("aPos"));
-    gl.vertexAttribPointer(line.a("aPos"), 3, gl.FLOAT, false, 28, 0);
-    gl.enableVertexAttribArray(line.a("aColor"));
-    gl.vertexAttribPointer(line.a("aColor"), 4, gl.FLOAT, false, 28, 12);
-
-    const flyVao = gl.createVertexArray(), flyBuf = gl.createBuffer();
-    gl.bindVertexArray(flyVao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, flyBuf);
-    gl.enableVertexAttribArray(fly.a("aPos"));
-    gl.vertexAttribPointer(fly.a("aPos"), 3, gl.FLOAT, false, 16, 0);
-    gl.enableVertexAttribArray(fly.a("aI"));
-    gl.vertexAttribPointer(fly.a("aI"), 1, gl.FLOAT, false, 16, 12);
-    gl.bindVertexArray(null);
+    const { maxLights: MAX_FLIES, maxWaves: MAX_WAVES } = surface;
 
     // ---------- the run ----------
     const frames = [];
@@ -394,8 +164,8 @@ void main() {
       const A = frames[i], B = frames[i + 1];
       const k = Math.min(Math.max((clock - A.t) / Math.max(B.t - A.t, 1e-6), 0), 1);
       const side = Math.round(Math.sqrt(A.cells.length));
-      if (shownA !== A.t) { upload(texA, A.cells, side); shownA = A.t; }
-      if (shownB !== B.t) { upload(texB, B.cells, side); shownB = B.t; }
+      if (shownA !== A.t) { surface.uploadField(0, A.cells, side); shownA = A.t; }
+      if (shownB !== B.t) { surface.uploadField(1, B.cells, side); shownB = B.t; }
 
       // A strike is seen when its tick is reached.
       if (lastStrikes === null) lastStrikes = A.hunter.strikes;
@@ -426,30 +196,17 @@ void main() {
       const offset = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, shift, lift, 0, 1]);
       const vp = multiply(offset, multiply(proj, lookAt(eye, [0, 0.02, 0], [0, 1, 0])));
 
-      gl.viewport(0, 0, width, height);
-      gl.clearColor(0, 0, 0, 1);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-
-      gl.disable(gl.DEPTH_TEST);
-      gl.disable(gl.BLEND);
-      gl.useProgram(sky.prog);
-      gl.uniform1f(sky.u("uLight"), light);
-      gl.uniform1f(sky.u("uTime"), wall);
-      gl.uniform1f(sky.u("uDpr"), dpr);
-      gl.bindVertexArray(skyVao);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-
       // Fireflies: places and phases from the chorus; brightness is the flash of the phase.
       const n = Math.min(A.phases.length, B.phases.length, MAX_FLIES);
       const dark = 1 - light;
-      const flies = new Float32Array(n * 4), flyUniform = new Float32Array(MAX_FLIES * 4);
+      const flies = new Float32Array(n * 4), glowPoints = new Float32Array(MAX_FLIES * 4);
       for (let f = 0; f < n; f++) {
         const p = lerpAngle(A.phases[f], B.phases[f], k);
         const flash = Math.pow(Math.max(Math.cos(p), 0), 12) * (0.2 + 0.8 * dark) + 0.18 * dark;
         const s = B.spots[f];
         const y = cellsAt(s.x, s.z) * 0.16 + 0.2 + 0.26 * fract(Math.sin(f * 91.7) * 43758.5) + 0.025 * Math.sin(wall * 1.3 + f * 2.1);
         flies.set([s.x, y, s.z, flash], f * 4);
-        flyUniform.set([s.x, y, s.z, flash * dark], f * 4);
+        glowPoints.set([s.x, y, s.z, flash * dark], f * 4);
       }
 
       const h = { x: lerp(A.hunter.x, B.hunter.x, k), z: lerp(A.hunter.z, B.hunter.z, k) };
@@ -457,30 +214,8 @@ void main() {
       const hc = MODE_COLOR[mode] || MODE_COLOR.roam;
       for (const w of waves) w.age = clock - w.born;
       while (waves.length && waves[0].age > 1.4) waves.shift();
-      const waveUniform = new Float32Array(MAX_WAVES * 4);
-      waves.forEach((w, j) => waveUniform.set([w.x, w.z, 0.08 + w.age * 0.5, Math.max(0, 1 - w.age / 1.4)], j * 4));
-
-      gl.enable(gl.DEPTH_TEST);
-      gl.depthMask(true);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      gl.useProgram(ground.prog);
-      gl.uniformMatrix4fv(ground.u("uVP"), false, vp);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texA);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texB);
-      gl.uniform1i(ground.u("uA"), 0);
-      gl.uniform1i(ground.u("uB"), 1);
-      gl.uniform1f(ground.u("uMix"), k);
-      gl.uniform3fv(ground.u("uSun"), sun);
-      gl.uniform1f(ground.u("uLight"), light);
-      gl.uniform1f(ground.u("uTime"), wall);
-      gl.uniform4fv(ground.u("uFlies"), flyUniform);
-      gl.uniform1i(ground.u("uFlyCount"), n);
-      gl.uniform4f(ground.u("uHunter"), h.x, h.z, lerp(A.hunter.sight, B.hunter.sight, k), MODE_RING[mode] || 0.3);
-      gl.uniform3fv(ground.u("uHunterColor"), hc);
-      gl.uniform4fv(ground.u("uWaves"), waveUniform);
-      gl.bindVertexArray(groundVao);
-      gl.drawElements(gl.TRIANGLES, groundIdx.length, gl.UNSIGNED_SHORT, 0);
+      const waveRings = new Float32Array(MAX_WAVES * 4);
+      waves.forEach((w, j) => waveRings.set([w.x, w.z, 0.08 + w.age * 0.5, Math.max(0, 1 - w.age / 1.4)], j * 4));
 
       // The flock and the hunter as darts on the grass, heading where they move.
       const count = Math.min(A.boids.length, B.boids.length);
@@ -496,15 +231,6 @@ void main() {
       const pulse = mode === "stalk" ? 0.55 + 0.35 * Math.sin(wall * 9) : mode === "strike" ? 1.6 : mode === "rest" ? 0.1 : 0.4;
       const hy = groundY(cellsAt(h.x, h.z), h.x, h.z) + 0.08;
       inst.set([h.x, hy, h.z, Math.atan2(lerp(A.hunter.vz, B.hunter.vz, k), lerp(A.hunter.vx, B.hunter.vx, k)), 0.13, ...hc, pulse], count * 9);
-      gl.disable(gl.BLEND);
-      gl.useProgram(agent.prog);
-      gl.uniformMatrix4fv(agent.u("uVP"), false, vp);
-      gl.uniform3fv(agent.u("uSun"), sun);
-      gl.uniform1f(agent.u("uLight"), light);
-      gl.bindVertexArray(agentVao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, inst, gl.DYNAMIC_DRAW);
-      gl.drawArraysInstanced(gl.TRIANGLES, 0, 18, count + 1);
 
       // Trails behind the agents, and the hunter's line to the agent it watches.
       if (trails.length !== count) { trails.length = 0; for (let b = 0; b < count; b++) trails.push([]); }
@@ -525,30 +251,11 @@ void main() {
           seg.push(h.x, hy, h.z, ...hc, 0.7, aim.x, ay, aim.z, ...hc, 0.15);
         }
       }
-      if (seg.length) {
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-        gl.depthMask(false);
-        gl.useProgram(line.prog);
-        gl.uniformMatrix4fv(line.u("uVP"), false, vp);
-        gl.bindVertexArray(lineVao);
-        gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(seg), gl.DYNAMIC_DRAW);
-        gl.drawArrays(gl.LINES, 0, seg.length / 7);
-      }
-
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.ONE, gl.ONE);
-      gl.depthMask(false);
-      gl.useProgram(fly.prog);
-      gl.uniformMatrix4fv(fly.u("uVP"), false, vp);
-      gl.uniform1f(fly.u("uPx"), height * 0.045);
-      gl.bindVertexArray(flyVao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, flyBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, flies, gl.DYNAMIC_DRAW);
-      gl.drawArrays(gl.POINTS, 0, n);
-      gl.depthMask(true);
-      gl.bindVertexArray(null);
+      surface.render({
+        width, height, dpr, vp, k, sun, light, wall, inst, seg, points: flies,
+        lights: glowPoints, waves: waveRings, tint: hc,
+        ring: [h.x, h.z, lerp(A.hunter.sight, B.hunter.sight, k), MODE_RING[mode] || 0.3],
+      });
 
       if (now - legendAt > 250 || still) {
         legendAt = now;

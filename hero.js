@@ -1,117 +1,679 @@
-"use strict";
-(() => {
-  const regions = [[-2.981435294117647,-0.8698411764705882,0.2188294117647059],[-2.5032333333333336,-0.4847611111111112,0.25569444444444445],[-2.067464705882353,-0.7631588235294117,0.039711764705882356],[-2.0784722222222225,-0.0017666666666666633,-0.16843333333333332],[-1.534558823529412,-0.9180588235294117,-0.6074529411764706],[-1.5753555555555558,-0.6311944444444444,0.32238888888888895],[-1.6887277777777778,-0.14193888888888886,-0.10996111111111108],[-1.5955722222222222,-0.17685,0.30573888888888895],[-0.7529588235294118,-0.2922176470588236,-0.3856235294117647],[-0.004150000000000001,0.4350388888888889,-0.14312222222222223],[-0.6744764705882352,-0.6361294117647057,0.4241529411764706],[-0.32416666666666666,0.11814444444444444,0.23283333333333334],[-0.09821176470588235,0.7345470588235292,-0.5925941176470588],[-0.11320000000000002,0.8734388888888889,-0.6390611111111111],[-0.04792222222222222,0.5486444444444444,-0.3434055555555555],[-0.06777222222222222,0.6205166666666666,-0.1960555555555556],[0.04008235294117647,0.3126235294117648,-0.10184117647058825],[0.04943333333333332,0.3108333333333333,-0.09980000000000001],[0.04320588235294116,0.3698117647058824,-0.11050588235294116],[0.052405555555555566,0.46111111111111114,-0.15466666666666665],[0.052411764705882345,0.4663352941176471,-0.15760588235294118],[0.05271111111111111,0.46690555555555563,-0.15203333333333333],[0.052561111111111114,0.46906666666666674,-0.15193888888888893],[0.047566666666666674,0.5288999999999999,-0.1521388888888889],[0.04350588235294118,0.3142705882352941,-0.08995882352941177],[0.05042777777777777,0.31575000000000003,-0.08797777777777777],[0.04928235294117647,0.32304705882352946,-0.08804117647058822],[0.05119444444444443,0.34828333333333333,-0.08373333333333334],[0.04252352941176471,0.2750647058823529,-0.01678235294117647],[0.04987777777777778,0.41601111111111116,-0.03521666666666666],[0.04163333333333333,0.5131000000000001,0.2423611111111111],[0.04316111111111111,0.7110388888888888,0.31973888888888885],[0.11084117647058823,0.18786470588235296,0.011864705882352942],[0.10839444444444443,0.19968333333333332,0.030927777777777776],[0.09817058823529413,0.19341176470588237,0.05197647058823529],[0.11371666666666666,0.2160111111111111,0.05326111111111112],[0.054711764705882356,0.3425941176470588,-0.0970470588235294],[0.09066111111111111,0.3321166666666666,-0.041011111111111116],[0.11462777777777777,0.2271555555555556,0.05676111111111112],[0.09277777777777779,0.2997722222222223,0.03415555555555556],[0.054147058823529416,0.3988764705882353,-0.12230588235294115],[0.06272222222222222,0.3656,-0.07464444444444446],[0.061282352941176475,0.3569764705882353,-0.03999411764705883],[0.06558888888888888,0.3886277777777778,0.003094444444444443],[0.05411176470588236,0.4657176470588235,-0.15658823529411764],[0.054305555555555565,0.4685555555555556,-0.15571666666666664],[0.054377777777777775,0.4686666666666667,-0.15371666666666664],[0.07927777777777777,0.5015611111111112,-0.09295555555555556],[0.0918235294117647,0.13785294117647062,0.10962941176470589],[0.08288333333333332,0.16692777777777779,0.09638333333333333],[0.08644705882352942,0.18064117647058822,0.10831176470588234],[0.1036,0.3052222222222223,0.16988333333333333],[0.07508235294117646,0.38444705882352936,0.19623529411764704],[0.07469444444444445,0.38515555555555553,0.2003611111111111],[0.07531111111111112,0.3871777777777778,0.19911666666666664],[0.07717777777777778,0.43687777777777775,0.18086666666666665],[0.11269411764705882,0.008605882352941173,0.255735294117647],[0.12331666666666667,0.0961,0.2431666666666667],[0.12770000000000004,0.25649411764705876,0.27867058823529417],[0.09703888888888888,0.4833833333333334,0.31187222222222216],[0.0862764705882353,0.0014294117647058898,0.43968823529411755],[0.11602222222222222,0.0012111111111111042,0.6090888888888889],[0.10122777777777778,0.4676999999999999,0.39692777777777777],[0.0907388888888889,0.5134722222222221,0.6194000000000001],[0.2996117647058824,-0.44618823529411755,-0.864329411764706],[0.30132777777777775,-0.4413388888888889,-0.8643666666666667],[0.3006529411764706,-0.44268823529411766,-0.8596999999999999],[0.3209555555555556,-0.46492222222222224,-0.7157666666666667],[0.32487647058823527,-0.4558352941176471,-0.6438294117647059],[0.3251722222222222,-0.45051666666666673,-0.6411555555555555],[0.32593888888888894,-0.44502222222222215,-0.6407277777777778],[0.3264,-0.4411222222222222,-0.6405666666666666],[0.32424117647058825,-0.45358235294117655,-0.6358235294117648],[0.3262,-0.44151666666666656,-0.6349],[0.32476470588235296,-0.46449411764705884,-0.6027411764705883],[0.3516611111111111,-0.4853444444444446,-0.5107944444444444],[0.3626588235294118,-0.5040529411764706,-0.4466],[0.34896666666666665,-0.46596666666666664,-0.493511111111111],[0.37178888888888895,-0.518938888888889,-0.16635555555555553],[0.31763888888888886,-0.47725555555555554,0.12298888888888888],[0.30037647058823524,-0.4351529411764707,-0.8572117647058825],[0.31738333333333335,-0.4173833333333333,-0.7156111111111112],[0.30462352941176474,-0.26485294117647057,-0.8185],[0.3201277777777778,-0.31184999999999996,-0.659038888888889],[0.32103529411764703,-0.4317941176470588,-0.6234117647058824],[0.30771111111111116,-0.4126722222222223,-0.4247444444444444],[0.2978611111111111,-0.3425277777777778,-0.4297555555555556],[0.3006222222222222,-0.11406666666666669,-0.4039666666666666],[0.284035294117647,-0.3918235294117647,-0.22105294117647062],[0.2823444444444444,-0.3758833333333334,-0.21113888888888885],[0.31002352941176475,-0.38712941176470583,-0.08662352941176471],[0.30687222222222227,-0.39059999999999995,0.0031166666666666665],[0.2824235294117647,-0.21508235294117642,-0.04737647058823528],[0.16800000000000004,0.07578888888888888,0.028744444444444437],[0.1552222222222222,0.1284888888888889,0.12176666666666665],[0.15964999999999996,0.24408333333333332,0.08448888888888889],[0.3207705882352941,-0.47368235294117644,0.2563588235294118],[0.2602388888888889,-0.2620388888888889,0.5131166666666667],[0.2563882352941176,-0.1749705882352941,0.32416470588235297],[0.23140555555555556,-0.1660611111111111,0.4874722222222222],[0.2234823529411765,-0.10759411764705883,0.2588705882352941],[0.19863888888888892,-0.06142222222222223,0.3442222222222222],[0.19699444444444447,-0.07969444444444444,0.38823888888888886],[0.23386666666666667,-0.10425555555555555,0.4928388888888888],[0.31674117647058825,-0.5932117647058822,0.7310882352941176],[0.25688333333333335,-0.27650555555555556,0.7385222222222221],[0.3802176470588235,-0.5418823529411767,0.962435294117647],[0.30688888888888877,-0.25201666666666667,0.8835000000000002],[0.2551352941176471,-0.10713529411764705,0.716035294117647],[0.25934999999999997,-0.10751666666666666,0.7717444444444442],[0.27815,-0.16689444444444446,0.7991111111111111],[0.29706666666666665,-0.16002777777777777,1.0218222222222222],[0.1717705882352941,0.031705882352941174,0.21100588235294118],[0.18288333333333331,-0.018544444444444443,0.3002666666666667],[0.1912470588235294,-0.018676470588235294,0.3325058823529412],[0.1985444444444445,-0.008677777777777777,0.36484444444444436],[0.15756470588235297,0.058388235294117644,0.2178470588235294],[0.15415555555555552,0.06339444444444445,0.25296111111111114],[0.1708888888888889,0.11633333333333334,0.2754944444444445],[0.16754999999999998,0.19137777777777776,0.22998333333333332],[0.22277058823529414,0.0026235294117647055,0.614970588235294],[0.2333777777777778,-0.0003499999999999999,0.7179055555555557],[0.19415882352941177,0.14226470588235296,0.6105941176470587],[0.17121666666666668,0.30413888888888896,0.6274777777777777],[0.23385882352941179,0.0011941176470588236,0.7259117647058824],[0.26625000000000004,0.01652222222222222,0.9668055555555556],[0.21531111111111112,0.22718333333333332,0.8560555555555557],[0.2388055555555556,0.20687222222222224,1.0777999999999999],[0.1914571428571428,-0.02667142857142855,-0.5062285714285714],[0.09070666666666666,0.3734133333333334,-0.049420000000000006],[-0.0023733333333333328,0.56164,-0.41369333333333336],[0.04528,0.5017066666666666,-0.16166],[0.10884,0.15074,0.11286666666666668],[0.11778666666666666,0.3107533333333333,0.06963333333333334],[0.20612,-0.033073333333333316,0.46962000000000004],[0.19822666666666666,0.3442466666666666,0.6855466666666666],[-0.008335714285714285,0.6230857142857144,-0.4358285714285715],[-0.01888666666666667,0.7265533333333334,-0.4630733333333333],[-0.06973333333333334,0.8009866666666667,-0.5712933333333332],[-0.0774,1.20082,-0.4774199999999999],[-0.015106666666666668,0.99046,-0.18254666666666666],[-0.04834666666666666,1.3415133333333331,-0.20548666666666668],[-0.011906666666666666,1.0312133333333333,-0.06957333333333332],[0.09860000000000001,0.7780933333333332,0.41672666666666663],[-0.9860312499999998,0.3072499999999999,-0.08480625000000003],[-0.12453125,0.7010624999999999,-0.50894375],[-0.07238750000000001,0.55976875,-0.37399999999999994],[-0.07199375000000001,0.5082062499999999,-0.29944374999999995],[-0.0029999999999999957,0.43170625,-0.20513749999999997],[-0.018699999999999998,0.6539375000000001,-0.44536875],[0.025737499999999996,0.192325,0.05181250000000001],[0.03608823529411764,0.7513529411764704,0.3822470588235294],[0.31242499999999995,-0.3742875,-0.4741375],[0.2109875,-0.16654375000000007,0.04435],[0.07740625,0.23972499999999997,0.06532499999999998],[0.062006250000000006,0.41311875,-0.024793750000000003],[0.1448875,-0.006631250000000001,0.33451875],[0.1167125,0.36665625,0.38279375],[0.1787,0.14583125,0.8624437499999998],[0.08312941176470587,0.6391705882352943,0.7694529411764705],[-1.986394736842105,-0.7108578947368421,0.1070842105263158],[-1.206842105263158,-0.18450526315789476,-0.1904210526315789],[-0.008994736842105262,0.3286789473684211,-0.1852],[-0.09216499999999998,0.692415,-0.60166],[0.06522105263157896,0.28094210526315794,-0.16254736842105263],[0.08077500000000001,0.16711,-0.005330000000000006],[0.11216315789473684,-0.02475263157894737,0.17683157894736845],[0.09394,0.5704199999999999,0.5052749999999999],[0.4077157894736842,-0.7185105263157894,-0.48729473684210534],[0.4053578947368421,-0.7244,-0.16258421052631575],[0.3056947368421053,-0.40829473684210527,-0.4060631578947369],[0.29697999999999997,-0.4107899999999999,-0.06547499999999999],[0.31386315789473684,-0.5881052631578947,0.21470526315789473],[0.28672,-0.37266000000000005,0.488525],[0.20666842105263158,-0.05896315789473685,0.30124210526315787],[0.21629499999999996,0.11146,0.7374400000000001],[0.4606947368421053,-0.8412473684210526,-0.29019473684210534],[0.5195473684210526,-0.9469736842105263,-0.17323157894736843],[0.4529210526315789,-0.8196789473684211,-0.3066421052631579],[0.452205,-0.811555,-0.30382500000000007],[0.5200789473684209,-0.9505789473684211,-0.17084210526315788],[0.5173249999999999,-0.9388249999999998,-0.17029],[0.5187631578947368,-0.943957894736842,-0.16778421052631584],[0.529705,-0.95339,-0.09833499999999998],[0.5412631578947368,-0.971963157894737,-0.04291052631578946],[0.5388894736842105,-0.9615473684210527,-0.04297894736842106],[0.539757894736842,-0.9667421052631578,-0.04072105263157895],[0.547025,-0.9708250000000002,0.0007749999999999993],[0.555078947368421,-0.9812263157894737,0.04879473684210527],[0.5570949999999999,-0.98336,0.06459000000000001],[0.5699473684210525,-1.0021421052631578,0.1183578947368421],[0.5950949999999999,-1.0386199999999999,0.209145],[-2.752638461538462,-0.7394461538461539,0.2547153846153846],[-2.140864285714285,-0.5595714285714285,0.2305071428571428],[-2.335823076923077,-0.18168461538461533,-0.19271538461538465],[-1.7899571428571426,-0.13767142857142858,-0.09797142857142857],[-1.522,-0.13834615384615387,-0.2521923076923077],[-1.2967499999999998,0.25589999999999996,-0.4488714285714286],[-1.2851230769230768,-0.7559538461538462,0.36804615384615386],[-1.4323714285714284,-0.2887285714285714,0.15152857142857146],[-0.39541538461538467,-0.14359999999999995,0.036430769230769225],[-0.5540428571428572,0.4694642857142857,-0.45672857142857143],[-0.16492307692307692,0.7726923076923077,-0.676869230769231],[-0.16354285714285716,0.7726285714285713,-0.672607142857143],[-0.17117692307692306,0.7807846153846154,-0.6811999999999999],[-0.16925714285714283,0.7788142857142857,-0.6769785714285713],[-0.17131428571428572,0.8286357142857145,-0.6895785714285715],[-0.17481428571428573,0.9498285714285715,-0.683357142857143],[0.23111538461538464,-0.3519153846153846,-0.40524615384615387],[0.04267142857142857,0.24914999999999998,-0.2222571428571429],[0.2157,-0.3110538461538461,-0.04266153846153846],[0.03228571428571429,0.3319571428571429,-0.04787857142857143],[-0.11050769230769229,0.5301692307692307,-0.36716153846153843],[-0.09569285714285714,0.51545,-0.3452285714285715],[-0.08600000000000001,0.6588923076923077,-0.4470923076923077],[-0.09528571428571429,0.5743214285714285,-0.30579285714285703],[0.22145384615384617,-0.39449230769230764,0.19211538461538458],[-0.03325714285714285,0.06166428571428571,0.18494285714285713],[0.14006153846153843,-0.08186153846153846,0.3523307692307692],[0.20247857142857145,-0.1536142857142857,0.6393642857142857],[-0.024699999999999996,0.18456153846153844,0.11288461538461537],[0.04457142857142856,0.29770714285714284,0.14599285714285712],[0.054157142857142855,0.26105,0.3389785714285714],[0.04887857142857143,0.5537714285714285,0.735207142857143]];
-  const canvas = document.getElementById('hero-world');
-  const ctx = canvas.getContext('2d');
+'use strict';
+// Geometry and timing live here. The v2 kernels sample the cabin, doors, river and gain.
+(async () => {
+  const mount = document.querySelector('.masthead');
+  const $ = (s) => mount.querySelector(s),
+    canvas = $('#hero-world'),
+    ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const control = document.querySelector('[data-logo-toggle]');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const query = new URLSearchParams(location.search);
-  const fixed = query.has('static') || query.has('claim');
-  let visible = false, frame = 0, last = 0, phase = 1.18;
-  let width, height, ink, accent;
-
-  // A soft ridge on each edge keeps the text column clear.
-  function surface(x, z, turn) {
-    const wave = Math.sin(z * 4 + x * 5 + turn);
-    const crest = Math.exp(-Math.pow((x + .85 + .15 * wave) * 3.2, 2))
-      + Math.exp(-Math.pow((x - .93 + .14 * Math.sin(z * 4 - turn)) * 3.5, 2));
-    return .77 - crest * (.43 + .12 * wave) + .09 * Math.cos(5*x - 3*z + turn);
+  const {
+    kernel$hero_ramp: ramp,
+    kernel$hero_doors: doorPosition,
+    kernel$hero_scale: scale,
+  } = await import('./models.mjs');
+  function sample(kernel, ...args) {
+    const output = kernel(...args.map((value) => BigInt(Math.round(value))));
+    if (output.status !== 'returned') throw Error('Invalid illustration sample');
+    return Number(output.value);
   }
-  function draw() {
-    ctx.clearRect(0,0,width,height);
-    const mobile = width < 720;
-    const turn = (phase - 1.18) * .55;
-    const sx = width / 2;
-    const sy = height * (mobile ? .62 : 1);
-    const top = height - sy;
-    const project = (x,z,elevation) => [
-      sx * (1 + x * (1 + .26 * z)),
-      top + sy * (surface(x,z,turn) + .33 * z - elevation)
-    ];
-    // Fine contours reveal the depth of the moving point field.
-    const steps = mobile ? 46 : 84;
-    const rows = mobile ? 24 : 38;
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = .85;
-    for (let row=0; row<=rows; row++) {
-      const z = 2 * row / rows - 1;
-      ctx.globalAlpha = .17 - .065 * Math.abs(z);
+  const q = matchMedia('(prefers-reduced-motion: reduce)'),
+    pi = Math.PI,
+    { sin, cos, abs, min, max } = Math;
+  const rand = (i) => {
+    const x = sin(i * 73.631 + 82.12) * 5189.41;
+    return x - Math.floor(x);
+  };
+  const params = new URLSearchParams(location.search);
+  const fixed = params.has('static') || params.has('claim');
+  let t = 0,
+    last = 0,
+    scene = '',
+    paused = fixed || q.matches,
+    raf,
+    flipped = false,
+    transition = -3,
+    visible = false;
+  // The sky shares the illustration's clock and visibility. Bound the number
+  // of translucent strips even on high-density and ultra-wide screens.
+  function aurora(canvas) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return () => {};
+    const random = (i) => {
+      const x = sin(i * 89.18 + 197.76) * 51121;
+      return x - Math.floor(x);
+    };
+    let width,
+      height,
+      time = 0,
+      next = 0;
+    function glint(x, y, r, color, glow = 6) {
+      const fill = ctx.createRadialGradient(x, y, 0, x, y, glow * r);
+      fill.addColorStop(0, color + '99');
+      fill.addColorStop(0.32, color + '45');
+      fill.addColorStop(1, color + '00');
+      ctx.fillStyle = fill;
+      ctx.fillRect(x - glow * r, y - glow * r, r * glow * 2, r * glow * 2);
+      ctx.fillStyle = color;
       ctx.beginPath();
-      for (let i=0;i<=steps;i++) {
-        const x = (2 * i / steps - 1) * 1.4;
-        ctx.lineTo(...project(x,z,0));
-      }
-      ctx.stroke();
-    }
-    ctx.globalAlpha = .09;
-    ctx.beginPath();
-    for (let i=0;i<=steps;i++) {
-      const x = (2 * i / steps - 1) * 1.4;
-      for (let row=0;row<=rows;row++) {
-        const point = project(x,2*row/rows-1,0);
-        if (row === 0) ctx.moveTo(...point);
-        else ctx.lineTo(...point);
-      }
-    }
-    ctx.stroke();
-    const cos = Math.cos(phase), sin = Math.sin(phase);
-    for (const [a,b,c] of regions) {
-      const u = Math.tanh((a*cos - c*sin)*1.78);
-      const z = Math.tanh(a*sin + c*cos);
-      const v = Math.tanh(b);
-      const [x,y] = project(u,z,.12 + v*.15);
-      const radius = 2.3 + 1.25*z + .7*v;
-      const [groundX,groundY] = project(u,z,0);
-      ctx.globalAlpha = .22;
-      ctx.strokeStyle = ink;
-      ctx.beginPath();
-      ctx.moveTo(groundX,groundY);
-      ctx.lineTo(x,y);
-      ctx.stroke();
-      ctx.fillStyle = v > .38 ? accent : ink;
-      ctx.globalAlpha = .62 + .28*z;
-      ctx.beginPath();
-      ctx.arc(x,y,radius,0,Math.PI*2);
+      ctx.arc(x, y, r, 0, pi * 2);
       ctx.fill();
-      if (radius>3.1) {
-        ctx.globalAlpha = .12;
-        ctx.beginPath();
-        ctx.arc(x,y,radius*2.7,0,Math.PI*2);
-        ctx.fill();
+    }
+    function cloud(x, y, r, c) {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, c);
+      g.addColorStop(1, c.slice(0, 7) + '00');
+      ctx.fillStyle = g;
+      ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    }
+    function paint() {
+      ctx.clearRect(0, 0, width, height);
+      const t = time * 0.19;
+      cloud(width * 0.33, height * 0.05, width * 0.46, '#5961e663');
+      cloud(width * 0.92, height * 0.83, width * 0.44, '#4b85c658');
+      ctx.globalCompositeOperation = 'lighter';
+      for (let row = 0; row < 3; row++) {
+        const tone = ['#4ce6ba', '#3aa4d5', '#947ade'][row];
+        for (let i = -50; i < width + 50; i += 3) {
+          const u = i / width;
+          const edge =
+            0.54 +
+            0.29 * sin(u * 6.6 + t + 0.29 * row) +
+            0.095 * cos(u * 13 - t * 1.6) +
+            0.08 * sin(u * 9 + t * 2 + row * 0.2);
+          const y = height * (edge + row * 0.13),
+            len = height * (0.35 + 0.19 * sin(14 * u + 0.6 + t) + 0.075 * sin(32 * u - t));
+          const g = ctx.createLinearGradient(i, y - len, i, y + height * 0.09);
+          g.addColorStop(0, tone + '00');
+          g.addColorStop(0.6, tone + '15');
+          g.addColorStop(0.79, tone + '56');
+          g.addColorStop(0.85, tone + '41');
+          g.addColorStop(1, tone + '00');
+          ctx.fillStyle = g;
+          ctx.globalAlpha = 0.6 + 0.19 * sin(i * 0.36 + t) + 0.21 * random(9 + i);
+          ctx.fillRect(i, y - len, 3, len + height * 0.09);
+        }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      for (let i = 1; i <= 180; i++) {
+        const x = random(i) * width,
+          y = random(i + 715) * height;
+        ctx.globalAlpha = 0.52 + 0.28 * sin(i + time * 0.55);
+        if (i % 11 === 0) glint(x, y, 0.8 + random(i + 84) * 0.5, '#c1e6ff', 6);
+        else {
+          ctx.fillStyle = '#d5ecff';
+          ctx.fillRect(x, y, 1 + random(i + 42), 1 + random(i + 42));
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function resize() {
+      const scale = min(1, 1600 / canvas.clientWidth, 900 / canvas.clientHeight);
+      width = canvas.width = Math.round(canvas.clientWidth * scale);
+      height = canvas.height = Math.round(canvas.clientHeight * scale);
+      if (width && height) paint();
+    }
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+    return (now, dt) => {
+      time += dt;
+      if (now >= next && width && height) {
+        paint();
+        next = now + 48;
+      }
+    };
+  }
+  const drawSky = aurora($('#aurora'));
+
+  function path(points, fill, line, w = 1) {
+    ctx.beginPath();
+    for (const [x, y] of points) ctx.lineTo(x, y);
+    if (fill) {
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    if (line) {
+      ctx.lineWidth = w;
+      ctx.strokeStyle = line;
+      ctx.stroke();
+    }
+  }
+  function line(a, b, c, w = 1) {
+    path([a, b], null, c, w);
+  }
+  function orb(x, y, r, c) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 2 * pi);
+    ctx.fillStyle = c;
+    ctx.fill();
+  }
+  function glow(x, y, r, c) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, c);
+    g.addColorStop(1, c.slice(0, 7) + '00');
+    orb(x, y, r, g);
+  }
+  function fade(x, y, u, v, a, b) {
+    const g = ctx.createLinearGradient(x, y, u, v);
+    g.addColorStop(0, a);
+    g.addColorStop(1, b);
+    return g;
+  }
+  function word(s, x, y, c = '#b6ece3', size = 14, align = 'center') {
+    ctx.fillStyle = c;
+    ctx.textAlign = align;
+    ctx.font = '600 ' + size + 'px monospace';
+    ctx.fillText(s, x, y);
+  }
+  function dots(n, dy = 0) {
+    for (let i = 1; i <= n; i++) {
+      const x = 55 + rand(i + 8) * 795,
+        y = 55 + ((rand(i) * 600 + dy) % 600);
+      orb(x, y, rand(201 + i) + 0.5, 'rgba(169,230,226,' + (0.18 + 0.14 * sin(t + 11 * i)) + ')');
+    }
+  }
+  function iso(x, y, a, b, h, top, l, r, edge = '#aef7ef33') {
+    const u = [x - a, y - a * 0.43],
+      v = [x + b - a, y - (b + a) * 0.43],
+      w = [x + b, y - b * 0.43],
+      z = [x, y];
+    const down = ([x, y]) => [x, y + h];
+    path([u, z, down(z), down(u)], l, edge);
+    path([z, w, down(w), down(z)], r, edge);
+    path([u, v, w, z], top, edge);
+  }
+  let trip = { from: 1, to: 5, start: -1.6 };
+  function car() {
+    const dt = t - trip.start,
+      duration = 1 + abs(trip.to - trip.from) * 0.51;
+    const position = sample(ramp, trip.from * 1000, trip.to * 1000, ((dt - 0.5) * 1000) / duration);
+    const lift = position / 1000;
+    const doors =
+      sample(
+        doorPosition,
+        position,
+        trip.to * 1000,
+        (trip.open ?? 1) * 1000,
+        dt * 1000,
+        (duration + 0.6) * 1000,
+      ) / 1000;
+    return { lift, doors, done: dt - duration > 2.25 };
+  }
+  function move(to) {
+    const c = car();
+    trip = { from: c.lift, open: c.doors, to, start: paused ? t - 5 : t };
+  }
+  function night() {
+    let { lift, doors, done } = car();
+    if (done && !paused) move(trip.to === 5 ? 1 : 5);
+    glow(457, 302, 415, '#249f9b45');
+    dots(160);
+    for (let i = 0; i < 36; i++) {
+      const x = 75 + i * 21.5,
+        w = 18 + rand(i + 8) * 35,
+        y = 510 - rand(i * 3) * 275;
+      ctx.fillStyle = fade(0, y, 0, 585, '#23636b42', '#071b1c00');
+      ctx.fillRect(x, y, w, 585 - y);
+      for (let a = 1; a < w / 7 - 1; a++)
+        for (let b = 1; b < (520 - y) / 12; b++)
+          if (rand(i * 301 + a * 47 + b) > 0.72) {
+            ctx.fillStyle = rand(i * 53 + b) > 0.67 ? '#ffc18a40' : '#b8ffef22';
+            ctx.fillRect(x + 6 * a, y + 12 * b, 3, 5);
+          }
+    }
+    for (let i = -6; i <= 6; i++) {
+      const x = 450 + i * 40,
+        y = 533 + i * 17.2;
+      line([x - 128, y + 55], [x + 128, y - 55], '#7ffae11a');
+      line([x - 128, 1066 - y - 55], [x + 128, 1066 - y + 55], '#7ffae11a');
+    }
+    glow(446, 533, 200, '#17ffc533');
+    iso(460, 658, 305, 278, 17, '#143a3d', '#142a30', '#092125');
+    iso(460, 647, 278, 251, 9, '#285355', '#153237', '#051716');
+    for (let i = 0; i < 5; i++) {
+      const x = 237 + i * 55;
+      line([x, 557 + i * 23.65], [x + 25, 568 + i * 23.65], '#b4eece', 2);
+    }
+    for (let i = 0; i < 12; i++) {
+      const u = (t * 50 + i * 50) % 600;
+      const x = 156 + u,
+        y = 529 + 0.43 * min(u, 610 - u);
+      if (u > 571) continue;
+      line([x, y], [x + 8, y + (u < 303 ? 3.44 : -3.44)], i % 2 ? '#ffc998' : '#cefff7', 2);
+      glow(x, y, 10, '#7affe788');
+    }
+    for (let floor = 1; floor <= 6; floor++) {
+      const y = 585 - (floor - 1) * 69;
+      iso(474, y, 216, 146, 11, '#406865', '#2f494b', '#163639');
+      iso(474, y - 6, 205, 135, 6, '#396061', '#375655', '#133437');
+      for (const side of [-1, 1]) {
+        const n = side === 1 ? 5 : 8;
+        for (let j = 0; j < n; j++) {
+          const u = j * 25 + 3,
+            x = 474 + side * u,
+            v = y - 6 - u * 0.43;
+          const k = rand(17 * floor + j * 5 + side * 2),
+            active = k > 0.68;
+          const c = active ? '#ffcd87' : side < 0 ? '#377471' : '#174952';
+          path(
+            [
+              [x, v],
+              [x + side * 24, v - 10.32],
+              [x + side * 24, v - 72],
+              [x, v - 62],
+            ],
+            fade(x, v - 62, x, v, c, active ? '#795038' : '#0a282d'),
+            '#6ba49944',
+          );
+          line([x + side * 3, v - 60], [x + side * 21, v - 68], active ? '#fff5b4' : '#80d3bf99', 2);
+          if (k > 0.25) line([x, v - 21], [x + side * 22, v - 30.5], active ? '#6c4a31' : '#163237', 6);
+          if (active) glow(x, v - 37, 43, '#ffb56022');
+        }
+      }
+      if (floor === 6) {
+        iso(474, y - 70, 224, 153, 9, '#72a49a', '#2e6965', '#124447');
+        iso(461, y - 82, 185, 123, 8, '#305957', '#4b807a', '#21555a');
+        for (let j = 0; j < 3; j++)
+          iso(400 + j * 28, y - 134 + j * 12, 20, 48, 18, '#8eaca1', '#406469', '#1f5153');
+        line([523, 75], [523, 139], '#9cd3c1', 2);
+        orb(523, 75, 3, '#ffb785');
+        glow(523, 75, 20, '#ff894e99');
       }
     }
-  }
-  function resize() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    canvas.width = width*ratio;
-    canvas.height = height*ratio;
-    ctx.setTransform(ratio,0,0,ratio,0,0);
-    const style = getComputedStyle(canvas);
-    ink = style.color;
-    accent = style.getPropertyValue('--signal');
-    draw();
-  }
-  function animate(now) {
-    if (now-last >= 40) {
-      phase += Math.min(80, now-last)*.00007;
-      last = now;
-      draw();
+    for (const x of [348, 430]) {
+      line([x, 125 + (x - 348) * 0.43], [x, 557 + (x - 348) * 0.43], '#97e4d6', 4);
+      line([x + 4, 130 + (x - 348) * 0.43], [x + 4, 557 + (x - 348) * 0.43], '#286f6a', 3);
     }
-    frame = requestAnimationFrame(animate);
+    path(
+      [
+        [348, 126],
+        [430, 161],
+        [430, 593],
+        [348, 558],
+      ],
+      '#061d27cf',
+      '#91f2d5',
+      1.8,
+    );
+    for (let i = 0; i < 7; i++) {
+      const y = 559 - i * 69;
+      line([348, y], [430, y + 35], '#98edda66', 1.3);
+      if (i < 6) {
+        const here = abs(lift - i - 1) < 0.12,
+          c = here ? '#fffebb' : '#aae6d5';
+        line([254, y - 65], [345, y - 33], c, here ? 2 : 1);
+        word('0' + (i + 1), 234, y - 59, c, 16);
+        if (here) glow(234, y - 65, 36, '#ffce7540');
+      }
+    }
+    const floor = 555 - (lift - 1) * 69;
+    for (const x of [372, 380, 397, 405])
+      line([x, 128 + (x - 348) * 0.43], [x, floor - 62 + (x - 348) * 0.43], '#b5dfcd80');
+    glow(390, floor - 14, 115, '#ffa34070');
+    iso(422, floor - 32, 68, 31, 57, '#ffda82', '#ffdfa4', '#b57a3e', '#ffffc4');
+    for (const s of [-1, 1]) {
+      const a = 388 + s * doors * 27,
+        b = 388 + s * 33;
+      const point = (x, dy) => [x, floor - 47 + (x - 388) * 0.43 + dy];
+      path(
+        [point(a, 0), point(b, 0), point(b, 54), point(a, 54)],
+        s < 0 ? '#efaa5c' : '#b96b35',
+        '#fff2c2',
+        1.4,
+      );
+    }
+    line([354, floor - 61], [422, floor - 32], '#ffffda', 5);
+    line([422, floor + 26], [652, floor + 26], '#ffc28088');
+    orb(653, floor + 26, 4, '#ffe1a3');
+    word(
+      doors > 0.94 ? 'OPEN' : doors > 0.01 ? 'DOORS' : trip.to >= lift ? 'UP' : 'DOWN',
+      669,
+      floor + 32,
+      '#ffdc9b',
+      16,
+      'left',
+    );
+  }
+  function signal() {
+    const stop = flipped;
+    const peak = stop ? 0 : sample(scale, 32767) / 32767;
+    glow(451, 363, 413, stop ? '#a56b1833' : '#1996cb40');
+    dots(150, t * 2);
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.ellipse(450, 377, 163 + 29 * i, 163 + 29 * i, 0, 0, pi * 2);
+      ctx.strokeStyle = '#c6f4fe15';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    function circuit(ps, c, delay, on = true) {
+      path(ps, null, c + '66', 1.8);
+      let u = ((t * 0.36 + delay) % 1) * (ps.length - 1);
+      const a = ps[Math.floor(u)],
+        b = ps[Math.floor(u) + 1];
+      u %= 1;
+      const x = a[0] + u * (b[0] - a[0]),
+        y = a[1] + u * (b[1] - a[1]);
+      if (on) {
+        glow(x, y, 21, c + '77');
+        orb(x, y, 3, '#ecffff');
+      }
+    }
+    for (let d = -1; d <= 1; d += 2) {
+      for (let i = 0; i < 7; i++) {
+        const x = 450 + d * (128 + i * 18),
+          y = 375 + d * (38 + 9 * i);
+        circuit(
+          [
+            [450 + d * 92, y],
+            [x, y],
+            [x + d * 92, y + d * 92],
+            [x + d * 128, y + d * 92],
+          ],
+          '#67e9ed',
+          0.21 * i,
+          !stop || d < 0,
+        );
+      }
+      for (let j = 0; j < 20; j++) {
+        const x = 450 + d * (99 + (j % 2) * 4),
+          y = 289 + j * 9;
+        line([x, y], [x + d * 13, y], '#b3f4fd99', 3);
+      }
+      ctx.save();
+      ctx.translate(450, 375);
+      ctx.scale(d, 1);
+      for (let j = 0; j < 24; j++) {
+        const pts = [];
+        for (let x = 112; x <= 392; x += 2) {
+          const u = (x - 112) / 280,
+            amp = Math.pow(sin(pi * u), 1.25) * (d === 1 ? peak * 108 : 108);
+          const y =
+            amp *
+            (sin(x * 0.049 - t * d * 3 + j * 0.09) + 0.2 * cos(x * 0.12 - t * d * 5)) *
+            cos(u * 2.7 + j * 0.09);
+          pts.push([x, y + j * 0.85 - 10]);
+        }
+        path(pts, null, d === 1 ? (stop ? '#97664b44' : '#7efde88c') : '#90c7ff77', j === 0 ? 2.3 : 1.2);
+      }
+      ctx.restore();
+    }
+    for (let i = 0; i < 3; i++) {
+      const h = 184 + i * 8,
+        c = stop ? '#fcbd74' : '#81f1ff';
+      ctx.beginPath();
+      ctx.roundRect(450 - h / 2, 375 - h / 2, h, h, 17);
+      ctx.fillStyle = fade(350, 270, 500, 480, '#193b50', '#03131b');
+      if (!i) ctx.fill();
+      ctx.strokeStyle = c + (i ? '66' : 'ee');
+      ctx.lineWidth = i ? 1 : 2;
+      ctx.stroke();
+    }
+    const c = stop ? '#ffbf71' : '#91f7df';
+    const socket = stop ? 162 : 269;
+    circuit(
+      [
+        [450, 145],
+        [450, socket],
+      ],
+      c,
+      0,
+      !stop,
+    );
+    if (stop) line([450, 209], [450, 269], c + '66', 2);
+    if (stop) line([450, 162], [493, 209], c, 4);
+    for (const y of [162, 209, 269]) {
+      orb(450, y, 6, c);
+      glow(450, y, 24, c + '77');
+    }
+    word('GAIN', 450, 97, c, 17);
+    word(stop ? 'REMOVED' : '× 0.60', 450, 126, c, 21);
+    word('Q15', 450, 345, c, 17);
+    word(stop ? 'WAIT' : 'SCALE', 450, 389, c, 34);
+    word(stop ? 'missing gain' : '2 bytes out', 450, 423, c, 15);
+    word('PCM / IN', 143, 525, '#acd5ff', 17);
+    word(stop ? 'NO OUTPUT' : 'PCM / OUT', 793, 510, c, 17);
+    for (let j = 0; j < 43; j++) {
+      const x = 252 + j * 9,
+        v = stop ? 1.5 : 5 + 26 * rand(j) * (0.65 + 0.35 * sin(t * 4 + j * 0.44));
+      line([x, 592 - v], [x, 592 + v], c, 3);
+    }
+    word(stop ? 'route incomplete' : 'low + high  →  scale  →  split', 450, 656, c, 16);
+  }
+  let previousWater = 1000;
+  function water() {
+    return sample(ramp, previousWater, flipped ? 0 : 1000, (t - transition) * 500);
+  }
+  function rain() {
+    const wet = water() / 1000;
+    glow(450, 344, 403, '#4fc69338');
+    dots(100, t * 2);
+    const n = 28,
+      dx = 13.3,
+      dy = 7;
+    const river = (j) => 14 + sin(j * 0.335) * 3.2;
+    const depth = (i, j) => min(1, abs(i - river(j)) * 0.32);
+    const point = (i, j, h) => [450 + dx * (i - j), 165 + dy * (i + j) - h];
+    function land(i, j) {
+      const d = abs(i - river(j));
+      const shore = max(0, d - 1.6);
+      return (
+        min(1, shore * 0.9) *
+        (16 +
+          18 * depth(i, j) +
+          rand(345 * i + j) * 7 +
+          109 * Math.exp(-((i - 6) ** 2 + (j - 7) ** 2) * 0.028) +
+          65 * Math.exp(-((i - 22) ** 2 + (j - 5) ** 2) * 0.03) +
+          26 * (sin(i * 0.28) + 1))
+      );
+    }
+    const lo = 2 + wet * 17;
+    const pos = (i, j) => point(i, j, max(land(i, j), lo));
+    for (let k = 0; k < n; k++) {
+      for (const s of [-1, 1]) {
+        const [i, j] = s === 1 ? [n, k] : [k, n],
+          a = s === 1 ? 0 : 1,
+          b = 1 - a;
+        const p = pos(i, j),
+          q = pos(i + a, j + b),
+          u = point(i, j, -74),
+          v = point(i + a, j + b, -74);
+        path(
+          [p, q, v, u],
+          fade(p[0], p[1], u[0], u[1], s > 0 ? '#364843' : '#556751', '#0d3335'),
+          '#223d38',
+          1,
+        );
+        if (land(i, j) <= lo && land(i + a, j + b) <= lo) {
+          path([p, q, v, u], fade(450, p[1], 450, v[1], '#76e0e0', '#196282'));
+          for (let r = 0; r < 4; r++) {
+            const x = p[0] + (q[0] - p[0]) * rand(k + r * 13),
+              y = p[1] + ((t * 83 + rand(k * r) * 61) % 70);
+            line([x, y], [x, y + 13], '#b4fffacc', 1.8);
+            glow(x, u[1] + rand(r * 3) * 6, 19, '#86eeea77');
+          }
+        }
+      }
+    }
+    for (let z = 0; z < n * 2 - 1; z++)
+      for (let i = max(0, z - n + 1); i <= min(n - 1, z); i++) {
+        const j = z - i,
+          seed = 23 * i + 361 * j;
+        const [a, b, c, d] = [pos(i, j), pos(i + 1, j), pos(i + 1, j + 1), pos(i, j + 1)];
+        const height = land(i, j),
+          water = height <= lo && land(i + 1, j + 1) <= lo;
+        const hue = water ? 181 + 9 * sin(i * 0.7 + t) + wet * 5 : 82 + wet * 35 + rand(seed) * 9;
+        const light = water
+          ? 43 + 7 * sin(j * 0.95 - t * 3) + (i % 3)
+          : 34 + rand(seed + 1) * 11 + (height > 110 ? 13 : 0);
+        const color = (l) => 'hsl(' + hue + ', ' + (water ? 58 : 32 + wet * 7) + '%, ' + l + '%)';
+        path([a, b, d], color(light), color(light), 1.25);
+        path([b, c, d], color(light + 4), color(light + 4), 1.25);
+        const x = (a[0] + c[0]) / 2,
+          y = (a[1] + c[1]) / 2;
+        if (water) {
+          const f = (t * 1.6 + rand(seed)) % 1;
+          if (rand(seed + 6) < 0.52)
+            line([x + 6 - 12 * f, y - 4 + 7 * f], [x + 2 - 12 * f, y - 1 + 7 * f], '#dafffeb0', 1.5);
+        } else if (height > 32 && rand(seed + 7) < 0.19) {
+          const h = (18 + 31 * rand(seed + 19)) * (0.8 + 0.2 * wet);
+          line([x, y + 1], [x, y - h * 0.52], '#543c32', 2.8);
+          for (let v = 0; v <= 2; v++) {
+            const r = h * (0.26 - v * 0.05),
+              u = y - h * (0.18 + v * 0.18),
+              m = x + sin(t + i) * 0.9;
+            path(
+              [
+                [x - r, u],
+                [m, u - 0.54 * h],
+                [x, u + 3],
+              ],
+              v === 2 ? '#66ac6a' : '#2f885e',
+            );
+            path(
+              [
+                [x + r, u],
+                [m, u - 0.54 * h],
+                [x, u + 3],
+              ],
+              v === 2 ? '#397f54' : '#175448',
+            );
+          }
+        }
+      }
+    if (wet > 0.01) {
+      ctx.globalAlpha = wet;
+      for (let i = 1; i <= 227; i++) {
+        const x = 150 + rand(i) * 640,
+          y = 65 + ((rand(i + 9) * 500 + t * (180 + rand(i + 18) * 76)) % 490);
+        if (abs(x - 450) + abs(y - 300) * 0.85 < 365) line([x, y], [x - 3, y + 11], '#b4eaf966', 1.35);
+      }
+      ctx.globalAlpha = 1;
+    }
+    for (let i = 0; i < 8; i++) {
+      const x = 455 + sin(t * 0.26 - 0.07 * i) * 191 + i * 17,
+        y = 106 + cos(t * 0.42 + i * 0.18) * 22 + (i % 3) * 13;
+      const k = sin(i + t * 5) * 5;
+      path(
+        [
+          [x - 8, y - k],
+          [x, y + 2],
+          [x + 8, y - k],
+        ],
+        null,
+        '#f3fcdf',
+        2,
+      );
+    }
+  }
+
+  const renderers = { night, signal, rain };
+  const picks = [...mount.querySelectorAll('[data-pick]')];
+  const pause = $('#hero-motion');
+  const action = $('#hero-act');
+  const info = $('#hero-state');
+  function render() {
+    ctx.clearRect(0, 0, 900, 740);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    renderers[scene]();
+    let label, note;
+    if (scene === 'night') {
+      const c = car();
+      label = 'Call floor ' + (trip.to === 5 ? 1 : 5);
+      note =
+        'Floor ' +
+        Math.round(c.lift) +
+        ' / ' +
+        (c.doors > 0.93
+          ? 'Doors open'
+          : c.doors > 0.01
+            ? 'Doors moving'
+            : c.lift === trip.to
+              ? 'Stopped'
+              : 'To floor ' + trip.to);
+    } else if (scene === 'signal') {
+      label = flipped ? 'Restore gain' : 'Remove gain';
+      note = flipped ? 'Missing gain' : '2 bytes in · 2 out';
+    } else {
+      label = flipped ? 'Start rain' : 'Stop rain';
+      note = (flipped ? 'Dry' : 'Rain') + ' / Water ' + Math.round(water() / 10) + '%';
+    }
+    if (action.textContent !== label) action.textContent = label;
+    if (info.textContent !== note) info.textContent = note;
+  }
+  function frame(now) {
+    if (!last || now - last >= 1000 / 30) {
+      const dt = last ? min(0.08, (now - last) / 1000) : 0;
+      t += dt;
+      drawSky(now, dt);
+      last = now;
+      render();
+    }
+    raf = requestAnimationFrame(frame);
   }
   function sync() {
-    cancelAnimationFrame(frame);
-    if (visible && !motion.matches && !fixed && !document.hidden &&
-        control.getAttribute('aria-pressed') !== 'true') frame = requestAnimationFrame(animate);
+    cancelAnimationFrame(raf);
+    last = 0;
+    const run = visible && !paused && !document.hidden;
+    canvas.toggleAttribute('data-moving', run);
+    pause.textContent = paused ? 'Play' : 'Pause';
+    pause.setAttribute('aria-label', pause.textContent + ' illustration');
+    if (run) raf = requestAnimationFrame(frame);
   }
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas);
-  document.addEventListener('entaxis-theme',resize);
-  document.addEventListener('visibilitychange',sync);
-  control.addEventListener('click',sync);
-  motion.addEventListener('change',sync);
+  function choose(button) {
+    if (scene === button.dataset.pick) return;
+    scene = button.dataset.pick;
+    mount.dataset.hero = scene;
+    t = 0;
+    transition = -3;
+    flipped = false;
+    previousWater = 1000;
+    trip = { from: 1, to: 5, start: paused ? -5 : -1.6 };
+    for (const item of picks) item.setAttribute('aria-pressed', String(item === button));
+    const link = $('#hero-open');
+    link.textContent = button.dataset.link + ' →';
+    link.href = button.dataset.page;
+    render();
+  }
+  function resize() {
+    const s = min(2, max(1, (canvas.clientWidth * devicePixelRatio) / 900));
+    canvas.width = 900 * s;
+    canvas.height = 740 * s;
+    ctx.setTransform(s, 0, 0, s, 0, 0);
+    render();
+  }
+  for (const button of picks) button.addEventListener('click', () => choose(button));
+  action.addEventListener('click', () => {
+    if (scene === 'night') move(trip.to === 5 ? 1 : 5);
+    if (scene === 'rain') previousWater = water();
+    flipped = !flipped;
+    transition = paused ? t - 3 : t;
+    render();
+  });
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    sync();
+  });
+  q.addEventListener('change', () => {
+    if (q.matches) {
+      paused = true;
+      sync();
+    }
+  });
+  document.addEventListener('visibilitychange', sync);
+  choose(picks.find((button) => button.dataset.pick === params.get('hero')) ?? picks[0]);
+  $('.hero-frame img').hidden = true;
+  $('.hero-picks').hidden = false;
+  $('.hero-controls').hidden = false;
+  canvas.hidden = false;
   resize();
-})();
+  sync();
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(canvas);
+})().catch((err) => console.warn('Showing the elevator poster.', err));

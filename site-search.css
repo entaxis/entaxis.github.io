@@ -1,0 +1,153 @@
+.site-tools { display: flex; align-items: center; flex: none; gap: .25rem; }
+.site-search-button:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: 0 .75rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  min-height: 44px;
+  color: var(--muted);
+  background: var(--surface);
+  cursor: pointer;
+  font: 540 .875rem/1.2 Inter, system-ui, sans-serif;
+}
+.site-search-button:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--teal) 8%, transparent);
+}
+.site-search-button kbd, #site-search button {
+  padding: .2rem .38rem;
+  border-radius: .35rem;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 9%, transparent);
+  font: 550 .75rem/1.3 Inter, system-ui, sans-serif;
+}
+@media (max-width: 62rem) {
+  .site-search-button :is(span,kbd) { display: none; }
+  .site-search-button:not([hidden]) {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+  }
+}
+@media (max-width: 53rem) {
+  body :is(.top,.bar.wrap) { gap: .25rem; }
+  body :is(.top,.bar.wrap) nav { gap: .2rem; }
+}
+@media (max-width: 48rem) {
+  .site-tools { margin-inline-start: auto; }
+  body :is(.top,.bar.wrap), body :is(.top,.bar.wrap) nav { gap: 0; }
+}
+html:has(#site-search[open]) { overflow: hidden; }
+#site-search {
+  position: fixed;
+  inset: min(12dvh, 7rem) 0 auto;
+  margin: 0 auto;
+  padding: 0;
+  width: min(40rem, 94vw);
+  max-width: 94vw;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  color: var(--ink);
+  background: var(--surface, var(--card));
+  box-shadow: 0 1.75rem 6rem #03151142;
+  font: 470 .95rem/1.4 Inter, system-ui, sans-serif;
+}
+#site-search::backdrop { background: #04171291; }
+#site-search .search-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 78dvh;
+}
+#site-search .search-field, #site-search .search-hint {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1rem;
+  padding: .8rem 1.25rem;
+  color: var(--muted);
+}
+#site-search .search-field { border-bottom: 1px solid var(--line); }
+#site-search .search-field:focus-within { border-color: var(--teal); }
+#site-search .search-field svg { flex: none; }
+#site-search input {
+  flex: 1;
+  min-width: 0;
+  padding: .55rem 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+}
+#site-search input::placeholder { color: var(--muted); }
+#site-search button {
+  cursor: pointer;
+  min-height: 2rem;
+  min-width: 2.5rem;
+  border: 1px solid var(--line);
+}
+#site-search button:hover { border-color: var(--teal); }
+#site-search [role=status] {
+  margin: 0;
+  padding: .9rem 1.25rem .4rem;
+  color: var(--muted);
+  font-size: .83rem;
+}
+#site-search-results {
+  padding: .35rem .65rem .75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#site-search-results a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .75rem;
+  border-radius: .7rem;
+  text-decoration: none;
+  color: inherit;
+}
+#site-search-results a[aria-selected=true] {
+  background: color-mix(in srgb, var(--teal) 11%, transparent);
+  box-shadow: inset 3px 0 var(--teal);
+}
+#site-search-results a span:first-child { min-width: 0; }
+#site-search-results strong, #site-search-results small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#site-search-results strong { font-weight: 640; }
+#site-search-results small { font-size: .83rem; color: var(--muted); margin-top: .13rem; }
+#site-search-results .search-kind {
+  font-size: .75rem;
+  color: var(--teal-text, var(--teal));
+  font-weight: 620;
+}
+#site-search .search-hint {
+  font-size: .77rem;
+  border-top: 1px solid var(--line);
+}
+:where(.catalog-system, .file-card, .catalog-functions code, .cli-help span):target {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: .25rem;
+}
+@media (max-width: 32rem), (max-height: 35rem) {
+  #site-search { top: 3dvh; }
+  #site-search .search-panel { max-height: 94dvh; }
+  #site-search .search-field { padding: .6rem .8rem; gap: .5rem; }
+  #site-search .search-hint { display: none; }
+  #site-search-results a { padding-inline: .5rem; }
+  #site-search-results strong, #site-search-results small {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

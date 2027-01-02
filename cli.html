@@ -17,11 +17,18 @@
 <link rel="stylesheet" href="front.css">
 <script type="module" src="filter.mjs"></script>
 <link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="site-search.css">
+<script type="module" src="site-search.mjs"></script>
 </head>
 <body><a class='skip' href='#main'>Skip to content</a>
 <header><div class='bar wrap'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a>
-<nav aria-label="Main navigation"><a href="examples.html">Examples</a><a href="world.html">World</a><a href="catalog.html">Catalog</a><a href="learn.html">Learn</a><a href="core.html">Install</a><a href="docs.html">Docs</a><a href="cli.html" aria-current="page">CLI</a></nav>
-<button type="button" class="theme-control" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M20.5 14.3A8.8 8.8 0 019.7 3.5a8.8 8.8 0 1010.8 10.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></g></svg></button></div></header>
+<nav aria-label="Main navigation"><a href="examples.html">Examples</a><a href="catalog.html">Catalog</a><a href="learn.html">Learn</a><a href="core.html">Install</a><a href="docs.html">Docs</a><a href="cli.html" aria-current="page">CLI</a></nav>
+<div class="site-tools">
+<button type="button" class="site-search-button" data-site-search hidden aria-label="Search site" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Search site">
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+  <span>Search</span> <kbd aria-hidden="true">Ctrl K</kbd>
+</button>
+<button type="button" class="theme-control" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M20.5 14.3A8.8 8.8 0 019.7 3.5a8.8 8.8 0 1010.8 10.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></g></svg></button></div></div></header>
 <main id="main" class="wrap">
 <div class="detail-head">
     <a class="back" href="docs.html">← Documentation</a>
@@ -65,11 +72,11 @@
           <pre class="commands" tabindex="0"><code>Usage: entaxis audio [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-audio--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-audio--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-audio--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-audio--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="audio-get" data-entry>
@@ -84,12 +91,12 @@ Arguments:
   [ID]
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --input             Inspect a capture device
+<span id="flag-audio-get--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-audio-get--input">      --input             Inspect a capture device</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-audio-get--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-audio-get--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-audio-get--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="audio-list" data-entry>
@@ -101,12 +108,12 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis audio list [OPTIONS]
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --input             List capture devices
+<span id="flag-audio-list--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-audio-list--input">      --input             List capture devices</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-audio-list--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-audio-list--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-audio-list--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="audio-play" data-entry>
@@ -118,14 +125,14 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis audio play [OPTIONS]
 
 Options:
-      --device &lt;DEVICE&gt;      Exact ID from audio list or audio list --input. Omit for the default
-      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
-      --rate &lt;RATE&gt;          [default: 48000]
+<span id="flag-audio-play--device">      --device &lt;DEVICE&gt;      Exact ID from audio list or audio list --input. Omit for the default</span>
+<span id="flag-audio-play--format">      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]</span>
+<span id="flag-audio-play--rate">      --rate &lt;RATE&gt;          [default: 48000]</span>
       --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --channels &lt;CHANNELS&gt;  One for mono, two for interleaved stereo [default: 2]
-      --env &lt;ENV&gt;            [default: dev]
-      --seed &lt;SEED&gt;          [default: 42]
-  -h, --help                 Print help</code></pre>
+<span id="flag-audio-play--channels">      --channels &lt;CHANNELS&gt;  One for mono, two for interleaved stereo [default: 2]</span>
+<span id="flag-audio-play--env">      --env &lt;ENV&gt;            [default: dev]</span>
+<span id="flag-audio-play--seed">      --seed &lt;SEED&gt;          [default: 42]</span>
+<span id="flag-audio-play--help">  -h, --help                 Print help</span></code></pre>
         </details>
       </section>
 <section id="audio-record" data-entry>
@@ -137,15 +144,15 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis audio record [OPTIONS] --frames &lt;FRAMES&gt;
 
 Options:
-      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
-      --frames &lt;FRAMES&gt;      Total frames to record. Each frame contains one sample per channel
-      --device &lt;DEVICE&gt;      Exact ID from audio list or audio list --input. Omit for the default
+<span id="flag-audio-record--format">      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]</span>
+<span id="flag-audio-record--frames">      --frames &lt;FRAMES&gt;      Total frames to record. Each frame contains one sample per channel</span>
+<span id="flag-audio-record--device">      --device &lt;DEVICE&gt;      Exact ID from audio list or audio list --input. Omit for the default</span>
       --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;            [default: dev]
-      --rate &lt;RATE&gt;          [default: 48000]
-      --channels &lt;CHANNELS&gt;  One for mono, two for interleaved stereo [default: 2]
-      --seed &lt;SEED&gt;          [default: 42]
-  -h, --help                 Print help</code></pre>
+<span id="flag-audio-record--env">      --env &lt;ENV&gt;            [default: dev]</span>
+<span id="flag-audio-record--rate">      --rate &lt;RATE&gt;          [default: 48000]</span>
+<span id="flag-audio-record--channels">      --channels &lt;CHANNELS&gt;  One for mono, two for interleaved stereo [default: 2]</span>
+<span id="flag-audio-record--seed">      --seed &lt;SEED&gt;          [default: 42]</span>
+<span id="flag-audio-record--help">  -h, --help                 Print help</span></code></pre>
         </details>
       </section>
 <section id="bind" data-entry>
@@ -161,12 +168,12 @@ Arguments:
   &lt;PROVIDER&gt;
 
 Options:
-      --bindings &lt;BINDINGS&gt;
-      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
+<span id="flag-bind--bindings">      --bindings &lt;BINDINGS&gt;</span>
+<span id="flag-bind--format">      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;            [default: dev]
-      --seed &lt;SEED&gt;          [default: 42]
-  -h, --help                 Print help</code></pre>
+<span id="flag-bind--env">      --env &lt;ENV&gt;            [default: dev]</span>
+<span id="flag-bind--seed">      --seed &lt;SEED&gt;          [default: 42]</span>
+<span id="flag-bind--help">  -h, --help                 Print help</span></code></pre>
         </details>
       </section>
 <section id="build" data-entry>
@@ -181,32 +188,32 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --entry &lt;ENTRY&gt;                  Build a process entry declared in the selected sources [possible values: cli]
-      --format &lt;FORMAT&gt;                [default: text] [possible values: text, json]
-      --program &lt;KERNEL&gt;               Qualified zero-argument function returning the CLI program record
+<span id="flag-build--entry">      --entry &lt;ENTRY&gt;                  Build a process entry declared in the selected sources [possible values: cli]</span>
+<span id="flag-build--format">      --format &lt;FORMAT&gt;                [default: text] [possible values: text, json]</span>
+<span id="flag-build--program">      --program &lt;KERNEL&gt;               Qualified zero-argument function returning the CLI program record</span>
       --timings[=&lt;PATH&gt;]               Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;                      [default: dev]
-      --host-libs &lt;HOST_LIBS&gt;          Trusted native host library bundle for this Rust toolchain
-      --name &lt;NAME&gt;                    Name the command binary (lowercase letters, digits and hyphens)
-      --seed &lt;SEED&gt;                    [default: 42]
-      --allow-stdio                    Grant write access to stdout and stderr, with no stdin
-      --allow-env &lt;ALLOW_ENV&gt;          Grant read access to a named process environment variable (repeatable)
-      --target &lt;TARGET&gt;                [default: rust] [possible values: rust, go, x86_64]
-      --profile &lt;PROFILE&gt;              [default: release] [possible values: debug, release]
-      --opt &lt;OPT&gt;                      [possible values: 0, 1, 2, 3, z]
-      --strip &lt;STRIP&gt;                  [possible values: true, false]
-      --debug-info &lt;DEBUG_INFO&gt;        [possible values: true, false]
+<span id="flag-build--env">      --env &lt;ENV&gt;                      [default: dev]</span>
+<span id="flag-build--host-libs">      --host-libs &lt;HOST_LIBS&gt;          Trusted native host library bundle for this Rust toolchain</span>
+<span id="flag-build--name">      --name &lt;NAME&gt;                    Name the command binary (lowercase letters, digits and hyphens)</span>
+<span id="flag-build--seed">      --seed &lt;SEED&gt;                    [default: 42]</span>
+<span id="flag-build--allow-stdio">      --allow-stdio                    Grant write access to stdout and stderr, with no stdin</span>
+<span id="flag-build--allow-env">      --allow-env &lt;ALLOW_ENV&gt;          Grant read access to a named process environment variable (repeatable)</span>
+<span id="flag-build--target">      --target &lt;TARGET&gt;                [default: rust] [possible values: rust, go, x86_64]</span>
+<span id="flag-build--profile">      --profile &lt;PROFILE&gt;              [default: release] [possible values: debug, release]</span>
+<span id="flag-build--opt">      --opt &lt;OPT&gt;                      [possible values: 0, 1, 2, 3, z]</span>
+<span id="flag-build--strip">      --strip &lt;STRIP&gt;                  [possible values: true, false]</span>
+<span id="flag-build--debug-info">      --debug-info &lt;DEBUG_INFO&gt;        [possible values: true, false]</span>
       --reproducible[=&lt;REPRODUCIBLE&gt;]  [default: true] [possible values: true, false]
-      --target-triple &lt;TARGET_TRIPLE&gt;
-      --standalone                     For `--target rust`: build a standalone runnable binary instead of an rlib
-      --library &lt;KERNEL&gt;               Emit an importable Rust or Go package using this qualified manifest kernel
-      --system &lt;SYSTEM&gt;                Select the entry system for a Rust --standalone build
-      --lto &lt;LTO&gt;                      [default: off] [possible values: off, thin, fat]
-      --crt-static
-      --with-proofs                    Include the checked IR, Z3 and Lean reports, and Lean source for offline verification
-      --max-bytes &lt;MAX_BYTES&gt;          Enforce a binary SizeRatchet ceiling in bytes (exit 3 if compiled artifact exceeds budget)
-      --out &lt;OUT&gt;
-  -h, --help                           Print help</code></pre>
+<span id="flag-build--target-triple">      --target-triple &lt;TARGET_TRIPLE&gt;</span>
+<span id="flag-build--standalone">      --standalone                     For `--target rust`: build a standalone runnable binary instead of an rlib</span>
+<span id="flag-build--library">      --library &lt;KERNEL&gt;               Emit an importable Rust or Go package using this qualified manifest kernel</span>
+<span id="flag-build--system">      --system &lt;SYSTEM&gt;                Select the entry system for a Rust --standalone build</span>
+<span id="flag-build--lto">      --lto &lt;LTO&gt;                      [default: off] [possible values: off, thin, fat]</span>
+<span id="flag-build--crt-static">      --crt-static</span>
+<span id="flag-build--with-proofs">      --with-proofs                    Include the checked IR, Z3 and Lean reports, and Lean source for offline verification</span>
+<span id="flag-build--max-bytes">      --max-bytes &lt;MAX_BYTES&gt;          Enforce a binary SizeRatchet ceiling in bytes (exit 3 if compiled artifact exceeds budget)</span>
+<span id="flag-build--out">      --out &lt;OUT&gt;</span>
+<span id="flag-build--help">  -h, --help                           Print help</span></code></pre>
         </details>
       </section>
 <section id="catalog" data-entry>
@@ -218,11 +225,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis catalog [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-catalog--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-catalog--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-catalog--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-catalog--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="catalog-inspect" data-entry>
@@ -237,11 +244,11 @@ Arguments:
   &lt;PATH&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-catalog-inspect--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-catalog-inspect--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-catalog-inspect--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-catalog-inspect--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="catalog-lock" data-entry>
@@ -256,13 +263,13 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --catalog-dir &lt;CATALOG_DIR&gt;  Use only this relative catalog directory for imports
-      --format &lt;FORMAT&gt;            [default: text] [possible values: text, json]
-      --out &lt;OUT&gt;                  [default: entaxis.lock]
+<span id="flag-catalog-lock--catalog-dir">      --catalog-dir &lt;CATALOG_DIR&gt;  Use only this relative catalog directory for imports</span>
+<span id="flag-catalog-lock--format">      --format &lt;FORMAT&gt;            [default: text] [possible values: text, json]</span>
+<span id="flag-catalog-lock--out">      --out &lt;OUT&gt;                  [default: entaxis.lock]</span>
       --timings[=&lt;PATH&gt;]           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;                  [default: dev]
-      --seed &lt;SEED&gt;                [default: 42]
-  -h, --help                       Print help</code></pre>
+<span id="flag-catalog-lock--env">      --env &lt;ENV&gt;                  [default: dev]</span>
+<span id="flag-catalog-lock--seed">      --seed &lt;SEED&gt;                [default: 42]</span>
+<span id="flag-catalog-lock--help">  -h, --help                       Print help</span></code></pre>
         </details>
       </section>
 <section id="catalog-providers" data-entry>
@@ -277,11 +284,11 @@ Arguments:
   &lt;CONTRACT&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-catalog-providers--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-catalog-providers--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-catalog-providers--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-catalog-providers--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="catalog-search" data-entry>
@@ -296,12 +303,12 @@ Arguments:
   &lt;QUERY&gt;
 
 Options:
-      --dir &lt;DIR&gt;         [default: catalog]
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-catalog-search--dir">      --dir &lt;DIR&gt;         [default: catalog]</span>
+<span id="flag-catalog-search--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-catalog-search--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-catalog-search--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-catalog-search--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="catalog-verify-lock" data-entry>
@@ -316,11 +323,11 @@ Arguments:
   [LOCKFILE]  [default: entaxis.lock]
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-catalog-verify-lock--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-catalog-verify-lock--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-catalog-verify-lock--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-catalog-verify-lock--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="check" data-entry>
@@ -335,11 +342,11 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-check--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-check--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-check--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-check--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="conform" data-entry>
@@ -351,11 +358,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis conform [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-conform--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-conform--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-conform--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-conform--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="conform-library" data-entry>
@@ -367,16 +374,16 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis conform library [OPTIONS] --spec &lt;SPEC&gt; --suite &lt;SUITE&gt;
 
 Options:
-      --format &lt;FORMAT&gt;    [default: text] [possible values: text, json]
-      --spec &lt;SPEC&gt;
-      --suite &lt;SUITE&gt;
+<span id="flag-conform-library--format">      --format &lt;FORMAT&gt;    [default: text] [possible values: text, json]</span>
+<span id="flag-conform-library--spec">      --spec &lt;SPEC&gt;</span>
+<span id="flag-conform-library--suite">      --suite &lt;SUITE&gt;</span>
       --timings[=&lt;PATH&gt;]   Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;          [default: dev]
-      --lock &lt;LOCK&gt;        Resolve only verified files before checking the library suite
-      --package &lt;PACKAGE&gt;  Also generate tests for this verified library directory
-      --seed &lt;SEED&gt;        [default: 42]
-      --out &lt;OUT&gt;          New test project next to the library directory
-  -h, --help               Print help</code></pre>
+<span id="flag-conform-library--env">      --env &lt;ENV&gt;          [default: dev]</span>
+<span id="flag-conform-library--lock">      --lock &lt;LOCK&gt;        Resolve only verified files before checking the library suite</span>
+<span id="flag-conform-library--package">      --package &lt;PACKAGE&gt;  Also generate tests for this verified library directory</span>
+<span id="flag-conform-library--seed">      --seed &lt;SEED&gt;        [default: 42]</span>
+<span id="flag-conform-library--out">      --out &lt;OUT&gt;          New test project next to the library directory</span>
+<span id="flag-conform-library--help">  -h, --help               Print help</span></code></pre>
         </details>
       </section>
 <section id="conform-run" data-entry>
@@ -388,15 +395,15 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis conform run [OPTIONS] --suite &lt;SUITE&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --suite &lt;SUITE&gt;
-      --spec &lt;SPEC&gt;       Pass --spec once per source file or directory in the same program
+<span id="flag-conform-run--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-conform-run--suite">      --suite &lt;SUITE&gt;</span>
+<span id="flag-conform-run--spec">      --spec &lt;SPEC&gt;       Pass --spec once per source file or directory in the same program</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --lock &lt;LOCK&gt;       Resolve only verified files and require a matching suite digest
-      --http &lt;HTTP&gt;
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-conform-run--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-conform-run--lock">      --lock &lt;LOCK&gt;       Resolve only verified files and require a matching suite digest</span>
+<span id="flag-conform-run--http">      --http &lt;HTTP&gt;</span>
+<span id="flag-conform-run--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-conform-run--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="conform-synthesize" data-entry>
@@ -411,15 +418,15 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;          [default: text] [possible values: text, json]
-      --system &lt;SYSTEM&gt;
-      --depth &lt;DEPTH&gt;            Stop at this many steps from the initial state
+<span id="flag-conform-synthesize--format">      --format &lt;FORMAT&gt;          [default: text] [possible values: text, json]</span>
+<span id="flag-conform-synthesize--system">      --system &lt;SYSTEM&gt;</span>
+<span id="flag-conform-synthesize--depth">      --depth &lt;DEPTH&gt;            Stop at this many steps from the initial state</span>
       --timings[=&lt;PATH&gt;]         Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;                [default: dev]
-      --max-states &lt;MAX_STATES&gt;  Stop discovering states after this many, including the initial state
-      --out &lt;OUT&gt;
-      --seed &lt;SEED&gt;              [default: 42]
-  -h, --help                     Print help</code></pre>
+<span id="flag-conform-synthesize--env">      --env &lt;ENV&gt;                [default: dev]</span>
+<span id="flag-conform-synthesize--max-states">      --max-states &lt;MAX_STATES&gt;  Stop discovering states after this many, including the initial state</span>
+<span id="flag-conform-synthesize--out">      --out &lt;OUT&gt;</span>
+<span id="flag-conform-synthesize--seed">      --seed &lt;SEED&gt;              [default: 42]</span>
+<span id="flag-conform-synthesize--help">  -h, --help                     Print help</span></code></pre>
         </details>
       </section>
 <section id="console" data-entry>
@@ -434,29 +441,29 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;
+<span id="flag-console--format">      --format &lt;FORMAT&gt;</span>
           [default: text] [possible values: text, json]
-      --program &lt;PROGRAM&gt;
+<span id="flag-console--program">      --program &lt;PROGRAM&gt;</span>
           Fully qualified zero-input program kernel
-      --check
+<span id="flag-console--check">      --check</span>
           Validate the complete program without starting a session
       --timings[=&lt;PATH&gt;]
           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;
+<span id="flag-console--env">      --env &lt;ENV&gt;</span>
           [default: dev]
-      --lock &lt;LOCK&gt;
+<span id="flag-console--lock">      --lock &lt;LOCK&gt;</span>
           Require the resolved source set and its contents to match this lock
-      --seed &lt;SEED&gt;
+<span id="flag-console--seed">      --seed &lt;SEED&gt;</span>
           [default: 42]
-      --surface &lt;KERNEL&gt;
+<span id="flag-console--surface">      --surface &lt;KERNEL&gt;</span>
           Exchange typed JSON lines with a presenter using this locked surface kernel
-      --surface-preferences &lt;NAME&gt;
+<span id="flag-console--surface-preferences">      --surface-preferences &lt;NAME&gt;</span>
           Share a named, private set of display preferences with this locked surface
-      --post-json &lt;127.0.0.1:PORT/PATH&gt;
+<span id="flag-console--post-json">      --post-json &lt;127.0.0.1:PORT/PATH&gt;</span>
           Grant one HTTP JSON POST destination on numeric IPv4 loopback. Without an explicit endpoint the controller starts offline
-      --https-profile &lt;NAME&gt;
+<span id="flag-console--https-profile">      --https-profile &lt;NAME&gt;</span>
           Grant one locked program a private Linux HTTPS profile
-  -h, --help
+<span id="flag-console--help">  -h, --help</span>
           Print help</code></pre>
         </details>
       </section>
@@ -469,11 +476,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis deploy [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-deploy--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-deploy--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-deploy--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-deploy--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="deploy-emit" data-entry>
@@ -488,41 +495,41 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;
+<span id="flag-deploy-emit--format">      --format &lt;FORMAT&gt;</span>
           [default: text] [possible values: text, json]
-      --system &lt;SYSTEM&gt;
+<span id="flag-deploy-emit--system">      --system &lt;SYSTEM&gt;</span>
 
-      --bindings &lt;BINDINGS&gt;
+<span id="flag-deploy-emit--bindings">      --bindings &lt;BINDINGS&gt;</span>
 
       --timings[=&lt;PATH&gt;]
           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;
+<span id="flag-deploy-emit--env">      --env &lt;ENV&gt;</span>
           [default: dev]
-      --topology &lt;TOPOLOGY&gt;
+<span id="flag-deploy-emit--topology">      --topology &lt;TOPOLOGY&gt;</span>
 
-      --runtime &lt;RUNTIME&gt;
+<span id="flag-deploy-emit--runtime">      --runtime &lt;RUNTIME&gt;</span>
           Static Linux entaxis-live executable for the container architecture
-      --seed &lt;SEED&gt;
+<span id="flag-deploy-emit--seed">      --seed &lt;SEED&gt;</span>
           [default: 42]
-      --port &lt;PORT&gt;
+<span id="flag-deploy-emit--port">      --port &lt;PORT&gt;</span>
           Datagram port inside the image
-      --first-host-port &lt;FIRST_HOST_PORT&gt;
+<span id="flag-deploy-emit--first-host-port">      --first-host-port &lt;FIRST_HOST_PORT&gt;</span>
           First loopback port of the Compose range, one port per replica
-      --profile &lt;PROFILE&gt;
+<span id="flag-deploy-emit--profile">      --profile &lt;PROFILE&gt;</span>
           Trusted systems 2 deployment profile for listener groups and their peer
-      --profile-kernel &lt;PROFILE_KERNEL&gt;
+<span id="flag-deploy-emit--profile-kernel">      --profile-kernel &lt;PROFILE_KERNEL&gt;</span>
 
-      --asset &lt;ASSET&gt;
+<span id="flag-deploy-emit--asset">      --asset &lt;ASSET&gt;</span>
           Offline asset copied only into the peer build context
-      --rules &lt;RULES&gt;
+<span id="flag-deploy-emit--rules">      --rules &lt;RULES&gt;</span>
           Prometheus recording rules for the profile
-      --probes &lt;PROBES&gt;
+<span id="flag-deploy-emit--probes">      --probes &lt;PROBES&gt;</span>
           Optional systems 2 source containing a ProbePlan kernel
-      --probe-kernel &lt;PROBE_KERNEL&gt;
+<span id="flag-deploy-emit--probe-kernel">      --probe-kernel &lt;PROBE_KERNEL&gt;</span>
 
-      --out &lt;OUT&gt;
+<span id="flag-deploy-emit--out">      --out &lt;OUT&gt;</span>
           New or empty output directory
-  -h, --help
+<span id="flag-deploy-emit--help">  -h, --help</span>
           Print help</code></pre>
         </details>
       </section>
@@ -538,18 +545,18 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;              [default: text] [possible values: text, json]
-      --root &lt;COMPOSITION&gt;           Select one top-level composition by qualified name or unique short name
-      --orchestrator &lt;ORCHESTRATOR&gt;  [default: compose] [possible values: compose, helm]
+<span id="flag-deploy-plan--format">      --format &lt;FORMAT&gt;              [default: text] [possible values: text, json]</span>
+<span id="flag-deploy-plan--root">      --root &lt;COMPOSITION&gt;           Select one top-level composition by qualified name or unique short name</span>
+<span id="flag-deploy-plan--orchestrator">      --orchestrator &lt;ORCHESTRATOR&gt;  [default: compose] [possible values: compose, helm]</span>
       --timings[=&lt;PATH&gt;]             Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --artifact &lt;ARTIFACT&gt;
-      --env &lt;ENV&gt;                    [default: dev]
-      --bindings &lt;BINDINGS&gt;
-      --seed &lt;SEED&gt;                  [default: 42]
-      --topology &lt;TOPOLOGY&gt;
-      --strategy &lt;STRATEGY&gt;          [default: rolling] [possible values: rolling, blue-green, canary]
-      --out &lt;OUT&gt;
-  -h, --help                         Print help</code></pre>
+<span id="flag-deploy-plan--artifact">      --artifact &lt;ARTIFACT&gt;</span>
+<span id="flag-deploy-plan--env">      --env &lt;ENV&gt;                    [default: dev]</span>
+<span id="flag-deploy-plan--bindings">      --bindings &lt;BINDINGS&gt;</span>
+<span id="flag-deploy-plan--seed">      --seed &lt;SEED&gt;                  [default: 42]</span>
+<span id="flag-deploy-plan--topology">      --topology &lt;TOPOLOGY&gt;</span>
+<span id="flag-deploy-plan--strategy">      --strategy &lt;STRATEGY&gt;          [default: rolling] [possible values: rolling, blue-green, canary]</span>
+<span id="flag-deploy-plan--out">      --out &lt;OUT&gt;</span>
+<span id="flag-deploy-plan--help">  -h, --help                         Print help</span></code></pre>
         </details>
       </section>
 <section id="deploy-validate" data-entry>
@@ -564,14 +571,14 @@ Arguments:
   &lt;DIR&gt;
 
 Options:
-      --format &lt;FORMAT&gt;              [default: text] [possible values: text, json]
-      --orchestrator &lt;ORCHESTRATOR&gt;  [possible values: compose, helm]
-      --catalog-dir &lt;CATALOG_DIR&gt;    [default: catalog]
+<span id="flag-deploy-validate--format">      --format &lt;FORMAT&gt;              [default: text] [possible values: text, json]</span>
+<span id="flag-deploy-validate--orchestrator">      --orchestrator &lt;ORCHESTRATOR&gt;  [possible values: compose, helm]</span>
+<span id="flag-deploy-validate--catalog-dir">      --catalog-dir &lt;CATALOG_DIR&gt;    [default: catalog]</span>
       --timings[=&lt;PATH&gt;]             Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;                    [default: dev]
-      --replicas &lt;REPLICAS&gt;          [default: 1]
-      --seed &lt;SEED&gt;                  [default: 42]
-  -h, --help                         Print help</code></pre>
+<span id="flag-deploy-validate--env">      --env &lt;ENV&gt;                    [default: dev]</span>
+<span id="flag-deploy-validate--replicas">      --replicas &lt;REPLICAS&gt;          [default: 1]</span>
+<span id="flag-deploy-validate--seed">      --seed &lt;SEED&gt;                  [default: 42]</span>
+<span id="flag-deploy-validate--help">  -h, --help                         Print help</span></code></pre>
         </details>
       </section>
 <section id="deploy-worker" data-entry>
@@ -586,14 +593,14 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;    [default: text] [possible values: text, json]
-      --system &lt;SYSTEM&gt;
-      --ingress &lt;INGRESS&gt;  Kernel prefix for input preparation and optional output encoding
+<span id="flag-deploy-worker--format">      --format &lt;FORMAT&gt;    [default: text] [possible values: text, json]</span>
+<span id="flag-deploy-worker--system">      --system &lt;SYSTEM&gt;</span>
+<span id="flag-deploy-worker--ingress">      --ingress &lt;INGRESS&gt;  Kernel prefix for input preparation and optional output encoding</span>
       --timings[=&lt;PATH&gt;]   Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;          [default: dev]
-      --out &lt;OUT&gt;          New or empty directory to supply as ENTAXIS_LIVE_DIR at compile time
-      --seed &lt;SEED&gt;        [default: 42]
-  -h, --help               Print help</code></pre>
+<span id="flag-deploy-worker--env">      --env &lt;ENV&gt;          [default: dev]</span>
+<span id="flag-deploy-worker--out">      --out &lt;OUT&gt;          New or empty directory to supply as ENTAXIS_LIVE_DIR at compile time</span>
+<span id="flag-deploy-worker--seed">      --seed &lt;SEED&gt;        [default: 42]</span>
+<span id="flag-deploy-worker--help">  -h, --help               Print help</span></code></pre>
         </details>
       </section>
 <section id="doctor" data-entry>
@@ -605,11 +612,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis doctor [OPTIONS]
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-doctor--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-doctor--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-doctor--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-doctor--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="emission" data-entry>
@@ -621,11 +628,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis emission [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-emission--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-emission--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-emission--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-emission--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="emission-verify" data-entry>
@@ -641,20 +648,20 @@ Arguments:
 
 
 Options:
-      --format &lt;FORMAT&gt;
+<span id="flag-emission-verify--format">      --format &lt;FORMAT&gt;</span>
           [default: text]
           [possible values: text, json]
 
       --timings[=&lt;PATH&gt;]
           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
 
-      --env &lt;ENV&gt;
+<span id="flag-emission-verify--env">      --env &lt;ENV&gt;</span>
           [default: dev]
 
-      --seed &lt;SEED&gt;
+<span id="flag-emission-verify--seed">      --seed &lt;SEED&gt;</span>
           [default: 42]
 
-  -h, --help
+<span id="flag-emission-verify--help">  -h, --help</span>
           Print help (see a summary with &#39;-h&#39;)</code></pre>
         </details>
       </section>
@@ -671,41 +678,41 @@ Arguments:
 
 
 Options:
-      --format &lt;FORMAT&gt;
+<span id="flag-explore--format">      --format &lt;FORMAT&gt;</span>
           [default: text]
           [possible values: text, json]
 
-      --system &lt;SYSTEM&gt;
+<span id="flag-explore--system">      --system &lt;SYSTEM&gt;</span>
 
 
-      --depth &lt;DEPTH&gt;
+<span id="flag-explore--depth">      --depth &lt;DEPTH&gt;</span>
           Stop at this many steps from the initial state
 
       --timings[=&lt;PATH&gt;]
           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
 
-      --env &lt;ENV&gt;
+<span id="flag-explore--env">      --env &lt;ENV&gt;</span>
           [default: dev]
 
-      --max-states &lt;MAX_STATES&gt;
+<span id="flag-explore--max-states">      --max-states &lt;MAX_STATES&gt;</span>
           Stop discovering states after this many, including the initial state
 
-      --require-complete
+<span id="flag-explore--require-complete">      --require-complete</span>
           Explicitly require full coverage (now the default)
 
-      --seed &lt;SEED&gt;
+<span id="flag-explore--seed">      --seed &lt;SEED&gt;</span>
           [default: 42]
 
-      --property &lt;PROPERTY&gt;
+<span id="flag-explore--property">      --property &lt;PROPERTY&gt;</span>
           Optional temporal formula (`AG &lt;pred&gt;`, `EF &lt;pred&gt;`, or `AF &lt;pred&gt;`)
 
-      --fair &lt;FAIR&gt;
+<span id="flag-explore--fair">      --fair &lt;FAIR&gt;</span>
           Comma-separated operation names assumed weakly fair for `AF` liveness (e.g. `on_tick,start_register`)
 
-      --state-size
+<span id="flag-explore--state-size">      --state-size</span>
           Print static &amp; measured state-space permutation hotspot report sorted descending
 
-  -h, --help
+<span id="flag-explore--help">  -h, --help</span>
           Print help (see a summary with &#39;-h&#39;)</code></pre>
         </details>
       </section>
@@ -718,11 +725,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis features [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-features--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-features--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-features--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-features--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="features-check" data-entry>
@@ -734,12 +741,12 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis features check [OPTIONS]
 
 Options:
-      --file &lt;FILE&gt;
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-features-check--file">      --file &lt;FILE&gt;</span>
+<span id="flag-features-check--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-features-check--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-features-check--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-features-check--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="features-gaps" data-entry>
@@ -751,13 +758,13 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis features gaps [OPTIONS]
 
 Options:
-      --file &lt;FILE&gt;
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --area &lt;AREA&gt;
+<span id="flag-features-gaps--file">      --file &lt;FILE&gt;</span>
+<span id="flag-features-gaps--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-features-gaps--area">      --area &lt;AREA&gt;</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-features-gaps--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-features-gaps--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-features-gaps--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="features-list" data-entry>
@@ -769,14 +776,14 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis features list [OPTIONS]
 
 Options:
-      --file &lt;FILE&gt;
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --area &lt;AREA&gt;
+<span id="flag-features-list--file">      --file &lt;FILE&gt;</span>
+<span id="flag-features-list--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-features-list--area">      --area &lt;AREA&gt;</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --status &lt;STATUS&gt;
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-features-list--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-features-list--status">      --status &lt;STATUS&gt;</span>
+<span id="flag-features-list--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-features-list--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="features-markdown" data-entry>
@@ -788,13 +795,13 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis features markdown [OPTIONS]
 
 Options:
-      --file &lt;FILE&gt;
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --out &lt;OUT&gt;
+<span id="flag-features-markdown--file">      --file &lt;FILE&gt;</span>
+<span id="flag-features-markdown--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-features-markdown--out">      --out &lt;OUT&gt;</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-features-markdown--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-features-markdown--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-features-markdown--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="features-summary" data-entry>
@@ -806,12 +813,12 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis features summary [OPTIONS]
 
 Options:
-      --file &lt;FILE&gt;
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-features-summary--file">      --file &lt;FILE&gt;</span>
+<span id="flag-features-summary--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-features-summary--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-features-summary--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-features-summary--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="fmt" data-entry>
@@ -826,12 +833,12 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --check
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-fmt--check">      --check</span>
+<span id="flag-fmt--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-fmt--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-fmt--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-fmt--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="graph" data-entry>
@@ -846,11 +853,11 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-graph--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-graph--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-graph--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-graph--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="help" data-entry>
@@ -862,12 +869,12 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-help--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help
-  -V, --version           Print version</code></pre>
+<span id="flag-help--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-help--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-help--help">  -h, --help              Print help</span>
+<span id="flag-help--version">  -V, --version           Print version</span></code></pre>
         </details>
       </section>
 <section id="host" data-entry>
@@ -879,11 +886,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis host [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-host--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-host--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-host--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-host--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="host-list" data-entry>
@@ -898,13 +905,13 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
-      --root &lt;COMPOSITION&gt;   Select one top-level composition by qualified name or unique short name
-      --bindings &lt;BINDINGS&gt;  Restrict the list to a resolved set of providers
+<span id="flag-host-list--format">      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]</span>
+<span id="flag-host-list--root">      --root &lt;COMPOSITION&gt;   Select one top-level composition by qualified name or unique short name</span>
+<span id="flag-host-list--bindings">      --bindings &lt;BINDINGS&gt;  Restrict the list to a resolved set of providers</span>
       --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;            [default: dev]
-      --seed &lt;SEED&gt;          [default: 42]
-  -h, --help                 Print help</code></pre>
+<span id="flag-host-list--env">      --env &lt;ENV&gt;            [default: dev]</span>
+<span id="flag-host-list--seed">      --seed &lt;SEED&gt;          [default: 42]</span>
+<span id="flag-host-list--help">  -h, --help                 Print help</span></code></pre>
         </details>
       </section>
 <section id="host-probe" data-entry>
@@ -916,11 +923,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis host probe [OPTIONS]
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-host-probe--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-host-probe--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-host-probe--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-host-probe--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="host-rfc" data-entry>
@@ -935,27 +942,27 @@ Arguments:
   [PATHS]...
 
 Options:
-      --embedded
+<span id="flag-host-rfc--embedded">      --embedded</span>
           Query the checked catalog compiled into this binary
-      --format &lt;FORMAT&gt;
+<span id="flag-host-rfc--format">      --format &lt;FORMAT&gt;</span>
           [default: text] [possible values: text, json]
-      --client &lt;CLIENT&gt;
+<span id="flag-host-rfc--client">      --client &lt;CLIENT&gt;</span>
           Pass the selected RFC to a pure context function in a client spec
       --timings[=&lt;PATH&gt;]
           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;
+<span id="flag-host-rfc--env">      --env &lt;ENV&gt;</span>
           [default: dev]
-      --kernel &lt;KERNEL&gt;
+<span id="flag-host-rfc--kernel">      --kernel &lt;KERNEL&gt;</span>
           Fully qualified function to evaluate in the client
-      --number &lt;NUMBER&gt;
+<span id="flag-host-rfc--number">      --number &lt;NUMBER&gt;</span>
           RFC number, or omit to include all documents
-      --seed &lt;SEED&gt;
+<span id="flag-host-rfc--seed">      --seed &lt;SEED&gt;</span>
           [default: 42]
-      --section &lt;SECTION&gt;
+<span id="flag-host-rfc--section">      --section &lt;SECTION&gt;</span>
           Section, appendix or page whose subtree overlaps a declaration
-      --expect-index-digest &lt;EXPECT_INDEX_DIGEST&gt;
+<span id="flag-host-rfc--expect-index-digest">      --expect-index-digest &lt;EXPECT_INDEX_DIGEST&gt;</span>
           Require sha256:&lt;hex&gt; of the complete filtered JSON including its final newline
-  -h, --help
+<span id="flag-host-rfc--help">  -h, --help</span>
           Print help</code></pre>
         </details>
       </section>
@@ -971,14 +978,14 @@ Arguments:
   &lt;INPUT&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --kind &lt;KIND&gt;       Built-in formats include openapi, ess and systems1 [default: openapi]
-      --plugin &lt;PLUGIN&gt;   Optional external CLI binary implementing `entaxis-import/1` JSON stdio protocol
+<span id="flag-import--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-import--kind">      --kind &lt;KIND&gt;       Built-in formats include openapi, ess and systems1 [default: openapi]</span>
+<span id="flag-import--plugin">      --plugin &lt;PLUGIN&gt;   Optional external CLI binary implementing `entaxis-import/1` JSON stdio protocol</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --out &lt;OUT&gt;
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-import--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-import--out">      --out &lt;OUT&gt;</span>
+<span id="flag-import--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-import--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="ir" data-entry>
@@ -990,11 +997,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis ir [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-ir--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-ir--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-ir--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-ir--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="ir-dump" data-entry>
@@ -1009,11 +1016,11 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-ir-dump--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-ir-dump--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-ir-dump--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-ir-dump--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="kpi" data-entry>
@@ -1025,12 +1032,12 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis kpi [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --ledger &lt;LEDGER&gt;   Append-only release snapshots [default: measurements/ledger.jsonl]
+<span id="flag-kpi--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-kpi--ledger">      --ledger &lt;LEDGER&gt;   Append-only release snapshots [default: measurements/ledger.jsonl]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-kpi--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-kpi--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-kpi--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="kpi-check" data-entry>
@@ -1042,14 +1049,14 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis kpi check [OPTIONS]
 
 Options:
-      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
-      --ledger &lt;LEDGER&gt;      Append-only release snapshots [default: measurements/ledger.jsonl]
-      --release &lt;RELEASE&gt;    Commit, unambiguous prefix or release name. Defaults to the latest snapshot
-      --ratchets &lt;RATCHETS&gt;  Defaults to measurements/ratchets.json. Tighten can initialize a new file
+<span id="flag-kpi-check--format">      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]</span>
+<span id="flag-kpi-check--ledger">      --ledger &lt;LEDGER&gt;      Append-only release snapshots [default: measurements/ledger.jsonl]</span>
+<span id="flag-kpi-check--release">      --release &lt;RELEASE&gt;    Commit, unambiguous prefix or release name. Defaults to the latest snapshot</span>
+<span id="flag-kpi-check--ratchets">      --ratchets &lt;RATCHETS&gt;  Defaults to measurements/ratchets.json. Tighten can initialize a new file</span>
       --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;            [default: dev]
-      --seed &lt;SEED&gt;          [default: 42]
-  -h, --help                 Print help</code></pre>
+<span id="flag-kpi-check--env">      --env &lt;ENV&gt;            [default: dev]</span>
+<span id="flag-kpi-check--seed">      --seed &lt;SEED&gt;          [default: 42]</span>
+<span id="flag-kpi-check--help">  -h, --help                 Print help</span></code></pre>
         </details>
       </section>
 <section id="kpi-diff" data-entry>
@@ -1065,12 +1072,12 @@ Arguments:
   &lt;TO&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --ledger &lt;LEDGER&gt;   Append-only release snapshots [default: measurements/ledger.jsonl]
+<span id="flag-kpi-diff--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-kpi-diff--ledger">      --ledger &lt;LEDGER&gt;   Append-only release snapshots [default: measurements/ledger.jsonl]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-kpi-diff--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-kpi-diff--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-kpi-diff--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="kpi-record" data-entry>
@@ -1082,25 +1089,25 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis kpi record [OPTIONS] --spec &lt;SPEC&gt;
 
 Options:
-      --format &lt;FORMAT&gt;          [default: text] [possible values: text, json]
-      --ledger &lt;LEDGER&gt;          Append-only release snapshots [default: measurements/ledger.jsonl]
-      --spec &lt;SPEC&gt;              Source file or package to compile
-      --release &lt;RELEASE&gt;        Defaults to the full git commit, with -dirty for a modified checkout
+<span id="flag-kpi-record--format">      --format &lt;FORMAT&gt;          [default: text] [possible values: text, json]</span>
+<span id="flag-kpi-record--ledger">      --ledger &lt;LEDGER&gt;          Append-only release snapshots [default: measurements/ledger.jsonl]</span>
+<span id="flag-kpi-record--spec">      --spec &lt;SPEC&gt;              Source file or package to compile</span>
+<span id="flag-kpi-record--release">      --release &lt;RELEASE&gt;        Defaults to the full git commit, with -dirty for a modified checkout</span>
       --timings[=&lt;PATH&gt;]         Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;                [default: dev]
-      --ratchets &lt;RATCHETS&gt;
-      --seed &lt;SEED&gt;              [default: 42]
-      --toolchains &lt;TOOLCHAINS&gt;  Pinned toolchains. Defaults to toolchains.lock in the current directory
-      --features &lt;FEATURES&gt;      Feature catalog. Without self/features.json, source evidence scores are unavailable
-      --target &lt;TARGET&gt;          Release build target. Defaults to Rust [possible values: rust, go, x86_64]
-      --matrix                   Run the full live multi-target matrix for this spec
-      --docker                   Build and measure fresh OCI images in the live matrix
-      --image &lt;IMAGE&gt;            Measure an existing local OCI image with docker image inspect
-      --perf                     Run perf stat on the same standalone server workload
-      --strace                   Run strace -c -f on the same standalone server workload
-      --corpus &lt;CORPUS&gt;          Corpus manifest for ESS/1 conformance and legacy systems 2 construct coverage
-      --readings &lt;READINGS&gt;      Typed CI readings or a successful --timings report from this spec. Repeatable
-  -h, --help                     Print help</code></pre>
+<span id="flag-kpi-record--env">      --env &lt;ENV&gt;                [default: dev]</span>
+<span id="flag-kpi-record--ratchets">      --ratchets &lt;RATCHETS&gt;</span>
+<span id="flag-kpi-record--seed">      --seed &lt;SEED&gt;              [default: 42]</span>
+<span id="flag-kpi-record--toolchains">      --toolchains &lt;TOOLCHAINS&gt;  Pinned toolchains. Defaults to toolchains.lock in the current directory</span>
+<span id="flag-kpi-record--features">      --features &lt;FEATURES&gt;      Feature catalog. Without self/features.json, source evidence scores are unavailable</span>
+<span id="flag-kpi-record--target">      --target &lt;TARGET&gt;          Release build target. Defaults to Rust [possible values: rust, go, x86_64]</span>
+<span id="flag-kpi-record--matrix">      --matrix                   Run the full live multi-target matrix for this spec</span>
+<span id="flag-kpi-record--docker">      --docker                   Build and measure fresh OCI images in the live matrix</span>
+<span id="flag-kpi-record--image">      --image &lt;IMAGE&gt;            Measure an existing local OCI image with docker image inspect</span>
+<span id="flag-kpi-record--perf">      --perf                     Run perf stat on the same standalone server workload</span>
+<span id="flag-kpi-record--strace">      --strace                   Run strace -c -f on the same standalone server workload</span>
+<span id="flag-kpi-record--corpus">      --corpus &lt;CORPUS&gt;          Corpus manifest for ESS/1 conformance and legacy systems 2 construct coverage</span>
+<span id="flag-kpi-record--readings">      --readings &lt;READINGS&gt;      Typed CI readings or a successful --timings report from this spec. Repeatable</span>
+<span id="flag-kpi-record--help">  -h, --help                     Print help</span></code></pre>
         </details>
       </section>
 <section id="kpi-tighten" data-entry>
@@ -1112,14 +1119,14 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis kpi tighten [OPTIONS]
 
 Options:
-      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
-      --ledger &lt;LEDGER&gt;      Append-only release snapshots [default: measurements/ledger.jsonl]
-      --release &lt;RELEASE&gt;    Commit, unambiguous prefix or release name. Defaults to the latest snapshot
-      --ratchets &lt;RATCHETS&gt;  Defaults to measurements/ratchets.json. Tighten can initialize a new file
+<span id="flag-kpi-tighten--format">      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]</span>
+<span id="flag-kpi-tighten--ledger">      --ledger &lt;LEDGER&gt;      Append-only release snapshots [default: measurements/ledger.jsonl]</span>
+<span id="flag-kpi-tighten--release">      --release &lt;RELEASE&gt;    Commit, unambiguous prefix or release name. Defaults to the latest snapshot</span>
+<span id="flag-kpi-tighten--ratchets">      --ratchets &lt;RATCHETS&gt;  Defaults to measurements/ratchets.json. Tighten can initialize a new file</span>
       --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;            [default: dev]
-      --seed &lt;SEED&gt;          [default: 42]
-  -h, --help                 Print help</code></pre>
+<span id="flag-kpi-tighten--env">      --env &lt;ENV&gt;            [default: dev]</span>
+<span id="flag-kpi-tighten--seed">      --seed &lt;SEED&gt;          [default: 42]</span>
+<span id="flag-kpi-tighten--help">  -h, --help                 Print help</span></code></pre>
         </details>
       </section>
 <section id="matrix" data-entry>
@@ -1134,15 +1141,15 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;                [default: text] [possible values: text, json]
-      --out &lt;OUT&gt;
-      --docker                         Also build real Docker images and measure exact OCI image sizes (temp tags cleaned up)
+<span id="flag-matrix--format">      --format &lt;FORMAT&gt;                [default: text] [possible values: text, json]</span>
+<span id="flag-matrix--out">      --out &lt;OUT&gt;</span>
+<span id="flag-matrix--docker">      --docker                         Also build real Docker images and measure exact OCI image sizes (temp tags cleaned up)</span>
       --timings[=&lt;PATH&gt;]               Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;                      [default: dev]
-      --load-requests &lt;LOAD_REQUESTS&gt;  Total concurrent HTTP requests for the load/CPU/RSS benchmark (`0` disables load test) [default: 300]
-      --concurrency &lt;CONCURRENCY&gt;      Concurrent worker threads during the load test [default: 8]
-      --seed &lt;SEED&gt;                    [default: 42]
-  -h, --help                           Print help</code></pre>
+<span id="flag-matrix--env">      --env &lt;ENV&gt;                      [default: dev]</span>
+<span id="flag-matrix--load-requests">      --load-requests &lt;LOAD_REQUESTS&gt;  Total concurrent HTTP requests for the load/CPU/RSS benchmark (`0` disables load test) [default: 300]</span>
+<span id="flag-matrix--concurrency">      --concurrency &lt;CONCURRENCY&gt;      Concurrent worker threads during the load test [default: 8]</span>
+<span id="flag-matrix--seed">      --seed &lt;SEED&gt;                    [default: 42]</span>
+<span id="flag-matrix--help">  -h, --help                           Print help</span></code></pre>
         </details>
       </section>
 <section id="mutate" data-entry>
@@ -1157,14 +1164,14 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;          [default: text] [possible values: text, json]
-      --system &lt;SYSTEM&gt;
-      --depth &lt;DEPTH&gt;            Stop at this many steps from the initial state
+<span id="flag-mutate--format">      --format &lt;FORMAT&gt;          [default: text] [possible values: text, json]</span>
+<span id="flag-mutate--system">      --system &lt;SYSTEM&gt;</span>
+<span id="flag-mutate--depth">      --depth &lt;DEPTH&gt;            Stop at this many steps from the initial state</span>
       --timings[=&lt;PATH&gt;]         Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;                [default: dev]
-      --max-states &lt;MAX_STATES&gt;  Stop discovering states after this many, including the initial state
-      --seed &lt;SEED&gt;              [default: 42]
-  -h, --help                     Print help</code></pre>
+<span id="flag-mutate--env">      --env &lt;ENV&gt;                [default: dev]</span>
+<span id="flag-mutate--max-states">      --max-states &lt;MAX_STATES&gt;  Stop discovering states after this many, including the initial state</span>
+<span id="flag-mutate--seed">      --seed &lt;SEED&gt;              [default: 42]</span>
+<span id="flag-mutate--help">  -h, --help                     Print help</span></code></pre>
         </details>
       </section>
 <section id="package" data-entry>
@@ -1176,11 +1183,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis package [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-package--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-package--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-package--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-package--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="package-build" data-entry>
@@ -1195,23 +1202,23 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;
+<span id="flag-package-build--format">      --format &lt;FORMAT&gt;</span>
           [default: text] [possible values: text, json]
-      --package-format &lt;PACKAGE_FORMAT&gt;
+<span id="flag-package-build--package-format">      --package-format &lt;PACKAGE_FORMAT&gt;</span>
           [default: dockerfile] [possible values: dockerfile, binary-bundle, wasm-bundle]
-      --system &lt;SYSTEM&gt;
+<span id="flag-package-build--system">      --system &lt;SYSTEM&gt;</span>
 
       --timings[=&lt;PATH&gt;]
           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;
+<span id="flag-package-build--env">      --env &lt;ENV&gt;</span>
           [default: dev]
-      --out &lt;OUT&gt;
+<span id="flag-package-build--out">      --out &lt;OUT&gt;</span>
 
-      --execute
+<span id="flag-package-build--execute">      --execute</span>
           Execute vendor OCI builder (`docker build` / `buildah bud`) via Layer 0 `Process` after emitting bundle
-      --seed &lt;SEED&gt;
+<span id="flag-package-build--seed">      --seed &lt;SEED&gt;</span>
           [default: 42]
-  -h, --help
+<span id="flag-package-build--help">  -h, --help</span>
           Print help</code></pre>
         </details>
       </section>
@@ -1227,12 +1234,12 @@ Arguments:
   &lt;DIR&gt;
 
 Options:
-      --catalog-dir &lt;CATALOG_DIR&gt;  [default: catalog]
-      --format &lt;FORMAT&gt;            [default: text] [possible values: text, json]
+<span id="flag-package-validate--catalog-dir">      --catalog-dir &lt;CATALOG_DIR&gt;  [default: catalog]</span>
+<span id="flag-package-validate--format">      --format &lt;FORMAT&gt;            [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;                  [default: dev]
-      --seed &lt;SEED&gt;                [default: 42]
-  -h, --help                       Print help</code></pre>
+<span id="flag-package-validate--env">      --env &lt;ENV&gt;                  [default: dev]</span>
+<span id="flag-package-validate--seed">      --seed &lt;SEED&gt;                [default: 42]</span>
+<span id="flag-package-validate--help">  -h, --help                       Print help</span></code></pre>
         </details>
       </section>
 <section id="project" data-entry>
@@ -1248,11 +1255,11 @@ Arguments:
 
 
 Options:
-      --format &lt;FORMAT&gt;
+<span id="flag-project--format">      --format &lt;FORMAT&gt;</span>
           [default: text]
           [possible values: text, json]
 
-      --kind &lt;KIND&gt;
+<span id="flag-project--kind">      --kind &lt;KIND&gt;</span>
           Possible values:
           - openapi
           - asyncapi
@@ -1263,7 +1270,7 @@ Options:
 
           [default: openapi]
 
-      --lang &lt;LANG&gt;
+<span id="flag-project--lang">      --lang &lt;LANG&gt;</span>
           Target language for `--kind models` (typescript, go, rust, java, zig, c)
 
           [default: typescript]
@@ -1272,16 +1279,16 @@ Options:
       --timings[=&lt;PATH&gt;]
           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
 
-      --env &lt;ENV&gt;
+<span id="flag-project--env">      --env &lt;ENV&gt;</span>
           [default: dev]
 
-      --out &lt;OUT&gt;
+<span id="flag-project--out">      --out &lt;OUT&gt;</span>
 
 
-      --seed &lt;SEED&gt;
+<span id="flag-project--seed">      --seed &lt;SEED&gt;</span>
           [default: 42]
 
-  -h, --help
+<span id="flag-project--help">  -h, --help</span>
           Print help (see a summary with &#39;-h&#39;)</code></pre>
         </details>
       </section>
@@ -1297,15 +1304,15 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --system &lt;SYSTEM&gt;
-      --prover &lt;PROVER&gt;   [default: z3] [possible values: z3, lean, all]
+<span id="flag-prove--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-prove--system">      --system &lt;SYSTEM&gt;</span>
+<span id="flag-prove--prover">      --prover &lt;PROVER&gt;   [default: z3] [possible values: z3, lean, all]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --strict-overflow   Use wrapping 64-bit bitvectors in Z3. A proof can still allow a checked runtime overflow
-      --outcomes          Check per-operation Lean 4 outcome reachability (`by decide +kernel`) and impossibility theorems
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-prove--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-prove--strict-overflow">      --strict-overflow   Use wrapping 64-bit bitvectors in Z3. A proof can still allow a checked runtime overflow</span>
+<span id="flag-prove--outcomes">      --outcomes          Check per-operation Lean 4 outcome reachability (`by decide +kernel`) and impossibility theorems</span>
+<span id="flag-prove--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-prove--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="replay" data-entry>
@@ -1320,13 +1327,13 @@ Arguments:
   &lt;TRACE&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --spec &lt;SPEC&gt;       Re-execute recorded inputs and compare the emitted replies byte for byte
-      --system &lt;SYSTEM&gt;   Limit spec replay to one system
+<span id="flag-replay--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-replay--spec">      --spec &lt;SPEC&gt;       Re-execute recorded inputs and compare the emitted replies byte for byte</span>
+<span id="flag-replay--system">      --system &lt;SYSTEM&gt;   Limit spec replay to one system</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-replay--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-replay--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-replay--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="resolve" data-entry>
@@ -1341,13 +1348,13 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
-      --root &lt;COMPOSITION&gt;   Select one top-level composition by qualified name or unique short name
-      --bindings &lt;BINDINGS&gt;
+<span id="flag-resolve--format">      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]</span>
+<span id="flag-resolve--root">      --root &lt;COMPOSITION&gt;   Select one top-level composition by qualified name or unique short name</span>
+<span id="flag-resolve--bindings">      --bindings &lt;BINDINGS&gt;</span>
       --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;            [default: dev]
-      --seed &lt;SEED&gt;          [default: 42]
-  -h, --help                 Print help</code></pre>
+<span id="flag-resolve--env">      --env &lt;ENV&gt;            [default: dev]</span>
+<span id="flag-resolve--seed">      --seed &lt;SEED&gt;          [default: 42]</span>
+<span id="flag-resolve--help">  -h, --help                 Print help</span></code></pre>
         </details>
       </section>
 <section id="run" data-entry>
@@ -1363,42 +1370,42 @@ Arguments:
 
 
 Options:
-      --format &lt;FORMAT&gt;
+<span id="flag-run--format">      --format &lt;FORMAT&gt;</span>
           [default: text]
           [possible values: text, json]
 
-      --system &lt;SYSTEM&gt;
+<span id="flag-run--system">      --system &lt;SYSTEM&gt;</span>
 
 
       --timings[=&lt;PATH&gt;]
           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
 
-      --transport &lt;TRANSPORT&gt;
+<span id="flag-run--transport">      --transport &lt;TRANSPORT&gt;</span>
           [default: tcp]
           [possible values: udp, tcp]
 
-      --env &lt;ENV&gt;
+<span id="flag-run--env">      --env &lt;ENV&gt;</span>
           [default: dev]
 
-      --listen &lt;LISTEN&gt;
+<span id="flag-run--listen">      --listen &lt;LISTEN&gt;</span>
           [default: 127.0.0.1:8080]
 
-      --max-requests &lt;MAX_REQUESTS&gt;
+<span id="flag-run--max-requests">      --max-requests &lt;MAX_REQUESTS&gt;</span>
           [default: 1]
 
-      --seed &lt;SEED&gt;
+<span id="flag-run--seed">      --seed &lt;SEED&gt;</span>
           [default: 42]
 
-      --endpoint-metrics
+<span id="flag-run--endpoint-metrics">      --endpoint-metrics</span>
           Measure receive handlers with the monotonic clock and print a local summary at exit
 
-      --state-dir &lt;STATE_DIR&gt;
+<span id="flag-run--state-dir">      --state-dir &lt;STATE_DIR&gt;</span>
           Existing private state directory for this instance&#39;s durable state.wal
 
-      --ephemeral
+<span id="flag-run--ephemeral">      --ephemeral</span>
           Explicitly allow a persistent model to run without crash recovery
 
-  -h, --help
+<span id="flag-run--help">  -h, --help</span>
           Print help (see a summary with &#39;-h&#39;)</code></pre>
         </details>
       </section>
@@ -1414,16 +1421,16 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;          [default: text] [possible values: text, json]
-      --transport &lt;TRANSPORT&gt;    [default: udp] [possible values: udp, tcp]
-      --faults &lt;FAULTS&gt;          [default: lossy-udp]
+<span id="flag-sim--format">      --format &lt;FORMAT&gt;          [default: text] [possible values: text, json]</span>
+<span id="flag-sim--transport">      --transport &lt;TRANSPORT&gt;    [default: udp] [possible values: udp, tcp]</span>
+<span id="flag-sim--faults">      --faults &lt;FAULTS&gt;          [default: lossy-udp]</span>
       --timings[=&lt;PATH&gt;]         Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;                [default: dev]
-      --ticks &lt;TICKS&gt;            [default: 12]
-      --kickoff &lt;KICKOFF&gt;        Optional initial command in the form `&lt;node&gt;.&lt;op&gt;` (e.g. `client.start_register`)
-      --seed &lt;SEED&gt;              [default: 42]
-      --save-trace &lt;SAVE_TRACE&gt;  Optional path to write deterministic Layer 0 JSONL trace for `entaxis replay`
-  -h, --help                     Print help</code></pre>
+<span id="flag-sim--env">      --env &lt;ENV&gt;                [default: dev]</span>
+<span id="flag-sim--ticks">      --ticks &lt;TICKS&gt;            [default: 12]</span>
+<span id="flag-sim--kickoff">      --kickoff &lt;KICKOFF&gt;        Optional initial command in the form `&lt;node&gt;.&lt;op&gt;` (e.g. `client.start_register`)</span>
+<span id="flag-sim--seed">      --seed &lt;SEED&gt;              [default: 42]</span>
+<span id="flag-sim--save-trace">      --save-trace &lt;SAVE_TRACE&gt;  Optional path to write deterministic Layer 0 JSONL trace for `entaxis replay`</span>
+<span id="flag-sim--help">  -h, --help                     Print help</span></code></pre>
         </details>
       </section>
 <section id="synth" data-entry>
@@ -1439,40 +1446,40 @@ Arguments:
 
 
 Options:
-      --format &lt;FORMAT&gt;
+<span id="flag-synth--format">      --format &lt;FORMAT&gt;</span>
           [default: text]
           [possible values: text, json]
 
-      --target &lt;TARGET&gt;
+<span id="flag-synth--target">      --target &lt;TARGET&gt;</span>
           [possible values: rust, go, wat, x86_64, c, zig, erlang, node, deno, java, quarkus, quarkus-native, rattle, wgsl, lean, lean-exec, python, kotlin, swift, csharp, ada, dart, ocaml, plpgsql, tla, systemverilog]
 
-      --standalone
+<span id="flag-synth--standalone">      --standalone</span>
           Rust standalone entry point for a TCP service or binary stdout producer
 
       --timings[=&lt;PATH&gt;]
           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
 
-      --env &lt;ENV&gt;
+<span id="flag-synth--env">      --env &lt;ENV&gt;</span>
           [default: dev]
 
-      --host-abi
+<span id="flag-synth--host-abi">      --host-abi</span>
           Emit a zero-interpreter compiled actor bound directly to `entaxis-host-abi/1` (Rust `H: Host` or 2-import Wasm ABI)
 
-      --seed &lt;SEED&gt;
+<span id="flag-synth--seed">      --seed &lt;SEED&gt;</span>
           [default: 42]
 
-      --system &lt;SYSTEM&gt;
+<span id="flag-synth--system">      --system &lt;SYSTEM&gt;</span>
           Select an entry for Rust --standalone or --host-abi. Rust host actors also accept a composition
 
-      --out &lt;OUT&gt;
+<span id="flag-synth--out">      --out &lt;OUT&gt;</span>
 
 
-      --certify
+<span id="flag-synth--certify">      --certify</span>
           Request translation validation. A negative certificate exits 2.
 
           For Rattle crate output, the JSON field `certified` is null when validation was not requested. Otherwise it reports the certificate&#39;s verdict.
 
-  -h, --help
+<span id="flag-synth--help">  -h, --help</span>
           Print help (see a summary with &#39;-h&#39;)</code></pre>
         </details>
       </section>
@@ -1485,11 +1492,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis targets [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-targets--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-targets--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-targets--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-targets--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="targets-check" data-entry>
@@ -1504,16 +1511,16 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --target &lt;TARGET&gt;   [possible values: rust, go, wat, x86_64, c, zig, erlang, node, deno, java, quarkus, quarkus-native, rattle, wgsl, lean, lean-exec, python, kotlin, swift, csharp, ada, dart, ocaml, plpgsql, tla, systemverilog, deno-compiled]
-      --host &lt;HOST&gt;       [possible values: sim, native-rust, native-go, native-erlang, native-java, native-node, native-deno, native-rattle, shared-zig-cabi, wasm-wasmtime, wasm-wazero, wasm-v8]
+<span id="flag-targets-check--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-targets-check--target">      --target &lt;TARGET&gt;   [possible values: rust, go, wat, x86_64, c, zig, erlang, node, deno, java, quarkus, quarkus-native, rattle, wgsl, lean, lean-exec, python, kotlin, swift, csharp, ada, dart, ocaml, plpgsql, tla, systemverilog, deno-compiled]</span>
+<span id="flag-targets-check--host">      --host &lt;HOST&gt;       [possible values: sim, native-rust, native-go, native-erlang, native-java, native-node, native-deno, native-rattle, shared-zig-cabi, wasm-wasmtime, wasm-wazero, wasm-v8]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --os &lt;OS&gt;           [default: linux] [possible values: linux, macos, windows, browser, sim]
-      --arch &lt;ARCH&gt;       [default: x86_64] [possible values: x86_64, aarch64, wasm32, any-vm]
-      --seed &lt;SEED&gt;       [default: 42]
-      --oci-scratch
-  -h, --help              Print help</code></pre>
+<span id="flag-targets-check--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-targets-check--os">      --os &lt;OS&gt;           [default: linux] [possible values: linux, macos, windows, browser, sim]</span>
+<span id="flag-targets-check--arch">      --arch &lt;ARCH&gt;       [default: x86_64] [possible values: x86_64, aarch64, wasm32, any-vm]</span>
+<span id="flag-targets-check--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-targets-check--oci-scratch">      --oci-scratch</span>
+<span id="flag-targets-check--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="targets-list" data-entry>
@@ -1525,13 +1532,13 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis targets list [OPTIONS]
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --os &lt;OS&gt;           [possible values: linux, macos, windows, browser, sim]
-      --arch &lt;ARCH&gt;       [possible values: x86_64, aarch64, wasm32, any-vm]
+<span id="flag-targets-list--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-targets-list--os">      --os &lt;OS&gt;           [possible values: linux, macos, windows, browser, sim]</span>
+<span id="flag-targets-list--arch">      --arch &lt;ARCH&gt;       [possible values: x86_64, aarch64, wasm32, any-vm]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-targets-list--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-targets-list--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-targets-list--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="test" data-entry>
@@ -1546,19 +1553,19 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;            [default: text] [possible values: text, json]
-      --target &lt;TARGET&gt;            Run on the IR (default) or compare the IR and generated Rust [possible values: ir, rust]
-      --require-examples           Require at least one case for each selected function
+<span id="flag-test--format">      --format &lt;FORMAT&gt;            [default: text] [possible values: text, json]</span>
+<span id="flag-test--target">      --target &lt;TARGET&gt;            Run on the IR (default) or compare the IR and generated Rust [possible values: ir, rust]</span>
+<span id="flag-test--require-examples">      --require-examples           Require at least one case for each selected function</span>
       --timings[=&lt;PATH&gt;]           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;                  [default: dev]
-      --require-sources            Require a declared source citation on each example case
-      --require-docs               Require summary lines on selected declarations
-      --seed &lt;SEED&gt;                [default: 42]
-      --compiled                   Also run generated Rust (equivalent to --target rust)
-      --scratch &lt;SCRATCH&gt;          Parent for the temporary compiled test program
-      --source-tree &lt;SOURCE_TREE&gt;  Enforce a source-only tree, except for root Git metadata and named files
-      --allow-file &lt;ALLOW_FILE&gt;    Exact relative file to permit in a source-only tree (repeatable)
-  -h, --help                       Print help</code></pre>
+<span id="flag-test--env">      --env &lt;ENV&gt;                  [default: dev]</span>
+<span id="flag-test--require-sources">      --require-sources            Require a declared source citation on each example case</span>
+<span id="flag-test--require-docs">      --require-docs               Require summary lines on selected declarations</span>
+<span id="flag-test--seed">      --seed &lt;SEED&gt;                [default: 42]</span>
+<span id="flag-test--compiled">      --compiled                   Also run generated Rust (equivalent to --target rust)</span>
+<span id="flag-test--scratch">      --scratch &lt;SCRATCH&gt;          Parent for the temporary compiled test program</span>
+<span id="flag-test--source-tree">      --source-tree &lt;SOURCE_TREE&gt;  Enforce a source-only tree, except for root Git metadata and named files</span>
+<span id="flag-test--allow-file">      --allow-file &lt;ALLOW_FILE&gt;    Exact relative file to permit in a source-only tree (repeatable)</span>
+<span id="flag-test--help">  -h, --help                       Print help</span></code></pre>
         </details>
       </section>
 <section id="toolchain" data-entry>
@@ -1570,11 +1577,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis toolchain [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-toolchain--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-toolchain--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-toolchain--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-toolchain--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="toolchain-host-bundle" data-entry>
@@ -1586,13 +1593,13 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis toolchain host-bundle [OPTIONS] --artifacts &lt;ARTIFACTS&gt; --out &lt;OUT&gt;
 
 Options:
-      --artifacts &lt;ARTIFACTS&gt;
-      --format &lt;FORMAT&gt;        [default: text] [possible values: text, json]
-      --out &lt;OUT&gt;
+<span id="flag-toolchain-host-bundle--artifacts">      --artifacts &lt;ARTIFACTS&gt;</span>
+<span id="flag-toolchain-host-bundle--format">      --format &lt;FORMAT&gt;        [default: text] [possible values: text, json]</span>
+<span id="flag-toolchain-host-bundle--out">      --out &lt;OUT&gt;</span>
       --timings[=&lt;PATH&gt;]       Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;              [default: dev]
-      --seed &lt;SEED&gt;            [default: 42]
-  -h, --help                   Print help</code></pre>
+<span id="flag-toolchain-host-bundle--env">      --env &lt;ENV&gt;              [default: dev]</span>
+<span id="flag-toolchain-host-bundle--seed">      --seed &lt;SEED&gt;            [default: 42]</span>
+<span id="flag-toolchain-host-bundle--help">  -h, --help                   Print help</span></code></pre>
         </details>
       </section>
 <section id="toolchain-lock" data-entry>
@@ -1604,12 +1611,12 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis toolchain lock [OPTIONS]
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
-      --out &lt;OUT&gt;         [default: toolchains.lock]
+<span id="flag-toolchain-lock--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
+<span id="flag-toolchain-lock--out">      --out &lt;OUT&gt;         [default: toolchains.lock]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-toolchain-lock--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-toolchain-lock--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-toolchain-lock--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="toolchain-verify" data-entry>
@@ -1624,11 +1631,11 @@ Arguments:
   [LOCKFILE]  [default: toolchains.lock]
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-toolchain-verify--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-toolchain-verify--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-toolchain-verify--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-toolchain-verify--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="topology" data-entry>
@@ -1640,11 +1647,11 @@ Options:
           <pre class="commands" tabindex="0"><code>Usage: entaxis topology [OPTIONS] &lt;COMMAND&gt;
 
 Options:
-      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]
+<span id="flag-topology--format">      --format &lt;FORMAT&gt;   [default: text] [possible values: text, json]</span>
       --timings[=&lt;PATH&gt;]  Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;         [default: dev]
-      --seed &lt;SEED&gt;       [default: 42]
-  -h, --help              Print help</code></pre>
+<span id="flag-topology--env">      --env &lt;ENV&gt;         [default: dev]</span>
+<span id="flag-topology--seed">      --seed &lt;SEED&gt;       [default: 42]</span>
+<span id="flag-topology--help">  -h, --help              Print help</span></code></pre>
         </details>
       </section>
 <section id="topology-check" data-entry>
@@ -1659,14 +1666,14 @@ Arguments:
   &lt;PATHS&gt;...
 
 Options:
-      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]
-      --root &lt;COMPOSITION&gt;   Select one top-level composition by qualified name or unique short name
-      --bindings &lt;BINDINGS&gt;
+<span id="flag-topology-check--format">      --format &lt;FORMAT&gt;      [default: text] [possible values: text, json]</span>
+<span id="flag-topology-check--root">      --root &lt;COMPOSITION&gt;   Select one top-level composition by qualified name or unique short name</span>
+<span id="flag-topology-check--bindings">      --bindings &lt;BINDINGS&gt;</span>
       --timings[=&lt;PATH&gt;]     Write phase timings as JSON to stderr, or to a new file with --timings=PATH
-      --env &lt;ENV&gt;            [default: dev]
-      --topology &lt;TOPOLOGY&gt;
-      --seed &lt;SEED&gt;          [default: 42]
-  -h, --help                 Print help</code></pre>
+<span id="flag-topology-check--env">      --env &lt;ENV&gt;            [default: dev]</span>
+<span id="flag-topology-check--topology">      --topology &lt;TOPOLOGY&gt;</span>
+<span id="flag-topology-check--seed">      --seed &lt;SEED&gt;          [default: 42]</span>
+<span id="flag-topology-check--help">  -h, --help                 Print help</span></code></pre>
         </details>
       </section>
 <section id="verify" data-entry>
@@ -1682,40 +1689,40 @@ Arguments:
 
 
 Options:
-      --format &lt;FORMAT&gt;
+<span id="flag-verify--format">      --format &lt;FORMAT&gt;</span>
           [default: text]
           [possible values: text, json]
 
-      --root &lt;COMPOSITION&gt;
+<span id="flag-verify--root">      --root &lt;COMPOSITION&gt;</span>
           Select one top-level composition by qualified name or unique short name
 
-      --bindings &lt;BINDINGS&gt;
+<span id="flag-verify--bindings">      --bindings &lt;BINDINGS&gt;</span>
 
 
       --timings[=&lt;PATH&gt;]
           Write phase timings as JSON to stderr, or to a new file with --timings=PATH
 
-      --env &lt;ENV&gt;
+<span id="flag-verify--env">      --env &lt;ENV&gt;</span>
           [default: dev]
 
-      --topology &lt;TOPOLOGY&gt;
+<span id="flag-verify--topology">      --topology &lt;TOPOLOGY&gt;</span>
 
 
-      --depth &lt;DEPTH&gt;
+<span id="flag-verify--depth">      --depth &lt;DEPTH&gt;</span>
           Stop at this many steps from the initial state
 
-      --seed &lt;SEED&gt;
+<span id="flag-verify--seed">      --seed &lt;SEED&gt;</span>
           [default: 42]
 
-      --max-states &lt;MAX_STATES&gt;
+<span id="flag-verify--max-states">      --max-states &lt;MAX_STATES&gt;</span>
           Stop discovering states after this many, including the initial state
 
-  -h, --help
+<span id="flag-verify--help">  -h, --help</span>
           Print help (see a summary with &#39;-h&#39;)</code></pre>
         </details>
       </section>
     </div>
   </div>
 </main>
-<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.8</span><a href="docs.html">Documentation</a></div></footer>
+<footer><div class='wrap foot'><a class='brand' href='index.html' aria-label='entaxis home'><svg width="32" height="32" viewBox="8 8 48 48" aria-hidden="true"><path d="M23 12H14V52H23M41 12H50V52H41" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7.5" fill="var(--teal)"/></svg>entaxis</a><span>Entaxis 2.0.0-rc.8</span><a href="docs.html">Documentation</a><a href="archive.html">Archive</a></div></footer>
 </body></html>

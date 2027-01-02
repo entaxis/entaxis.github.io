@@ -2,6 +2,7 @@ const input = document.getElementById('filter');
 const kind = input.dataset.kind;
 const search = document.getElementById('command-search');
 const clear = search.querySelector('button');
+const map = document.getElementById('catalog-3d');
 const shortcuts = document.querySelector('.jump-list');
 const narrow = matchMedia('(max-width: 44.99rem)');
 function arrange() { shortcuts.open = !narrow.matches; }
@@ -14,6 +15,7 @@ const folders = new Map([...document.querySelectorAll('[data-folder]')].map(grou
 let autoOpened, autoFile;
 
 function filter() {
+  if (map) map.href = 'world.html' + (input.value.trim() ? '?q=' + encodeURIComponent(input.value.trim()) : '');
   clear.hidden = !input.value;
   const terms = input.value.toLowerCase().trim().split(/\s+/);
   const number = terms.find(term => /^rfc:\d+$/.test(term));
